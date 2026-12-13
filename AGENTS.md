@@ -156,3 +156,15 @@ Git 规则：
 - 自动化可以验证 Schema、Prompt 引用、路径、SHA-256、字节数和已批准/已发布记录的一致性；不能创建或补写真人审核、批准和发布身份。
 - 空资产/Release 清单允许通过，但报告必须提示没有真实资产覆盖；不得把空清单 CI 通过描述为资产生产链路已验证。
 - Godot headless 导入只有在真实目标版本、.NET 环境、runner 和真实发布资产均就绪后才能实施；静态校验不得标记为 Godot VALIDATED。
+
+
+## 13. P6 Release 打包器
+
+- 只允许通过 `scripts/package_art_release.py` 打包已经由真人发布的 Release；draft、candidate、withdrawn 均必须拒绝。
+- 打包前重新验证 Release/Asset Schema、真人 publisher、真人资产批准、视觉/技术双审核、批准版本和当前源文件 SHA-256。
+- Release 文件必须与已批准资产的路径和哈希完全匹配；不允许从 source/working 候选目录绕过 Release。
+- 打包器不得修改 assets/releases manifest，不得自动批准、发布、打 Tag 或创建 GitHub Release。
+- ZIP 必须包含 `release-manifest.json` 和完整文件哈希清单；输出自身 SHA-256 应写入交付报告。
+- 默认拒绝覆盖已有输出；需要重打包时先确认 Release 未变化并使用新的输出路径。
+- 运行 `python -m unittest discover -s tests -v` 验证打包器；合成测试数据只能位于临时测试目录，不能登记到生产清单。
+- ZIP 生成不代表 Godot 导入通过；仍须由 `monster` 仓库执行 P5 接收与实际引擎验证。
