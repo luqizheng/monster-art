@@ -1,0 +1,12 @@
+schema_version: 1
+release_schema: schemas/release.schema.json
+
+# Published release registry. Keep empty until a real human-approved release exists.
+releases: []
+
+registry_notes:
+  - "Only assets in approved state with matching review and file hashes may enter a release candidate."
+  - "A published release is immutable; changes require a new release ID."
+  - "The publisher must be a human actor."
+  - "Do not register sample or hypothetical releases."
+  - "Withdrawals preserve the original release record and require a human actor and reason."
