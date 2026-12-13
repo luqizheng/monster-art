@@ -1,6 +1,17 @@
 schema_version: 1
 
 prompts:
+  - id: MONSTER-HUMAN-VILLAGE-HOUSE-CONCEPT
+    version: 1.0.0
+    path: prompts/buildings/human-village-house-concept-v1.md
+    type: asset_concept
+    status: draft
+    description: First pilot prompt for an ordinary human farmer house concept; regional material assumptions remain proposed.
+    authority:
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+      - docs/decisions/visual-decisions.md
+
   - id: MONSTER-GLOBAL-STYLE
     version: 1.0.0
     path: prompts/global/monster-style-core-v1.md
