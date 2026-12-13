@@ -13,3 +13,15 @@
 - 用户已确认的规则标记为 CONFIRMED；专业建议标记为 PROPOSED；未讨论事项标记为 OPEN。
 - 迁移旧文档时以完整内容为准，不以摘要替代详细规范。
 - 游戏模拟、经济、生产、人口和行为规则不写入本目录；这里只描述视觉表达及其与模拟事实的对应关系。
+
+## 已迁移专题（来自原 MONSTER 仓库 Art Bible）
+
+以下章节正文从原文逐段迁移，保留原编号、内容及 CONFIRMED / PROPOSED / OPEN 状态。为便于维护，按主题分组存放：
+
+- [5.1–5.12 人类建筑总体方向与村庄建筑基础](5.1-5.12-human-architecture-and-village-buildings.md)
+- [5.13–5.21 人类村庄市场、住宅与基础设施](5.13-5.21-human-village-market-housing-and-infrastructure.md)
+- [5.22–5.31 村庄动态、居民生活、生态与自然环境](5.22-5.31-village-life-ecology-and-natural-environment.md)
+- [5.32–5.38 人类城镇与城市建筑专题](5.32-5.38-human-cities-and-urban-architecture.md)
+- [5.39 人类城市工业与手工业街区](5.39-human-city-industrial-and-craft-districts.md)
+
+原始完整文档快照保存在 [archive](../archive/monster-v2-visual-direction-and-art-bible-v0.1-source-2026-12-13.md)，仅用于迁移追溯；后续修改应落在本仓库的主 Art Bible 和专题章节，不要修改历史快照。
