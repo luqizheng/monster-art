@@ -277,6 +277,7 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 
 当前已建立：
 - [5.39 人类城市工业与手工业街区](chapters/5.39-human-city-industrial-and-craft-districts.md)。
+- [5.40 人类城市仓储、粮仓与物流空间](chapters/5.40-human-city-warehousing-granaries-and-logistics.md)。
 
 **迁移说明：** 此仓库是 MONSTER 美术规范的唯一权威维护位置。此前在游戏仓库中形成的美术专题内容将按原编号和确认状态逐项完整迁移；迁移完成前，不把未迁移章节视为已经归档到本仓库。
 
