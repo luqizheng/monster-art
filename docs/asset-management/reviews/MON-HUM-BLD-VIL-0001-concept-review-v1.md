@@ -16,12 +16,12 @@
 
 | 文件角色 | 仓库相对路径 | 本地绝对路径 |
 |---|---|---|
-| 主候选 Hero | `assets/source/MON-HUM-BLD-VIL-0001/hero.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\hero.png` |
-| 主候选 Views | `assets/source/MON-HUM-BLD-VIL-0001/views.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\views.png` |
-| 木瓦候选 A | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-a-shingle.png` |
-| 茅草候选 C | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-c-thatch.png` |
-| 木瓦候选 D | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-d-shingle.png` |
-| 第二版视图表 | `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\views-b.png` |
+| 主候选 Hero | `assets/source/MON-HUM-BLD-VIL-0001/hero.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\hero.jpg` |
+| 主候选 Views | `assets/source/MON-HUM-BLD-VIL-0001/views.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\views.jpg` |
+| 木瓦候选 A | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-a-shingle.jpg` |
+| 茅草候选 C | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-c-thatch.jpg` |
+| 木瓦候选 D | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-d-shingle.jpg` |
+| 第二版视图表 | `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\views-b.jpg` |
 
 提示词与生成溯源：
 - `prompts/buildings/human-village-house-concept-v1.md`
@@ -35,7 +35,7 @@
 
 ### 2.1 Hero 主图
 
-**`hero.png` — 保留为原始首轮候选，不作为标准住宅定稿**
+**`hero.jpg` — 保留为原始首轮候选，不作为标准住宅定稿**
 
 - 优点：构图完整、材料可信、石基与木构关系清晰，整体质感优秀。
 - 问题：双山墙/交叉屋顶体量较大，窗户较多，整体更接近普通农户住宅的富裕端或上限。
@@ -43,13 +43,13 @@
 
 ### 2.2 木瓦候选
 
-**`alternates/hero-a-shingle.png` — 较朴素、紧凑的候选**
+**`alternates/hero-a-shingle.jpg` — 较朴素、紧凑的候选**
 
 - 优点：单一主屋顶、较少开口、建筑体量更直接，较符合紧凑农户住宅方向。
 - 注意：立面较简单，石基较高且规整，仍需检查是否呈现为过度坚固/富裕；当前是概念图，不足以推断真实尺寸或结构工程细节。
 - 建议用途：进入标准普通农户候选比较。
 
-**`alternates/hero-d-shingle.png` — 当前较强的标准住宅候选**
+**`alternates/hero-d-shingle.jpg` — 当前较强的标准住宅候选**
 
 - 优点：单一主山墙体量、开窗克制、入口清晰，装饰少；在视觉等级上比首轮 Hero 更容易读作普通农户住宅。
 - 注意：画面正面感较强，侧面结构信息有限；屋顶与石基表现仍较精致，后续可在模型中控制施工质量与细节密度。
@@ -57,7 +57,7 @@
 
 ### 2.3 茅草候选
 
-**`alternates/hero-c-thatch.png` — 屋顶材料方向成立，财富等级需谨慎**
+**`alternates/hero-c-thatch.jpg` — 屋顶材料方向成立，财富等级需谨慎**
 
 - 优点：茅草屋顶表达清楚，材料视觉辨识度高，适合形成地域材料差异。
 - 问题：厚重屋顶、较大的建筑体量与石砌墙面组合后，整体不必然比木瓦住宅更贫穷；不能简单把“茅草”映射为低财富等级。
@@ -65,13 +65,13 @@
 
 ### 2.4 视图表
 
-**`views.png` — 不通过建模参考检查**
+**`views.jpg` — 不通过建模参考检查**
 
 - 四格均为斜透视/近似 3/4 视角，不是前、侧、后正交立面。
 - 同一房屋在各格中的屋顶、山墙、开口与几何关系存在变化。
 - 无法可靠用于尺寸推断、拓扑建立或模型结构核对。
 
-**`alternates/views-b.png` — 仍不通过建模参考检查**
+**`alternates/views-b.jpg` — 仍不通过建模参考检查**
 
 - 虽然部分格子更接近正面视图，但四格仍非严格统一的正交视图。
 - 屋顶、烟囱、老虎窗、窗户位置及外墙结构在不同格之间仍不一致。
@@ -84,12 +84,12 @@
 检查六张图的文件签名，均以 JPEG 文件头 `FF D8 FF` 开始；但仓库路径全部以 `.png` 结尾。因此扩展名与实际编码不一致。本分支已将六个文件原字节原样改名为 .jpg；没有重新编码、裁切或覆盖图像像素。
 
 受影响文件：
-- `hero.png`
-- `views.png`
-- `alternates/hero-a-shingle.png`
-- `alternates/hero-c-thatch.png`
-- `alternates/hero-d-shingle.png`
-- `alternates/views-b.png`
+- `hero.jpg`
+- `views.jpg`
+- `alternates/hero-a-shingle.jpg`
+- `alternates/hero-c-thatch.jpg`
+- `alternates/hero-d-shingle.jpg`
+- `alternates/views-b.jpg`
 
 修复动作：
 1. 六个文件的 Git blob 内容均从原路径读取并原样写入新 .jpg 路径；旧 .png 路径从本分支删除。
@@ -102,15 +102,15 @@
 ## 4. 当前建议与待用户决策
 
 当前建议（`PROPOSED`，未确认）：
-- `hero.png`：普通农户住宅上限参考。
-- `hero-d-shingle.png`：标准普通农户住宅的优先候选。
-- `hero-a-shingle.png`：标准普通农户住宅的备选。
-- `hero-c-thatch.png`：地域材料变体候选，不直接对应贫农等级。
+- `hero.jpg`：普通农户住宅上限参考。
+- `hero-d-shingle.jpg`：标准普通农户住宅的优先候选。
+- `hero-a-shingle.jpg`：标准普通农户住宅的备选。
+- `hero-c-thatch.jpg`：地域材料变体候选，不直接对应贫农等级。
 - 两张 Views：均不作为建模依据。
 
-**唯一需要用户裁决的视觉问题：标准普通农户住宅是否应比首轮 `hero.png` 更朴素？**
+**唯一需要用户裁决的视觉问题：标准普通农户住宅是否应比首轮 `hero.jpg` 更朴素？**
 
-若答案为是，建议将 `hero-d-shingle` 作为首选、`hero-a-shingle` 作为备选，首轮 `hero.png` 保留为普通农户上限参考。若答案为否，则需明确首轮 Hero 是否可直接代表标准普通农户。茅草屋顶应作为地域材料选项独立讨论，不与财富等级绑定。
+若答案为是，建议将 `hero-d-shingle` 作为首选、`hero-a-shingle` 作为备选，首轮 `hero.jpg` 保留为普通农户上限参考。若答案为否，则需明确首轮 Hero 是否可直接代表标准普通农户。茅草屋顶应作为地域材料选项独立讨论，不与财富等级绑定。
 
 在用户确认前，不修改 Art Bible 或已确认视觉决策，不把以上建议升级为 `CONFIRMED`。
 
