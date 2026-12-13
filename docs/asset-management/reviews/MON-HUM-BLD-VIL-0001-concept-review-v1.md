@@ -1,0 +1,144 @@
+# MON-HUM-BLD-VIL-0001 — 概念候选评审记录 v1
+
+- 资产 ID：`MON-HUM-BLD-VIL-0001`
+- 评审阶段：概念候选 / AI 辅助预审
+- 评审基线：`monster-art main @ 7b34326d9c8d57273776a643126b6d812bad0082`
+- 记录日期：2026-12-13
+- 评审状态：`AI_REVIEW` / `HUMAN_DECISION_REQUIRED`
+- 最终批准：**未批准**
+- 生产资产登记：**未登记**（`manifests/assets.yaml` 保持空清单）
+
+> 本记录是 AI 辅助预审，不是视觉审核签署、技术审核签署或真人最终批准。AI 不得将该资产推进到 `approved`。
+
+## 1. 评审范围与文件清单
+
+本轮按用户提供的完整路径清单检查 6 张候选图及提示词记录。仓库根目录：`C:\\projects\\monster-art`。
+
+| 文件角色 | 仓库相对路径 | 本地绝对路径 |
+|---|---|---|
+| 主候选 Hero | `assets/source/MON-HUM-BLD-VIL-0001/hero.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\hero.png` |
+| 主候选 Views | `assets/source/MON-HUM-BLD-VIL-0001/views.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\views.png` |
+| 木瓦候选 A | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-a-shingle.png` |
+| 茅草候选 C | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-c-thatch.png` |
+| 木瓦候选 D | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-d-shingle.png` |
+| 第二版视图表 | `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\views-b.png` |
+
+提示词与生成溯源：
+- `prompts/buildings/human-village-house-concept-v1.md`
+- `manifests/prompts.yaml`
+
+本轮图片均从 GitHub `main@7b34326` 读取并逐张查看。图像文件的 Git blob SHA 由 Git 管理；资产元数据所需的文件 SHA-256、字节数、真实 MIME 与像素尺寸尚未建立，须在文件格式修正后从最终文件字节重新计算，不能把 Git blob SHA 当作 SHA-256。
+
+## 2. 总体视觉评审
+
+所有候选图都具备本试点需要的基础视觉语言：中世纪乡村建筑、石材基座、木构架/灰泥墙、自然材料、自然日光与写实微缩模型表现。主要差异在住宅财富等级、体量、屋顶材料和结构复杂度。
+
+### 2.1 Hero 主图
+
+**`hero.png` — 保留为原始首轮候选，不作为标准住宅定稿**
+
+- 优点：构图完整、材料可信、石基与木构关系清晰，整体质感优秀。
+- 问题：双山墙/交叉屋顶体量较大，窗户较多，整体更接近普通农户住宅的富裕端或上限。
+- 建议用途：保留为“普通农户住宅上限”的视觉参考，不建议直接定义为标准普通农户模板。
+
+### 2.2 木瓦候选
+
+**`alternates/hero-a-shingle.png` — 较朴素、紧凑的候选**
+
+- 优点：单一主屋顶、较少开口、建筑体量更直接，较符合紧凑农户住宅方向。
+- 注意：立面较简单，石基较高且规整，仍需检查是否呈现为过度坚固/富裕；当前是概念图，不足以推断真实尺寸或结构工程细节。
+- 建议用途：进入标准普通农户候选比较。
+
+**`alternates/hero-d-shingle.png` — 当前较强的标准住宅候选**
+
+- 优点：单一主山墙体量、开窗克制、入口清晰，装饰少；在视觉等级上比首轮 Hero 更容易读作普通农户住宅。
+- 注意：画面正面感较强，侧面结构信息有限；屋顶与石基表现仍较精致，后续可在模型中控制施工质量与细节密度。
+- 建议用途：进入标准普通农户候选比较；本记录不替用户作最终选择。
+
+### 2.3 茅草候选
+
+**`alternates/hero-c-thatch.png` — 屋顶材料方向成立，财富等级需谨慎**
+
+- 优点：茅草屋顶表达清楚，材料视觉辨识度高，适合形成地域材料差异。
+- 问题：厚重屋顶、较大的建筑体量与石砌墙面组合后，整体不必然比木瓦住宅更贫穷；不能简单把“茅草”映射为低财富等级。
+- 建议用途：作为特定地域/材料体系的候选，不应单凭屋顶材料确定阶层。
+
+### 2.4 视图表
+
+**`views.png` — 不通过建模参考检查**
+
+- 四格均为斜透视/近似 3/4 视角，不是前、侧、后正交立面。
+- 同一房屋在各格中的屋顶、山墙、开口与几何关系存在变化。
+- 无法可靠用于尺寸推断、拓扑建立或模型结构核对。
+
+**`alternates/views-b.png` — 仍不通过建模参考检查**
+
+- 虽然部分格子更接近正面视图，但四格仍非严格统一的正交视图。
+- 屋顶、烟囱、老虎窗、窗户位置及外墙结构在不同格之间仍不一致。
+- 生成结果存在明显的建筑结构/视角漂移，不能作为同一模型的可靠四视图。
+
+结论：不要继续仅靠增加纯文本约束要求该工具生成严格一致的多视图。后续应使用支持图像参考/图生图的工具，或先在 Blender 等 3D 工具建立 blockout，再从同一模型输出正交视图。
+
+## 3. 文件格式问题（必须修复）
+
+检查六张图的文件签名，均以 JPEG 文件头 `FF D8 FF` 开始；但仓库路径全部以 `.png` 结尾。因此扩展名与实际编码不一致。
+
+受影响文件：
+- `hero.png`
+- `views.png`
+- `alternates/hero-a-shingle.png`
+- `alternates/hero-c-thatch.png`
+- `alternates/hero-d-shingle.png`
+- `alternates/views-b.png`
+
+处理要求：
+1. 不得只在元数据中把格式写成 PNG。
+2. 推荐保留原始字节并将文件重命名为对应的 `.jpg`，同时更新所有引用与生成追溯。
+3. 若确需 PNG，应执行真实无损/合理转码，生成新文件并重新计算文件哈希；保留原始候选作为来源证据。
+4. 修复前不得将这些文件登记为格式已验证的正式资产文件。
+
+“AI生成”平台水印为用户确认的生成平台强制水印，用户已说明当前账号无法去除。本轮按来源事实保留记录，不把去水印作为本轮阻断条件，也不得通过裁切/修图伪装为无水印原稿。
+
+## 4. 当前建议与待用户决策
+
+当前建议（`PROPOSED`，未确认）：
+- `hero.png`：普通农户住宅上限参考。
+- `hero-d-shingle.png`：标准普通农户住宅的优先候选。
+- `hero-a-shingle.png`：标准普通农户住宅的备选。
+- `hero-c-thatch.png`：地域材料变体候选，不直接对应贫农等级。
+- 两张 Views：均不作为建模依据。
+
+**唯一需要用户裁决的视觉问题：标准普通农户住宅是否应比首轮 `hero.png` 更朴素？**
+
+若答案为是，建议将 `hero-d-shingle` 作为首选、`hero-a-shingle` 作为备选，首轮 `hero.png` 保留为普通农户上限参考。若答案为否，则需明确首轮 Hero 是否可直接代表标准普通农户。茅草屋顶应作为地域材料选项独立讨论，不与财富等级绑定。
+
+在用户确认前，不修改 Art Bible 或已确认视觉决策，不把以上建议升级为 `CONFIRMED`。
+
+## 5. 生命周期与门禁状态
+
+| 项目 | 当前状态 |
+|---|---|
+| 候选原图 | 已提交到 source 目录 |
+| 六张图视觉预审 | 已完成 |
+| Hero 方向 | 有候选可保留，等待用户选择 |
+| Views 建模参考 | 不通过 |
+| MIME/扩展名一致性 | 不通过，待修复 |
+| 文件 SHA-256 / size 登记 | 未完成 |
+| `manifests/assets.yaml` | 保持空清单 |
+| 真人视觉审核 | 未签署 |
+| 真人技术审核 | 未签署 |
+| 真人最终批准 | 未进行 |
+| Godot 导入验证 | 未开始 |
+
+## 6. 后续执行顺序
+
+1. 用户确认标准普通农户的财富等级与 Hero 参考用途。
+2. 修复六张候选图的扩展名/真实格式，并更新提示词生成追溯。
+3. 对修复后的真实文件重新计算 SHA-256、字节数、尺寸与 MIME。
+4. 按仓库资产元数据规范登记为候选状态（不是 approved），并记录所有候选文件及其来源。
+5. 基于用户选定的 Hero 建立 3D blockout/制作任务；不使用当前 Views 作为建模依据。
+6. 完成独立视觉审核、技术审核和真人最终批准后，才允许发布与进入 Godot 接入流程。
+
+---
+
+本记录仅用于候选比较与后续任务追踪，不构成资产批准、发布或 Godot 集成声明。
