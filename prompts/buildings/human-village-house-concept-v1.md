@@ -68,8 +68,8 @@ ENVIRONMENT AND LIGHT:
 - 孤立建筑 + 简单草地；柔和自然日光。
 
 OUTPUT REQUIREMENTS:
-- hero.png：3/4 外观概念图；views.png：正/左/后/俯 3/4 四视图同款一致性表；
-  高分辨率 PNG；无文字无水印。
+- hero.jpg：3/4 外观概念图；views.jpg：正/左/后/俯 3/4 四视图同款一致性表；
+  高分辨率 JPEG（实际文件编码以签名检测为准）；无文字无水印（平台强制水印例外须记录）。
 ```
 
 ## 4. 变体 A — Hero 3/4 视图（实际发送文本）
@@ -117,10 +117,10 @@ Avoid cartoon or chibi proportions, toy-like plastic materials, low-detail board
 >
 > 候选存档映射（全部为 glm-image hd 2026-12-13 试点输出；`alternates/` 下的 4 张按用户要求入库供评审挑选）：
 > - `hero.png` = hero-b（变体 A 文本，木瓦屋顶）；`views.png` = views-a（变体 B 第一版文本）
-> - `alternates/hero-a-shingle.png` = 变体 A 文本的另一采样
-> - `alternates/hero-c-thatch.png` = 变体 A 茅草屋顶替换版（见第 5 节替换规则）
-> - `alternates/hero-d-shingle.png` = 变体 A 文本 + 工具参数 no_watermark=true（该参数无效，仍带平台角标）
-> - `alternates/views-b.png` = 变体 B 第二版文本（正交视图 + 禁老虎窗措辞）
+> - `alternates/hero-a-shingle.jpg` = 变体 A 文本的另一采样
+> - `alternates/hero-c-thatch.jpg` = 变体 A 茅草屋顶替换版（见第 5 节替换规则）
+> - `alternates/hero-d-shingle.jpg` = 变体 A 文本 + 工具参数 no_watermark=true（该参数无效，仍带平台角标）
+> - `alternates/views-b.jpg` = 变体 B 第二版文本（正交视图 + 禁老虎窗措辞）
 
 ## 6. 负向约束引用
 
@@ -133,7 +133,7 @@ Avoid cartoon or chibi proportions, toy-like plastic materials, low-detail board
 - 单一文本 prompt 字段，无独立负向参数：负向约束折入正文；global 前缀逐字内嵌。
 - 无 seed 暴露：seed 不可记录。
 - 输出尺寸：变体 A 1568x1056；变体 B 1280x1280。
-- 生成结果由工具自动下载为本地 PNG 原始文件，不做修改。
+- 生成结果由工具自动下载；本批实际文件签名为 JPEG（FF D8 FF），尽管初始文件名使用 .png。仓库保留原始字节，仅将六个文件扩展名更正为 .jpg，不做转码或像素修改。
 
 ## 8. 变更记录
 

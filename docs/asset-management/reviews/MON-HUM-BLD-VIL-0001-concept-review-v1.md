@@ -16,12 +16,12 @@
 
 | 文件角色 | 仓库相对路径 | 本地绝对路径 |
 |---|---|---|
-| 主候选 Hero | `assets/source/MON-HUM-BLD-VIL-0001/hero.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\hero.png` |
-| 主候选 Views | `assets/source/MON-HUM-BLD-VIL-0001/views.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\views.png` |
-| 木瓦候选 A | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-a-shingle.png` |
-| 茅草候选 C | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-c-thatch.png` |
-| 木瓦候选 D | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-d-shingle.png` |
-| 第二版视图表 | `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.png` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\views-b.png` |
+| 主候选 Hero | `assets/source/MON-HUM-BLD-VIL-0001/hero.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\hero.png` |
+| 主候选 Views | `assets/source/MON-HUM-BLD-VIL-0001/views.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\views.png` |
+| 木瓦候选 A | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-a-shingle.png` |
+| 茅草候选 C | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-c-thatch.png` |
+| 木瓦候选 D | `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\hero-d-shingle.png` |
+| 第二版视图表 | `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.jpg` | `C:\\projects\\monster-art\\assets\\source\\MON-HUM-BLD-VIL-0001\\alternates\\views-b.png` |
 
 提示词与生成溯源：
 - `prompts/buildings/human-village-house-concept-v1.md`
@@ -79,9 +79,9 @@
 
 结论：不要继续仅靠增加纯文本约束要求该工具生成严格一致的多视图。后续应使用支持图像参考/图生图的工具，或先在 Blender 等 3D 工具建立 blockout，再从同一模型输出正交视图。
 
-## 3. 文件格式问题（必须修复）
+## 3. 文件格式修复（已在本分支完成）
 
-检查六张图的文件签名，均以 JPEG 文件头 `FF D8 FF` 开始；但仓库路径全部以 `.png` 结尾。因此扩展名与实际编码不一致。
+检查六张图的文件签名，均以 JPEG 文件头 `FF D8 FF` 开始；但仓库路径全部以 `.png` 结尾。因此扩展名与实际编码不一致。本分支已将六个文件原字节原样改名为 .jpg；没有重新编码、裁切或覆盖图像像素。
 
 受影响文件：
 - `hero.png`
@@ -91,11 +91,11 @@
 - `alternates/hero-d-shingle.png`
 - `alternates/views-b.png`
 
-处理要求：
-1. 不得只在元数据中把格式写成 PNG。
-2. 推荐保留原始字节并将文件重命名为对应的 `.jpg`，同时更新所有引用与生成追溯。
-3. 若确需 PNG，应执行真实无损/合理转码，生成新文件并重新计算文件哈希；保留原始候选作为来源证据。
-4. 修复前不得将这些文件登记为格式已验证的正式资产文件。
+修复动作：
+1. 六个文件的 Git blob 内容均从原路径读取并原样写入新 .jpg 路径；旧 .png 路径从本分支删除。
+2. 仅更正扩展名，图像二进制内容不变；旧路径在 Git 历史中保留，可追溯。
+3. 提示词生成记录已同步更正为实际 JPEG 编码。
+4. 本次不代表资产元数据 SHA-256 / size 登记完成；仍需从工作树最终文件计算并核验。
 
 “AI生成”平台水印为用户确认的生成平台强制水印，用户已说明当前账号无法去除。本轮按来源事实保留记录，不把去水印作为本轮阻断条件，也不得通过裁切/修图伪装为无水印原稿。
 
@@ -122,7 +122,7 @@
 | 六张图视觉预审 | 已完成 |
 | Hero 方向 | 有候选可保留，等待用户选择 |
 | Views 建模参考 | 不通过 |
-| MIME/扩展名一致性 | 不通过，待修复 |
+| MIME/扩展名一致性 | 已修正路径后缀为 .jpg；待 CI/本地签名复核 |
 | 文件 SHA-256 / size 登记 | 未完成 |
 | `manifests/assets.yaml` | 保持空清单 |
 | 真人视觉审核 | 未签署 |
@@ -133,7 +133,7 @@
 ## 6. 后续执行顺序
 
 1. 用户确认标准普通农户的财富等级与 Hero 参考用途。
-2. 修复六张候选图的扩展名/真实格式，并更新提示词生成追溯。
+2. 已完成六张候选图的 .png → .jpg 原字节改名与提示词追溯修正；下一步复核文件签名及计算 SHA-256。
 3. 对修复后的真实文件重新计算 SHA-256、字节数、尺寸与 MIME。
 4. 按仓库资产元数据规范登记为候选状态（不是 approved），并记录所有候选文件及其来源。
 5. 基于用户选定的 Hero 建立 3D blockout/制作任务；不使用当前 Views 作为建模依据。
