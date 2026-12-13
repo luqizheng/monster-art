@@ -279,3 +279,17 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 - [5.39 人类城市工业与手工业街区](chapters/5.39-human-city-industrial-and-craft-districts.md)。
 
 **迁移说明：** 此仓库是 MONSTER 美术规范的唯一权威维护位置。此前在游戏仓库中形成的美术专题内容将按原编号和确认状态逐项完整迁移；迁移完成前，不把未迁移章节视为已经归档到本仓库。
+
+
+## 12. 历史美术规范迁移记录
+
+2026-12-13，原维护于 `luqizheng/monster` 的视觉方向与美术圣经 v0.1 已完成第一批专题迁移：
+
+- 5.1–5.38 共 38 个原始专题小节，按主题完整迁入 `docs/art-direction/chapters/`，保留原编号、正文及原有确认状态。
+- 5.39 人类城市工业与手工业街区在本仓库独立建立。
+- 原始完整文档快照归档于 `docs/art-direction/archive/`，用于核对迁移完整性，不作为后续编辑入口。
+- 本仓库 `docs/art-direction/chapters/README.md` 是详细专题的目录入口。
+
+**来源文档版本：** `monster@master`，读取时 blob SHA `aaa1d9e95ac211bc9036033efeea6b6ca78042d5`。
+
+本记录表示原文已迁移入本仓库，不代表所有技术实现建议已批准，也不改变原章节中的 CONFIRMED、PROPOSED、OPEN 状态。
