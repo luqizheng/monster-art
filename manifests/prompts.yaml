@@ -25,6 +25,18 @@ prompts:
     status: confirmed
     description: Shared negative constraints that prevent style drift and unsupported lore invention.
 
+  - id: MONSTER-HUMAN-VILLAGE-HOUSE-CONCEPT
+    version: 1.0.0
+    path: prompts/buildings/human-village-house-concept-v1.md
+    type: asset_prompt
+    status: draft
+    description: Concept-stage generation prompt for the ordinary human farmer house pilot (MON-HUM-BLD-VIL-0001); hero and multi-view task variants.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
 registry_notes:
   - "This registry is an initial prompt index, not the future asset metadata schema."
   - "Prompt versions are immutable references for generation records."
