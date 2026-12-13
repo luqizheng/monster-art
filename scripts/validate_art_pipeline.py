@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -72,6 +73,15 @@ def main():
     prompts_doc = yaml_doc("manifests/prompts.yaml")
     releases_doc = yaml_doc("manifests/releases.yaml")
 
+    for schema_name, schema in (("asset", asset_schema), ("release", release_schema)):
+        try:
+            Draft202012Validator.check_schema(schema)
+        except Exception as exc:
+            fail(f"{schema_name} schema is invalid: {exc}")
+    approved_pattern = asset_schema.get("properties", {}).get("approval", {}).get("properties", {}).get("approved_asset_version", {}).get("pattern")
+    if approved_pattern and not re.fullmatch(approved_pattern, "1.0.0"):
+        fail("asset schema approved_asset_version pattern must accept a valid semver such as 1.0.0")
+
     assets = assets_doc.get("assets", [])
     prompts = prompts_doc.get("prompts", [])
     releases = releases_doc.get("releases", [])
@@ -88,7 +98,12 @@ def main():
         if not isinstance(prompt, dict):
             fail(f"{label}: entry must be a mapping")
             continue
-        key = (str(prompt.get("id", "")), str(prompt.get("version", "")))
+        pid, version = prompt.get("id"), prompt.get("version")
+        if not isinstance(pid, str) or not pid.strip():
+            fail(f"{label}: id must be a non-empty string")
+        if not isinstance(version, str) or not __import__("re").fullmatch(r"\d+\.\d+\.\d+", version):
+            fail(f"{label}: version must use MAJOR.MINOR.PATCH")
+        key = (str(pid or ""), str(version or ""))
         if key in prompt_keys: fail(f"{label}: duplicate prompt {key}")
         prompt_keys.add(key)
         facts(prompt.get("path"), label)
@@ -112,18 +127,31 @@ def main():
             if result:
                 size, digest = result
                 actual_hashes.add(digest)
-                if record.get("size_bytes") is not None and record["size_bytes"] != size:
+                if record.get("size_bytes") is None:
+                    fail(f"{label}.files[{j}]: size_bytes is required for integrity tracking")
+                elif record["size_bytes"] != size:
                     fail(f"{label}.files[{j}]: size_bytes mismatch")
-                if record.get("sha256") and record["sha256"].lower() != digest:
+                if not record.get("sha256"):
+                    fail(f"{label}.files[{j}]: sha256 is required for integrity tracking")
+                elif record["sha256"].lower() != digest:
                     fail(f"{label}.files[{j}]: SHA-256 mismatch")
         if asset.get("status") == "approved":
             approval = asset.get("approval") if isinstance(asset.get("approval"), dict) else {}
             if approval.get("actor_type") != "human":
                 fail(f"{label}: approved asset needs human approval")
-            reviews = {r.get("review_type"): r.get("decision") for r in (asset.get("reviews") if isinstance(asset.get("reviews"), list) else []) if isinstance(r, dict)}
+            review_records = [r for r in (asset.get("reviews") if isinstance(asset.get("reviews"), list) else []) if isinstance(r, dict)]
+            reviews = {r.get("review_type"): r for r in review_records}
             for kind in ("visual", "technical"):
-                if reviews.get(kind) != "approved": fail(f"{label}: {kind} review must be approved")
+                review = reviews.get(kind)
+                if not review or review.get("decision") != "approved":
+                    fail(f"{label}: {kind} review must be approved")
+                    continue
+                reviewed = {str(x).lower() for x in (review.get("reviewed_file_hashes") if isinstance(review.get("reviewed_file_hashes"), list) else [])}
+                if not actual_hashes or reviewed != actual_hashes:
+                    fail(f"{label}: {kind} review hashes must match current file hashes exactly")
             approved = {str(x).lower() for x in (approval.get("approved_file_hashes") if isinstance(approval.get("approved_file_hashes"), list) else [])}
+            if approval.get("approved_asset_version") != asset.get("asset_version"):
+                fail(f"{label}: approved_asset_version must match asset_version")
             if not actual_hashes or approved != actual_hashes:
                 fail(f"{label}: approval hashes must match current file hashes exactly")
 
@@ -141,6 +169,15 @@ def main():
             if publisher.get("actor_type") != "human" or not publisher.get("actor_id"):
                 fail(f"{label}: published release needs a human publisher")
             if not release.get("published_at"): fail(f"{label}: published release needs published_at")
+        export_record = release.get("export")
+        if isinstance(export_record, dict) and export_record.get("path"):
+            export_result = facts(export_record.get("path"), f"{label}.export")
+            if export_result:
+                export_size, export_digest = export_result
+                if export_record.get("sha256", "").lower() != export_digest:
+                    fail(f"{label}.export: SHA-256 mismatch")
+                if export_record.get("size_bytes") != export_size:
+                    fail(f"{label}.export: size_bytes mismatch")
         seen = set()
         for j, item in enumerate(release.get("assets") if isinstance(release.get("assets"), list) else []):
             if not isinstance(item, dict): continue
