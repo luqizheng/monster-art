@@ -5,6 +5,7 @@
 ## 已迁移 / 已建立
 
 - [5.39 人类城市工业与手工业街区](5.39-human-city-industrial-and-craft-districts.md)
+- [5.40 人类城市仓储、粮仓与物流空间](5.40-human-city-warehousing-granaries-and-logistics.md)
 
 ## 迁移约定
 
