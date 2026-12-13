@@ -1,6 +1,6 @@
 # P6 后续阶段：正式 Release 打包 v1
 
-状态：**实施基线**。该阶段只消费已经由真人发布的 Release；不会批准资产、发布 Release、创建 Git Tag 或替代视觉/技术审核。
+状态：**已实现，GitHub Actions PASS**。该阶段只消费已经由真人发布的 Release；不会批准资产、发布 Release、创建 Git Tag 或替代视觉/技术审核。真实资产打包仍待首个正式 Release。
 
 ## 1. 目标
 
