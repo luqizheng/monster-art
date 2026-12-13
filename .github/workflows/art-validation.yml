@@ -8,6 +8,10 @@ on:
       - "prompts/**"
       - "assets/**"
       - "scripts/**"
+      - "docs/asset-management/p6-automation-v1.md"
+      - "requirements-art.txt"
+      - "README.md"
+      - "AGENTS.md"
       - ".github/workflows/art-validation.yml"
   push:
     branches: [main]
