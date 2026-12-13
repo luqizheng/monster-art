@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path, PurePosixPath
 
@@ -71,6 +72,15 @@ def main():
     assets_doc = yaml_doc("manifests/assets.yaml")
     prompts_doc = yaml_doc("manifests/prompts.yaml")
     releases_doc = yaml_doc("manifests/releases.yaml")
+
+    for schema_name, schema in (("asset", asset_schema), ("release", release_schema)):
+        try:
+            Draft202012Validator.check_schema(schema)
+        except Exception as exc:
+            fail(f"{schema_name} schema is invalid: {exc}")
+    approved_pattern = asset_schema.get("properties", {}).get("approval", {}).get("properties", {}).get("approved_asset_version", {}).get("pattern")
+    if approved_pattern and not re.fullmatch(approved_pattern, "1.0.0"):
+        fail("asset schema approved_asset_version pattern must accept a valid semver such as 1.0.0")
 
     assets = assets_doc.get("assets", [])
     prompts = prompts_doc.get("prompts", [])
