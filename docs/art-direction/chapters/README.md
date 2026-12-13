@@ -7,6 +7,7 @@
 - [5.39 人类城市工业与手工业街区](5.39-human-city-industrial-and-craft-districts.md)
 - [5.40 人类城市仓储、粮仓与物流空间](5.40-human-city-warehousing-granaries-and-logistics.md)
 - [5.41 人类城市公共服务与行政设施](5.41-human-city-public-services-and-administration.md)
+- [5.42 人类城市医疗与救济设施](5.42-human-city-healthcare-and-relief-facilities.md)
 - [5.40 人类城市仓储、粮仓与物流空间](5.40-human-city-warehousing-granaries-and-logistics.md)
 
 ## 迁移约定
