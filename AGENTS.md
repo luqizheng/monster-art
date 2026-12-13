@@ -148,3 +148,11 @@ Git 规则：
 - 不在 P5/P6 之外擅自增加生成平台、构建系统、资产数据库或新服务。
 - 发现规范不足时先提出最小修订，并保持向后兼容；破坏性变更必须明确记录。
 - 以可追溯、可验证、可回滚为优先，不以文档数量或自动化复杂度为目标。
+
+## 12. P6 自动化校验
+
+- 本地执行：`python -m pip install -r requirements-art.txt`，然后运行 `python scripts/validate_art_pipeline.py`。
+- CI 工作流：`.github/workflows/art-validation.yml`；校验范围与边界见 `docs/asset-management/p6-automation-v1.md`。
+- 自动化可以验证 Schema、Prompt 引用、路径、SHA-256、字节数和已批准/已发布记录的一致性；不能创建或补写真人审核、批准和发布身份。
+- 空资产/Release 清单允许通过，但报告必须提示没有真实资产覆盖；不得把空清单 CI 通过描述为资产生产链路已验证。
+- Godot headless 导入只有在真实目标版本、.NET 环境、runner 和真实发布资产均就绪后才能实施；静态校验不得标记为 Godot VALIDATED。
