@@ -1,0 +1,32 @@
+schema_version: 1
+
+prompts:
+  - id: MONSTER-GLOBAL-STYLE
+    version: 1.0.0
+    path: prompts/global/monster-style-core-v1.md
+    type: global_style
+    status: confirmed
+    description: Tool-neutral global visual style constraints based on the current Art Bible.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+
+  - id: MONSTER-ASSET-TEMPLATE
+    version: 1.0.0
+    path: prompts/templates/asset-prompt-template-v1.md
+    type: workflow_template
+    status: confirmed
+    description: Reusable structure for converting approved design briefs into generation tasks.
+
+  - id: MONSTER-NEGATIVE-BASE
+    version: 1.0.0
+    path: prompts/templates/negative-constraints-v1.md
+    type: negative_constraints
+    status: confirmed
+    description: Shared negative constraints that prevent style drift and unsupported lore invention.
+
+registry_notes:
+  - "This registry is an initial prompt index, not the future asset metadata schema."
+  - "Prompt versions are immutable references for generation records."
+  - "Category-specific prompts will be added when their design chapters are ready."
+  - "Do not register draft prompts as confirmed."
