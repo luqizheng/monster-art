@@ -142,3 +142,20 @@
 ---
 
 本记录仅用于候选比较与后续任务追踪，不构成资产批准、发布或 Godot 集成声明。
+
+
+## 4. 文件级完整性元数据（远端仓库字节复核）
+
+以下数据直接从本评审分支的六个 JPEG 文件字节计算；SHA-256 为文件内容哈希，不是 Git blob SHA。六个文件均通过 JPEG SOI 签名（FF D8 FF）及 JPEG SOF 尺寸段解析。
+
+| 文件 | 尺寸（像素） | 字节数 | SHA-256 |
+|---|---:|---:|---|
+| `assets/source/MON-HUM-BLD-VIL-0001/hero.jpg` | 1568 × 1056 | 282330 | `23310d3060c05e6b7e9cc0125122447f67ef871b554004b4960c0962fb465f48` |
+| `assets/source/MON-HUM-BLD-VIL-0001/views.jpg` | 1280 × 1280 | 217372 | `46070a0f94be264b9b115ab1acd8bfa66543070ffa46b30ddc864216dc711d11` |
+| `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-a-shingle.jpg` | 1568 × 1056 | 282600 | `6b272fd664f0e9514030bb8835af031720b213a0f8717d2892927cae6747d8ad` |
+| `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-c-thatch.jpg` | 1568 × 1056 | 299046 | `ee8335d34386ceedb94a9781ff59b76a4c50f7aa9dea0997a89b15cb4a71beb3` |
+| `assets/source/MON-HUM-BLD-VIL-0001/alternates/hero-d-shingle.jpg` | 1568 × 1056 | 287108 | `dc337c57b4ffceab0fffdea115f6c9e8146e09f54ccea4ee2e3c262d3743b725` |
+| `assets/source/MON-HUM-BLD-VIL-0001/alternates/views-b.jpg` | 1280 × 1280 | 215498 | `6e9b26734e03f623dbca397adbfa2a79d5200d333fbc9074bd60395206b0aacc` |
+
+复核范围是 GitHub 评审分支的远端文件字节；尚未验证用户电脑上的本地工作树是否已同步到同一提交。文件哈希和尺寸已可用于后续候选记录，但本次不创建批准记录，也不改变 `manifests/assets.yaml` 的空状态。
+
