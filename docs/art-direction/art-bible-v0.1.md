@@ -278,6 +278,7 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 当前已建立：
 - [5.39 人类城市工业与手工业街区](chapters/5.39-human-city-industrial-and-craft-districts.md)。
 - [5.40 人类城市仓储、粮仓与物流空间](chapters/5.40-human-city-warehousing-granaries-and-logistics.md)。
+- [5.41 人类城市公共服务与行政设施](chapters/5.41-human-city-public-services-and-administration.md)。
 
 **迁移说明：** 此仓库是 MONSTER 美术规范的唯一权威维护位置。此前在游戏仓库中形成的美术专题内容将按原编号和确认状态逐项完整迁移；迁移完成前，不把未迁移章节视为已经归档到本仓库。
 
@@ -294,3 +295,8 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 **来源文档版本：** `monster@master`，读取时 blob SHA `aaa1d9e95ac211bc9036033efeea6b6ca78042d5`。
 
 本记录表示原文已迁移入本仓库，不代表所有技术实现建议已批准，也不改变原章节中的 CONFIRMED、PROPOSED、OPEN 状态。
+
+
+## 13. 视觉专题更新记录
+
+2026-12-13：新增 5.41「人类城市公共服务与行政设施」。明确公共建筑随聚落规模和治理组织逐步形成，村庄不强制配置完整行政建筑群；城市与王都按层级形成相应行政、司法、治安和公共信息空间。详见专题章节及 VIS-013。
