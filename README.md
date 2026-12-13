@@ -17,6 +17,9 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [视觉决策记录](docs/decisions/visual-decisions.md)：记录用户已确认的视觉方向与尚未定案的事项。
 - [美术专题章节目录](docs/art-direction/chapters/README.md)：维护按主题拆分的详细视觉规范。
 - [5.39 人类城市工业与手工业街区](docs/art-direction/chapters/5.39-human-city-industrial-and-craft-districts.md)：生产街区的类型、空间布局、规模层级与三级观察表现。
+- [Prompt 系统入口](prompts/README.md)：提示词分层、组合、状态和版本规则。
+- [全局风格核心提示词](prompts/global/monster-style-core-v1.md)：工具中立的全局风格约束。
+- [提示词清单](manifests/prompts.yaml)：当前注册的提示词 ID 与版本。
 
 ## 规范状态约定
 
@@ -30,7 +33,7 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 
 - [x] P0：仓库初始化
 - [x] P1：Art Bible 初始基线
-- [ ] P2：Prompt 系统
+- [x] P2：Prompt 系统基础框架
 - [ ] P3：资产元数据与清单
 - [ ] P4：审核、版本与发布流程
 - [ ] P5：Godot 接入
@@ -39,7 +42,8 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 ## 基本原则
 
 1. 先遵守 Art Bible，再编写单项资产提示词。
-2. 全局风格、资产类别规则和单项提示词分层维护，避免每条提示词各自发明风格。
+2. 全局风格、类别规则、专题设计和单项提示词分层维护，避免每条提示词各自发明风格。
 3. AI 生成结果默认属于源稿；通过审核后才成为正式游戏资产。
 4. 不把生成模型、供应商或某个在线服务写死为唯一生产工具。
 5. 视觉质量必须与游戏运行性能共同验收。
+6. 提示词不得将 PROPOSED 或 OPEN 的设计内容擅自升级为 CONFIRMED。
