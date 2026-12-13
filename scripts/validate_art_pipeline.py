@@ -102,11 +102,11 @@ def main():
         aid = asset.get("id")
         if aid in asset_map: fail(f"{label}: duplicate asset ID {aid}")
         asset_map[aid] = asset
-        for ref in asset.get("prompt_refs", []):
+        for ref in (asset.get("prompt_refs") if isinstance(asset.get("prompt_refs"), list) else []):
             if isinstance(ref, dict) and (str(ref.get("id", "")), str(ref.get("version", ""))) not in prompt_keys:
                 fail(f"{label}: unresolved prompt {ref.get('id')}@{ref.get('version')}")
         actual_hashes = set()
-        for j, record in enumerate(asset.get("files", [])):
+        for j, record in enumerate(asset.get("files") if isinstance(asset.get("files"), list) else []):
             if not isinstance(record, dict): continue
             result = facts(record.get("path"), f"{label}.files[{j}]")
             if result:
@@ -117,13 +117,13 @@ def main():
                 if record.get("sha256") and record["sha256"].lower() != digest:
                     fail(f"{label}.files[{j}]: SHA-256 mismatch")
         if asset.get("status") == "approved":
-            approval = asset.get("approval", {})
+            approval = asset.get("approval") if isinstance(asset.get("approval"), dict) else {}
             if approval.get("actor_type") != "human":
                 fail(f"{label}: approved asset needs human approval")
-            reviews = {r.get("review_type"): r.get("decision") for r in asset.get("reviews", []) if isinstance(r, dict)}
+            reviews = {r.get("review_type"): r.get("decision") for r in (asset.get("reviews") if isinstance(asset.get("reviews"), list) else []) if isinstance(r, dict)}
             for kind in ("visual", "technical"):
                 if reviews.get(kind) != "approved": fail(f"{label}: {kind} review must be approved")
-            approved = {str(x).lower() for x in approval.get("approved_file_hashes", [])}
+            approved = {str(x).lower() for x in (approval.get("approved_file_hashes") if isinstance(approval.get("approved_file_hashes"), list) else [])}
             if not actual_hashes or approved != actual_hashes:
                 fail(f"{label}: approval hashes must match current file hashes exactly")
 
@@ -137,12 +137,12 @@ def main():
         if rid in release_ids: fail(f"{label}: duplicate release ID {rid}")
         release_ids.add(rid)
         if release.get("status") == "published":
-            publisher = release.get("publisher", {})
+            publisher = release.get("publisher") if isinstance(release.get("publisher"), dict) else {}
             if publisher.get("actor_type") != "human" or not publisher.get("actor_id"):
                 fail(f"{label}: published release needs a human publisher")
             if not release.get("published_at"): fail(f"{label}: published release needs published_at")
         seen = set()
-        for j, item in enumerate(release.get("assets", [])):
+        for j, item in enumerate(release.get("assets") if isinstance(release.get("assets"), list) else []):
             if not isinstance(item, dict): continue
             aid = item.get("asset_id")
             if aid in seen: fail(f"{label}: duplicate asset {aid}")
@@ -155,7 +155,7 @@ def main():
                 if source.get("status") != "approved": fail(f"{label}: asset {aid} is not approved")
                 if source.get("asset_version") != item.get("asset_version"):
                     fail(f"{label}: version mismatch for {aid}")
-            for k, file_record in enumerate(item.get("files", [])):
+            for k, file_record in enumerate(item.get("files") if isinstance(item.get("files"), list) else []):
                 if not isinstance(file_record, dict): continue
                 result = facts(file_record.get("path"), f"{label}.assets[{j}].files[{k}]")
                 if result:
@@ -166,7 +166,7 @@ def main():
                         fail(f"{label}.assets[{j}].files[{k}]: size_bytes mismatch")
                     if source and release.get("status") == "published":
                         allowed = {(f.get("path"), str(f.get("sha256", "")).lower())
-                                   for f in source.get("files", []) if isinstance(f, dict)}
+                                   for f in (source.get("files") if isinstance(source.get("files"), list) else []) if isinstance(f, dict)}
                         if (file_record.get("path"), file_record.get("sha256", "").lower()) not in allowed:
                             fail(f"{label}: published file differs from approved asset {aid}")
 
