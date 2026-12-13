@@ -23,6 +23,9 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [资产元数据规范 v1](docs/asset-management/asset-metadata-v1.md)：资产 ID、生命周期、来源追溯、多文件资产包与游戏交付规则。
 - [资产元数据 JSON Schema](schemas/asset.schema.json)：机器可校验的资产元数据结构。
 - [资产注册清单](manifests/assets.yaml)：生产资产注册入口（当前为空，等待真实资产登记）。
+- [审核、版本与发布流程 v1](docs/asset-management/review-version-release-v1.md)：视觉/技术双审核、人类批准、版本冻结和游戏交付门禁。
+- [Release JSON Schema](schemas/release.schema.json)：机器可校验的发布清单结构。
+- [Release 注册清单](manifests/releases.yaml)：正式发布记录入口（当前为空）。
 
 ## 规范状态约定
 
@@ -38,7 +41,7 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [x] P1：Art Bible 初始基线
 - [x] P2：Prompt 系统基础框架
 - [x] P3：资产元数据与清单
-- [ ] P4：审核、版本与发布流程
+- [x] P4：审核、版本与发布流程
 - [ ] P5：Godot 接入
 - [ ] P6：生产自动化
 
