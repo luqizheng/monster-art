@@ -1,0 +1,14 @@
+schema_version: 1
+metadata_schema: schemas/asset.schema.json
+
+# Production registry. Keep this list empty until real assets are created.
+# Do not add illustrative/sample assets as production records.
+assets: []
+
+registry_notes:
+  - "Asset IDs are stable logical identities; file paths are mutable storage locations."
+  - "Every asset must use an ID that follows docs/asset-management/asset-metadata-v1.md."
+  - "Prompt references must pin immutable prompt IDs and versions."
+  - "A generated candidate is not approved game content."
+  - "Only verified imports may use game_delivery.status: verified."
+  - "Record hashes from actual file bytes; never invent placeholder hashes."
