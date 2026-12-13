@@ -20,6 +20,9 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [Prompt 系统入口](prompts/README.md)：提示词分层、组合、状态和版本规则。
 - [全局风格核心提示词](prompts/global/monster-style-core-v1.md)：工具中立的全局风格约束。
 - [提示词清单](manifests/prompts.yaml)：当前注册的提示词 ID 与版本。
+- [资产元数据规范 v1](docs/asset-management/asset-metadata-v1.md)：资产 ID、生命周期、来源追溯、多文件资产包与游戏交付规则。
+- [资产元数据 JSON Schema](schemas/asset.schema.json)：机器可校验的资产元数据结构。
+- [资产注册清单](manifests/assets.yaml)：生产资产注册入口（当前为空，等待真实资产登记）。
 
 ## 规范状态约定
 
@@ -34,7 +37,7 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [x] P0：仓库初始化
 - [x] P1：Art Bible 初始基线
 - [x] P2：Prompt 系统基础框架
-- [ ] P3：资产元数据与清单
+- [x] P3：资产元数据与清单
 - [ ] P4：审核、版本与发布流程
 - [ ] P5：Godot 接入
 - [ ] P6：生产自动化
