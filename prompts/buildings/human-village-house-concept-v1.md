@@ -111,12 +111,12 @@ Avoid cartoon or chibi proportions, toy-like plastic materials, low-detail board
 试点允许的屋顶替代探索（茅草变体）：将变体 A 中的 "a practical pitched gable roof clad in weathered grey-brown wooden shingles" 替换为 "a practical steep pitched gable roof clad in golden-brown thatch, neatly combed and compact"，其余文本不变；仅用于同版本内的候选探索，不构成新版本。
 
 > 试点过程记录：变体 B 共发送两版。
-> - 第一版（产出 `views-a`，即入选 `views.png`）：建筑描述为 "The house has a compact cross-gabled plan: a main range with a large gable and a perpendicular gabled wing, forming a T-shaped footprint. … one small loft window in each gable."，视图段为 "top-left cell front view, top-right cell left side view, bottom-left cell rear view, bottom-right cell elevated three-quarter view seen from above"（未含正交与禁老虎窗措辞）。
+> - 第一版（产出 `views-a`，即入选 `views.jpg`）：建筑描述为 "The house has a compact cross-gabled plan: a main range with a large gable and a perpendicular gabled wing, forming a T-shaped footprint. … one small loft window in each gable."，视图段为 "top-left cell front view, top-right cell left side view, bottom-left cell rear view, bottom-right cell elevated three-quarter view seen from above"（未含正交与禁老虎窗措辞）。
 > - 第二版（产出 `views-b`，未入选）：即上方当前正文，增加平面正交视图要求与 "no dormer windows on the roof slopes"；生成结果风格漂移加重，故未选用。
 > 两版均未使用 hero 图作为参考输入（目标工具无图生图能力）。
 >
 > 候选存档映射（全部为 glm-image hd 2026-12-13 试点输出；`alternates/` 下的 4 张按用户要求入库供评审挑选）：
-> - `hero.png` = hero-b（变体 A 文本，木瓦屋顶）；`views.png` = views-a（变体 B 第一版文本）
+> - `hero.jpg` = hero-b（变体 A 文本，木瓦屋顶）；`views.jpg` = views-a（变体 B 第一版文本）
 > - `alternates/hero-a-shingle.jpg` = 变体 A 文本的另一采样
 > - `alternates/hero-c-thatch.jpg` = 变体 A 茅草屋顶替换版（见第 5 节替换规则）
 > - `alternates/hero-d-shingle.jpg` = 变体 A 文本 + 工具参数 no_watermark=true（该参数无效，仍带平台角标）
