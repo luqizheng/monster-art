@@ -283,6 +283,10 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 - [5.43 人类城市教育与知识机构](chapters/5.43-human-city-education-and-knowledge-institutions.md)。
 - [5.44 人类城市宗教建筑与宗教空间](chapters/5.44-human-city-religious-architecture-and-sacred-spaces.md)。
 
+### 生产规范
+
+- [MONSTER 模块化美术资产与实例化规范 V1.0](modular-asset-and-instancing-standard-v1.0.md)：定义基础资产复用、建筑模块化、环境实例化、AI 资产整理和 Godot 性能验证原则。
+
 **迁移说明：** 此仓库是 MONSTER 美术规范的唯一权威维护位置。此前在游戏仓库中形成的美术专题内容将按原编号和确认状态逐项完整迁移；迁移完成前，不把未迁移章节视为已经归档到本仓库。
 
 
