@@ -26,6 +26,8 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [审核、版本与发布流程 v1](docs/asset-management/review-version-release-v1.md)：视觉/技术双审核、人类批准、版本冻结和游戏交付门禁。
 - [Release JSON Schema](schemas/release.schema.json)：机器可校验的发布清单结构。
 - [Release 注册清单](manifests/releases.yaml)：正式发布记录入口（当前为空）。
+- [Godot 接入规范 v1](docs/asset-management/godot-integration-v1.md)：美术资产到 Godot 的目录、格式、导入、场景装配与跨仓库交付契约。
+- [AGENTS.md](AGENTS.md)：本仓库 AI Agent 与协作者必须遵守的使用、修改、审核和提交规则。
 
 ## 规范状态约定
 
@@ -42,7 +44,7 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [x] P2：Prompt 系统基础框架
 - [x] P3：资产元数据与清单
 - [x] P4：审核、版本与发布流程
-- [ ] P5：Godot 接入
+- [x] P5：Godot 接入（规范与交付契约）
 - [ ] P6：生产自动化
 
 ## 基本原则
