@@ -15,6 +15,8 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 
 - [MONSTER Art Bible v0.1](docs/art-direction/art-bible-v0.1.md)：当前视觉规范基线。
 - [视觉决策记录](docs/decisions/visual-decisions.md)：记录用户已确认的视觉方向与尚未定案的事项。
+- [美术专题章节目录](docs/art-direction/chapters/README.md)：维护按主题拆分的详细视觉规范。
+- [5.39 人类城市工业与手工业街区](docs/art-direction/chapters/5.39-human-city-industrial-and-craft-districts.md)：生产街区的类型、空间布局、规模层级与三级观察表现。
 
 ## 规范状态约定
 
