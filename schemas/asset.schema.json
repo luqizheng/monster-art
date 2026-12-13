@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luqizheng/monster-art/blob/main/schemas/asset.schema.json",
+  "title": "MONSTER Art Asset Metadata",
+  "description": "Tool-neutral metadata for a logical art asset and its files.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "category", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^MON-[A-Z]{3}-[A-Z]{3}-[A-Z]{3}-[0-9]{4}$"
+    },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["architecture", "character", "prop", "environment", "vehicle", "vfx", "ui", "other"]
+    },
+    "scope": { "type": "string", "description": "Visual scope code, e.g. HUM, DWA, WLD, GEN." },
+    "subcategory": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["planned", "generated", "working", "review", "approved", "rejected", "retired"]
+    },
+    "asset_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "design_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "anchor": { "type": "string" },
+          "design_status": { "type": "string", "enum": ["confirmed", "proposed", "open", "mixed", "unspecified"] }
+        }
+      }
+    },
+    "prompt_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "version"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
+        }
+      }
+    },
+    "generation_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["generated_at"],
+        "properties": {
+          "record_id": { "type": "string" },
+          "provider": { "type": "string" },
+          "model": { "type": "string" },
+          "model_version": { "type": "string" },
+          "parameters": { "type": "object" },
+          "seed": { "type": ["string", "integer", "null"] },
+          "generated_at": { "type": "string", "format": "date-time" },
+          "source_task_id": { "type": "string" },
+          "output_paths": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "path"],
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["source", "preview", "model", "texture", "material", "lod", "thumbnail", "documentation", "other"]
+          },
+          "path": { "type": "string", "minLength": 1 },
+          "format": { "type": "string" },
+          "size_bytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "dimensions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 },
+              "depth": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "resolution": { "type": "string" },
+          "poly_count": { "type": "integer", "minimum": 0 },
+          "lod_level": { "type": "integer", "minimum": 0 },
+          "variant_id": { "type": "string" },
+          "depends_on": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "derived_from": { "type": "string" },
+    "variants": { "type": "array", "items": { "type": "string" } },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": { "type": "string" },
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "decision": { "type": "string", "enum": ["approved", "rejected", "changes_requested"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "game_delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": { "type": "string" },
+        "target_path": { "type": "string" },
+        "status": { "type": "string", "enum": ["not_exported", "exported", "integrated", "verified", "blocked"] },
+        "export_release": { "type": "string" },
+        "game_commit": { "type": "string" },
+        "imported_at": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" }
+  }
+}
