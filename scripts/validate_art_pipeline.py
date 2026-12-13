@@ -91,7 +91,7 @@ def main():
         pid, version = prompt.get("id"), prompt.get("version")
         if not isinstance(pid, str) or not pid.strip():
             fail(f"{label}: id must be a non-empty string")
-        if not isinstance(version, str) or not __import__("re").fullmatch(r"\\d+\\.\\d+\\.\\d+", version):
+        if not isinstance(version, str) or not __import__("re").fullmatch(r"\d+\.\d+\.\d+", version):
             fail(f"{label}: version must use MAJOR.MINOR.PATCH")
         key = (str(pid or ""), str(version or ""))
         if key in prompt_keys: fail(f"{label}: duplicate prompt {key}")
