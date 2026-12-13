@@ -28,8 +28,10 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [Release 注册清单](manifests/releases.yaml)：正式发布记录入口（当前为空）。
 - [Godot 接入规范 v1](docs/asset-management/godot-integration-v1.md)：美术资产到 Godot 的目录、格式、导入、场景装配与跨仓库交付契约。
 - [P6 自动化校验基线 v1](docs/asset-management/p6-automation-v1.md)：CI 自动检查范围、门禁和 Godot headless 验证前置条件。
+- [P6 Release 打包规范 v1](docs/asset-management/p6-release-packaging-v1.md)：仅从已发布 Release 生成可复现交付 ZIP。
 - [自动化校验脚本](scripts/validate_art_pipeline.py)：本地验证清单、Prompt 引用、审批记录和文件哈希。
-- [GitHub Actions 校验工作流](.github/workflows/art-validation.yml)：在相关 Pull Request 和 main 更新时运行静态检查。
+- [Release 打包脚本](scripts/package_art_release.py)：验证人类审批与文件哈希后生成发布包。
+- [GitHub Actions 校验工作流](.github/workflows/art-validation.yml)：在相关 Pull Request 和 main 更新时运行单元测试与静态检查。
 - [AGENTS.md](AGENTS.md)：本仓库 AI Agent 与协作者必须遵守的使用、修改、审核和提交规则。
 
 ## 规范状态约定
@@ -48,8 +50,9 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [x] P3：资产元数据与清单
 - [x] P4：审核、版本与发布流程
 - [x] P5：Godot 接入（规范与交付契约）
-- [x] P6 第一阶段：清单、引用、审批门禁与文件完整性 CI 校验
-- [ ] P6 后续：发布包生成、真实资产试点与 Godot headless 导入验证
+- [x] P6 第一阶段：清单、引用、审批门禁与文件完整性 CI 校验（已实现，持续验证）
+- [ ] P6 第二阶段：已发布 Release 打包器与自动化测试（本分支实施，待 CI 验收）
+- [ ] P6 后续：真实资产试点与 Godot headless 导入验证
 
 ## 本地校验
 
@@ -57,7 +60,14 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 
 ```bash
 python -m pip install -r requirements-art.txt
+python -m unittest discover -s tests -v
 python scripts/validate_art_pipeline.py
+```
+
+打包一个已发布 Release：
+
+```bash
+python scripts/package_art_release.py --release-id MON-ART-YYYYMMDD-NNN
 ```
 
 ## 基本原则

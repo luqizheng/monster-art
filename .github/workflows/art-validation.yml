@@ -8,6 +8,9 @@ on:
       - "prompts/**"
       - "assets/**"
       - "scripts/**"
+      - "tests/**"
+      - "docs/asset-management/**"
+      - "README.md"
       - ".github/workflows/art-validation.yml"
   push:
     branches: [main]
@@ -17,6 +20,9 @@ on:
       - "prompts/**"
       - "assets/**"
       - "scripts/**"
+      - "tests/**"
+      - "docs/asset-management/**"
+      - "README.md"
       - ".github/workflows/art-validation.yml"
 
 permissions:
@@ -32,5 +38,7 @@ jobs:
           python-version: "3.12"
       - name: Install validation dependencies
         run: python -m pip install -r requirements-art.txt
+      - name: Run release packager tests
+        run: python -m unittest discover -s tests -v
       - name: Validate art manifests and asset integrity
         run: python scripts/validate_art_pipeline.py
