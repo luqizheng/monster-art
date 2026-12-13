@@ -286,6 +286,8 @@ AI 生成的图片或模型默认属于源稿，不自动成为游戏资产。�
 ### 生产规范
 
 - [MONSTER 模块化美术资产与实例化规范 V1.0](modular-asset-and-instancing-standard-v1.0.md)：定义基础资产复用、建筑模块化、环境实例化、AI 资产整理和 Godot 性能验证原则。
+- [美术资产生产规范目录](asset-production/README.md)：集中维护可执行的资产套件与生产接口。
+- [MONSTER 人类建筑基础模块套件 V1.0](asset-production/human-building-modular-kit-v1.0.md)：定义首套人类普通建筑的模块分类、接口原则和住宅/农舍/作坊/城市街屋组合规则。
 
 **迁移说明：** 此仓库是 MONSTER 美术规范的唯一权威维护位置。此前在游戏仓库中形成的美术专题内容将按原编号和确认状态逐项完整迁移；迁移完成前，不把未迁移章节视为已经归档到本仓库。
 
