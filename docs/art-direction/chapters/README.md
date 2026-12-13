@@ -14,6 +14,7 @@
 ## 生产规范
 
 - [MONSTER 模块化美术资产与实例化规范 V1.0](../modular-asset-and-instancing-standard-v1.0.md)：美术基础资产、建筑模块、环境实例化、AI 资产生产和性能验收的统一工作基线。
+- [美术资产生产规范目录](../asset-production/README.md)：建筑模块套件与后续资产生产规范的入口。
 
 ## 迁移约定
 
