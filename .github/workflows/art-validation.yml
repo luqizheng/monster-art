@@ -1,0 +1,36 @@
+name: Art pipeline validation
+
+on:
+  pull_request:
+    paths:
+      - "manifests/**"
+      - "schemas/**"
+      - "prompts/**"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/art-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "manifests/**"
+      - "schemas/**"
+      - "prompts/**"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/art-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-art.txt
+      - name: Validate art manifests and asset integrity
+        run: python scripts/validate_art_pipeline.py
