@@ -11,6 +11,10 @@
 - [5.43 人类城市教育与知识机构](5.43-human-city-education-and-knowledge-institutions.md)
 - [5.44 人类城市宗教建筑与宗教空间](5.44-human-city-religious-architecture-and-sacred-spaces.md)
 
+## 生产规范
+
+- [MONSTER 模块化美术资产与实例化规范 V1.0](../modular-asset-and-instancing-standard-v1.0.md)：美术基础资产、建筑模块、环境实例化、AI 资产生产和性能验收的统一工作基线。
+
 ## 迁移约定
 
 - 所有美术专题的权威版本统一维护在 `monster-art`。
