@@ -13,6 +13,7 @@
 ## 目录结构
 
 - `global/`：全局风格与通用生成约束。
+- `buildings/`：具体建筑资产的任务提示词（按真实生产需求逐步增加）。
 - `templates/`：单项资产提示词模板、负向约束和任务输入结构。
 - `characters/`、`buildings/`、`environments/`、`props/`、`ui/`、`animations/`：未来按资产类别维护的提示词。
 - `adapters/`：未来存放不同生成工具的格式适配规则，不放置唯一权威的视觉设定。
