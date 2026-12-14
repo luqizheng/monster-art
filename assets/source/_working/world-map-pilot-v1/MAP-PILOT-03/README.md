@@ -1,8 +1,10 @@
 # MAP-PILOT-03 — 草地地表贴图风格修正轮（Grassland Texture V0.2 Style Candidates）
 
-状态：**候选稿（CANDIDATE），未经过任何真人视觉审核，禁止进入正式资产或游戏交付。本轮交付三档密度候选，等待人工选择美术方向。**
+状态：**候选稿（CANDIDATE），未经过任何真人视觉审核，禁止进入正式资产或游戏交付。本轮交付三档密度候选 + 方向确认后的混合候选 D，等待人工评审。**
 
 接续 [MAP-PILOT-02](../MAP-PILOT-02/)：该轮产出的草地贴图偏向写实宏观草叶摄影，不符合策略经营游戏方向。本轮只调整生成方向（不换模型、不动基础设施），使用风格化手绘提示词产出三档密度候选。
+
+**2026-12-15 方向输入**：任务发起人确认美术方向——以 A 为基础、适量吸收 B 的草叶细节、不采用 C；本轮据此新增候选 D（暂不定稿，不执行正式资产入库，不放大，不改游戏代码）。
 
 ## 与已确认视觉决策的关系
 
@@ -30,6 +32,26 @@
 密度梯度 A < B < C 成立；三张均为纯俯视、风格化手绘、无场景物件、无写实摄影感。
 工作流 JSON（含最终逐字 prompt 与 prompt_id）：[workflows/](workflows/)。
 
+## 候选 D — A 基础 + 适量 B 细节（2026-12-15，待人工评审）
+
+[grassland-ground-texture-c03-d-hybrid-1024.png](grassland-ground-texture-c03-d-hybrid-1024.png) | Seed **20261220**（复用 A 的种子：同种子改提示词，使 A→D 差异完全归于提示词增量，可复现） | SHA-256 `8b750418a6d974b11035ecff651180d5eb46642e867d189c4dae95e4d7741459`
+
+- **提示词**：A 档逐字（前置/核心/适配层/负向与 wf-a-simple.json 完全一致），唯一增量为后缀 `large calm green areas` → `large calm green areas with a few scattered crisp grass blade accents`。工作流与三轮迭代记录：[workflows/wf-d-hybrid.json](workflows/wf-d-hybrid.json)。
+- **迭代记录**：v1/v2（seed 20261223）均因草叶词触发满铺竖向流被拒（印证 v2.0.0 文档已知限制 2）；v3 改为"calm areas 作主语"措辞后成立。备选 v3b（seed 20261224）可接受但偏离 A 构图，未交付。
+- **目检**：色彩/密度/简洁度保持 A 档；草叶单体清晰度略高于 A（B 的细节感），远低于 B 的描线密度；纯俯视、无场景物件、无写实摄影感。
+
+### D 平铺检查（同口径指标，证据见 validation/）
+
+| 候选 | H 接缝比 | V 接缝比 | 边缘色漂(0-255) | 平坦区 | 观感 |
+|---|---|---|---|---|---|
+| a-simple（参照） | 2.22 | 2.98 | 9.0 / 7.4 | 5 | 近无缝 |
+| **d-hybrid** | **2.12** | **3.24** | **5.5 / 9.3** | 4 | 近无缝，与 A 同级，远优于 B/C |
+| b-standard（参照） | 1.54 | 6.60 | 18.4 / 15.9 | 0 | 竖缝偏大 |
+
+3×3 预览与角点视图：[validation/tiling3x3-view-d-hybrid.png](validation/tiling3x3-view-d-hybrid.png)、[validation/seam-corner-d-hybrid.png](validation/seam-corner-d-hybrid.png)、[validation/tiling-report-d-hybrid.json](validation/tiling-report-d-hybrid.json)。A/B/D 三方对比图（整图 + 中心 256px 放大）：[comparison-a-b-d.png](comparison-a-b-d.png)。
+
+**未做无缝化处理**：与 A/B/C 同口径交原始候选；方向定稿后统一套 MAP-PILOT-02 的 offset+inpaint 无缝 pass，再做放大。
+
 ## 平铺检查（技术校验 VALIDATED，证据见 validation/；本轮结论供方向评审参考）
 
 | 候选 | H 接缝比 | V 接缝比 | 边缘色漂(0-255) | 观感 |
@@ -48,4 +70,4 @@
 
 ## 审核路径
 
-三选一（或要求新档位）→ 人工确认后按 `docs/asset-management/review-version-release-v1.md` 走双审核；本 README 不构成 `manifests/assets.yaml` 登记。
+~~三选一（或要求新档位）~~ → 2026-12-15 方向已确认为"以 A 为基础 + 适量 B 细节"，候选 D 即该方向的落地稿；**待人工评审 D** → 通过后按 `docs/asset-management/review-version-release-v1.md` 走双审核并执行无缝化 pass 与放大；本 README 不构成 `manifests/assets.yaml` 登记。
