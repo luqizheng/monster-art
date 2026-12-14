@@ -1,0 +1,62 @@
+# MONSTER-GRASSLAND-GROUND-TEXTURE v2.0.0
+
+- **ID**：`MONSTER-GRASSLAND-GROUND-TEXTURE`
+- **版本**：2.0.0（major：视觉方向改变——从写实草地摄影感转为风格化手绘地形贴图，见版本记录）
+- **状态**：`DRAFT`——方向修正任务发起人提供的基础文本；三档密度候选待真人选定美术方向后才可升级。
+- **类型**：asset_prompt（环境/地表贴图）
+- **首次使用**：MAP-PILOT-03（V0.2 风格修正轮，2026-12-14）
+- **参考依据**：
+  - docs/art-direction/art-bible-v0.1.md
+  - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
+  - docs/decisions/visual-decisions.md（VIS-017：世界地图纯 2D 正上方 Top-down——与正交俯视要求一致）
+
+## 用途
+
+生成正交俯视、风格化手绘、可平铺的策略游戏草地地表贴图（非写实植物摄影、非场景插画）。
+
+## 核心正向提示词（任务发起人提供，逐字）
+
+```text
+stylized medieval fantasy strategy game grassland terrain texture, hand painted game environment texture, top down orthographic view, flat ground surface, cohesive green grassland surface, simplified small grass details, short stylized grass tufts, soft organic shapes, subtle variation of green tones, balanced visual density, smooth painterly texture, soft color transitions, consistent grass coverage, clean readable terrain, artistic game asset, uniform diffuse lighting, seamless tileable texture
+```
+
+## 核心负向提示词（任务发起人提供，逐字）
+
+```text
+photorealistic, macro photography, realistic grass photography, extreme close up, individual long grass blades, sharp thin grass leaves, highly detailed botanical photography, glossy leaves, excessive contrast, dramatic shadows, directional sunlight, dark black gaps, dense tangled grass, foreground plants, landscape, horizon, sky, perspective, isometric view, buildings, trees, flowers, rocks, characters, animals, text, watermark, borders
+```
+
+## 工具适配层（SDXL/ComfyUI，MAP-PILOT-03 实测记录）
+
+**适配层只做格式/先验压制，不改变视觉事实。** 实测发现：核心正向文本在 SDXL Base 上会被"strategy game + top down"先验带偏为整张游戏地图场景（树木/河流/路径）。以下增补用于压回纯地表贴图，属必要适配：
+
+- 正向前置：`flat seamless tileable grass texture filling the entire frame, single flat surface`
+- 正向后置：`, ground texture only, pure grass surface, uniform ground coverage, no perspective, no horizon, flat 2D texture, evenly lit flat surface, texture fills frame edge to edge, no scene, not a landscape, not a diorama`
+- 负向后置：`, trees, rivers, water, lakes, ponds, paths, roads, stones, boulders, cliffs, ruins, bushes, props, objects, game map scene, world map, scene illustration, farmland, crop fields, field patches, stone slabs, pavement, tiles, grid pattern, diagonal view, angled view, tilted perspective, depth, diorama, miniature terrain, terrain relief, elevation changes, crater, arena, sunken field, earth banks, mounds, terracing, island, vignette, frame edges, crop marks`
+
+### 密度三档变体（候选 A/B/C 的实际增量，逐字）
+
+| 档位 | 额外正向（A 档为前置+后置） | 额外负向 |
+|---|---|---|
+| A 简化 | 前置 `flat green grass surface with some scattered hand painted grass tufts and small blade accents, `；后置 `, light grass detail, large calm green areas, varied grass stroke directions, organic non-uniform pattern` | `, dense grass strokes, allover busy pattern, uniform stroke flow, striped texture, busy texture, high detail` |
+| B 标准 | 无（核心+适配层） | 无 |
+| C 丰富 | `, denser visible short grass tufts, richer variation between several green shades, lively hand painted surface, more small grass details, varied grass stroke directions, organic non-uniform pattern` | `, empty pale background, sparse surface, monochrome flatness, uniform stroke flow, striped texture` |
+
+### 基准参数
+
+| 参数 | 值 |
+|---|---|
+| 分辨率 / Batch | 1024×1024 / 1（本轮不做放大） |
+| Steps / CFG | 28 / 6.5 |
+| Sampler / Scheduler | dpmpp_2m / karras，denoise 1.0 |
+| Seeds | A=20261220，B=20261221，C=20261222（各自固定，可复现） |
+| ControlNet Tile | 本轮不使用 |
+
+## 已知限制（MAP-PILOT-03 实测）
+
+1. B/C 档描线笔触呈竖向流，平铺验收竖向接缝比高（V ratio 6.6 / 8.5）；已加入"varied stroke directions"缓解，彻底解决需后续无缝化 pass（MAP-PILOT-02 的 offset+inpaint 方案）。
+2. 密度控制词对 SDXL 先验压制有限，A 档曾两度过密/过空；实际使用需按三档后缀微调。
+
+## 版本记录
+
+- 2.0.0（2026-12-14）：视觉方向 major 变更——去写实摄影化，转风格化手绘；新增适配层与密度三档变体记录。1.0.0 保留不变（见 grassland-ground-texture-v1.md）。

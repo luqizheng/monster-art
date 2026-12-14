@@ -47,6 +47,17 @@ prompts:
       - docs/art-direction/art-bible-v0.1.md
       - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
 
+  - id: MONSTER-GRASSLAND-GROUND-TEXTURE
+    version: 2.0.0
+    path: prompts/environments/grassland-ground-texture-v2.md
+    type: asset_prompt
+    status: draft
+    description: Stylized hand-painted rewrite (major bump over 1.0.0 photoreal-leaning text) for the MAP-PILOT-03 style-correction round; records SDXL adapter-layer additions that suppress game-map scene priors and A/B/C density variant suffixes pending human art-direction pick.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
+      - docs/decisions/visual-decisions.md
+
 registry_notes:
   - "This registry is an initial prompt index, not the future asset metadata schema."
   - "Prompt versions are immutable references for generation records."

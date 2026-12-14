@@ -1,0 +1,95 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "flat seamless tileable grass texture filling the entire frame, single flat surface, stylized medieval fantasy strategy game grassland terrain texture, hand painted game environment texture, top down orthographic view, flat ground surface, cohesive green grassland surface, simplified small grass details, short stylized grass tufts, soft organic shapes, subtle variation of green tones, balanced visual density, smooth painterly texture, soft color transitions, consistent grass coverage, clean readable terrain, artistic game asset, uniform diffuse lighting, seamless tileable texture, ground texture only, pure grass surface, uniform ground coverage, no perspective, no horizon, flat 2D texture, evenly lit flat surface, texture fills frame edge to edge, no scene, not a landscape, not a diorama",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic, macro photography, realistic grass photography, extreme close up, individual long grass blades, sharp thin grass leaves, highly detailed botanical photography, glossy leaves, excessive contrast, dramatic shadows, directional sunlight, dark black gaps, dense tangled grass, foreground plants, landscape, horizon, sky, perspective, isometric view, buildings, trees, flowers, rocks, characters, animals, text, watermark, borders, trees, rivers, water, lakes, ponds, paths, roads, stones, boulders, cliffs, ruins, bushes, props, objects, game map scene, world map, scene illustration, farmland, crop fields, field patches, stone slabs, pavement, tiles, grid pattern, diagonal view, angled view, tilted perspective, depth, diorama, miniature terrain, terrain relief, elevation changes, crater, arena, sunken field, earth banks, mounds, terracing, island, vignette, frame edges, crop marks",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261221,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_grassland_v03_b",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER Grassland Texture V0.2 style candidates (MAP-PILOT-03)",
+    "params": "SDXL Base only, NO ControlNet Tile this round; 1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0; ComfyUI server 10.1.1.200:8188 NORMAL mode",
+    "prompt_base": "MONSTER-GRASSLAND-GROUND-TEXTURE@2.0.0 (DRAFT); task-sheet prompts verbatim + documented adapter-layer prepends/appends required to suppress SDXL scene priors",
+    "variant": "b-standard",
+    "seed": 20261221,
+    "executed_prompt_id": "ea017e60-71e4-43e2-85e5-5d96e52d19cd",
+    "output": "monster_grassland_v03_b.png"
+  }
+}
