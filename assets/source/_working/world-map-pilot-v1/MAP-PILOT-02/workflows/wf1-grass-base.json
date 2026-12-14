@@ -1,0 +1,92 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "seamless tileable grass ground texture, orthographic top-down view, uniformly distributed short green grass, subtle natural variation in grass density, fine individual grass blades, consistent surface coverage, stylized medieval fantasy strategy game terrain, hand painted game texture, natural green color palette, soft diffuse lighting, uniform illumination, flat ground surface, high quality game environment texture, no perspective, no horizon",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "landscape, scenery, horizon, sky, mountains, buildings, trees, forest, rocks, large flowers, animals, characters, roads, paths, perspective, isometric view, directional shadows, strong lighting gradients, sunlight beams, depth of field, text, watermark, border, frame, visible seams, repetitive patterns, large empty patches",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261214,
+      "steps": 25,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_grassland_v0_1",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER Grassland Base V0.1 (SDXL)",
+    "status": "EXECUTED 2026-12-14 x2 (sha256-identical output). prompt_ids: 66a2a208..., 3193adf5...",
+    "params": "1024x1024 batch=1 steps=25 cfg=6.5 dpmpp_2m/karras denoise=1.0 seed=20261214 (fixed, reproducible)",
+    "vram_audit_12GB": "NORMAL mode. SDXL generation run peak: min free 1903MiB of 11772MiB while ~5.9GB stale models were still resident; after POST /free cleanup baseline 11453MiB. Output monster_grassland_v0_1.png 1024x1024 PNG."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "name": "MONSTER Grassland Seamless Pass V0.2 (offset + masked inpaint, tile-CN anchored)",
+    "status": "EXECUTED 2026-12-14: 1024x2 passes (prompt b70897be..., ccdd6e53...), 4096x1 pass (prompt bd5bea3c-7294-414a-a3c7-853cfd2b3403). Full parameters and the offset/roll preparation live in scripts run_v02_seamless.py / run_v02_pass2.py",
+    "principle": "Roll the image by (W/2,H/2) so the wrap seams cross at center; regenerate a feathered cross-shaped mask region with SDXL inpaint; roll back. The wrap boundary becomes interior content, so opposite edges are continuous. Tile ControlNet (strength 0.45-0.5) anchors structure so the repaint matches surrounding blades. Two passes with different offsets remove residual transition traces.",
+    "vram_audit_12GB": "1024 pass peak ~9GB resident; 4096 pass (bw=360 blur=96) min_free 1905MiB of 11772MiB (peak resident ~9.9GB) on NORMAL mode, no OOM. Fallback if tighter: VAEDecodeTiled/VAEEncodeTiled core nodes.",
+    "results": "1024 2-pass: seam ratio 1.34/1.38, color drift 6.1/2.3 -> visually seamless in 3x3. 4096 after 1 extra 4096-level pass: absolute seam diff 7.42/8.48, drift 2.7/1.3; V transition trace barely detectable at 100% zoom."
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {"ckpt_name": "sd_xl_base_1.0.safetensors"}
+  },
+  "2": {
+    "class_type": "ControlNetLoader",
+    "inputs": {"control_net_name": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors"}
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "seamless tileable grass ground texture, orthographic top-down view, uniformly distributed short green grass, subtle natural variation in grass density, fine individual grass blades, consistent surface coverage, stylized medieval fantasy strategy game terrain, hand painted game texture, natural green color palette, soft diffuse lighting, uniform illumination, flat ground surface, high quality game environment texture, no perspective, no horizon",
+      "clip": ["1", 1]
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "landscape, scenery, horizon, sky, mountains, buildings, trees, forest, rocks, large flowers, animals, characters, roads, paths, perspective, isometric view, directional shadows, strong lighting gradients, sunlight beams, depth of field, text, watermark, border, frame, visible seams, repetitive patterns, large empty patches",
+      "clip": ["1", 1]
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "monster/_seamfix_src.png  (rolled image, feathered cross mask baked into alpha - produced by run_v02_pass2.py)"}
+  },
+  "6": {
+    "class_type": "LoadImageMask",
+    "inputs": {"image": "monster/_seamfix_src.png", "channel": "alpha"}
+  },
+  "7": {
+    "class_type": "VAEEncode",
+    "inputs": {"pixels": ["5", 0], "vae": ["1", 2]}
+  },
+  "8": {
+    "class_type": "SetLatentNoiseMask",
+    "inputs": {"samples": ["7", 0], "mask": ["6", 0]}
+  },
+  "9": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": ["3", 0],
+      "negative": ["4", 0],
+      "control_net": ["2", 0],
+      "image": ["5", 0],
+      "strength": 0.5,
+      "start_percent": 0.0,
+      "end_percent": 1.0
+    }
+  },
+  "10": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261214,
+      "steps": 20,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.6,
+      "model": ["1", 0],
+      "positive": ["9", 0],
+      "negative": ["9", 1],
+      "latent_image": ["8", 0]
+    }
+  },
+  "11": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["10", 0], "vae": ["1", 2]}
+  },
+  "12": {
+    "class_type": "SaveImage",
+    "inputs": {"filename_prefix": "monster_grassland_seamfix_v0_2", "images": ["11", 0]}
+  }
+}

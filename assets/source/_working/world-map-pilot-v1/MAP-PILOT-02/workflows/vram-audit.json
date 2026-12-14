@@ -1,0 +1,53 @@
+{
+  "audit_date": "2026-12-14",
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 5070 (cuda:0, cudaMallocAsync)",
+    "vram_total_bytes": 12344426496,
+    "vram_usable_mib": 11773,
+    "note": "12GB card, ~515MiB reserved by OS/driver; task sheet originally said 8GB, corrected per user"
+  },
+  "memory_mode": {
+    "launch_argv": ["./ComfyUI/main.py", "--listen", "--port", "8188", "--enable-manager", "--enable-manager-legacy-ui"],
+    "mode": "NORMAL (auto) - no --lowvram/--medvram/--novram flags; all stages ran without low-VRAM fallbacks",
+    "batch_size": 1
+  },
+  "stages": [
+    {
+      "stage": "1 SDXL generation 1024x1024 (25 steps)",
+      "prompt_id": "3193adf5-6d9f-4dfc-a258-0a830d8601f7",
+      "baseline_free_mib": 5836,
+      "min_free_during_run_mib": 1903,
+      "peak_consumed_vs_baseline_mib": 3933,
+      "note": "baseline polluted by ~5.9GB stale resident models from earlier session; POST /free reclaimed 9550MiB afterwards",
+      "after_free_mib": 11453
+    },
+    {
+      "stage": "2 SDXL + ControlNet Tile combined 1024x1024 (20 steps, denoise 0.35, strength 0.7)",
+      "prompt_id": "127def41-d309-4ee4-bc6a-2b970cebe832",
+      "baseline_free_mib": 11453,
+      "min_free_during_run_mib": 2325,
+      "peak_consumed_vs_baseline_mib": 9128,
+      "note": "combined SDXL+TileCN run fits comfortably on 12GB NORMAL mode; headroom 2325MiB",
+      "after_free_mib": 11453
+    },
+    {
+      "stage": "3 RealESRGAN x4plus 1024->4096",
+      "prompt_ids": ["1414edeb-4ef8-42c1-91b7-a910872875fe", "fast-poll remeasure"],
+      "baseline_free_mib": 11453,
+      "min_free_during_run_mib": 10833,
+      "peak_consumed_vs_baseline_mib": 620,
+      "note": "remeasured at 0.25s poll (first pass at 1.5s missed the peak); no tiled upscale or CPU offload needed",
+      "after_free_mib": 11453
+    },
+    {
+      "stage": "V0.2 seamless inpaint pass at 4096x4096 (SDXL+TileCN, heaviest run)",
+      "prompt_id": "bd5bea3c-7294-414a-a3c7-853cfd2b3403",
+      "min_free_during_run_mib": 1905,
+      "peak_resident_mib": 9867,
+      "note": "0.5s polling; no OOM on NORMAL mode; VAEDecodeTiled available as fallback",
+      "after_free_mib": 11443
+    }
+  ],
+  "model_residency_policy": "POST /free {unload_models:true, free_memory:true} after every stage; each stage starts from ~11450MiB free",
+  "determinism": "wf1/wf2/wf3 reruns produced sha256-identical PNGs to original runs (fixed seed 20261214); wf3 verified against aligned server copy _00002_"
+}

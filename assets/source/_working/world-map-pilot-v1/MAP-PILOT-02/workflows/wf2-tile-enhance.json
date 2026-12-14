@@ -1,0 +1,77 @@
+{
+  "_meta": {
+    "name": "MONSTER Grassland Tile Enhance V0.1 (ControlNet Tile)",
+    "status": "EXECUTED 2026-12-14 x2 (identical output, sha256-verified). prompt_ids: 8387dd93-eeaa-472d-bff7-3f7359483c28, 127def41-d309-4ee4-bc6a-2b970cebe832",
+    "model": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors (note the SDXL/ prefix folder on server)",
+    "compat": "ControlNet Tile loads and runs on SDXL Base - verified by actual execution",
+    "params": "steps=20 cfg=5.5 denoise=0.35 [required 0.30-0.40] cn_strength=0.7 [required 0.70-0.85] batch=1 seed=20261214",
+    "vram_audit_12GB": "NORMAL mode (no lowvram flags). Combined SDXL+TileCN peak consumed 9128MiB above clean baseline, min free during run 2325MiB of 11772MiB. POST /free unload between stages reclaims to ~11450MiB.",
+    "input": "server input dir: monster/monster_grassland_v0_1.png",
+    "output": "monster_grassland_tile_v0_1.png 1024x1024 PNG"
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {"ckpt_name": "sd_xl_base_1.0.safetensors"}
+  },
+  "2": {
+    "class_type": "ControlNetLoader",
+    "inputs": {"control_net_name": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors"}
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "seamless tileable grass ground texture, orthographic top-down view, uniformly distributed short green grass, subtle natural variation in grass density, fine individual grass blades, consistent surface coverage, stylized medieval fantasy strategy game terrain, hand painted game texture, natural green color palette, soft diffuse lighting, uniform illumination, flat ground surface, high quality game environment texture, no perspective, no horizon",
+      "clip": ["1", 1]
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "landscape, scenery, horizon, sky, mountains, buildings, trees, forest, rocks, large flowers, animals, characters, roads, paths, perspective, isometric view, directional shadows, strong lighting gradients, sunlight beams, depth of field, text, watermark, border, frame, visible seams, repetitive patterns, large empty patches",
+      "clip": ["1", 1]
+    }
+  },
+  "5": {
+    "class_type": "LoadImage",
+    "inputs": {"image": "monster/monster_grassland_v0_1.png"}
+  },
+  "6": {
+    "class_type": "VAEEncode",
+    "inputs": {"pixels": ["5", 0], "vae": ["1", 2]}
+  },
+  "7": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": ["3", 0],
+      "negative": ["4", 0],
+      "control_net": ["2", 0],
+      "image": ["5", 0],
+      "strength": 0.7,
+      "start_percent": 0.0,
+      "end_percent": 1.0
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261214,
+      "steps": 20,
+      "cfg": 5.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.35,
+      "model": ["1", 0],
+      "positive": ["7", 0],
+      "negative": ["7", 1],
+      "latent_image": ["6", 0]
+    }
+  },
+  "9": {
+    "class_type": "VAEDecode",
+    "inputs": {"samples": ["8", 0], "vae": ["1", 2]}
+  },
+  "10": {
+    "class_type": "SaveImage",
+    "inputs": {"filename_prefix": "monster_grassland_tile_v0_1", "images": ["9", 0]}
+  }
+}

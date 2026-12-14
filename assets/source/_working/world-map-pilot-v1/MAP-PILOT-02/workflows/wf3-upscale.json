@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "name": "MONSTER Grassland Upscale V0.1 (RealESRGAN x4plus)",
+    "status": "EXECUTED: first on wf1 output (deviation, kept as monster_grassland_upscaled_from_wf1.png), then on wf2 output x2 (sha256-identical). prompt_ids: 903b32d4..., 1414edeb..., plus fast-poll remeasure run",
+    "input": "server input dir: monster/monster_grassland_tile_v0_1.png (wf2 output, as task sheet intends)",
+    "vram_audit_12GB": "NORMAL mode. RealESRGAN x4 on 1024->4096 peak consumed only 620MiB above baseline (min free 10833MiB of 11772MiB, 22 samples @0.25s) - well within VRAM, no tiled/CPU-offload fallback needed. Fallback options if ever needed: chunked upscale or ComfyUI auto CPU offload. Output monster_grassland_upscaled_v0_1.png 4096x4096 PNG.",
+    "determinism": "same input -> sha256-identical output across reruns"
+  },
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "monster/monster_grassland_v0_1.png"
+    }
+  },
+  "2": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "RealESRGAN_x4plus.pth"
+    }
+  },
+  "3": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "2",
+        0
+      ],
+      "image": [
+        "1",
+        0
+      ]
+    }
+  },
+  "4": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_grassland_upscaled_v0_1",
+      "images": [
+        "3",
+        0
+      ]
+    }
+  }
+}
