@@ -18,6 +18,7 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [美术专题章节目录](docs/art-direction/chapters/README.md)：维护按主题拆分的详细视觉规范。
 - [世界地图基础美术资产生产规范 V1.0](docs/art-direction/world-map-asset-production-v1.0.md)：地图资产分类、顶视构图、拼接、AI 生成、Meowa 试用与 Godot 试点验收（PROPOSED）。
 - [World Map Art Pilot V1 生产 Brief](docs/art-direction/pilots/world-map-art-pilot-v1-brief.md)：首轮地表、森林、山地、河流四类素材的合成测试范围与验收标准（PROPOSED）。
+- [World Map Art Pilot V1 Prompt Pack](docs/art-direction/pilots/world-map-art-pilot-v1-prompt-pack.md)：四类素材的工具中立可执行提示词草案与生成记录要求（PROPOSED）。
 - [美术资产生产规范目录](docs/art-direction/asset-production/README.md)：建筑模块套件与地图资产生产规范入口。
 - [5.39 人类城市工业与手工业街区](docs/art-direction/chapters/5.39-human-city-industrial-and-craft-districts.md)：生产街区的类型、空间布局、规模层级与三级观察表现。
 - [Prompt 系统入口](prompts/README.md)：提示词分层、组合、状态和版本规则。
