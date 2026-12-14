@@ -14,8 +14,8 @@
 
 - `global/`：全局风格与通用生成约束。
 - `templates/`：单项资产提示词模板、负向约束和任务输入结构。
-- `characters/`、`buildings/`、`environments/`、`props/`、`ui/`、`animations/`：未来按资产类别维护的提示词。
-- `adapters/`：未来存放不同生成工具的格式适配规则，不放置唯一权威的视觉设定。
+- `characters/`、`buildings/`、`environments/`、`props/`、`ui/`、`animations/`：按资产类别维护的提示词。
+- `adapters/`：存放不同生成工具的格式适配规则，不放置唯一权威的视觉设定。
 
 类别目录可以随着真实生产需求逐步创建，不要求一次性填满。
 
@@ -48,6 +48,7 @@
 - [全局风格核心提示词 v1](global/monster-style-core-v1.md)
 - [单项资产提示词模板 v1](templates/asset-prompt-template-v1.md)
 - [通用负向约束 v1](templates/negative-constraints-v1.md)
+- [世界地图资产 Prompt 模板 v1](environments/world-map-asset-template-v1.md)（DRAFT）
 - [提示词清单](../manifests/prompts.yaml)
 
 ## 版本规则
