@@ -37,6 +37,18 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-WORLD-MAP-ASSET-TEMPLATE
+    version: 1.0.0
+    path: prompts/environments/world-map-asset-template-v1.md
+    type: workflow_template
+    status: draft
+    description: Tool-neutral prompt template for strict top-down world-map environment assets.
+    authority:
+      - docs/art-direction/world-map-asset-production-v1.0.md
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
+
 registry_notes:
   - "This registry is an initial prompt index, not the future asset metadata schema."
   - "Prompt versions are immutable references for generation records."
