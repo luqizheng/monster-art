@@ -7,6 +7,7 @@
 - [MONSTER 人类建筑基础模块套件 V1.0](human-building-modular-kit-v1.0.md)：首套人类普通住宅、农舍、手工业作坊和普通城市街屋的模块分类、接口原则与组合规则。
 - [MONSTER 世界地图基础美术资产生产规范 V1.0](../world-map-asset-production-v1.0.md)：世界地图环境资产的分类、顶视构图、拼接、AI 生成、Meowa 试用与 Godot 试点验收（PROPOSED）。
 - [World Map Art Pilot V1 生产 Brief](pilots/world-map-art-pilot-v1-brief.md)：首轮地表、森林、山地、河流四类素材的合成测试范围与验收标准（PROPOSED）。
+- [World Map Art Pilot V1 Prompt Pack](pilots/world-map-art-pilot-v1-prompt-pack.md)：四类素材的工具中立可执行提示词草案与生成记录要求（PROPOSED）。
 
 ## 维护约定
 
