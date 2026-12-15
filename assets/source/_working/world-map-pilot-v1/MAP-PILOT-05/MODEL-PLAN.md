@@ -37,7 +37,7 @@
 | 安装路径 | 容器 `/root/ComfyUI/models/loras/`；宿主机 `/home/comfyui/data/models/loras/`          |
 | 规格   | 23,390,424 字节；SHA-256 `a4ac8812…57a40a6b`；safetensors 头可解析（1120 张量键）；API `GET /models/loras` 已列出 |
 | 许可   | HF 元数据 **apache-2.0**，正文无额外限制；Civitai 公开 API 标志：Image ✓（生成图可商用）、Rent/RentCivit ✓、**Sell ✗（模型本体不可售）**、Derivatives ✓、无需署名。两套表述并存且不等同；训练集来源未说明。**进入正式生产前须真人/法务复核，AI 不得自批可商用**            |
-| 验证边界 | 已跑 R4 地形对照 8 张（提示词沿用 R3）+ 3 张代表候选 Godot harness 复测；AI 初筛结论：手绘色调变柔，但麦田缺垄行、青绿退回方格地图、裸岩仍为干裂石板。未做真人审核，未测性能/LOD |
+| 验证边界 | R4 地形对照 8 张 + 3 张 Godot harness 复测；R5 权重隔离扫描 6 张（裸 Base / LoRA 0.6，对照 R4 0.8）：三条件同 seed 近一致，0.6–0.8 调权重无收益。AI 初筛：麦田缺垄行、青绿退回方格地图、裸岩仍为干裂石板；未做真人审核，未测性能/LOD |
 
 ### P1.5 — Mapcraft SDXL LoRA（**已决定暂缓，不纳入本轮主线**；仅作备选记录）
 
@@ -118,7 +118,7 @@
 ## 7. 待确认事项（OPEN）
 
 * **Fixedbot ↔ Civitai 2164519 同源与许可核对**：2026-12-15 经代理读取 Civitai 公开 API：Image ✓（生成图可商用）、Rent/RentCivit ✓、Sell ✗、Derivatives ✓、无需署名；HF 重下权重与已装文件哈希一致。仍待：① 登录 Civitai 下载二进制做 SHA-256 同源比对；② 真人/法务复核两套许可表述（apache-2.0 标签 vs Civitai 自定义标志）及训练集来源，复核通过前不得进入生产。
-* P1 LoRA 已安装为候选并完成 R4 对照 + Godot harness 复测；其替代选型是否认可、apache-2.0 商用条款复核结论，仍须真人确认。R4 未达到 demo 手绘观感，是否继续调 LoRA 权重/参数，或转 P2 换底模 / P3 参考图约束，待方向确认。
+* P1 LoRA 已安装为候选并完成 R4 对照、Godot harness 复测与 R5 权重扫描；许可待真人/法务复核。R5 已排除 LoRA 强度因素，继续调 0.6–0.8 权重无收益；下一步要么 P2 换手绘底模、要么 P3 参考图/ControlNet 约束，要么转程序化地形 + 手绘贴图路线，待方向确认。
 * ~~P1.5 Mapcraft~~：已决定暂缓、不纳入本轮主线（用户确认可不用）；许可与登录下载阻塞项保留备查，需要第二种战斗地图风格时再重启。
 * 是否加装 P2 手绘 checkpoint；若加装，采用哪一版及其许可结论。
 * P3 ControlNet 待精灵参考稿方向确定后再选型。

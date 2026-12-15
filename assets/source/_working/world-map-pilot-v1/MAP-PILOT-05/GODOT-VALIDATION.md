@@ -55,6 +55,18 @@ R4 = SDXL Base + P1 候选 LoRA `dnd-battlemaps-sdxl-base10-fp16.safetensors`（
 > R4 仅抽 3 张代表候选入 harness；其余 5 张为目检结论（见 `validation/candidates-overview-r4.png`），未做引擎内平铺验证。
 > 运行方式备注：本机 Godot `--headless` 模式在 GL Compatibility 下无法创建渲染上下文并卡住；R4 改用窗口模式运行，harness 截完图后自动退出。
 
+### R5 LoRA 权重隔离扫描（未入 harness，仅静态目检）
+
+R5 同 seed、同采样口径（steps 32 / cfg 5.0 / 1024²）对照三条件：裸 Base（无 LoRA）、P1 LoRA 0.6、R4 已归档的 LoRA 0.8；每类地形 1 个 seed，共 6 张新候选（记录见 `outputs/generation-records-r5.json`，对照图 `validation/candidates-overview-r5.png`）。
+
+| 地形 | 裸 Base | LoRA 0.6 | 对照 R4 LoRA 0.8 | 静态结论（AI 初筛） |
+|---|---|---|---|---|
+| 麦田 20261271 | 密穗近景旋流，无垄行 | 与裸 Base 几乎一致 | 密穗旋流 | **三条件近一致**：LoRA 权重不是麦田问题的主因 |
+| 裸岩 20261275 | 干裂石板裂纹马赛克 | 与裸 Base 几乎一致 | 干裂石板 | **三条件近一致**：岩石先验来自 Base/提示词，非 LoRA 强度 |
+| 青绿 20261277 | 方格战棋/村落地块 | 与裸 Base 几乎一致 | 方格堡寨地图 | **三条件近一致**：网格先验未被 0.6 或 0.8 压制 |
+
+> R5 未另起 Godot harness：三条件与 R4 代表候选视觉近重复，平铺接缝/重复规律沿用 R4 已记录结论；本轮为参数隔离扫描，不新增引擎内证据。LoRA 在 0.6–0.8 区间对画面影响很弱，**继续调 LoRA 权重已无收益**。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
