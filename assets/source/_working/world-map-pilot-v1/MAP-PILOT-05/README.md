@@ -2,7 +2,7 @@
 
 状态：**候选稿（CANDIDATE），未经过任何真人视觉/技术审核，禁止进入正式资产或游戏交付。** 三轮共 24 张原始候选全部为源稿，等待人工评审与方向修正。
 
-> 方向记录（PROPOSED/OPEN，待真人确认）：用户提出成品需接近 demo 参考图的手绘奇幻地图观感（约 90% 相似度）。视角仍以已确认决策 **VIS-017**（纯 2D 正俯视）为准；demo 图本身为 3/4 斜视，只作氛围/配色参考，不作为运行时视角基准。风格底模/LoRA 选型尚未决定。
+> 方向记录（PROPOSED/OPEN，待真人确认）：用户提出成品需接近 demo 参考图的手绘奇幻地图观感（约 90% 相似度）。视角仍以已确认决策 **VIS-017**（纯 2D 正俯视）为准；demo 图本身为 3/4 斜视，只作氛围/配色参考，不作为运行时视角基准。P1 俯视战役地图 LoRA 已作为候选安装（待评审，见 [MODEL-PLAN.md](MODEL-PLAN.md)）；P2 底模、P3 ControlNet 选型仍未决定。
 
 接续 MAP-PILOT-03/04 草地贴图线：那一轮解决的是连续草地地表；本轮按 demo 地图的图层拆解，尝试第一批**可复用基础素材**——孤树、岩石堆（单体精灵）与麦田、青绿作物田（地块贴图）。
 
@@ -14,8 +14,8 @@
 
 ## 生成环境（可复现）
 
-- ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB，`sd_xl_base_1.0.safetensors`（服务唯一可用底模；无已安装 LoRA）
-- 1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0；未使用 ControlNet
+- ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB；底模 `sd_xl_base_1.0.safetensors`；已装候选 LoRA `dnd-battlemaps-sdxl-base10-fp16.safetensors`（P1，待评审，安装明细见 `outputs/model-install-records.json`）
+- R1–R3 基准：1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0；未使用 ControlNet。叠加 LoRA 的下一轮候选参数见 MODEL-PLAN.md §3 P1
 - R1 提示词：`MONSTER-TOP-DOWN-NATURE-SPRITE@1.0.0`、`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.0.0`
 - R2 提示词：同上 ID `@1.1.0`（按 R1 reject 结论收紧视角/背景/表面语汇）
 - R3 提示词：`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.2.0`（麦田/青绿作物）、`MONSTER-ROCKY-GROUND-TEXTURE@1.0.0`（裸岩地表，新提出类别）；树单体本轮不跑种子
@@ -89,12 +89,12 @@
 - 未做去底抠图、透明 PNG、轴心与尺度统一；未出 LOD；未测运行性能。
 - 未做地块贴图的边缘退化与无缝化；麦田/青绿作物的季节与生长阶段变体待设计确认。
 - 树木、岩石的具体品类与地域外观目录仍属 OPEN；干裂旱地是否单独立为地表变体待确认。
-- 是否加装手绘/游戏地图风底模或 LoRA、是否引入 ControlNet/参考图约束，属于待确认的工具与选型决策，不在本轮自动执行。当前裸 SDXL Base 输出与 demo 手绘观感仍有明显差距。候选清单、许可风险与安装阻塞见 [MODEL-PLAN.md](MODEL-PLAN.md)。
+- P1 俯视战役地图 LoRA 已作为候选安装（待真人评审，许可待复核）；是否加装 P2 手绘底模、是否引入 P3 ControlNet/参考图约束，仍属待确认选型决策。R1–R3 均为裸 SDXL Base 输出，与 demo 手绘观感仍有明显差距；叠加 LoRA 的地形对照候选与 Godot 复测是下一步。候选清单、许可风险与安装通道见 [MODEL-PLAN.md](MODEL-PLAN.md)。
 
 ## 下一步建议（PROPOSED，需人工/美术方向确认）
 
 1. 评审三轮候选：确认 wheat-r2-55 是否作为麦田地表对照方向；青绿 67 是否保留为绿色地表弱方向；干裂旱地是否另立变体；其余 reject 归档。
-2. 单体精灵路线：评估参考图/ControlNet 或专用精灵底模；先产出封闭轮廓纯色底稿，再走抠图 pass。裸 SDXL Base 三轮未出可用单体。模型选型与安装阻塞见 [MODEL-PLAN.md](MODEL-PLAN.md)，需先恢复服务端安装通道。
+2. 单体精灵路线：评估参考图/ControlNet 或专用精灵底模；先产出封闭轮廓纯色底稿，再走抠图 pass。裸 SDXL Base 三轮未出可用单体；P1 LoRA 已安装，下一轮先验证其对地形表面/手绘风的改善，再判断单体是否仍需 P3 ControlNet。模型选型与安装通道见 [MODEL-PLAN.md](MODEL-PLAN.md)。
 3. 麦田地表：在保住垄行节奏的前提下修正残秆条带重复与色调，补无缝化 pass 后在 harness 复测平铺。
 4. 青绿作物与岩石地表：先重新界定资产类别（单一作物表面 / 干裂地表贴图 / 单体精灵），再决定提示词方向与是否更换风格模型。
 
