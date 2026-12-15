@@ -1,5 +1,7 @@
 # 豆包大神 — 草地贴图自拟方案执行记录（D 方案）
 
+> 后续轮次：本目录 R2/ 为三层尺度分离方案（2026-12-15），见 [R2/README.md](R2/README.md)。本文件记录的是 R1（两层方案）。
+
 状态：**候选稿（candidate）**。按 `AGENTS.md`，AI 生成输出不是正式资产，本目录不推进 `approved`、不创建 Release、未登记 `manifests/assets.yaml`。
 执行时间：2026-12-15。分支：`main`。参照对象：`MAP-PILOT-03` 候选 A / F、`MAP-PILOT-04` 候选 G（`G-20261234` 无缝版）。
 
@@ -196,3 +198,4 @@ seed 20261245 / 46 / 47 / 48，batch 1，每张独立 seed。废稿 seed 2026124
 4. 合成对比图：先 `make_compare.ps1`，再 `make_compare3.ps1`（依赖 `MAP-PILOT-04/validation/godot` 的 G 截图）。
 
 本目录未做的事：未登记 `manifests/assets.yaml`、未更新 `prompts/environments/grassland-ground-texture-v2.md`（提示词版本变更需单独走一次文档提交）、未推动 `approved`、未创建 Release。
+

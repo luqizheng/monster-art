@@ -1,0 +1,8 @@
+Seamless tileable grassland ground material texture, flat ground surface paint sample, material swatch.
+pure top-down orthographic ground surface, flat, no perspective, no horizon, no lighting, no cast shadows
+Fresh natural grass green base with layered light yellow green, pale spring green and a little soft olive in places, moderate saturation, mid brightness, not neon, not washed out pale, not grey olive overall.
+Broad visibly separate brush marks with crisp matte pigment edges: irregular short dabs and short sweeping strokes made with a stiff flat brush, stroke directions varied and changing across the square, uneven paint density, overlapping pigment layers, small areas left nearly uncovered and other areas built up thickly.
+The marks read as hand painted pigment on a large surface observed from far above, a painted ground material, never as a carpet of separate plants.
+Gentle large scale wandering of tone across the square so the surface never reads as a uniform or mechanically repeated tile.
+reads as one large continuous grassland surface seen from very high altitude
+Flat material texture only, not a scene, not a landscape painting, not a map illustration.

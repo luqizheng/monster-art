@@ -1,0 +1,86 @@
+{
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Seamless tileable grassland ground material texture, flat ground surface paint sample, material swatch.\npure top-down orthographic ground surface, flat, no perspective, no horizon, no lighting, no cast shadows\nFresh natural grass green base with layered light yellow green, pale spring green and a little soft olive in places, moderate saturation, mid brightness, not neon, not washed out pale, not grey olive overall.\nLoose painterly brushwork over the whole square: paint applied in patches of different sizes, some broad sweeping sweeps and some small dabs, stroke direction changing constantly, some strokes ending with a defined edge and some melting softly into neighbouring paint, uneven paint density with calmer zones between clusters.\nVisible pigment layering and soft colour blending inside the strokes, like a painted ground material seen from very high altitude, never a carpet of separate plants.\nGentle large scale wandering of tone across the square so the surface never reads as a uniform or mechanically repeated tile.\nreads as one large continuous grassland surface seen from very high altitude\nFlat material texture only, not a scene, not a landscape painting, not a map illustration.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "monster_grassland_r2v3_20261261"
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261261,
+      "model": [
+        "1",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "scheduler": "karras",
+      "negative": [
+        "3",
+        0
+      ],
+      "cfg": 6.5,
+      "positive": [
+        "2",
+        0
+      ],
+      "steps": 28,
+      "denoise": 1.0,
+      "sampler_name": "dpmpp_2m"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "grass blades, individual blades, blade shapes, thin tapered strands, pointed leaf shapes, fur, fur like texture, hair strands, combed strands, brushed fur, dense strand pattern, uniform diagonal stroke flow, repeating stroke pattern, stripes, corduroy, velvet, fabric weave, knitted texture, plastic sheen, wet gloss, glossy paint, metallic, cracked surface, cracked earth, plaster, rendering plaster, stucco, wall paint, leather, reptile skin, scales, scale pattern, cellular pattern, foam, sponge, rock surface, hdr, neon green, fluorescent green, oversaturated colours, washed out pale, grey olive, khaki, muddy tone, uniform noise, film grain, speckle, plain flat single colour fill, empty pale background, gradient band, vignette, scenery, landscape painting, illustration, concept art, game map, map illustration, trees, bushes, rocks, stones, water, rivers, paths, roads, cliffs, horizon, sky, diorama, 3d render, depth of field, blurry, out of focus, text, watermark, border, frame, tiled grid",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "height": 1024,
+      "batch_size": 1,
+      "width": 1024
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "vae": [
+        "1",
+        2
+      ],
+      "samples": [
+        "5",
+        0
+      ]
+    }
+  }
+}
