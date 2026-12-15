@@ -1,0 +1,50 @@
+{
+  "seed": 20261215,
+  "grid": [
+    512,
+    288
+  ],
+  "extent_world": [
+    4096,
+    2304
+  ],
+  "octaves": [
+    {
+      "cols": 8,
+      "rows": 5,
+      "weight": 0.5
+    },
+    {
+      "cols": 16,
+      "rows": 9,
+      "weight": 0.3
+    },
+    {
+      "cols": 32,
+      "rows": 18,
+      "weight": 0.2
+    }
+  ],
+  "thresholds": {
+    "grass": 0.52,
+    "wheat": 0.55
+  },
+  "labels": {
+    "grass": 1,
+    "wheat": 2,
+    "soil": 3
+  },
+  "counts": {
+    "grass": 58876,
+    "wheat": 27140,
+    "soil": 61440
+  },
+  "fractions": {
+    "grass": 0.3993,
+    "wheat": 0.1841,
+    "soil": 0.4167
+  },
+  "preview": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-preview.png",
+  "note": "placeholder prototype; rules/thresholds OPEN; soil label has no approved material",
+  "preview_sha256": "0306cefbed9357429ecb8db9d98fb3f686803dd1c78870b524c04a566b4065c7"
+}
