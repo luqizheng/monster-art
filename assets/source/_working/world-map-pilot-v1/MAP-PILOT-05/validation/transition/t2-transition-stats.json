@@ -1,0 +1,84 @@
+{
+  "seed": 20261215,
+  "canvas": [
+    1024,
+    1024
+  ],
+  "perturb_px": 48,
+  "mix_mode": "mix",
+  "color_space_note": "offline sRGB, no sRGB<->linear conversion; not engine Shader validation",
+  "inputs": {
+    "grass": {
+      "path": "assets/source/_working/world-map-pilot-v1/豆包大神/R2/grassland-detail-bandpass-2048-sat078.png",
+      "sha256": "2684ed713330ebe99910ed3471e9f82853fa261418e632262e46e56717a4a1c4"
+    },
+    "wheat": {
+      "path": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/outputs/field-wheat-a-r2-20261255-1024.png",
+      "sha256": "c704e2bb951b8e9676b4becdd0fff7127db8bc9660c3dd6b242dab0e0ce5438c"
+    }
+  },
+  "variants": [
+    {
+      "band_px": 0,
+      "file": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-band000.png",
+      "size_bytes": 1747511,
+      "sha256": "2832e03811ef3d77c135349eda2688355552e3590538fffbc1f3fe6461e9de19",
+      "lum_mean": 123.46,
+      "lum_sd": 13.32,
+      "left_strip_mean": 117.17,
+      "left_strip_sd": 7.46,
+      "right_strip_mean": 129.82,
+      "right_strip_sd": 15.16
+    },
+    {
+      "band_px": 16,
+      "file": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-band016.png",
+      "size_bytes": 1743399,
+      "sha256": "5f1ad14cba1eaafe7dcf0249a4c80f8a17b7bc7c0364d4d62fff153557d25a8d",
+      "lum_mean": 123.44,
+      "lum_sd": 13.26,
+      "left_strip_mean": 117.17,
+      "left_strip_sd": 7.46,
+      "right_strip_mean": 129.82,
+      "right_strip_sd": 15.16
+    },
+    {
+      "band_px": 32,
+      "file": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-band032.png",
+      "size_bytes": 1741658,
+      "sha256": "a5f6e43b7367f4e69143ed81dcd2799ccaad36b0db5b0c3810a0b9e0f34db299",
+      "lum_mean": 123.43,
+      "lum_sd": 13.19,
+      "left_strip_mean": 117.17,
+      "left_strip_sd": 7.46,
+      "right_strip_mean": 129.82,
+      "right_strip_sd": 15.16
+    },
+    {
+      "band_px": 64,
+      "file": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-band064.png",
+      "size_bytes": 1738068,
+      "sha256": "634b5c5740bed7477203aafa6d46b329c6c16f8a335c108aa4be080e23f023ba",
+      "lum_mean": 123.41,
+      "lum_sd": 13.07,
+      "left_strip_mean": 117.17,
+      "left_strip_sd": 7.46,
+      "right_strip_mean": 129.82,
+      "right_strip_sd": 15.16
+    },
+    {
+      "band_px": 128,
+      "file": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-band128.png",
+      "size_bytes": 1731212,
+      "sha256": "bc5a7b25639afb50b227771c39b8c5760c2b74a7e44ac09c4a4d705030e337fb",
+      "lum_mean": 123.42,
+      "lum_sd": 12.86,
+      "left_strip_mean": 117.24,
+      "left_strip_sd": 7.45,
+      "right_strip_mean": 129.74,
+      "right_strip_sd": 15.14
+    }
+  ],
+  "sheet": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/transition/t2-transition-sheet.png",
+  "sheet_sha256": "9c328901acbfedf2853e467a453d924b2959a1280e34e7132d3e76cf7bffc262"
+}
