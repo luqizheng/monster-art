@@ -1,6 +1,7 @@
 # 豆包大神 — 草地贴图自拟方案执行记录（D 方案）
 
 > 后续轮次：本目录 R2/ 为三层尺度分离方案（2026-12-15），见 [R2/README.md](R2/README.md)。本文件记录的是 R1（两层方案）。
+> **状态说明（2026-12-15 清理）**：R1 与 R2(sat 0.85) 均已被 R2M(sat 0.78) 取代。本文件引用的 R1 图片及 `validation/godot/` 截图已从工作树移除，可从 commit `c34baed` 取回；当前唯一有效资产见 `R2/README.md` §13。
 
 状态：**候选稿（candidate）**。按 `AGENTS.md`，AI 生成输出不是正式资产，本目录不推进 `approved`、不创建 Release、未登记 `manifests/assets.yaml`。
 执行时间：2026-12-15。分支：`main`。参照对象：`MAP-PILOT-03` 候选 A / F、`MAP-PILOT-04` 候选 G（`G-20261234` 无缝版）。
