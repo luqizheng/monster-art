@@ -37,7 +37,7 @@
 | 安装路径 | 容器 `/root/ComfyUI/models/loras/`；宿主机 `/home/comfyui/data/models/loras/`          |
 | 规格   | 23,390,424 字节；SHA-256 `a4ac8812…57a40a6b`；safetensors 头可解析（1120 张量键）；API `GET /models/loras` 已列出 |
 | 许可   | 模型卡元数据标注 **apache-2.0**；仍须真人复核模型卡原文与商用条款，复核前不得进入正式生产            |
-| 验证边界 | 仅静态校验（头解析 + API 识别）；尚未跑叠加 LoRA 的地形候选，未做 Godot 引擎实测                |
+| 验证边界 | 已跑 R4 地形对照 8 张（提示词沿用 R3）+ 3 张代表候选 Godot harness 复测；AI 初筛结论：手绘色调变柔，但麦田缺垄行、青绿退回方格地图、裸岩仍为干裂石板。未做真人审核，未测性能/LOD |
 
 ### P2 — 手绘风格 SDXL Checkpoint（可选，改变基底画风）
 
@@ -84,7 +84,7 @@
 
 ## 6. 待确认事项（OPEN）
 
-* P1 LoRA 虽已安装为候选，但其替代选型是否认可、apache-2.0 商用条款复核结论，仍须真人确认；模型在叠加后的地形候选上是否达到 demo 手绘观感，尚未验证。
+* P1 LoRA 已安装为候选并完成 R4 对照 + Godot harness 复测；其替代选型是否认可、apache-2.0 商用条款复核结论，仍须真人确认。R4 未达到 demo 手绘观感，是否继续调 LoRA 权重/参数，或转 P2 换底模 / P3 参考图约束，待方向确认。
 * 是否加装 P2 手绘 checkpoint；若加装，采用哪一版及其许可结论。
 * P3 ControlNet 待精灵参考稿方向确定后再选型。
 * 任何模型进入正式生产前，仍须按 `docs/asset-management/review-version-release-v1.md` 走真人审核；AI 不得自批模型或候选资产。

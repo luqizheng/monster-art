@@ -92,6 +92,19 @@ def build(rows, title, out_name):
     print(f"wrote {out_name}  {sheet.size}")
 
 
+R4 = [
+    ("field-wheat-a-r4-20261271-1024.png", "20261271", "reject", "密穗旋流近景，无垄行节奏"),
+    ("field-wheat-a-r4-20261272-1024.png", "20261272", "reject", "麦穗丢失，单调赭色噪点"),
+    ("field-wheat-a-r4-20261273-1024.png", "20261273", "reject", "干秆杂乱，无作物身份"),
+    ("field-wheat-a-r4-20261274-1024.png", "20261274", "reconsider", "麦穗密铺竖列，穗形可读但高度重复"),
+    ("nature-rock-ground-a-r4-20261275-1024.png", "20261275", "reconsider", "干裂石板马赛克，地表变体"),
+    ("nature-rock-ground-a-r4-20261276-1024.png", "20261276", "reconsider", "干裂石板，同上方向"),
+    ("field-green-a-r4-20261277-1024.png", "20261277", "reject", "退回方格村落/战棋地图"),
+    ("field-green-a-r4-20261278-1024.png", "20261278", "reject", "方格堡寨地图+水塘林木"),
+]
+
+
 build(R1, "MAP-PILOT-05 R1 候选总览（AI 初筛，非真人审核）", "candidates-overview-r1.png")
 build(R2, "MAP-PILOT-05 R2 候选总览（AI 初筛，非真人审核）", "candidates-overview-r2.png")
 build(R3, "MAP-PILOT-05 R3 候选总览（AI 初筛，非真人审核）", "candidates-overview-r3.png")
+build(R4, "MAP-PILOT-05 R4 候选总览（SDXL Base + P1 LoRA，AI 初筛，非真人审核）", "candidates-overview-r4.png")

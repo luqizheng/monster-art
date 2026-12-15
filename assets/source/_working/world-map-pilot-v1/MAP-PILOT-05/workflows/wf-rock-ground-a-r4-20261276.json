@@ -1,0 +1,116 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "lora_name": "dnd-battlemaps-sdxl-base10-fp16.safetensors",
+      "strength_model": 0.8,
+      "strength_clip": 0.8
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Strict orthographic top-down view, camera directly overhead at 90 degrees, flat ground material swatch, no perspective, no horizon. A rocky barren ground surface sample seen directly from above: weathered grey-brown broken stone slabs and small worn pebbles spread over dry earth with faint muted moss and dry grass tufts, rough but hand-painted strategy game terrain texture, natural non-uniform stone sizes and gaps, soft muted grey, tan and olive tones, evenly lit flat surface, uniform diffuse daylight, no terrain relief, no boulder cluster, no monument stones, no boundary, no path, no props, no objects. The whole square reads as one continuous rocky ground material filling the frame edge to edge, ground texture only, not a landscape, not a scene, not a map illustration.",
+      "clip": [
+        "8",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic, macro photography, 3D render, toy plastic look, single boulder, isolated rock cluster, centered stones on an empty background, sprite on a plain backdrop, stone wall, packed cobbles, flagstone patio, tall cliff, steep slope, raised mound, soil mound, grass lawn, dense vegetation cover, shrubs, flowers, trees, isometric view, oblique view, angled view, three-quarter perspective, horizon, sky, clouds, landscape scenery, dirt path, road, track, trail, fence, wall, plot division, village, buildings, characters, animals, directional sunlight, long cast shadow, dark black gaps, excessive contrast, oversaturated colors, glossy wet stones, text, labels, watermark, UI, frame border, vignette, edge darkening, visible seams, obvious repeating pattern",
+      "clip": [
+        "8",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261276,
+      "steps": 32,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "8",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_r4_rock_ground_a",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 R4 rockground candidate (SDXL Base + P1 LoRA, T2I, prompt MONSTER-ROCKY-GROUND-TEXTURE@1.0.0)",
+    "params": "1024x1024 batch=1 steps=32 cfg=5.0 dpmpp_2m/karras denoise=1.0; no ControlNet; SDXL Base + P1 LoRA",
+    "prompt_id": "MONSTER-ROCKY-GROUND-TEXTURE",
+    "prompt_version": "1.0.0",
+    "lora_name": "dnd-battlemaps-sdxl-base10-fp16.safetensors",
+    "lora_strength_model": 0.8,
+    "lora_strength_clip": 0.8,
+    "seed": 20261276,
+    "round": "R4",
+    "executed_prompt_id": null,
+    "output": null,
+    "status": "DRAFT candidate - not approved, not game content"
+  }
+}
