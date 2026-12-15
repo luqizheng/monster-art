@@ -192,3 +192,25 @@
 4. `harness/r2_compare.py` 生成 A/G/D/R2 四向对比图并打印亮度统计（依赖 `MAP-PILOT-04/validation/godot`、R1 的 `shots/` 目录）。
 
 本目录未做：未登记资产清单、未改 `prompts/environments/grassland-ground-texture-v2.md` 状态、未创建 Release、未改动主游戏。
+
+---
+
+## 12. 附录：饱和度变体（sat 0.78）
+
+对应 §8 第 5 条「色调略偏黄绿」的最低成本修正。同一套带通与底图，只把降饱和度从 `0.85` 改成 `0.78`，亮度与结构完全不变（`r2_grade_m.py`）。
+
+| 项 | R2（sat 0.85，送审版） | R2M（sat 0.78，变体） |
+|---|---|---|
+| 细节层 | mean 117.1 / sd 8.26 | mean 117.0 / **sd 8.26**（结构未变） |
+| 底图 | mean 118.0 / sd 5.33 | mean 118.0 / sd 5.37 |
+| 世界视角 0.3125 | 117.4 / 3.72，平均色度 114 | 117.4 / 3.72，平均色度 **104** |
+| 1:1 | 117.2 / 5.27，色度 114 | 117.2 / 5.27，色度 **105** |
+| 4× | 117.0 / 5.19，色度 113 | 117.0 / 5.19，色度 **103** |
+
+（色度 = `max(R,G,B) - min(R,G,B)` 的均值，用于客观描述"有多艳"，不替代目检。）
+
+文件：`grassland-detail-bandpass-2048-sat078.png`、`grassland-base-lowfreq-4096x2304-sat078.png`；
+截图：`validation/godot/R2M-z0.3125.png`、`R2M-z1.0000.png`、`R2M-z4.0000.png`、`R2M-junction-1to1.png`；
+三向对比（A / R2 / R2M）：`validation/godot/cmp-sat-z0.3125.png`、`cmp-sat-z1.png`、`cmp-sat-z4.png`。
+
+结论：R2M 把"略偏黄绿"压回到更接近自然草绿的区间，**对比度、亮度、接缝全部不变**，属于纯色相取舍，不引入新技术风险。建议由视觉审核人在 R2 与 R2M 之间二选一，而不是两版都送。
