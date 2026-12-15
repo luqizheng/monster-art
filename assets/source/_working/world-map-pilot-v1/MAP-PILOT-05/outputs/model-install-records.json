@@ -87,8 +87,9 @@
       "scope": "室内/室外/地牢/奇幻 TTRPG 地图，top-down / from above；训练集约 1000 张（同事转述，未在源站复核）",
       "license": "未核实：CivArchive 镜像未提供 SPDX 许可字段；2026-12-15 本机经代理可访问 civitai.com，待读原站许可标志（allowCommercialUse 等）后复核，商用前必须确认",
       "channel_status": "阻塞：CivArchive 仅保存元数据，/files/ 与 /api/download/ 均返回 HTML 落地页/404，不提供二进制；HF 镜像无 SDXL 副本（Muapi/mapcraft-the-ultimate-ttrpg-mapmaker 为 FLUX.1-dev 基座，openrail++，与本 SDXL 版不是同一模型，禁止误装）；服务端容器出站仍不可达 Civitai，本机须走代理 127.0.0.1:10808，且下载可能要求登录。",
-      "proposed_ab": "若后续取得二进制并核实许可，可与 Fixedbot 0.8 做同 Base/seed/分辨率 A/B：比较地形细节、俯视稳定性、道路建筑布局、材质质量；结果与授权一并记录。",
-      "reason": "许可未核实 + 二进制下载通道阻塞，本轮未安装。"
+      "proposed_ab": "暂缓：不纳入本轮主线。仅在后续确实需要第二种战斗地图风格（室内/地牢/另一种手绘矢量观感）时，再重新评估与 Fixedbot 的 A/B。",
+      "decision_status": "PROPOSED 暂缓（2026-12-15）：用户确认可以不用；与 Fixedbot 同属战斗地图 LoRA，不解决世界地图核心素材问题。",
+      "reason": "许可未核实 + 二进制下载需登录；且方向上非必需，本轮不安装。"
     },
     {
       "tool_id": "ttrpg-grid",

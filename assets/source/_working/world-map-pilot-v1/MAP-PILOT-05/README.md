@@ -105,7 +105,7 @@ R4 提示词版本未变（麦田/青绿 1.2.0，裸岩地表 1.0.0），仅在�
 ## 模型选型补充评估（2026-12-15，同事建议，PROPOSED/OPEN）
 
 - **Fixedbot 与 Civitai 2164519 关系**：2026-12-15 经代理读 Civitai 公开 API，作者/基座/文件名/大小（23,390,424 字节）与 HF 吻合，但二进制需登录下载，哈希同源比对未完成。**许可**：HF 标 apache-2.0；Civitai 标志 Image ✓（生成图可商用）、Rent/RentCivit ✓、Sell ✗（模型本体不可售）、Derivatives ✓、无需署名。两套表述不等同，训练集来源未说明；**真人/法务复核通过前不得进入生产**。HF 重下权重与已装文件哈希一致、完好未篡改。
-- **Mapcraft SDXL LoRA（Civitai 799901 / v2044472，作者 GalacticNugs，触发词 `mapcraft`，约 218 MB）**：身份已从 CivArchive 元数据核对；**许可待经代理读原站复核**，CivArchive 只存元数据不存权重，HF 镜像无 SDXL 副本（命中的 Muapi 版本是 FLUX.1-dev，禁止误装）；Civitai 下载可能需登录。若后续取得文件并核实许可，可与 Fixedbot 0.8 做同 Base/seed/分辨率 A/B。
+- **Mapcraft SDXL LoRA（Civitai 799901 / v2044472，作者 GalacticNugs，触发词 `mapcraft`，约 218 MB）**：**已决定暂缓，不纳入本轮主线**（用户确认可不用）。与 Fixedbot 同属战斗地图 LoRA，不解决世界地图核心素材问题；身份元数据、许可未核实、登录下载阻塞项保留备查，需要第二种战斗地图风格时再重启。
 - **程序化路线**：TTRPG-grid（Python）、GridForge（TypeScript）两个 GitHub 仓库均未声明许可证（默认保留所有权利），且定位仍是战斗地图生成器；代码与素材商用授权须单独核查。
 - **定位边界**：Fixedbot 模型卡自述仅面向战斗地图，不面向世界地图/大尺度地表。战斗地图 LoRA 只能作辅助素材生成器，不能充当 MONSTER 世界地图核心生成模型；大面积自然地形、大尺度世界地图的专门模型/贴图工作流仍属 OPEN。详见 [MODEL-PLAN.md](MODEL-PLAN.md) §6。
 
