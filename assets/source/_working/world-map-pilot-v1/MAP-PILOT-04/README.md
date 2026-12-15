@@ -57,6 +57,10 @@
 3. **无缝只做单遍、无 CN**：如果后续要求 100% 缩放也看不到任何过渡痕迹，需要补第二遍或加 CN Tile。
 4. **未做**：未放大、未做游戏内（Godot）实际观感验证、未登记 `manifests/assets.yaml`、未进入任何 Release。
 
+## 游戏内验证
+
+2026-12-15 在 Godot 4.7.2 独立工程（不改主游戏）中对无缝成图做了游戏内验证：结果 **CONDITIONAL PASS**——世界尺度与"无草叶"成立、接缝不可测；不通过项是默认视角下的 4×2 重复复现、4× 放大后的笔触发虚、整体亮度偏高。详见 [GODOT-VALIDATION.md](GODOT-VALIDATION.md)，截图在 [validation/godot/](validation/godot/)，验证工程脚本在 [harness/](harness/)。
+
 ## 审核路径
 
 待人工评审：在 G 轮四张中确认方向（当前建议 20261234 + 无缝成图）→ 通过后按 `docs/asset-management/review-version-release-v1.md` 走视觉/技术双审核 → 决定是否补第二遍无缝、放大与入库。本 README 不构成资产登记。
