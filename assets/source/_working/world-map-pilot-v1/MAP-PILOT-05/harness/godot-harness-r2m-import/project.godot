@@ -1,0 +1,23 @@
+; MONSTER MAP-PILOT-05 R2M 导入管线探针 harness（独立工程，不影响主游戏）
+; Godot 4.7.2.stable.mono / GL Compatibility
+config_version=5
+
+[application]
+
+config/name="MONSTER MAP-PILOT-05 R2M Import Probe"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="disabled"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.12, 0.12, 0.12, 1)

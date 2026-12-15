@@ -113,6 +113,30 @@ P4 第一块标准地表的前置探针：取 R2M 唯一低频底图 + 中景细
 
 R2M 正式 Shader 组合验证仅**部分关闭**：三模式引擎内渲染与 multiply 排除已确认；色彩空间处理、导入管线、性能与主游戏接入仍是 OPEN 门禁，见 `P4-TERRAIN-TEXTURE-SPEC.md` §7 与 R2 README §14.2。
 
+### R2M 探针 C：导入管线（`.import` / 压缩 / mipmap，2026-12-15）
+
+目的：隔离 Godot 导入器对像素与远观采样的影响。工程 `D:\kudi-godot\map-pilot05-r2m-import-harness`；代码快照 [harness/godot-harness-r2m-import/](harness/godot-harness-r2m-import/)；截图 [validation/godot/r2m-import/](validation/godot/r2m-import/)；总览 `validation/r2m-import-pipeline-comparison.png`。
+
+三路同一张 mix 合成：
+- **direct**：`Image.load_from_file` 直载 PNG（探针 B 口径，绕过导入器）；
+- **import**：`res://` 默认导入（`compress/mode=0` 无损、`mipmaps/generate=false`、`vram_texture=false`）；
+- **mip**：`res://` 导入且 `mipmaps/generate=true`。
+
+| 路径 | z0.3125 与直载 MAE / max | z1.0000 | z4.0000 | 结论（AI 初筛） |
+|---|---|---|---|---|
+| import 无损 | 0 / 0 | 0 / 0 | 0 / 0 | 与直载逐像素一致，无损导入未引入可观察色差 |
+| mip | 1.94 / 24 | 0 / 0 | 0 / 0 | mip 链仅在缩小档参与采样；1.0 与放大档一致 |
+
+缓存体积：源 PNG base 3.31 MB / detail 6.62 MB；无损 ctex 2.94 / 5.59 MB；含 mip ctex 4.73 / 7.56 MB。
+
+实现要点：mipmap 必须在 shader uniform 声明 `filter_linear_mipmap`、基图层 CanvasItem 过滤器设为 `LINEAR_WITH_MIPMAPS`，否则采样器不取 mip（首轮 mip 档与直载完全一致，即此原因）。
+
+**探针 C 仍未覆盖（OPEN）：**
+- 只测无损压缩；VRAM / ETC2 / BPTC 等压缩模式的色块与伪影未测；
+- `.import` 侧车无显式 sRGB 参数，Shader 未做 sRGB↔线性转换，色彩空间口径仍未验证；
+- 未测帧时间 / 显存 / Draw Call；仍在独立 harness，未接入主游戏渲染结构；
+- 近景 1/4 缩放层未在引擎内叠加。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

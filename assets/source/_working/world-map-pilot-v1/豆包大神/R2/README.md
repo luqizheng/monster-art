@@ -286,9 +286,10 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 
 **探针 B：Godot 4.7.2 GLES3 引擎内 Shader。** 双图层（底图 Sprite2D + 细节层 ColorRect）+ canvas_item ShaderMaterial，mix / overlay / multiply 三模式实际渲染，五档 zoom（0.3125/0.5/1.0/2.0/4.0）+ 平铺边界截图。引擎视口统计：mix 均值 94.1 / sd 41.1，overlay 87.3 / 41.4，multiply 41.2 / 23.8；multiply 引擎内同样排除，mix 暂作基线，overlay 待美术裁定；z2.0 边界未见硬接缝，z4.0 笔触发软。总览 `validation/r2m-shader-engine-comparison.png`，截图 `validation/godot/r2m-shader/`，harness 快照 `harness/godot-harness-r2m-shader/`。
 
-**探针 B 仍未覆盖（§14.2 门禁未关闭）：**
-- harness 直载图片绕过导入器，sRGB 标志/压缩/mipmap LOD 未按主游戏管线验证；
-- Shader 未做 sRGB↔线性空间转换，离线 A 与引擎 B 数值口径不同、不可直接对比；
+**探针 C：Godot 导入管线（2026-12-15）。** 三路同一张 mix 合成对照：direct 直载、import 默认无损导入、mip 导入且生成 mipmap。结果：无损导入与直载逐像素一致（MAE 0 / max 0，三档缩放均同）；mip 链仅在 z0.3125 缩小档参与采样（MAE 1.94 / max 24），1.0/4.0 档一致。含 mip 缓存体积增大（base 2.94→4.73 MB，detail 5.59→7.56 MB）。总览 `validation/r2m-import-pipeline-comparison.png`，截图 `validation/godot/r2m-import/`，快照 `harness/godot-harness-r2m-import/`。注意：mipmap 需 shader uniform 与基图层过滤器都启用 mip 采样才会生效。
+
+**探针 B/C 仍未覆盖（§14.2 门禁未关闭）：**
+- 仅测无损压缩，VRAM/ETC2/BPTC 压缩模式的色块伪影未测；`.import` 无显式 sRGB 参数，Shader 未做 sRGB↔线性空间转换，离线 A 与引擎数值口径不同、不可直接对比；
 - 连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入未测；近景 1/4 缩放层未在引擎内叠加。
 
 R2M 维持 CANDIDATE，不入库、不批准。
