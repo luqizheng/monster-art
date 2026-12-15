@@ -22,8 +22,8 @@
       "install_path_host": "/home/comfyui/data/models/loras/dnd-battlemaps-sdxl-base10-fp16.safetensors",
       "install_path_container": "/root/ComfyUI/models/loras/dnd-battlemaps-sdxl-base10-fp16.safetensors",
       "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
-      "license": "apache-2.0（HF 模型卡元数据标注；存疑待核）",
-      "license_source": "HF README 元数据 license: apache-2.0；但同源 Civitai 2164519/2437520 经用户 2026-12-15 转述为商用受限不可用，且二者同源未经 SHA-256 证实。在同源核对与许可复核完成前，本 LoRA 不得进入正式生产。",
+      "license": "HF 元数据 apache-2.0；Civitai 同源候选公开许可标志：Image ✓（生成图可商用）、Rent ✓、RentCivit ✓、Sell ✗（模型本体不可售）、Derivatives ✓、无需署名。两套表述并存，最终以真人法律复核为准",
+      "license_source": "2026-12-15 经代理复核：HF README 元数据 license: apache-2.0，正文无额外限制条款；Civitai 2164519 公开 API 标志见 deferred 条目。注意：训练集来源与授权未在模型卡说明；两套许可表述不完全等价，进入正式生产前必须由真人/法务复核，AI 不得自批可商用。",
       "source_channel": "hf-mirror.com（容器环境变量 HF_ENDPOINT=https://hf-mirror.com）",
       "replacement_note": "原计划的 Civitai 2164519《DnD Battlemaps Generator》在服务端与本机均不可达；本模型为同一目标类别（top-down battle map）的 HF 镜像替代，属待确认选型。",
       "size_bytes": 23390424,
@@ -41,7 +41,8 @@
       },
       "validation_status": "static_only: safetensors 头可解析、API 已列出；未在生成候选上完成效果验证，未做 Godot 引擎实测",
       "model_card_self_statement": "HF README 原文：The style is optimized specifically for battle maps, not world maps, large-scale overworlds, or abstract cartography.（仅面向战斗地图，不面向世界地图/大尺度地表/抽象制图）",
-      "cross_ref_note": "HF README 未提及 Civitai 模型 ID 或作者 therealfixedbot776；与 Civitai 2164519 是否同一份权重，须待用户浏览器下载后做 SHA-256 比对（基准哈希见本记录 sha256），在此之前不得认定为同一镜像。"
+      "cross_ref_note": "HF README 未提及 Civitai 模型 ID。2026-12-15 经代理访问 Civitai 公开 API：作者 therealfixedbot776、SDXL 1.0、文件名一致、文件大小 22,842.21 KB（=23,390,424 字节）与本记录一致；但 Civitai 二进制下载要求登录（Unauthorized），哈希比对仍未完成，不得认定为同一权重镜像。",
+      "re_verification_2026_12_15": "经代理从 huggingface.co 重新下载根目录权重：23,390,424 字节，SHA-256 a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b，1120 张量键，与已装文件逐字节一致；已装权重完好、未被篡改。"
     }
   ],
   "deferred_or_not_installed": [
@@ -65,9 +66,9 @@
       "filename": "pytorch_lora_weights.safetensors",
       "precision": "fp16",
       "trigger_words": ["dnd battle map", "top down view", "2d"],
-      "license": "用户 2026-12-15 转述：该 Civitai 模型许可不允许我方商用（具体许可标签/条款原文未由我方复核，Civitai 原站不可达，CivArchive 镜像仅存 FAQ 问题未存答案）；不可作为正式生产模型。",
-      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可按用户转述为商用受限/不可用。用户 2026-12-15 在 Civitai 原站检索不到该模型，疑似已下架/删除（未经我方核实）。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。",
-      "hash_compare_pending": "待用户从浏览器下载 fp16 文件后计算 SHA-256，与已装 LoRA a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b（23,390,424 字节）比对；一致方可认定为同一权重镜像。注意：若哈希一致而本模型商用受限，则 HF 侧 apache-2.0 标注存疑，已装 LoRA 不得进入生产。"
+      "license": "2026-12-15 经代理读取 Civitai 公开 API 标志：allowCommercialUse=Image RentCivit Rent（生成图可商用；可在 Civitai 及第三方付费生成服务运行；模型本体不可售 Sell ✗），allowDerivatives=True，allowDifferentLicense=True，allowNoCredit=True，availability=Public，nsfw=False。模型描述正文无额外许可条款。属 Civitai 自定义许可体系，不等同于 OSI 开源许可；商用结论仍须真人/法务复核。",
+      "reason": "二进制下载要求 Civitai 登录（API 返回 {\"error\":\"Unauthorized\",\"message\":\"The creator of this asset requires you to be logged in to download it\"}），未取得文件；原站页面与 API 均 200，并非下架。作者 handle、基座、文件名、文件大小与已装 HF 仓吻合，但同源未经哈希证实。",
+      "hash_compare_pending": "待登录 Civitai 后下载 fp16 文件计算 SHA-256，与已装 LoRA a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b（23,390,424 字节）比对；文件大小已一致（22,842.21 KB）。"
     },
     {
       "model_id": "mapcraft-ultimate-ttrpg-mapmaker-sdxl-v1",
@@ -84,8 +85,8 @@
       "size_mb": 218,
       "trigger_words": ["mapcraft"],
       "scope": "室内/室外/地牢/奇幻 TTRPG 地图，top-down / from above；训练集约 1000 张（同事转述，未在源站复核）",
-      "license": "未核实：CivArchive 镜像未提供 SPDX 许可字段，仅注明基座 SDXL 为 OpenRAIL++；原站 civitai.com 不可达，LoRA 自身商用条款未读原文，商用前必须复核",
-      "channel_status": "阻塞：CivArchive 仅保存元数据，/files/ 与 /api/download/ 均返回 HTML 落地页/404，不提供二进制；HF 镜像无 SDXL 副本（Muapi/mapcraft-the-ultimate-ttrpg-mapmaker 为 FLUX.1-dev 基座，openrail++，与本 SDXL 版不是同一模型，禁止误装）；civitai.com 两端不可达。",
+      "license": "未核实：CivArchive 镜像未提供 SPDX 许可字段；2026-12-15 本机经代理可访问 civitai.com，待读原站许可标志（allowCommercialUse 等）后复核，商用前必须确认",
+      "channel_status": "阻塞：CivArchive 仅保存元数据，/files/ 与 /api/download/ 均返回 HTML 落地页/404，不提供二进制；HF 镜像无 SDXL 副本（Muapi/mapcraft-the-ultimate-ttrpg-mapmaker 为 FLUX.1-dev 基座，openrail++，与本 SDXL 版不是同一模型，禁止误装）；服务端容器出站仍不可达 Civitai，本机须走代理 127.0.0.1:10808，且下载可能要求登录。",
       "proposed_ab": "若后续取得二进制并核实许可，可与 Fixedbot 0.8 做同 Base/seed/分辨率 A/B：比较地形细节、俯视稳定性、道路建筑布局、材质质量；结果与授权一并记录。",
       "reason": "许可未核实 + 二进制下载通道阻塞，本轮未安装。"
     },
