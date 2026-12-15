@@ -1,0 +1,99 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "flat green grass surface with large calm green areas, A vast, continuous grassland terrain viewed from extremely high altitude, perfectly vertical orthographic top-down aerial view, looking straight down at the ground. Designed specifically as a ground texture for a large-scale fantasy strategy world map. The entire image represents a large area of open grassland, as if viewed from far above. Continuous short green vegetation covering the entire terrain. Individual grass blades are completely invisible at this viewing distance. No recognizable grass tufts, no individual plants, no foreground vegetation. The surface is primarily a calm, consistent bright natural grass green, with subtle organic variations in green tones. Very fine, soft vegetation texture, gentle irregular color transitions, broad and subtle natural patches of slightly different green shades. Low visual contrast, soft tonal variation, delicate hand-painted surface texture. The terrain should feel expansive, open, and natural. Stylized hand-painted fantasy strategy game terrain, matching the visual language of a colorful painted world map. Bright fresh grass green, soft diffuse daylight, evenly illuminated ground, clean and calm appearance. The texture must remain visually coherent when used as a large terrain area on a zoomed-out world map. Square texture, ground surface only, edge-to-edge terrain coverage., ground texture only, pure grass surface, uniform ground coverage, no perspective, no horizon, flat 2D texture, evenly lit flat surface, texture fills frame edge to edge, no scene, not a landscape, not a diorama, smooth uniform painted surface, flat solid color fields with only soft cloudy tonal variation, no linear features, no veins, no cracks, no grooves",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "close-up grass, macro grass photography, individual grass blades, visible grass leaves, large grass tufts, clusters of tall grass, foreground plants, bushes, shrubs, flowers, weeds, trees, rocks, dirt patches, soil, detailed vegetation, sharp botanical details, realistic grass photography, perspective view, low angle view, oblique view, isometric view, horizon, sky, landscape scenery, mountains, strong directional shadows, dramatic lighting, high contrast, exaggerated texture, noisy surface, dense brush strokes, cartoon outlines, objects, buildings, paths, roads, borders, text, watermark., trees, rivers, water, lakes, ponds, paths, roads, stones, boulders, cliffs, ruins, bushes, props, objects, game map scene, world map, scene illustration, farmland, crop fields, field patches, stone slabs, pavement, tiles, grid pattern, diagonal view, angled view, tilted perspective, depth, diorama, miniature terrain, terrain relief, elevation changes, crater, arena, sunken field, earth banks, mounds, terracing, island, vignette, frame edges, crop marks, forest, woods, tree canopy, settlements, villages, kingdoms, continents, coastlines, islands, biome map, line art, cracks, veins, healed fissures, grooves, embossed relief, bas-relief, sculpted surface, path network, winding lines, river banks, contour lines, topographic lines, map lines, borders between regions, delineated fields, embroidery pattern, marbling, ink lines",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261220,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_grassland_v03_world_scale_v3",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER Grassland Texture V0.2 world-scale (MAP-PILOT-03 follow-up, candidate F)",
+    "params": "SDXL Base only, NO ControlNet Tile; 1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0; seed reused from A to isolate prompt change",
+    "variant": "f-world-scale",
+    "seed": 20261220,
+    "executed_prompt_id": "f975f73d-63b0-4305-a6f4-d6823bb0fffb",
+    "output": "monster_grassland_v03_world_scale_v3_00001_.png",
+    "rejected_runs": [
+      "v1 verbatim task prompt -> returned a world-map scene with forests/paths (prompt_id 0188ced1-b9cb-4b82-bab8-c6fe2e9a655f, not archived)",
+      "v2 adapter layer only -> flat green field but winding crack/path lines (prompt_id 2cb69833-2212-4c1e-b62b-c872d76d4276, not archived)"
+    ],
+    "notes": "v3 = v2 + anti-linear-feature positive clause and crack/vein/path negative list; no linear features in output"
+  }
+}

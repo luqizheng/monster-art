@@ -65,6 +65,27 @@
   2. 个别草叶簇偏「分组笔画」、少数为孤立单叶，与 A 满铺笔画的质地仍略有差异。
   3. 无 seed 与工作流，若该方向通过评审，需用 `MONSTER-GRASSLAND-GROUND-TEXTURE@2.0.0` 在 ComfyUI 内重做一版可复现的正式候选。
 
+## 候选 F — World-Scale 世界尺度地表（2026-12-15，待人工评审）
+
+[grassland-ground-texture-c03-f-world-scale-1024.png](grassland-ground-texture-c03-f-world-scale-1024.png) | 1024 × 1024 | 1,930,456 字节 | SHA-256 `5e1267fd7d577272bdf54e2f09c6226822a4182953948ae5799c2d87cbbc74c1` | prompt_id `f975f73d-63b0-4305-a6f4-d6823bb0fffb`
+
+- **实验设计**：变量是**观察尺度与地表细节尺度**，不是草叶数量。目标是彻底取消可辨识的草叶个体，把草地表达为一大片连续地表。风格基准仍是 A（亮草绿 + 手绘语言）。
+- **生成环境（与 A/B/C/D 一致，可复现）**：ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB NORMAL，`sd_xl_base_1.0.safetensors`，1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0，**seed 20261220（复用 A 种子，使 A→F 差异归因于提示词）**；不使用 ControlNet Tile。工作流：[workflows/wf-f-world-scale.json](workflows/wf-f-world-scale.json)。
+- **三轮记录（v1/v2 为 reject，未入库）**：
+
+| 轮次 | 提示词构成 | 结果 | 处置 |
+|---|---|---|---|
+| v1 | 任务原文逐字 + 原有负向 | 回退成"世界地图场景"：森林块、道路、丘陵台地 | reject（`0188ced1-b9cb-4b82-bab8-c6fe2e9a655f`） |
+| v2 | + v2.0.0 适配层（贴图前置/正交后置/物件负向） | 平坦绿地，但出现蜿蜒的裂缝/道路状线性纹 | reject（`2cb69833-2212-4c1e-b62b-c872d76d4276`） |
+| **v3（本文件）** | v2 + 正向 `smooth uniform painted surface, flat solid color fields with only soft cloudy tonal variation, no linear features, no veins, no cracks, no grooves` + 负向追加 `line art, cracks, veins, healed fissures, grooves, embossed relief, bas-relief, path network, winding lines, river banks, contour lines, topographic lines, map lines, embroidery pattern, marbling, ink lines` | 连续草绿地表，无可辨识草叶/草簇，无线性纹、无物件 | 交付 |
+
+- **目检**：大面积连续亮草绿；柔和明暗起伏与低频色斑，低对比；边缘到边缘连续；无草叶、草簇、草丛、灌木、石块、道路、地平线、透视；画面无边框、文字、水印。画面内有个别极细小的深色颗粒（单像素级噪点），未视为缺陷。
+- **平铺**：3×3 整屏尺度未见接缝，见 [validation/tiling3x3-view-f-world-scale.png](validation/tiling3x3-view-f-world-scale.png)。**未重算 A/D 同口径的接缝比值**——该测量脚本未入库、定义不可复现，因此本文不给 ratio 数值，也不与该表横向比较。
+- **已知限制（OPEN）**：
+  1. 表面偏「平滑噪声/柔雾」，手绘笔触感明显弱于 A；若要保住 A 的画笔质感，需要另加 painterly 描述并再跑一轮。
+  2. A→F 的差异同时含「取消草叶」与「SDXL 在低细节区转向平滑噪声」两层，两者尚未分离。
+  3. 未做无缝化 pass、未放大；平铺仅目检。
+
 ## 平铺检查（技术校验 VALIDATED，证据见 validation/；本轮结论供方向评审参考）
 
 | 候选 | H 接缝比 | V 接缝比 | 边缘色漂(0-255) | 观感 |
