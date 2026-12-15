@@ -79,7 +79,7 @@ R6 = 裸 SDXL Base + ostris 水彩 LoRA 1.0（候选，apache-2.0 标签，许�
 
 > R6 未另起 Godot harness：静态目检阶段即已观察到主体/结构问题，平铺接缝结论沿用 R4/R5；本轮不新增引擎内证据。风格 LoRA 只改变表面观感，不能约束地形布局。
 
-### R2M 混合方式探针（离线 CPU 合成，**未做引擎内 Shader 验证**）
+### R2M 混合探针 A：离线 CPU 合成（2026-12-15）
 
 P4 第一块标准地表的前置探针：取 R2M 唯一低频底图 + 中景细节层（近景为同图 1/4 缩放），在 CPU 上按三种混合确定性合成，隔离混合方式对观感的影响。对照图 `validation/r2m-blend-comparison.png`；离线合成脚本 `harness/compose_blend_variants.py`。
 
@@ -89,10 +89,29 @@ P4 第一块标准地表的前置探针：取 R2M 唯一低频底图 + 中景细
 | overlay | 109.9 / 10.09 | 笔触对比与鲜绿饱和度都被抬升，边缘出现亮边；是否可接受需美术裁定 |
 | multiply | 27.6 / 2.96 | 整体压到近黑深绿，作为地表底色不可用，排除 |
 
-**边界（不得误读为已通过 Shader 门禁）：**
-- 上述为 CPU 离线复现，不是 Godot Shader 在引擎内的实际渲染；sRGB/线性空间、mipmap、连续缩放闪烁、显存与帧时间均未在引擎内验证。
-- 曾尝试在 GLES3 harness 内写全屏 compositor shader，受 2D shader 可用内置变量与纹理重复约束限制未跑通；该原型未归档进仓库。
-- R2M 正式 Shader 组合验证（overlay/multiply 等可行混合对比 + 色彩空间处理）仍是未完成门禁，见 `P4-TERRAIN-TEXTURE-SPEC.md` §7 与 R2 README §14.2。
+### R2M 混合探针 B：引擎内 Shader 对照（2026-12-15，GLES3 harness）
+
+在 Godot 4.7.2 GLES3 窗口 harness 内实际跑通 Shader 叠加：底图 4096×2304 以 Sprite2D 平铺一次，细节层 2048 以 ColorRect 覆盖全屏，canvas_item `ShaderMaterial` 按 world 坐标采样细节层，分别以 mix / overlay / multiply 合成；五档 zoom（0.3125 / 0.5 / 1.0 / 2.0 / 4.0）+ 平铺边界 seam 截图。
+
+- 仓库外工程：`D:\kudi-godot\map-pilot05-r2m-shader-harness`；代码快照 [harness/godot-harness-r2m-shader/](harness/godot-harness-r2m-shader/)；截图 [validation/godot/r2m-shader/](validation/godot/r2m-shader/)；对照总览 `validation/r2m-shader-engine-comparison.png`。
+- 引擎视口截图统计（RGB 均值 / 亮度 sd，三档缩放间基本稳定）：
+
+| 混合 | 均值 / sd | 目检（AI 初筛） |
+|---|---|---|
+| mix（strength 0.85） | 94.1 / 41.1 | 草色与笔触层次最平稳，暂作基线 |
+| overlay（strength 0.85） | 87.3 / 41.4 | 整体略深、对比与 mix 接近；是否采用待美术裁定 |
+| multiply（strength 1.0） | 41.2 / 23.8 | 明显压暗成橄榄深绿，引擎内同样排除 |
+
+- 缩放与接缝观察：z2.0 平铺边界处未见硬拼接缝；z4.0 笔触发软（线性/mipmap 模糊，无硬像素锯齿）；z0.3125 远观有轻微横向条带，疑似源自素材本身，需后续定位。
+
+**探针 B 仍未覆盖的门禁（不得误读为 Shader 验证已通过）：**
+- harness 用 `Image.load_from_file` 直载，**绕过 Godot 导入器**：纹理 sRGB 标志、压缩格式、mipmap LOD 均未按主游戏管线验证。
+- Shader 未声明/处理 sRGB↔线性空间转换；离线 A 与引擎 B 的数值口径不同（离线 alpha 均值 116.6 vs 引擎 mix 94.1），**不可直接对比**。
+- 未测连续缩放闪烁、真实显存/帧时间/Draw Call；未评估主游戏现有地表渲染结构的接入方式。
+- 本 harness 只合成 base + detail 两层；R2M 原方案的近景 1/4 缩放层未在引擎内叠加。
+- 早期全屏 compositor 原型受 2D shader 内置变量约束未跑通，未归档；本次可复用的是探针 B 的双图层 + `hint_screen_texture` 路线。
+
+R2M 正式 Shader 组合验证仅**部分关闭**：三模式引擎内渲染与 multiply 排除已确认；色彩空间处理、导入管线、性能与主游戏接入仍是 OPEN 门禁，见 `P4-TERRAIN-TEXTURE-SPEC.md` §7 与 R2 README §14.2。
 
 ## 4. 验证暴露的共性问题
 

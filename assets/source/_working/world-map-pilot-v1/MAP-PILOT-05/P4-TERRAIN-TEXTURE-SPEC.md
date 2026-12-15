@@ -84,7 +84,9 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 - 完整性：2026-12-15 按真实字节重算 SHA-256，与 R2 README §13 记录一致（细节层 `2684ed71…4a1c4`，底图 `45e9ce09…65a97`），文件完好。
 - 已有证据：五档缩放截图、四角接缝、中景 3×3 平铺、亮度/对比度/色度统计（见 R2 README §7、§12）。
 - 未验证（沿用 R2 README §14.2 门禁）：正式 Shader overlay/multiply 与色彩空间；连续缩放闪烁/跳变；真实显存与帧时间；`.import` 管线与 mipmap 行为；主游戏现有地表渲染结构的接入评估。
-- 混合方式探针（2026-12-15，CPU 离线合成，非引擎 Shader）：alpha 基线（mid 0.85 / fine 0.40）观感最接近既有 R2M；overlay 抬高对比与鲜绿饱和度、边缘出亮边；multiply 压到近黑深绿，排除。对照图 `validation/r2m-blend-comparison.png`，脚本 `harness/compose_blend_variants.py`。引擎内 Shader 叠加与色彩空间处理仍未验证，不得据离线合成结果视为通过该门禁。
+- 混合方式探针 A（2026-12-15，CPU 离线合成）：alpha 基线（mid 0.85 / fine 0.40）观感最接近既有 R2M；overlay 抬高对比与鲜绿饱和度、边缘出亮边；multiply 压到近黑深绿，排除。对照图 `validation/r2m-blend-comparison.png`，脚本 `harness/compose_blend_variants.py`。
+- 混合方式探针 B（2026-12-15，Godot 4.7.2 GLES3 引擎内 Shader）：mix / overlay / multiply 三模式实际渲染，五档缩放 + 边界截图。引擎视口统计 mix 94.1/41.1、overlay 87.3/41.4、multiply 41.2/23.8；multiply 引擎内同样排除，mix 暂作基线，overlay 待美术裁定。总览 `validation/r2m-shader-engine-comparison.png`，截图 `validation/godot/r2m-shader/`，快照 `harness/godot-harness-r2m-shader/`。
+- 探针 B 未覆盖：导入器 sRGB/压缩/mipmap 管线、sRGB↔线性色彩空间转换、连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入；近景 1/4 缩放层未在引擎内叠加。上述仍是 OPEN 门禁，不得据探针 A/B 视为 Shader 验证通过。
 
 ## 8. 程序化层输入契约（OPEN，待原型确定）
 

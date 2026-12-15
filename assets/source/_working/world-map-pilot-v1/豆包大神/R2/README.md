@@ -280,8 +280,15 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 
 按真实字节重算两张主图 SHA-256，与 §13 记录一致：细节层 `2684ed713330ebe99910ed3471e9f82853fa261418e632262e46e56717a4a1c4`，底图 `45e9ce092b19e24bdf9cca0a9b40013f2aa0dc2c6390e21b2c84b64dcc365a97`；文件完好、未被篡改。本复核仅为静态哈希核对，不替代 §14.2 的 Shader 组合验证与双审核门禁。
 
-### 14.5 混合方式离线探针（2026-12-15，非引擎 Shader 验证）
+### 14.5 混合方式探针（2026-12-15）
 
-P4 前置探针：在 CPU 上以 R2M 底图 + 细节层做三种混合的确定性合成——alpha 基线（mid 0.85 / fine 0.40）、overlay、multiply。结论（AI 初筛）：alpha 与既有 R2M 观感最接近；overlay 对比与鲜绿饱和度被抬高、边缘出亮边；multiply 压到近黑深绿，排除。对照图在 MAP-PILOT-05 `validation/r2m-blend-comparison.png`，合成脚本 `harness/compose_blend_variants.py`。
+**探针 A：离线 CPU 合成。** 在 CPU 上以 R2M 底图 + 细节层做三种混合的确定性合成——alpha 基线（mid 0.85 / fine 0.40）、overlay、multiply。结论（AI 初筛）：alpha 与既有 R2M 观感最接近；overlay 对比与鲜绿饱和度被抬高、边缘出亮边；multiply 压到近黑深绿，排除。对照图在 MAP-PILOT-05 `validation/r2m-blend-comparison.png`，合成脚本 `harness/compose_blend_variants.py`。
 
-该探针为离线 CPU 复现，**不构成** Godot 引擎内 Shader 叠加验证；§14.2 第 1 条的正式 Shader overlay/multiply 对比与 sRGB/线性空间处理仍是未完成门禁。
+**探针 B：Godot 4.7.2 GLES3 引擎内 Shader。** 双图层（底图 Sprite2D + 细节层 ColorRect）+ canvas_item ShaderMaterial，mix / overlay / multiply 三模式实际渲染，五档 zoom（0.3125/0.5/1.0/2.0/4.0）+ 平铺边界截图。引擎视口统计：mix 均值 94.1 / sd 41.1，overlay 87.3 / 41.4，multiply 41.2 / 23.8；multiply 引擎内同样排除，mix 暂作基线，overlay 待美术裁定；z2.0 边界未见硬接缝，z4.0 笔触发软。总览 `validation/r2m-shader-engine-comparison.png`，截图 `validation/godot/r2m-shader/`，harness 快照 `harness/godot-harness-r2m-shader/`。
+
+**探针 B 仍未覆盖（§14.2 门禁未关闭）：**
+- harness 直载图片绕过导入器，sRGB 标志/压缩/mipmap LOD 未按主游戏管线验证；
+- Shader 未做 sRGB↔线性空间转换，离线 A 与引擎 B 数值口径不同、不可直接对比；
+- 连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入未测；近景 1/4 缩放层未在引擎内叠加。
+
+R2M 维持 CANDIDATE，不入库、不批准。
