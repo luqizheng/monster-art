@@ -1,0 +1,92 @@
+{
+  "records": [
+    {
+      "workflow": "wf-green-a-r2-20261257.json",
+      "canonical_output": "outputs/field-green-a-r2-20261257-1024.png",
+      "server_prompt_id": "e7a2ca47-faad-4ced-b5d1-6f36d470908c",
+      "seed": 20261257,
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1566766,
+      "sha256": "4c5bf3fd0d0ca939c5cbbbd78cf8f9d737e3d867fa4450c2d38f2b203caeef3f",
+      "server_filename": "monster_r2_field_green_a_00001_.png"
+    },
+    {
+      "workflow": "wf-green-a-r2-20261258.json",
+      "canonical_output": "outputs/field-green-a-r2-20261258-1024.png",
+      "server_prompt_id": "673eeae0-a165-4a3a-8af9-db970c6ffceb",
+      "seed": 20261258,
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1955394,
+      "sha256": "9a0a3f4df421f68e527b3f51b347b3997b95088cfe1123e876c834154f7facfd",
+      "server_filename": "monster_r2_field_green_a_00002_.png"
+    },
+    {
+      "workflow": "wf-rock-a-r2-20261253.json",
+      "canonical_output": "outputs/nature-rock-a-r2-20261253-1024.png",
+      "server_prompt_id": "6339b235-8b7f-4377-aa79-69cc9f800500",
+      "seed": 20261253,
+      "prompt_id_ref": "MONSTER-TOP-DOWN-NATURE-SPRITE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1830266,
+      "sha256": "c23e64cb710dbd876fd23a8bd4b03cca97527a0249472571864c32b7eb85b04a",
+      "server_filename": "monster_r2_nature_rock_a_00001_.png"
+    },
+    {
+      "workflow": "wf-rock-a-r2-20261254.json",
+      "canonical_output": "outputs/nature-rock-a-r2-20261254-1024.png",
+      "server_prompt_id": "c3fa461c-83e0-4d38-87b8-705a7422715e",
+      "seed": 20261254,
+      "prompt_id_ref": "MONSTER-TOP-DOWN-NATURE-SPRITE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1816552,
+      "sha256": "625a30920c2a9748b57e5117588919495ab11bd329a9c7a4da5e8da589f62837",
+      "server_filename": "monster_r2_nature_rock_a_00002_.png"
+    },
+    {
+      "workflow": "wf-tree-a-r2-20261251.json",
+      "canonical_output": "outputs/nature-tree-a-r2-20261251-1024.png",
+      "server_prompt_id": "931bac9e-41cb-47ee-8042-c1c50b1b7bcb",
+      "seed": 20261251,
+      "prompt_id_ref": "MONSTER-TOP-DOWN-NATURE-SPRITE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1262975,
+      "sha256": "9510df0e00bceefb2ce6cb17267ec90a83368b98d4f4be05f9471837cd19e57e",
+      "server_filename": "monster_r2_nature_tree_a_00001_.png"
+    },
+    {
+      "workflow": "wf-tree-a-r2-20261252.json",
+      "canonical_output": "outputs/nature-tree-a-r2-20261252-1024.png",
+      "server_prompt_id": "4a40a88e-00e1-4421-9954-00f971998d0a",
+      "seed": 20261252,
+      "prompt_id_ref": "MONSTER-TOP-DOWN-NATURE-SPRITE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1785292,
+      "sha256": "5991b908342d17af295d0e458873c4e0a8eafb15157d8db6172b85fad19da47a",
+      "server_filename": "monster_r2_nature_tree_a_00002_.png"
+    },
+    {
+      "workflow": "wf-wheat-a-r2-20261255.json",
+      "canonical_output": "outputs/field-wheat-a-r2-20261255-1024.png",
+      "server_prompt_id": "6c50f8bd-2436-43d0-9db1-4d760d21a956",
+      "seed": 20261255,
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1805445,
+      "sha256": "c704e2bb951b8e9676b4becdd0fff7127db8bc9660c3dd6b242dab0e0ce5438c",
+      "server_filename": "monster_r2_field_wheat_a_00001_.png"
+    },
+    {
+      "workflow": "wf-wheat-a-r2-20261256.json",
+      "canonical_output": "outputs/field-wheat-a-r2-20261256-1024.png",
+      "server_prompt_id": "acbe54b7-3750-4baa-9aa5-c916c9a49a80",
+      "seed": 20261256,
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.1.0",
+      "size_bytes": 1809689,
+      "sha256": "1f7d0e534b67a9e6558ac0f6d7221bb2421e640d86313be50c688e123bd507c4",
+      "server_filename": "monster_r2_field_wheat_a_00002_.png"
+    }
+  ]
+}

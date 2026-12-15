@@ -1,0 +1,54 @@
+# MAP-PILOT-05 Godot 游戏内验证记录
+
+**状态：** 静态候选稿的独立 harness 观感验证；**不构成技术审核通过，不代表可入库或可进游戏。** 验证结论仅针对本轮所选候选在该 harness 场景下的表现。
+
+## 1. 验证环境
+
+| 项 | 值 |
+|---|---|
+| 引擎 | Godot 4.7.2.stable.mono（官方） |
+| 渲染后端 | GL Compatibility（OpenGL 3.3） |
+| 本机 GPU | NVIDIA GeForce RTX 4060 Laptop GPU（566.26 驱动） |
+| 工程位置 | 仓库外独立 harness：`D:\kudi-godot\map-pilot05-harness`（不影响主游戏） |
+| 仓库内留存 | 场景/脚本快照：[harness/godot-harness/](harness/godot-harness/)；截图：[validation/godot/](validation/godot/) |
+| 背景贴图 | MAP-PILOT-04 G 轮无缝草地 `grassland-ground-texture-c04-g-20261234-seamless-1024.png` |
+
+> 说明：候选稿由远端 ComfyUI（RTX 5070）生成；本验证在本机 4060 Laptop 上运行，二者不是同一 GPU。harness 用 `Image.load_from_file` 直接载入，绕过 Godot 导入器，因此不反映 sRGB/压缩/mipmap 导入设置（与 MAP-PILOT-04 同一限制）。
+
+## 2. 验证方式
+
+- 相机 2D 正俯视，视口 1280×720，1 世界单位 = 1 像素；
+- 单体类（tree/rock）：候选图居中叠在草地背景上，zoom 1.0 截图；
+- 地块类（wheat/green）：候选图以 2048×2048 区域平铺，zoom 1.0 与 0.5 截图，检查重复规律与边界；
+- **未做抠图去底**：候选自带的浅灰/底色矩形在场景中直接可见，这是预期证据，不代表最终素材效果。
+
+## 3. 逐候选结论
+
+| 截图 | 候选 | 类别 | harness 观察 | 结论（AI 初筛） |
+|---|---|---|---|---|
+| [tree-r2-51-z1.00](validation/godot/tree-r2-51-z1.00.png) | nature-tree-a-r2-20261251 | 单体树 | 灰底矩形整块压在草地上；树干与分枝在树冠中外露；画面底部残留伪建筑蓝图/文字面板；轮廓未封闭，无法直接抠图 | **不通过**：视角与杂物问题在引擎内复现 |
+| [rock-r2-54-z1.00](validation/godot/rock-r2-54-z1.00.png) | nature-rock-a-r2-20261254 | 单体岩石 | 满屏碎石土地表，不是中心一组石堆；可作为"岩石地表"方向另立变体，不能作为单体精灵 | **不通过（按单体简报）**；岩石地表方向留待后续评估 |
+| [wheat-r2-55-z1.00](validation/godot/wheat-r2-55-z1.00.png) / [z0.50](validation/godot/wheat-r2-55-z0.50.png) | field-wheat-a-r2-20261255 | 麦田地块 | 垄行走向与单一表面成立；绿色残秆条带在 2×2 平铺中对称重复，规律明显；整体偏干秸秆写实质感，手绘层次弱 | **部分成立**：可作下一轮麦田地表的对照方向，平铺去重与色调需修正 |
+| [wheat-r1-45-z1.00](validation/godot/wheat-r1-45-z1.00.png) / [z0.50](validation/godot/wheat-r1-45-z0.50.png) | field-wheat-a-20261245 | 麦田地块（R1 对照） | 中部杂物（草捆/篮状）在 2×2 平铺中重复 4 次，非常显眼；棕黄色调单调 | **不通过**：杂物与重复问题在引擎内确认 |
+| [green-r2-57-z1.00](validation/godot/green-r2-57-z1.00.png) / [z0.50](validation/godot/green-r2-57-z0.50.png) | field-green-a-r2-20261257 | 青绿作物地块 | 抬升苗床/田块网格铺满画面，浅色路网分隔；2×2 平铺下区块对称重复明显，不是单一作物表面 | **不通过**：田块边界先验未被压制 |
+
+## 4. 验证暴露的共性问题
+
+1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
+2. **地块贴图平铺重复规律可见**：2×2 下条带/区块对称复现；本轮未做无缝化与边缘退化（沿用草地试点的 offset+inpaint 方案尚未应用到地块）。
+3. **写实秸秆/土地质感压过手绘地图语言**：与 demo 参考图的手绘风仍有差距；当前服务无插画风底模或 LoRA。
+4. 本轮未测量帧率、Draw Call、显存与 LOD 表现；这些需在真实目标硬件与主游戏场景中验证。
+
+## 5. 未执行项与边界
+
+- 未抠图、未导出透明 PNG、未统一轴心/尺度；
+- 未做四边无缝 pass、未放大、未测 mipmap 远观虚化；
+- 未登记 `manifests/assets.yaml`，未进入任何审核/批准/发布流程；
+- harness 为临时验证工程，脚本与截图留存于本试点目录，不作为主游戏资源。
+
+## 6. 下一步建议（PROPOSED，待人工/美术方向确认）
+
+1. 单体路线：评估参考图/ControlNet 约束或专用精灵底模；先在纯色背景产出封闭轮廓，再走抠图 pass。
+2. 麦田地表：以 wheat-r2-55 为对照方向，修正残秆条带的重复规律与色调，补无缝化 pass 后再平铺复测。
+3. 青绿作物与岩石地表：先重新定义资产类别（单一作物表面 / 岩石地表贴图 / 单体精灵），再决定提示词方向。
+4. 任何候选进入入库前，仍须按 `docs/asset-management/review-version-release-v1.md` 走真人视觉/技术双审核。

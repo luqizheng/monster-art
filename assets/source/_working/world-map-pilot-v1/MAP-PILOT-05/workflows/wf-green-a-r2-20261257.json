@@ -1,0 +1,97 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Strict orthographic top-down view, camera directly overhead at 90 degrees, flat ground material swatch, no perspective, no horizon. A young green seedling crop surface sample seen directly from above: parallel shallow planted rows of fresh green seedlings, soft grass green and yellow-green tones with natural variation between row gaps, hand-painted strategy game terrain texture, short stylized crop strokes, readable row rhythm without photographic detail, evenly lit flat surface, uniform diffuse daylight, no terrain relief, no boundary wall, no fence, no path, no props, no objects. The whole square reads as one continuous crop plot material filling the frame edge to edge, ground texture only, not a landscape, not a scene, not a map illustration.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic, macro photography, individual sharp crop ears, long thin leaves, highly detailed botanical photography, 3D render, toy plastic look, wooden planks, plank floor, hay bale, bundle, basket, farm tool, isometric view, oblique view, angled view, three-quarter perspective, horizon, sky, clouds, landscape scenery, terrain relief, hills, mounds, slopes, trees, forest, bushes, shrubs, rocks, stones, dirt paths, roads, tracks, trails, field boundaries, hedgerows, fences, walls, plot divisions, neighboring plots, map grid, water, rivers, ponds, village, buildings, characters, animals, workers, machinery, directional sunlight, long cast shadow, dark black gaps, excessive contrast, oversaturated neon yellow or green, uniform monochrome brown, glossy surfaces, flowers, text, labels, watermark, UI, frame border, vignette, edge darkening, visible seams, obvious repeating pattern",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261257,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_r2_field_green_a",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 R2 green candidate (SDXL Base, T2I, prompt v1.1.0)",
+    "params": "1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0; no ControlNet; SDXL Base only",
+    "prompt_id": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+    "prompt_version": "1.1.0",
+    "seed": 20261257,
+    "round": "R2",
+    "executed_prompt_id": null,
+    "output": null,
+    "status": "DRAFT candidate - not approved, not game content"
+  }
+}
