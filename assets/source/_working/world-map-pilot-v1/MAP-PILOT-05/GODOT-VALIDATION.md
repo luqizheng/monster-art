@@ -199,6 +199,22 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 带宽档位、中间覆盖层、运行时 mask 混合 vs 预烘焙过渡条带仍待美术裁定；
 - 两侧素材均为 CANDIDATE，未通过真人双审核。
 
+### 探针 H：mask 驱动多标签渲染（2026-12-15，Forward Plus）
+
+目的：把探针 G 的标签栅格接入渲染层，验证「程序化分区 mask → 按标签采样贴图」通路，跑通 P4 最小闭环原型。工程 `D:\kudi-godot\map-pilot05-partition-render-harness`；代码快照 [harness/godot-harness-partition-render/](harness/godot-harness-partition-render/)；截图 [validation/godot/partition-render/](validation/godot/partition-render/)。
+
+- 输入：探针 G 的 512×288 标签 mask（1 草地 / 2 麦田 / 3 裸土占位）；草地、麦田贴图直载；裸土为 Shader 内占位纯色（`0.573, 0.486, 0.376`）。
+- mask 最近邻采样，避免边界标签值被插值成中间值；canvas_item Shader 按标签分支采样对应贴图。
+- 引擎内观察：三标签区域与 mask 布局一致，草地/麦田贴图落在对应分区；边界为硬标签切边，过渡带按 P4 契约后置；裸土仅占位色，无地表材质。
+
+**结论（AI 初筛）：** mask 驱动多标签渲染在 Forward Plus 后端可跑通；「程序化分区 → 标签 mask → 分区贴图渲染」最小闭环原型成立。
+
+**探针 H 仍未覆盖（OPEN）：**
+- 硬标签边界未做过渡；邻接地形过渡须接探针 E/F 的 mask 混合方案；
+- mask 最近邻采样在放大档的边界锯齿/各档缩放表现未系统测量；
+- 未接真实地形类别目录与主游戏 `WorldMap` 拓扑；裸土无已批准材质；
+- 未做 sRGB↔线性转换、压缩模式与性能测量；草地/麦田贴图均为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
