@@ -279,3 +279,9 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 ### 14.4 静态完整性复核（2026-12-15）
 
 按真实字节重算两张主图 SHA-256，与 §13 记录一致：细节层 `2684ed713330ebe99910ed3471e9f82853fa261418e632262e46e56717a4a1c4`，底图 `45e9ce092b19e24bdf9cca0a9b40013f2aa0dc2c6390e21b2c84b64dcc365a97`；文件完好、未被篡改。本复核仅为静态哈希核对，不替代 §14.2 的 Shader 组合验证与双审核门禁。
+
+### 14.5 混合方式离线探针（2026-12-15，非引擎 Shader 验证）
+
+P4 前置探针：在 CPU 上以 R2M 底图 + 细节层做三种混合的确定性合成——alpha 基线（mid 0.85 / fine 0.40）、overlay、multiply。结论（AI 初筛）：alpha 与既有 R2M 观感最接近；overlay 对比与鲜绿饱和度被抬高、边缘出亮边；multiply 压到近黑深绿，排除。对照图在 MAP-PILOT-05 `validation/r2m-blend-comparison.png`，合成脚本 `harness/compose_blend_variants.py`。
+
+该探针为离线 CPU 复现，**不构成** Godot 引擎内 Shader 叠加验证；§14.2 第 1 条的正式 Shader overlay/multiply 对比与 sRGB/线性空间处理仍是未完成门禁。

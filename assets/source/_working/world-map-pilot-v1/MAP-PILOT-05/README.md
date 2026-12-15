@@ -115,6 +115,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - R4：[validation/candidates-overview-r4.png](validation/candidates-overview-r4.png)（SDXL Base + P1 LoRA）
 - R5：[validation/candidates-overview-r5.png](validation/candidates-overview-r5.png)（裸 Base / LoRA 0.6 / LoRA 0.8 同行对照）
 - R6：[validation/candidates-overview-r6.png](validation/candidates-overview-r6.png)（裸 Base / 水彩 LoRA 1.0 同行对照）
+- R2M 混合探针：[validation/r2m-blend-comparison.png](validation/r2m-blend-comparison.png)（alpha / overlay / multiply 离线 CPU 合成对照，非引擎 Shader 验证）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 

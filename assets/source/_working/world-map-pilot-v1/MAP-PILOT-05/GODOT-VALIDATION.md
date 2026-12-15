@@ -79,6 +79,21 @@ R6 = 裸 SDXL Base + ostris 水彩 LoRA 1.0（候选，apache-2.0 标签，许�
 
 > R6 未另起 Godot harness：静态目检阶段即已观察到主体/结构问题，平铺接缝结论沿用 R4/R5；本轮不新增引擎内证据。风格 LoRA 只改变表面观感，不能约束地形布局。
 
+### R2M 混合方式探针（离线 CPU 合成，**未做引擎内 Shader 验证**）
+
+P4 第一块标准地表的前置探针：取 R2M 唯一低频底图 + 中景细节层（近景为同图 1/4 缩放），在 CPU 上按三种混合确定性合成，隔离混合方式对观感的影响。对照图 `validation/r2m-blend-comparison.png`；离线合成脚本 `harness/compose_blend_variants.py`。
+
+| 混合 | 统计（均值 / 亮度 sd） | 目检（AI 初筛） |
+|---|---|---|
+| alpha（现有 Sprite2D 调制近似，mid 0.85 / fine 0.40） | 116.6 / 5.09 | 与既有 R2M 观感最接近，草色与笔触层次平稳，可作为基线 |
+| overlay | 109.9 / 10.09 | 笔触对比与鲜绿饱和度都被抬升，边缘出现亮边；是否可接受需美术裁定 |
+| multiply | 27.6 / 2.96 | 整体压到近黑深绿，作为地表底色不可用，排除 |
+
+**边界（不得误读为已通过 Shader 门禁）：**
+- 上述为 CPU 离线复现，不是 Godot Shader 在引擎内的实际渲染；sRGB/线性空间、mipmap、连续缩放闪烁、显存与帧时间均未在引擎内验证。
+- 曾尝试在 GLES3 harness 内写全屏 compositor shader，受 2D shader 可用内置变量与纹理重复约束限制未跑通；该原型未归档进仓库。
+- R2M 正式 Shader 组合验证（overlay/multiply 等可行混合对比 + 色彩空间处理）仍是未完成门禁，见 `P4-TERRAIN-TEXTURE-SPEC.md` §7 与 R2 README §14.2。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
