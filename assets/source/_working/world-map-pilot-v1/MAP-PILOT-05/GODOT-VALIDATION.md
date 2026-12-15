@@ -137,6 +137,15 @@ R2M 正式 Shader 组合验证仅**部分关闭**：三模式引擎内渲染与 
 - 未测帧时间 / 显存 / Draw Call；仍在独立 harness，未接入主游戏渲染结构；
 - 近景 1/4 缩放层未在引擎内叠加。
 
+### 主游戏接入评估（2026-12-15，只读检查 `monster` 仓库，未改动主游戏）
+
+- Godot 工程：4.7.2 mono，渲染器 **Forward Plus**，C#；主场景 `src/Wager/Scenes/Main.tscn` 为 `Node` + `Control` DebugHud。
+- 现有地图：`src/Wager/Sim/Map/WorldMap.cs` 是纯 C# 拓扑（四城环形 + 商道），经 `Main.cs` 投影到 HUD 文本视图；场景内**没有** Node2D / Sprite2D / TileMap / 地表 Shader 层。
+- 地图数据：`game-map/maps/world/index.yaml` extent 4096×2304，`terrain.bin` 512×288 i16 网格；当前没有栅格贴图绑定到 Godot 场景。
+- 结论：主游戏尚无地表渲染结构可供 R2M 贴图对接；接入评估只能到"缺少可挂载的地表节点层"这一层。实际挂载点、相机/LOD、混合 Shader 归属需等地图表现层立项后再评估。
+- 后端差异：本试点 harness 全部跑在 **GLES3（Compatibility）**，主游戏目标为 **Forward Plus**；纹理采样、sRGB、压缩与性能表现需在 Forward Plus 场景复测，harness 证据不能直接搬用。
+- 运行时口径：主仓库 ADR-0003 记录 Bevy/Rust 迁移为 Accepted；用户 2026-12-15 明确「暂时停止 Bevy，按 Godot 推进」。本试点以 Godot 为当前目标运行时；ADR-0003 主仓库原文未改动，若后续迁移重启，美术资产的运行时适配需重新评估。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

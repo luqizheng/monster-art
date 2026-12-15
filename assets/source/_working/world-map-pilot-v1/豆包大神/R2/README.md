@@ -292,4 +292,11 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 - 仅测无损压缩，VRAM/ETC2/BPTC 压缩模式的色块伪影未测；`.import` 无显式 sRGB 参数，Shader 未做 sRGB↔线性空间转换，离线 A 与引擎数值口径不同、不可直接对比；
 - 连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入未测；近景 1/4 缩放层未在引擎内叠加。
 
+**接入评估（2026-12-15，只读 `monster` 仓库，未改动主游戏）：**
+- 主游戏 Godot 4.7.2 mono / Forward Plus / C#；主场景 `Main.tscn` 为 Node + Control DebugHud，场景内无 Node2D/Sprite2D/TileMap 地表层。
+- `WorldMap.cs` 为纯 C# 拓扑（四城环 + 商道），投影到 HUD 文本；`game-map` world extent 4096×2304、`terrain.bin` 512×288 i16 栅格，当前未绑定贴图。
+- 本试点 harness 后端为 GLES3，与目标 Forward Plus 不一致；纹理采样、压缩、性能需在 Forward Plus 场景复测。
+- 用户口径：暂时停止 Bevy，按 Godot 推进；主仓库 ADR-0003 原文未改动，迁移若重启需重估美术资产适配。
+- 主游戏尚无地表渲染结构可对接；挂载点、相机/LOD/混合 Shader 归属待地图表现层立项后再评估，本阶段不修改主游戏。
+
 R2M 维持 CANDIDATE，不入库、不批准。

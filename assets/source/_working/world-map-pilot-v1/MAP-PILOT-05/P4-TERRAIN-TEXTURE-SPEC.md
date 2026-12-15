@@ -87,7 +87,8 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 - 混合方式探针 A（2026-12-15，CPU 离线合成）：alpha 基线（mid 0.85 / fine 0.40）观感最接近既有 R2M；overlay 抬高对比与鲜绿饱和度、边缘出亮边；multiply 压到近黑深绿，排除。对照图 `validation/r2m-blend-comparison.png`，脚本 `harness/compose_blend_variants.py`。
 - 混合方式探针 B（2026-12-15，Godot 4.7.2 GLES3 引擎内 Shader）：mix / overlay / multiply 三模式实际渲染，五档缩放 + 边界截图。引擎视口统计 mix 94.1/41.1、overlay 87.3/41.4、multiply 41.2/23.8；multiply 引擎内同样排除，mix 暂作基线，overlay 待美术裁定。总览 `validation/r2m-shader-engine-comparison.png`，截图 `validation/godot/r2m-shader/`，快照 `harness/godot-harness-r2m-shader/`。
 - 探针 C（2026-12-15，导入管线）：直载 vs 默认无损导入 vs 导入+mipmap 三路对照。无损导入与直载逐像素一致（MAE 0）；mip 链仅在 z0.3125 缩小档参与采样（MAE 1.94 / max 24），1.0/4.0 档一致。总览 `validation/r2m-import-pipeline-comparison.png`，截图 `validation/godot/r2m-import/`，快照 `harness/godot-harness-r2m-import/`。
-- 探针 B/C 仍未覆盖：VRAM/ETC2/BPTC 压缩模式伪影、sRGB↔线性色彩空间转换、连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入；近景 1/4 缩放层未在引擎内叠加。上述仍是 OPEN 门禁，不得据探针 A/B/C 视为 Shader 验证通过。
+- 接入评估（2026-12-15 只读 `monster` 仓库，未改动）：主游戏 Godot 4.7.2 mono / Forward Plus / C#，当前主场景仅 Node + Control HUD，无 Node2D/Sprite2D/TileMap 地表层；`WorldMap` 为纯拓扑并投影到 HUD 文本；`game-map` 为 4096×2304 extent 的 i16 栅格数据，未绑定贴图。harness 后端为 GLES3，与目标 Forward Plus 不一致。用户口径：暂时停止 Bevy，本试点以 Godot 为目标运行时（主仓库 ADR-0003 原文未改，迁移若重启需重估适配）。
+- 探针 B/C 仍未覆盖：VRAM/ETC2/BPTC 压缩模式伪影、sRGB↔线性色彩空间转换、连续缩放闪烁、显存/帧时间/Draw Call、Forward Plus 场景内复测；近景 1/4 缩放层未在引擎内叠加。上述仍是 OPEN 门禁，不得据探针 A/B/C 视为 Shader 验证通过。
 
 ## 8. 程序化层输入契约（OPEN，待原型确定）
 
