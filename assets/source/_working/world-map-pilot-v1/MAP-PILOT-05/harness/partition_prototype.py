@@ -70,6 +70,10 @@ preview_img = Image.fromarray(preview)
 preview_path = os.path.join(OUT, "partition-prototype-preview.png")
 preview_img.save(preview_path)
 
+# 标签栅格灰度 PNG（1/2/3），供渲染 harness 作为 mask 输入
+mask_path = os.path.join(OUT, "partition-prototype-mask.png")
+Image.fromarray(labels.astype(np.uint8), mode="L").save(mask_path)
+
 total = H * W
 counts = {name: int((labels == lid).sum()) for name, lid in LABELS.items()}
 stats = {
@@ -82,6 +86,7 @@ stats = {
     "counts": counts,
     "fractions": {k: round(v / total, 4) for k, v in counts.items()},
     "preview": os.path.join(OUT_REL, "partition-prototype-preview.png").replace("\\", "/"),
+    "mask": os.path.join(OUT_REL, "partition-prototype-mask.png").replace("\\", "/"),
     "note": "placeholder prototype; rules/thresholds OPEN; soil label has no approved material",
 }
 stats_path = os.path.join(OUT, "partition-prototype-stats.json")
@@ -90,6 +95,8 @@ with open(stats_path, "w", encoding="utf-8") as f:
 
 with open(preview_path, "rb") as f:
     stats["preview_sha256"] = hashlib.sha256(f.read()).hexdigest()
+with open(mask_path, "rb") as f:
+    stats["mask_sha256"] = hashlib.sha256(f.read()).hexdigest()
 with open(stats_path, "w", encoding="utf-8") as f:
     json.dump(stats, f, ensure_ascii=False, indent=2)
 

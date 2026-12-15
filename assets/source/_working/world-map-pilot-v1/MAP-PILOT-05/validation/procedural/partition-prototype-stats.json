@@ -45,6 +45,8 @@
     "soil": 0.4167
   },
   "preview": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-preview.png",
+  "mask": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-mask.png",
   "note": "placeholder prototype; rules/thresholds OPEN; soil label has no approved material",
-  "preview_sha256": "0306cefbed9357429ecb8db9d98fb3f686803dd1c78870b524c04a566b4065c7"
+  "preview_sha256": "0306cefbed9357429ecb8db9d98fb3f686803dd1c78870b524c04a566b4065c7",
+  "mask_sha256": "930fd825e432eac77140ac9c3d198698478d7ccd9faac95beb63dd3a3b3552f8"
 }
