@@ -75,7 +75,8 @@ MAP-PILOT-05 R1–R6 已完成四条生成侧路径的试点，记录全部保�
 - 低频色斑一旦被平铺，默认视角必然出现同构重复块；必须低频唯一、高频才可平铺。
 - 笔触硬度靠确定性频段后处理恢复，不再指望生成模型同时满足「硬边笔触」与「指定草绿色调」——SDXL Base 上引入材料表面名词会被拉回墙面/皮革质地。
 - 叠加当前为 harness 的 alpha 调制近似；正式接入须在 Shader 内做 overlay/multiply 并处理 sRGB/线性空间，不能把 alpha 近似结果当作最终渲染结论。
-- 探针 L（2026-12-15，FP）：近景层不能直接复用中景细节层加密平铺；首版 512 周期 + 0.25 强度四档提亮约 14、压平对比（sd 6.0→2.9~3.5），未补出高频颗粒。近景源图须单独做高频分离/降采样，振幅、周期与缩放档门控 OPEN，见 `validation/godot/three-layer/`。
+- 探针 L（2026-12-15，FP）：近景层不能直接复用中景细节层加密平铺；首版 512 周期 + 0.25 强度四档提亮约 14、压平对比（sd 6.0→2.9~3.5），未补出高频颗粒。
+- **架构教训（探针 L/M/N → O，2026-12-15 复测修正）：** L/M/N 链式多个读取 `SCREEN_TEXTURE` 的全屏 ColorRect 会快照到陈旧后缓冲，近景层采到未叠加中景的模糊底图；其观察到的提亮/压对比是该 harness 架构缺陷，**不能记为近景素材、降采样源或加法叠加方式被否决**。探针 O 改为底图 Sprite2D + 单个合成 Shader（中景 mix 与近景残差同片元完成）后，亮度差 −0.06~−0.16、对比 sd +0.13~+0.63，伪影消除。**正式渲染层应采用单 pass 合成 Shader，避免链式屏读全屏 rect。** 近景源图高频分离/降采样、振幅、周期与缩放档门控仍 OPEN。
 
 ## 7. 参考基线：草地 R2M（CANDIDATE，未批准）
 
@@ -92,8 +93,10 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 - 探针 D（2026-12-15，Forward Plus / Vulkan 1.3 复测）：同合成在 FP 与 GLES3 间 MAE 0.118–0.127、max 差 1（取整级）；FP 内部无损导入与直载一致、mip 仅缩小档生效，行为与 GLES3 相同。总览 `validation/r2m-fp-backend-comparison.png`，截图 `validation/godot/r2m-fp/`，快照 `harness/godot-harness-r2m-fp/`。
 - 探针 I（2026-12-15，Forward Plus）补测压缩模式：lossless 8.53 MB / lossy 0.39 MB / BPTC(BC7) 6.82 MB，三档默认/1×/4× 无严重色块；lossy 轻微抹平笔触，BPTC 略软、局部色彩漂移；移动端 ETC2/ASTC 未测。
 - 探针 K（2026-12-15，Forward Plus）色彩空间口径：无光照 2D 直出路径下普通 sampler 与源 PNG 逐像素一致（raw / γ 往返 / 精确 sRGB 往返 MAE 0），引擎未做隐式转换；仅转线性不回 sRGB 会把亮度均值从 90.68 压到 35.34。Godot 着色器无内置转换函数，分段公式须手写。对照 `validation/godot/r2m-colorspace/colorspace-comparison.png`，统计 `colorspace-stats.json`，快照 `harness/godot-harness-r2m-colorspace/`。
-- 探针 L（2026-12-15，Forward Plus）三层组合：两图层基线各档正常；首版近景层（复用细节层、512 周期、强度 0.25）洗淡对比、未补高频，三层组合未通过。对照 `validation/godot/three-layer/three-layer-comparison.png`，统计 `three-layer-stats.json`，快照 `harness/godot-harness-three-layer/`。
-- 探针 B/C/D/I/K/L 仍未覆盖：`source_color` 导入纹理与光照/overlay/HDR 口径下的转换与色板校准、近景层正确源图与参数、连续缩放闪烁、真实显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测。上述仍是 OPEN 门禁，不得据探针 A–L 视为 Shader 验证通过。
+- 探针 L（2026-12-15，Forward Plus）三层组合：两图层基线各档正常；首版近景层（复用细节层、512 周期、强度 0.25）洗淡对比、未补高频。对照 `validation/godot/three-layer/three-layer-comparison.png`，统计 `three-layer-stats.json`，快照 `harness/godot-harness-three-layer/`。
+- 探针 M/N（2026-12-15，Forward Plus，链式屏读架构）：M 近景源改为细节层 1/4 降采样 512²；N 近景源改为高斯高通残差（σ=6，gain 1.6）加法叠加。两探针在链式架构下均观察到提亮/压对比；N 恒等直通诊断复现同样洗淡，定位为陈旧后缓冲伪影，与近景素材无关。快照 `harness/godot-harness-near-layer/`、`harness/godot-harness-residual-near/`，截图统计 `validation/godot/near-layer/`、`validation/godot/residual-near/`。
+- 探针 O（2026-12-15，Forward Plus）单 Shader 三层合成：底图 Sprite2D + 单个合成 rect，中景 mix 与近景残差同片元完成；两图层基线 vs 残差 0.15/0.30 四档缩放，亮度差 −0.06~−0.16、对比 sd +0.13~+0.63、MAE 1.17–2.61/通道，洗淡伪影消除，draw call 稳定 2。对照 `validation/godot/compositor/compositor-comparison.png`，统计 `compositor-stats.json`，快照 `harness/godot-harness-compositor/`。
+- 探针 B/C/D/I/K/L/M/N/O 仍未覆盖：`source_color` 导入纹理与光照/overlay/HDR 口径下的转换与色板校准、近景层正确源图/频段/增益/振幅/周期/缩放门控、连续缩放闪烁、真实显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测。上述仍是 OPEN 门禁，不得据探针 A–O 视为 Shader 验证通过。
 
 ## 8. 程序化层输入契约（OPEN，待原型确定）
 

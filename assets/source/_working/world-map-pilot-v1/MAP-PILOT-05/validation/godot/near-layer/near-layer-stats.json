@@ -1,0 +1,134 @@
+{
+  "0.3125": {
+    "two_layer": {
+      "draw_calls": 2,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 8.067
+    },
+    "near-0.25": {
+      "mae_per_channel": 23.1747,
+      "max_channel_diff": 75,
+      "ref_brightness_mean": 94.262,
+      "img_brightness_mean": 108.056,
+      "brightness_delta": 13.794,
+      "ref_brightness_sd": 5.947,
+      "img_brightness_sd": 3.294,
+      "contrast_delta_sd": -2.653,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 7.067
+    },
+    "near-0.40": {
+      "mae_per_channel": 18.4697,
+      "max_channel_diff": 76,
+      "ref_brightness_mean": 94.262,
+      "img_brightness_mean": 104.622,
+      "brightness_delta": 10.36,
+      "ref_brightness_sd": 5.947,
+      "img_brightness_sd": 3.268,
+      "contrast_delta_sd": -2.679,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.867
+    }
+  },
+  "1.0000": {
+    "two_layer": {
+      "draw_calls": 2,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.6
+    },
+    "near-0.25": {
+      "mae_per_channel": 23.0348,
+      "max_channel_diff": 79,
+      "ref_brightness_mean": 94.162,
+      "img_brightness_mean": 107.89,
+      "brightness_delta": 13.727,
+      "ref_brightness_sd": 6.066,
+      "img_brightness_sd": 3.163,
+      "contrast_delta_sd": -2.903,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.767
+    },
+    "near-0.40": {
+      "mae_per_channel": 18.4083,
+      "max_channel_diff": 81,
+      "ref_brightness_mean": 94.162,
+      "img_brightness_mean": 104.586,
+      "brightness_delta": 10.424,
+      "ref_brightness_sd": 6.066,
+      "img_brightness_sd": 3.387,
+      "contrast_delta_sd": -2.679,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.667
+    }
+  },
+  "2.0000": {
+    "two_layer": {
+      "draw_calls": 2,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.5
+    },
+    "near-0.25": {
+      "mae_per_channel": 23.4138,
+      "max_channel_diff": 69,
+      "ref_brightness_mean": 94.163,
+      "img_brightness_mean": 108.215,
+      "brightness_delta": 14.053,
+      "ref_brightness_sd": 6.067,
+      "img_brightness_sd": 2.862,
+      "contrast_delta_sd": -3.205,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.8
+    },
+    "near-0.40": {
+      "mae_per_channel": 18.6813,
+      "max_channel_diff": 58,
+      "ref_brightness_mean": 94.163,
+      "img_brightness_mean": 104.735,
+      "brightness_delta": 10.572,
+      "ref_brightness_sd": 6.067,
+      "img_brightness_sd": 2.935,
+      "contrast_delta_sd": -3.132,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.767
+    }
+  },
+  "4.0000": {
+    "two_layer": {
+      "draw_calls": 2,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.7
+    },
+    "near-0.25": {
+      "mae_per_channel": 23.58,
+      "max_channel_diff": 71,
+      "ref_brightness_mean": 94.679,
+      "img_brightness_mean": 108.553,
+      "brightness_delta": 13.874,
+      "ref_brightness_sd": 6.061,
+      "img_brightness_sd": 2.683,
+      "contrast_delta_sd": -3.379,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.6
+    },
+    "near-0.40": {
+      "mae_per_channel": 18.8682,
+      "max_channel_diff": 59,
+      "ref_brightness_mean": 94.679,
+      "img_brightness_mean": 104.989,
+      "brightness_delta": 10.31,
+      "ref_brightness_sd": 6.061,
+      "img_brightness_sd": 2.838,
+      "contrast_delta_sd": -3.223,
+      "draw_calls": 3,
+      "texture_mem_bytes": 63495168,
+      "avg_frame_ms": 6.567
+    }
+  }
+}

@@ -298,6 +298,54 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 未验证 overlay/multiply 正式混合与 sRGB 口径下的三层合成；未测真实 GPU 帧时间、显存预算与移动端；
 - 未接入主游戏地表表现层；贴图为 CANDIDATE，未通过真人双审核。
 
+> **归因修正（2026-12-15，探针 O 复测后）：** 探针 L/M/N 观察到的「近景层提亮约 10–20、压平对比」**不是近景素材、512 降采样源或加法叠加方式被否决的证据**。事后诊断（探针 N 恒等直通）定位根因为 harness 架构缺陷：链式多个读取 `SCREEN_TEXTURE` 的全屏 ColorRect 会快照到陈旧后缓冲，近景层采到的是未叠加中景的模糊底图。探针 O 改为单 Shader 同片元合成后该伪影消除（见下）。L/M/N 的负向结论仅限「链式多屏读 ColorRect 架构」，不得外推为近景素材结论。
+
+### 探针 M：近景源改为细节图 1/4 降采样 512²（2026-12-15，Forward Plus）
+
+工程 `D:\kudi-godot\map-pilot05-near-layer-harness`；代码快照 [harness/godot-harness-near-layer/](harness/godot-harness-near-layer/)；截图与统计 [validation/godot/near-layer/](validation/godot/near-layer/)；对照 `near-layer-comparison.png`，统计 `near-layer-stats.json`，离线脚本 [harness/near_layer_compare.py](harness/near_layer_compare.py)。近景源按 R2 README 原方案把细节层 2048 LANCZOS 降采样到 512²，周期 512，复测强度 0.25 / 0.40。
+
+| 缩放 | two-layer 均值/sd | near-0.25 均值/sd（亮度差 / sd 差 / MAE） | near-0.40 均值/sd（亮度差 / sd 差 / MAE） |
+|---|---|---|---|
+| 0.3125 | 94.26 / 5.95 | 108.06 / 3.29（+13.79 / −2.65 / 23.17） | 104.62 / 3.27（+10.36 / −2.68 / 18.47） |
+| 1.0000 | 94.16 / 6.07 | 107.89 / 3.16（+13.73 / −2.90 / 23.03） | 104.59 / 3.39（+10.42 / −2.68 / 18.41） |
+| 2.0000 | 94.16 / 6.07 | 108.22 / 2.86（+14.05 / −3.21 / 23.41） | 104.74 / 2.94（+10.57 / −3.13 / 18.68） |
+| 4.0000 | 94.68 / 6.06 | 108.55 / 2.68（+13.87 / −3.38 / 23.58） | 104.99 / 2.84（+10.31 / −3.22 / 18.87） |
+
+运行计数：two-layer 2 draw call，near 层启用后 3；纹理显存 63,495,168 B；稳态帧时间约 6.6–7.1ms。**注意：** 本探针与 L 同样跑在链式屏读架构下，提亮/压对比属于上节记录的陈旧后缓冲伪影；512 降采样源本身是否合适，须在探针 O 的单 Shader 架构下复测后再下结论。
+
+### 探针 N：高频残差近景层 + 加法叠加（2026-12-15，Forward Plus）
+
+工程 `D:\kudi-godot\map-pilot05-residual-near-harness`；代码快照 [harness/godot-harness-residual-near/](harness/godot-harness-residual-near/)；统计 [validation/godot/residual-near/](validation/godot/residual-near/)；对照 `residual-near-comparison.png`，统计 `residual-near-stats.json`，离线脚本 [harness/residual_near_compare.py](harness/residual_near_compare.py)。近景源为 detail 高斯高通残差（σ=6，gain 1.6；残差 sd 0.0291，近景图均值 0.5、sd 0.047，R/G/B sd 0.065/0.041/0.026，R−G / B−G 均值 0），引擎内加法叠加 `back + (near−0.5)·strength`，强度 0.15 / 0.30。
+
+| 缩放 | two-layer 均值/sd | res-0.15 均值/sd（亮度差 / sd 差 / MAE） | res-0.30 均值/sd（亮度差 / sd 差 / MAE） |
+|---|---|---|---|
+| 0.3125 | 94.26 / 5.95 | 113.72 / 4.20（+19.46 / −1.74 / 31.44） | 113.65 / 4.82（+19.39 / −1.13 / 31.62） |
+| 1.0000 | 94.16 / 6.07 | 113.63 / 3.86（+19.47 / −2.21 / 31.28） | 113.55 / 4.49（+19.39 / −1.58 / 31.46） |
+| 2.0000 | 94.16 / 6.07 | 113.94 / 3.64（+19.78 / −2.43 / 31.71） | 113.86 / 4.27（+19.70 / −1.80 / 31.88） |
+| 4.0000 | 94.68 / 6.06 | 114.42 / 3.43（+19.74 / −2.64 / 31.82） | 114.32 / 4.22（+19.64 / −1.84 / 32.01） |
+
+**诊断实验：** 把近景 Shader 改为恒等直通（原样输出 `SCREEN_TEXTURE`，不采样任何纹理），第三层启用后 z4 两图层对比 MAE/ch 31.76、均值 94.68→114.53、通道 sd 41.39→9.83，与有纹理时几乎相同——证明提亮/压对比与近景残差纹理无关，根因是链式屏读陈旧后缓冲。运行计数：two-layer 2 draw call，近景启用后 3；纹理显存 79,223,808 B；稳态帧时间约 6.7–7.0ms。
+
+**证据留存说明：** 恒等直通诊断阶段工程内截图被覆盖；仓库内留存的是残差加法首跑的对照总览图与 stats json，原始单张截图未重新归档（未在缺陷架构下重跑，探针 O 已取代该 harness 架构）。残差频段、增益、振幅、周期与缩放门控在单 Shader 架构下仍待复测。
+
+### 探针 O：单 Shader 三层合成（2026-12-15，Forward Plus）
+
+目的：消除链式多屏读伪影——底图 Sprite2D + **单个** ColorRect 合成 Shader，在同一片元内完成 `mix(back, detail, mid_strength)` 与近景残差加法叠加。工程 `D:\kudi-godot\map-pilot05-compositor-harness`；代码快照 [harness/godot-harness-compositor/](harness/godot-harness-compositor/)；截图与统计 [validation/godot/compositor/](validation/godot/compositor/)；对照 `compositor-comparison.png`，统计 `compositor-stats.json`，离线脚本 [harness/compositor_compare.py](harness/compositor_compare.py)。对照 two-layer / res-0.15 / res-0.30，四档缩放。
+
+| 缩放 | res-0.15（亮度差 / sd 差 / MAE/通道 / max） | res-0.30（亮度差 / sd 差 / MAE/通道 / max） |
+|---|---|---|
+| 0.3125 | −0.062 / +0.150 / 1.230 / 12 | −0.125 / +0.587 / 2.460 / 24 |
+| 1.0000 | −0.072 / +0.144 / 1.176 / 18 | −0.147 / +0.556 / 2.349 / 35 |
+| 2.0000 | −0.076 / +0.134 / 1.169 / 18 | −0.152 / +0.523 / 2.338 / 36 |
+| 4.0000 | −0.079 / +0.164 / 1.307 / 15 | −0.159 / +0.634 / 2.615 / 30 |
+
+**观察（AI 初筛）：** 单 Shader 合成下近景残差不再抬均值（亮度差 −0.06~−0.16）、不再压对比（sd 反而 +0.13~+0.63），鲜绿笔触与层次保留，残差只补细颗粒；L/M/N 的洗淡伪影在本架构下消除。运行计数：三 pass draw call 均为 2（底图 + 一个合成 rect）；纹理显存 79,223,808 B；稳态帧时间约 6.5–6.83ms（two-layer z0.3125 首帧 8.07ms 为冷启动离群值）。
+
+**探针 O 仍未覆盖（OPEN）：**
+- 近景残差频段/增益/振幅/周期、仅在放大档生效的门控、与中景层的正式混合曲线仍待原型与美术定版；
+- 未做 sRGB↔线性转换与色板校准；直载绕过导入器，压缩/mipmap/移动端编码未测；
+- 计数为 2D 口径参考；未测真实显存预算、连续缩放闪烁；未接入主游戏地表表现层；贴图为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
