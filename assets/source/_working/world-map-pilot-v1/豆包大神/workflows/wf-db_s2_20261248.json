@@ -1,0 +1,86 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "2": {
+    "inputs": {
+      "text": "Seamless tileable grass ground material texture, flat ground surface sample, material swatch. Pure top-down orthographic view, completely flat, no perspective, no horizon. Natural mid-tone grass green base with soft yellow green and light olive variation, moderate saturation, mid brightness, not neon, not washed out pale. Visible broad patches of slightly different green shades across the square, uneven paint density, a few lighter yellow green areas and a few deeper green areas, gentle irregular colour transitions over wide regions. The whole square reads as one large continuous grassland surface seen from very high altitude, the way a terrain layer looks on a zoomed-out strategy map; no recognizable individual grass blades, no grass tufts, no plants. Visible painted texture: medium length brush marks with varied directions, soft pigment layering, overlapping paint passes partially blended into the base colour, slightly uneven brush opacity; painted character readable at normal viewing distance, but never resolving into single blades. Natural irregular grain, consistent overall brightness, no tonal vignette, no strong local contrast. Uniform ground coverage, edge to edge. Flat material texture only, not a scene, not a landscape painting, not a map illustration. 1024x1024 square texture.",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "3": {
+    "inputs": {
+      "text": "individual sharp grass blades, dense grass strands, long thin grass strokes, highly detailed grass, close-up grass photography, macro vegetation, realistic lawn photography, excessive leaf details, dense tangled vegetation, directional grass patterns, high frequency details, noisy texture, excessive contrast, harsh highlights, dark shadows, strong colour variation, neon green, oversaturated colours, washed out pale, brown dirt patches, flowers, bushes, trees, forests, rocks, stones, roads, paths, rivers, buildings, landscape scenery, horizon, sky, clouds, perspective view, isometric view, 3D rendering, depth, lighting effects, cast shadows, gradients, vignette, borders, frames, text, symbols, objects, visible seams, tile boundaries, obvious repeating patterns, scenery, landscape painting, illustration, concept art, game map, map illustration, birds eye view of terrain, terrain with objects, tree canopy, woods, shrubs, boulders, dirt paths, trails, water, lakes, ponds, fields, farmland, clearings, terrain relief, hills, mounds, cliffs, settlements, villages, continents, coastlines, islands, biome map, board game board, terrain tiles, sage grey, dull grey green, olive brown, khaki, muddy tone, uniform diagonal stroke flow, brushed metal, velvet, fabric weave, plastic surface",
+      "clip": [
+        "1",
+        1
+      ]
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "4": {
+    "inputs": {
+      "width": 1024,
+      "batch_size": 1,
+      "height": 1024
+    },
+    "class_type": "EmptyLatentImage"
+  },
+  "5": {
+    "inputs": {
+      "negative": [
+        "3",
+        0
+      ],
+      "scheduler": "karras",
+      "positive": [
+        "2",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "denoise": 1.0,
+      "seed": 20261248,
+      "latent_image": [
+        "4",
+        0
+      ],
+      "sampler_name": "dpmpp_2m",
+      "cfg": 6.5,
+      "steps": 28
+    },
+    "class_type": "KSampler"
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "7": {
+    "inputs": {
+      "filename_prefix": "monster_grassland_doubao_s2",
+      "images": [
+        "6",
+        0
+      ]
+    },
+    "class_type": "SaveImage"
+  }
+}

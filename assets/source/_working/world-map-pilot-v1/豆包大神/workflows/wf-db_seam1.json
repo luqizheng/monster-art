@@ -1,0 +1,110 @@
+{
+  "1": {
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "2": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "Seamless tileable grass ground material texture, flat ground surface sample, material swatch. Pure top-down orthographic view, completely flat, no perspective, no horizon. Natural mid-tone grass green base with soft yellow green and light olive variation, moderate saturation, mid brightness, not neon, not washed out pale. Visible broad patches of slightly different green shades across the square, uneven paint density, a few lighter yellow green areas and a few deeper green areas, gentle irregular colour transitions over wide regions. The whole square reads as one large continuous grassland surface seen from very high altitude, the way a terrain layer looks on a zoomed-out strategy map; no recognizable individual grass blades, no grass tufts, no plants. Visible painted texture: medium length brush marks with varied directions, soft pigment layering, overlapping paint passes partially blended into the base colour, slightly uneven brush opacity; painted character readable at normal viewing distance, but never resolving into single blades. Natural irregular grain, consistent overall brightness, no tonal vignette, no strong local contrast. Uniform ground coverage, edge to edge. Flat material texture only, not a scene, not a landscape painting, not a map illustration. 1024x1024 square texture."
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "3": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "individual sharp grass blades, dense grass strands, long thin grass strokes, highly detailed grass, close-up grass photography, macro vegetation, realistic lawn photography, excessive leaf details, dense tangled vegetation, directional grass patterns, high frequency details, noisy texture, excessive contrast, harsh highlights, dark shadows, strong colour variation, neon green, oversaturated colours, washed out pale, brown dirt patches, flowers, bushes, trees, forests, rocks, stones, roads, paths, rivers, buildings, landscape scenery, horizon, sky, clouds, perspective view, isometric view, 3D rendering, depth, lighting effects, cast shadows, gradients, vignette, borders, frames, text, symbols, objects, visible seams, tile boundaries, obvious repeating patterns, scenery, landscape painting, illustration, concept art, game map, map illustration, birds eye view of terrain, terrain with objects, tree canopy, woods, shrubs, boulders, dirt paths, trails, water, lakes, ponds, fields, farmland, clearings, terrain relief, hills, mounds, cliffs, settlements, villages, continents, coastlines, islands, biome map, board game board, terrain tiles, sage grey, dull grey green, olive brown, khaki, muddy tone, uniform diagonal stroke flow, brushed metal, velvet, fabric weave, plastic surface"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "4": {
+    "inputs": {
+      "image": "_dbroll1.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "5": {
+    "inputs": {
+      "pixels": [
+        "4",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "6": {
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "mask": [
+        "4",
+        1
+      ]
+    },
+    "class_type": "SetLatentNoiseMask"
+  },
+  "7": {
+    "inputs": {
+      "sampler_name": "dpmpp_2m",
+      "cfg": 6.5,
+      "steps": 24,
+      "seed": 20261246,
+      "scheduler": "karras",
+      "model": [
+        "1",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "denoise": 0.55,
+      "negative": [
+        "3",
+        0
+      ]
+    },
+    "class_type": "KSampler"
+  },
+  "8": {
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "9": {
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "monster_grassland_doubao_seam1"
+    },
+    "class_type": "SaveImage"
+  }
+}
