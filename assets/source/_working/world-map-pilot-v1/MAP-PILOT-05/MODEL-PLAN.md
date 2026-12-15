@@ -29,8 +29,8 @@
 | ---- | ---------------------------------------------------------------------------------- |
 | 模型   | HF 镜像 `Fixedbot/sdxl_dnd_battlemap_lora`；安装名 `dnd-battlemaps-sdxl-base10-fp16.safetensors` |
 | 基座   | SDXL 1.0（`stabilityai/stable-diffusion-xl-base-1.0`，与现有 Base 匹配）                 |
-| 用途   | 俯视手绘有机地形（泥土、石地、草地、作物表面），压制等距 / 3D / 网格；模型卡自述专攻 top-down battle mats |
-| 来源替代 | 原计划 Civitai `2164519`《DnD Battlemaps Generator》（作者 `therealfixedbot776`，v1.0 / version `2437520`，fp16；模型页 civitai.com/models/2164519）两端不可达；本模型为同一目标类别 HF 替代，选型待确认。二者作者名相似，是否同源未证实 |
+| 用途   | 俯视手绘有机地形（泥土、石地、草地、作物表面），压制等距 / 3D / 网格；模型卡自述专攻 top-down battle mats。**模型卡原文明确：风格仅为战斗地图优化，不面向世界地图、大尺度地表或抽象制图**（"optimized specifically for battle maps, not world maps, large-scale overworlds, or abstract cartography"） |
+| 来源替代 | 原计划 Civitai `2164519`《DnD Battlemaps Generator》（作者 `therealfixedbot776`，v1.0 / version `2437520`，fp16；模型页 civitai.com/models/2164519）两端不可达；本模型为同一目标类别 HF 替代，选型待确认。二者作者名相似、同基座同用途、发布时间相邻（HF 2025-11-23/24，Civitai 2025-11-25），但 HF README 未引用 Civitai ID；**是否同一份权重须 SHA-256 比对确认**（基准哈希见安装记录），在此之前不得认定为同一镜像 |
 | 触发词  | 模型卡未记录显式触发词；下一轮沿用现有地形提示词叠加 LoRA 实测                                |
 | 建议参数 | LoRA 权重 0.7–0.9（0.8 为参考甜点，待实测）；CFG 4.5–6.0；Steps 30–40；1024×1024            |
 | 负向参考 | `blurry, grainy, 3d render, isometric, perspective, tilted, grid, watermark, text` |
@@ -38,6 +38,18 @@
 | 规格   | 23,390,424 字节；SHA-256 `a4ac8812…57a40a6b`；safetensors 头可解析（1120 张量键）；API `GET /models/loras` 已列出 |
 | 许可   | 模型卡元数据标注 **apache-2.0**；仍须真人复核模型卡原文与商用条款，复核前不得进入正式生产            |
 | 验证边界 | 已跑 R4 地形对照 8 张（提示词沿用 R3）+ 3 张代表候选 Godot harness 复测；AI 初筛结论：手绘色调变柔，但麦田缺垄行、青绿退回方格地图、裸岩仍为干裂石板。未做真人审核，未测性能/LOD |
+
+### P1.5 — Mapcraft SDXL LoRA（建议 A/B 对照，当前阻塞：许可未核实 + 二进制不可达）
+
+| 项    | 值                                                                                  |
+| ---- | ---------------------------------------------------------------------------------- |
+| 模型   | 《Mapcraft: The Ultimate TTRPG Mapmaker SDXL v1》；Civitai model `799901` / version `2044472`；作者 `GalacticNugs` |
+| 基座   | SDXL 1.0；文件 `mapcraft_sdxl_v1.safetensors`，约 218 MB；触发词 `mapcraft`          |
+| 用途   | 室内/室外/地牢/奇幻 TTRPG 地图，top-down / from above；与 Fixedbot 同属战斗地图 LoRA，定位仍非世界地图核心生成模型 |
+| 许可   | **未核实**：CivArchive 镜像无 SPDX 许可字段，原站 civitai.com 不可达；LoRA 自身商用条款未读原文，复核前不得入库使用 |
+| 通道   | **阻塞**：CivArchive（civarchive.com）只存元数据，`/files/` 返回 HTML 落地页、`/api/download/` 404，不提供二进制；HF 镜像无 SDXL 副本（`Muapi/mapcraft-the-ultimate-ttrpg-mapmaker` 是 FLUX.1-dev 基座，openrail++，**不是同一模型，禁止误装**）；civitai.com 两端不可达 |
+| 对照方案 | 若取得二进制并核实许可：与 Fixedbot 同 SDXL Base、同 seed、同分辨率，LoRA 权重均 0.8；比较地形细节、俯视稳定性、道路/建筑布局、材质质量；结果与授权一并记入候选记录 |
+| 现状   | 未安装；仅登记身份与阻塞项，不构成选型批准 |
 
 ### P2 — 手绘风格 SDXL Checkpoint（可选，改变基底画风）
 
@@ -80,11 +92,34 @@
 * `huggingface.co`：DNS 不解析；`civitai.com` / `image.civitai.com`：连接失败（000）。Civitai 模型与许可在本轮无法读取。
 * 本机侧 `hf-mirror.com` 仍可能 TLS 握手失败；下载以服务端容器内出站为准。
 
-**结论：** 服务端可经 SSH + HF 镜像写入模型；P1 LoRA 已落地。后续加装 P2 checkpoint 前，需先在模型源站可读时核对许可。
+补充镜像探测（2026-12-15 复测）：
 
-## 6. 待确认事项（OPEN）
+* `civarchive.com` 返回 200，但仅保存 Civitai 元数据（标题、作者、基座、文件大小、触发词、示例提示词）；模型二进制不托管——`/files/<file>` 返回 Next.js HTML 落地页，`/api/download/models/<version>` 返回 404。可用于核对身份，不能用于下载权重。
+* HF 镜像检索 `mapcraft` 无 SDXL 副本；命中的 `Muapi/mapcraft-the-ultimate-ttrpg-mapmaker` 基座为 FLUX.1-dev（openrail++），与 Civitai 上的 SDXL v1 不是同一模型。
+* `github.com` / `api.github.com` 可达；`Wally-Ahmed/TTRPG-grid`（Python）、`hopeoverture/gridforge`（TypeScript）仓库均未检测到许可证（license: None）。
 
+**结论：** 服务端可经 SSH + HF 镜像写入模型；P1 LoRA 已落地。后续加装任何 checkpoint / LoRA 前，需先在模型源站可读时核对许可；CivArchive 镜像不能作为权重下载源。
+
+## 6. 定位边界：战斗地图 LoRA ≠ 世界地图核心生成模型
+
+同事建议与 P1 模型卡自述一致，记录为待真人拍板的定位结论（PROPOSED）：
+
+| 生产目标 | 适配方案 | 当前状态 |
+| ---- | ---- | ---- |
+| 战斗地图、建筑内部、地牢 | Fixedbot LoRA（P1） | 已装候选，R4 实测未达 demo 观感 |
+| 战斗地图的另一种视觉风格 | Mapcraft SDXL LoRA（P1.5） | 阻塞：许可未核实 + 二进制不可达 |
+| 大面积自然地形、草地、森林 | 专门的地表材质模型 / 贴图工作流 | OPEN，未选型 |
+| 可控地形布局 | 程序化地图生成（TTRPG-grid / GridForge） | 两仓库均无许可证，且定位仍是战斗地图；待核查 |
+| 大尺度世界地图 | 专门的地图生成模型 | OPEN；**不得用战斗地图 LoRA 充当核心生成模型** |
+
+关键约束：MONSTER 当前真正需要的是世界地图素材，不是 D&D 战斗地图。Fixedbot / Mapcraft 这类 LoRA 只能作为辅助素材生成器；R1–R4 反复出现的田块网格、战斗地图先验，部分即来自这一目标错位。世界地图核心模型的选型、是否走程序化地形 + 手绘贴图混合路线，须由真人 / 美术方向确认后再展开。
+
+## 7. 待确认事项（OPEN）
+
+* **Fixedbot ↔ Civitai 2164519 同源核对**：待用户浏览器下载 Civitai fp16 文件后计算 SHA-256，与已装 `a4ac8812…57a40a6b`（23,390,424 字节）比对；一致即同一权重镜像，不一致则记录来源差异并评估是否替换。Civitai 原站 License 字段仍未读到。
 * P1 LoRA 已安装为候选并完成 R4 对照 + Godot harness 复测；其替代选型是否认可、apache-2.0 商用条款复核结论，仍须真人确认。R4 未达到 demo 手绘观感，是否继续调 LoRA 权重/参数，或转 P2 换底模 / P3 参考图约束，待方向确认。
+* P1.5 Mapcraft：取得二进制并核实许可前不安装；A/B 对照是否执行待方向确认。
 * 是否加装 P2 手绘 checkpoint；若加装，采用哪一版及其许可结论。
 * P3 ControlNet 待精灵参考稿方向确定后再选型。
+* 程序化路线（TTRPG-grid / GridForge）：先核查代码与内置素材许可证，再评估是否纳入；二者当前定位仍是战斗地图。
 * 任何模型进入正式生产前，仍须按 `docs/asset-management/review-version-release-v1.md` 走真人审核；AI 不得自批模型或候选资产。

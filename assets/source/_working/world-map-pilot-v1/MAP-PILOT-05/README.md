@@ -102,6 +102,13 @@ R4 提示词版本未变（麦田/青绿 1.2.0，裸岩地表 1.0.0），仅在�
 5. 地块贴图平铺重复规律与接缝可见；尚未应用草地试点的 offset+inpaint 无缝方案。
 6. **R4 叠加 P1 LoRA 后**：LoRA 把手绘水彩色调压柔调绿，但三类地表核心问题未解决；青绿作物被战棋地图先验带回方格村落场景，麦田偏向近景密穗、裸岩仍是干裂石板。纯 LoRA 风格叠加本轮未达到 demo 手绘地图观感。
 
+## 模型选型补充评估（2026-12-15，同事建议，PROPOSED/OPEN）
+
+- **Fixedbot 与 Civitai 2164519 关系**：作者 handle、基座、用途、发布时间相邻，但 HF README 未引用 Civitai ID；是否同一份权重须 SHA-256 比对确认（基准哈希见 `outputs/model-install-records.json`），比对前不认定为同一镜像。
+- **Mapcraft SDXL LoRA（Civitai 799901 / v2044472，作者 GalacticNugs，触发词 `mapcraft`，约 218 MB）**：身份已从 CivArchive 元数据核对；**许可未核实、二进制不可达**——CivArchive 只存元数据不存权重，HF 镜像无 SDXL 副本（命中的 Muapi 版本是 FLUX.1-dev，禁止误装）。若后续取得文件并核实许可，可与 Fixedbot 0.8 做同 Base/seed/分辨率 A/B。
+- **程序化路线**：TTRPG-grid（Python）、GridForge（TypeScript）两个 GitHub 仓库均未声明许可证（默认保留所有权利），且定位仍是战斗地图生成器；代码与素材商用授权须单独核查。
+- **定位边界**：Fixedbot 模型卡自述仅面向战斗地图，不面向世界地图/大尺度地表。战斗地图 LoRA 只能作辅助素材生成器，不能充当 MONSTER 世界地图核心生成模型；大面积自然地形、大尺度世界地图的专门模型/贴图工作流仍属 OPEN。详见 [MODEL-PLAN.md](MODEL-PLAN.md) §6。
+
 ## 未完成与 OPEN
 
 - 未做去底抠图、透明 PNG、轴心与尺度统一；未出 LOD；未测运行性能。

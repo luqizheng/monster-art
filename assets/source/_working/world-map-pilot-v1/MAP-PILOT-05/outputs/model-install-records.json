@@ -36,7 +36,9 @@
         "steps": "30-40",
         "resolution": "1024x1024"
       },
-      "validation_status": "static_only: safetensors 头可解析、API 已列出；未在生成候选上完成效果验证，未做 Godot 引擎实测"
+      "validation_status": "static_only: safetensors 头可解析、API 已列出；未在生成候选上完成效果验证，未做 Godot 引擎实测",
+      "model_card_self_statement": "HF README 原文：The style is optimized specifically for battle maps, not world maps, large-scale overworlds, or abstract cartography.（仅面向战斗地图，不面向世界地图/大尺度地表/抽象制图）",
+      "cross_ref_note": "HF README 未提及 Civitai 模型 ID 或作者 therealfixedbot776；与 Civitai 2164519 是否同一份权重，须待用户浏览器下载后做 SHA-256 比对（基准哈希见本记录 sha256），在此之前不得认定为同一镜像。"
     }
   ],
   "deferred_or_not_installed": [
@@ -61,7 +63,46 @@
       "precision": "fp16",
       "trigger_words": ["dnd battle map", "top down view", "2d"],
       "license": "未核实：服务端与本机出站均不可达，无法读取模型卡许可原文；商用前必须复核",
-      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可未核实。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。"
+      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可未核实。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。",
+      "hash_compare_pending": "待用户从浏览器下载 fp16 文件后计算 SHA-256，与已装 LoRA a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b（23,390,424 字节）比对；一致方可认定为同一权重镜像。"
+    },
+    {
+      "model_id": "mapcraft-ultimate-ttrpg-mapmaker-sdxl-v1",
+      "model_name": "Mapcraft: The Ultimate TTRPG Mapmaker SDXL v1",
+      "author_handle": "GalacticNugs",
+      "civitai_model_id": "799901",
+      "version_id": "2044472",
+      "type": "LoRA",
+      "base_model": "SDXL 1.0",
+      "published": "2025-07-24",
+      "source_page": "https://civitai.com/models/799901?modelVersionId=2044472",
+      "mirror_page": "https://civarchive.com/models/799901?modelVersionId=2044472",
+      "filename": "mapcraft_sdxl_v1.safetensors",
+      "size_mb": 218,
+      "trigger_words": ["mapcraft"],
+      "scope": "室内/室外/地牢/奇幻 TTRPG 地图，top-down / from above；训练集约 1000 张（同事转述，未在源站复核）",
+      "license": "未核实：CivArchive 镜像未提供 SPDX 许可字段，仅注明基座 SDXL 为 OpenRAIL++；原站 civitai.com 不可达，LoRA 自身商用条款未读原文，商用前必须复核",
+      "channel_status": "阻塞：CivArchive 仅保存元数据，/files/ 与 /api/download/ 均返回 HTML 落地页/404，不提供二进制；HF 镜像无 SDXL 副本（Muapi/mapcraft-the-ultimate-ttrpg-mapmaker 为 FLUX.1-dev 基座，openrail++，与本 SDXL 版不是同一模型，禁止误装）；civitai.com 两端不可达。",
+      "proposed_ab": "若后续取得二进制并核实许可，可与 Fixedbot 0.8 做同 Base/seed/分辨率 A/B：比较地形细节、俯视稳定性、道路建筑布局、材质质量；结果与授权一并记录。",
+      "reason": "许可未核实 + 二进制下载通道阻塞，本轮未安装。"
+    },
+    {
+      "tool_id": "ttrpg-grid",
+      "kind": "程序化离线地图生成器（非 AI）",
+      "repo": "https://github.com/Wally-Ahmed/TTRPG-grid",
+      "language": "Python",
+      "description": "离线 TTRPG 战斗地图生成：输入提示词输出网格对齐俯视奇幻地图，面向 Foundry VTT / Owlbear Rodeo；无 API key、无联网、无费用。",
+      "license": "GitHub API 未检测到许可证（license: None），默认保留所有权利；代码与内置素材商用授权须单独核查，源码公开不等于可商用。",
+      "scope_note": "定位仍是战斗地图（battle map）生成器，不是大尺度世界地图工具；是否纳入 MONSTER 流程待方向确认。"
+    },
+    {
+      "tool_id": "gridforge",
+      "kind": "结构化地图生成器（AI 辅助）",
+      "repo": "https://github.com/hopeoverture/gridforge",
+      "language": "TypeScript",
+      "description": "自然语言生成网格对齐战斗地图：房间/门/楼梯/家具/光源/陷阱，64px 网格，PNG/JSON 导出。",
+      "license": "GitHub API 未检测到许可证（license: None），默认保留所有权利；代码与素材商用授权须单独核查。",
+      "scope_note": "定位仍是战斗地图；且为 AI 辅助生成，与纯程序化路线不同。"
     }
   ]
 }
