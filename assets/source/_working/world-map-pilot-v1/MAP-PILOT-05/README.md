@@ -1,6 +1,8 @@
 # MAP-PILOT-05 — 地图模块化素材候选（自然单体 + 农田地块）
 
-状态：**候选稿（CANDIDATE），未经过任何真人视觉/技术审核，禁止进入正式资产或游戏交付。** 两轮共 16 张原始候选全部为源稿，等待人工评审与方向修正。
+状态：**候选稿（CANDIDATE），未经过任何真人视觉/技术审核，禁止进入正式资产或游戏交付。** 三轮共 24 张原始候选全部为源稿，等待人工评审与方向修正。
+
+> 方向记录（PROPOSED/OPEN，待真人确认）：用户提出成品需接近 demo 参考图的手绘奇幻地图观感（约 90% 相似度）。视角仍以已确认决策 **VIS-017**（纯 2D 正俯视）为准；demo 图本身为 3/4 斜视，只作氛围/配色参考，不作为运行时视角基准。风格底模/LoRA 选型尚未决定。
 
 接续 MAP-PILOT-03/04 草地贴图线：那一轮解决的是连续草地地表；本轮按 demo 地图的图层拆解，尝试第一批**可复用基础素材**——孤树、岩石堆（单体精灵）与麦田、青绿作物田（地块贴图）。
 
@@ -16,9 +18,10 @@
 - 1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0；未使用 ControlNet
 - R1 提示词：`MONSTER-TOP-DOWN-NATURE-SPRITE@1.0.0`、`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.0.0`
 - R2 提示词：同上 ID `@1.1.0`（按 R1 reject 结论收紧视角/背景/表面语汇）
-- 工作流：[workflows/](workflows/)（`wf-<变体>[-r2]-<seed>.json`，含逐字提示词与 seed）
-- 脚本：[harness/build_workflows.py](harness/build_workflows.py)、[harness/build_workflows_r2.py](harness/build_workflows_r2.py)、[harness/submit_candidates.py](harness/submit_candidates.py)、[harness/submit_candidates_r2.py](harness/submit_candidates_r2.py)
-- 哈希与服务 prompt_id：[outputs/generation-records.json](outputs/generation-records.json)（R1）、[outputs/generation-records-r2.json](outputs/generation-records-r2.json)（R2）
+- R3 提示词：`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.2.0`（麦田/青绿作物）、`MONSTER-ROCKY-GROUND-TEXTURE@1.0.0`（裸岩地表，新提出类别）；树单体本轮不跑种子
+- 工作流：[workflows/](workflows/)（`wf-<变体>[-r2|-r3]-<seed>.json`，含逐字提示词与 seed）
+- 脚本：[harness/build_workflows.py](harness/build_workflows.py)、[harness/build_workflows_r2.py](harness/build_workflows_r2.py)、[harness/build_workflows_r3.py](harness/build_workflows_r3.py)、[harness/submit_candidates.py](harness/submit_candidates.py)、[harness/submit_candidates_r2.py](harness/submit_candidates_r2.py)、[harness/submit_candidates_r3.py](harness/submit_candidates_r3.py)
+- 哈希与服务 prompt_id：[outputs/generation-records.json](outputs/generation-records.json)（R1）、[outputs/generation-records-r2.json](outputs/generation-records-r2.json)（R2）、[outputs/generation-records-r3.json](outputs/generation-records-r3.json)（R3）
 
 ## R1 候选（提示词 1.0.0，未评审）
 
@@ -46,39 +49,54 @@
 | [field-green-a-r2-20261257](outputs/field-green-a-r2-20261257-1024.png) | 20261257 | GREEN-CROP-A | 1,566,766 / `4c5bf3fd…caeef3f` | **不通过**：抬升苗床/田块网格 + 浅色路网铺满，非单一作物表面。 |
 | [field-green-a-r2-20261258](outputs/field-green-a-r2-20261258-1024.png) | 20261258 | GREEN-CROP-A | 1,955,394 / `9a0a3f4d…7facfd` | **不通过**：迷宫式路网网格铺满画面。 |
 
+## R3 候选（麦田/青绿 1.2.0，裸岩地表 1.0.0，未评审）
+
+| 文件 | Seed | 变体 | 字节 / SHA-256 前缀 | 目检结论（AI 初筛） |
+|---|---|---|---|---|
+| [field-wheat-a-r3-20261261](outputs/field-wheat-a-r3-20261261-1024.png) | 20261261 | WHEAT-A | 1,753,507 / `829ec2b5…` | **不通过**：垄行节奏丢失，碎木/土黄斑驳，非麦田。 |
+| [field-wheat-a-r3-20261262](outputs/field-wheat-a-r3-20261262-1024.png) | 20261262 | WHEAT-A | 2,031,192 / `fc74e43c…` | **不通过**：干碎秆过密铺满，无垄行；写实干草质感。 |
+| [field-wheat-a-r3-20261263](outputs/field-wheat-a-r3-20261263-1024.png) | 20261263 | WHEAT-A | 2,067,332 / `e6a880a8…` | **不通过**：斜向细秆单调棕调，无作物层次。 |
+| [field-wheat-a-r3-20261264](outputs/field-wheat-a-r3-20261264-1024.png) | 20261264 | WHEAT-A | 1,864,119 / `387a80db…` | **不通过**：干麦叶密集，垄行不可辨。 |
+| [nature-rock-ground-a-r3-20261265](outputs/nature-rock-ground-a-r3-20261265-1024.png) | 20261265 | ROCK-GROUND-A | 1,798,471 / `e8ac8acf…` | **另议**：读作干裂旱地/泥板裂纹，不是碎石堆；可作干裂地表变体再评估。 |
+| [nature-rock-ground-a-r3-20261266](outputs/nature-rock-ground-a-r3-20261266-1024.png) | 20261266 | ROCK-GROUND-A | 1,857,290 / `8bc74bf4…` | **另议**：同上，干裂泥板网络，石缝过深过黑。 |
+| [field-green-a-r3-20261267](outputs/field-green-a-r3-20261267-1024.png) | 20261267 | GREEN-CROP-A | 1,676,137 / `378fda56…` | **部分成立**：田块网格/路网先验被压住；表面斑驳噪声、接缝明显，作物身份弱，偏灰橄榄绿。 |
+| [field-green-a-r3-20261268](outputs/field-green-a-r3-20261268-1024.png) | 20261268 | GREEN-CROP-A | 1,370,414 / `8183dc14…` | **不通过**：方块田格+路网+暗角边框，退回场景。 |
+
 ## 候选总览图（AI 初筛标注）
 
 - R1：[validation/candidates-overview-r1.png](validation/candidates-overview-r1.png)
 - R2：[validation/candidates-overview-r2.png](validation/candidates-overview-r2.png)
+- R3：[validation/candidates-overview-r3.png](validation/candidates-overview-r3.png)
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
 ## Godot 游戏内验证
 
-独立 harness（仓库外 `D:\kudi-godot\map-pilot05-harness`）对 5 张代表性候选做了正俯视叠加与平铺截图；环境、逐候选结论与限制见 [GODOT-VALIDATION.md](GODOT-VALIDATION.md)，截图在 [validation/godot/](validation/godot/)，harness 快照在 [harness/godot-harness/](harness/godot-harness/)。
+独立 harness（仓库外 `D:\kudi-godot\map-pilot05-harness`）对 R2 的 5 张代表性候选做了正俯视叠加与平铺截图；R3 另起独立 harness `D:\kudi-godot\map-pilot05-r3-harness`，对 3 张代表候选（麦田 63、裸岩地表 65、青绿 67）做平铺截图。环境、逐候选结论与限制见 [GODOT-VALIDATION.md](GODOT-VALIDATION.md)，截图在 [validation/godot/](validation/godot/)，harness 快照在 [harness/godot-harness/](harness/godot-harness/)（R2）与 [harness/godot-harness-r3/](harness/godot-harness-r3/)（R3）。
 
-要点：树/岩石单体的灰底矩形在引擎内直接暴露，不具备摆放条件；麦田 R2-55 是唯一部分成立的地表方向，但 2×2 平铺重复规律可见；青绿作物与 R1 麦田杂物在引擎内复现 reject 结论。**该验证为静态观感检查，未测帧率/显存/LOD，不构成技术审核通过。**
+要点：树/岩石单体的灰底矩形在引擎内直接暴露，不具备摆放条件；麦田 R2-55 仍是 R2 唯一部分成立的地表方向；R3 麦田四张未恢复垄行节奏，青绿 67 压住网格但表面偏弱，裸岩 65/66 读作干裂旱地。**该验证为静态观感检查，未测帧率/显存/LOD，不构成技术审核通过。**
 
 ## 观察到的共性先验问题
 
-1. **裸 SDXL Base 无法隔离产出单体精灵**：树先验是英雄式整树插画，岩石先验退化成满屏地表；空背景与单一主体约束不足。
-2. **绿色 + 农田语汇强耦合田块/路网场景**：与草地试点 G 轮同源，材质样本语汇仍未完全压住边界先验。
-3. **写实秸秆/土地质感压过手绘地图语言**；当前服务无插画风底模或 LoRA。
-4. 地块贴图平铺重复规律可见；尚未应用草地试点的 offset+inpaint 无缝方案。
+1. **裸 SDXL Base 无法隔离产出单体精灵**：树先验是英雄式整树插画，岩石先验退化成满屏地表；空背景与单一主体约束不足。R3 未再为树跑种子。
+2. **绿色 + 农田语汇强耦合田块/路网场景**：R3 移除农业行列语汇后，青绿 67 成功压住网格/路网，但表面退化为斑驳噪声、作物身份弱；边界先验与表面质感只能二选一，纯提示词未同时解决。
+3. **麦田垄行在 R3 被过度压制**：为消除重复条带而弱化行列后，四张均丢失垄行节奏，碎秆/碎木质感压过手绘地图语言；R2-55 的垄行仍是现有最好对照。
+4. **岩石先验偏向干裂地表而非碎石堆**：R2/R3 共 4 张均读作旱地/泥板裂纹，未出现紧凑石堆；资产类别（单体精灵 vs 干裂地表贴图）待真人确认。
+5. 地块贴图平铺重复规律与接缝可见；尚未应用草地试点的 offset+inpaint 无缝方案。
 
 ## 未完成与 OPEN
 
 - 未做去底抠图、透明 PNG、轴心与尺度统一；未出 LOD；未测运行性能。
 - 未做地块贴图的边缘退化与无缝化；麦田/青绿作物的季节与生长阶段变体待设计确认。
-- 树木、岩石的具体品类与地域外观目录仍属 OPEN。
-- 是否加装手绘/游戏地图风底模或 LoRA、是否引入 ControlNet/参考图约束，属于待确认的工具与选型决策，不在本轮自动执行。
+- 树木、岩石的具体品类与地域外观目录仍属 OPEN；干裂旱地是否单独立为地表变体待确认。
+- 是否加装手绘/游戏地图风底模或 LoRA、是否引入 ControlNet/参考图约束，属于待确认的工具与选型决策，不在本轮自动执行。当前裸 SDXL Base 输出与 demo 手绘观感仍有明显差距。
 
 ## 下一步建议（PROPOSED，需人工/美术方向确认）
 
-1. 评审两轮候选：确认 wheat-r2-55 是否作为麦田地表对照方向，其余 reject 归档。
-2. 单体精灵路线：评估参考图/ControlNet 或专用精灵底模；先产出封闭轮廓纯色底稿，再走抠图 pass。
-3. 麦田地表：修正残秆条带重复与色调，补无缝化 pass 后在 harness 复测平铺。
-4. 青绿作物与岩石先重新界定资产类别（单一作物表面 / 岩石地表贴图 / 单体精灵），再定提示词方向。
+1. 评审三轮候选：确认 wheat-r2-55 是否作为麦田地表对照方向；青绿 67 是否保留为绿色地表弱方向；干裂旱地是否另立变体；其余 reject 归档。
+2. 单体精灵路线：评估参考图/ControlNet 或专用精灵底模；先产出封闭轮廓纯色底稿，再走抠图 pass。裸 SDXL Base 三轮未出可用单体。
+3. 麦田地表：在保住垄行节奏的前提下修正残秆条带重复与色调，补无缝化 pass 后在 harness 复测平铺。
+4. 青绿作物与岩石地表：先重新界定资产类别（单一作物表面 / 干裂地表贴图 / 单体精灵），再决定提示词方向与是否更换风格模型。
 
 ## 审核路径
 

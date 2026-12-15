@@ -51,6 +51,17 @@ R2 = [
     ("field-green-a-r2-20261258-1024.png", "20261258", "reject", "迷宫式路网网格"),
 ]
 
+R3 = [
+    ("field-wheat-a-r3-20261261-1024.png", "20261261", "reject", "垄行丢失，碎木/土黄斑驳"),
+    ("field-wheat-a-r3-20261262-1024.png", "20261262", "reject", "碎秆过密，无垄行节奏"),
+    ("field-wheat-a-r3-20261263-1024.png", "20261263", "reject", "斜向细秆，单调棕调"),
+    ("field-wheat-a-r3-20261264-1024.png", "20261264", "reject", "干麦叶密集，无垄行"),
+    ("nature-rock-ground-a-r3-20261265-1024.png", "20261265", "reconsider", "干裂旱地，非碎石堆"),
+    ("nature-rock-ground-a-r3-20261266-1024.png", "20261266", "reconsider", "干裂泥板，非碎石堆"),
+    ("field-green-a-r3-20261267-1024.png", "20261267", "keep", "网格压住；斑驳噪声/接缝明显"),
+    ("field-green-a-r3-20261268-1024.png", "20261268", "reject", "方块田格+路网"),
+]
+
 
 def build(rows, title, out_name):
     rows_n = (len(rows) + COLS - 1) // COLS
@@ -83,3 +94,4 @@ def build(rows, title, out_name):
 
 build(R1, "MAP-PILOT-05 R1 候选总览（AI 初筛，非真人审核）", "candidates-overview-r1.png")
 build(R2, "MAP-PILOT-05 R2 候选总览（AI 初筛，非真人审核）", "candidates-overview-r2.png")
+build(R3, "MAP-PILOT-05 R3 候选总览（AI 初筛，非真人审核）", "candidates-overview-r3.png")

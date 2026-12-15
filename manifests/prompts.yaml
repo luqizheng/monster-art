@@ -102,6 +102,28 @@ prompts:
       - docs/decisions/visual-decisions.md
       - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
 
+  - id: MONSTER-CROP-FIELD-PLOT-TEXTURE
+    version: 1.2.0
+    path: prompts/environments/crop-field-plot-texture-v1.2.md
+    type: asset_prompt
+    status: draft
+    description: R3 revision of farmland plot surface candidates; suppresses repeating wheat bands and regular row spacing, rephrases green crop as low ground cover to remove farm-row grid priors.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
+
+  - id: MONSTER-ROCKY-GROUND-TEXTURE
+    version: 1.0.0
+    path: prompts/environments/rocky-ground-texture-v1.md
+    type: asset_prompt
+    status: draft
+    description: Proposed rocky/pebble barren ground swatch re-scoped from R2 rejected rock-cluster candidates; asset class pending human art-direction confirmation.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.22-5.31-village-life-ecology-and-natural-environment.md
+
 registry_notes:
   - "This registry is an initial prompt index, not the future asset metadata schema."
   - "Prompt versions are immutable references for generation records."
