@@ -176,6 +176,29 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 带宽、扰动幅度、混合曲线为原型扫描初值；世界单位与网格基准未定；
 - 两侧素材均为 CANDIDATE，未通过真人双审核；本探针只验证过渡混合机制，不构成素材验收。
 
+### T2 过渡探针 F：引擎内 mask 混合（2026-12-15，Forward Plus）
+
+目的：在主游戏目标后端 Forward Plus 内验证运行时 shader mask 混合路线可渲染，并与离线探针 E 对照。工程 `D:\kudi-godot\map-pilot05-t2-transition-harness`；代码快照 [harness/godot-harness-t2-transition/](harness/godot-harness-t2-transition/)；截图 [validation/godot/t2-transition/](validation/godot/t2-transition/)；对照总览 `validation/transition/t2-engine-offline-comparison.png`；统计 `validation/transition/t2-engine-compare-stats.json`；对照脚本 [harness/transition_t2_engine_compare.py](harness/transition_t2_engine_compare.py)。
+
+- 两张直载贴图（草地细节层缩放到 1024²、麦田 1024²），canvas_item ShaderMaterial 按世界 x + 两层正弦扰动边界做 smoothstep 混合；带宽扫描 32 / 64 / 128px，缩放 1.0 / 2.0。
+- **与离线探针 E 对照（z1.0）**：过渡带外左右 128px 条带 MAE 0.0（逐像素一致）；整体 MAE 1.16–1.17，最大差 49–124，差异全部落在过渡带内，来源是边界扰动形态不同（E 随机游走 vs F 正弦近似），不是混合误差。
+
+| 带宽 | 整体 MAE / max | 左条带 MAE | 右条带 MAE | 引擎亮度均值 / sd |
+|---|---|---|---|---|
+| 32px | 1.165 / 124 | 0.0 | 0.0 | 123.30 / 13.12 |
+| 64px | 1.160 / 90 | 0.0 | 0.0 | 123.33 / 13.01 |
+| 128px | 1.173 / 49 | 0.0 | 0.0 | 123.41 / 12.81 |
+
+- 引擎内观察：三档带宽渲染正常，无硬接缝、无采样报错；2× 放大过渡带柔化，麦田垄行仍透入草地侧，与探针 E 观感一致。
+
+**结论（AI 初筛）：** 运行时 shader mask 混合在 Forward Plus 后端可复现离线合成，该路线技术可行。
+
+**探针 F 仍未覆盖（OPEN）：**
+- 边界扰动为正弦占位，正式边界须由程序化层真实噪声/栅格 mask 驱动；
+- 未做 sRGB↔线性色彩空间转换；直载绕过导入器，压缩格式/mipmap/性能未测；
+- 带宽档位、中间覆盖层、运行时 mask 混合 vs 预烘焙过渡条带仍待美术裁定；
+- 两侧素材均为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
