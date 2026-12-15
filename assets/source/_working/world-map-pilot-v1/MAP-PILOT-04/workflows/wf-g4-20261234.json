@@ -1,0 +1,94 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Seamless tileable grass ground material texture, flat ground surface sample, material swatch. Pure top-down orthographic view, completely flat, no perspective, no horizon. Bright fresh grass green base with soft yellow green and light olive variation, harmonious natural mid brightness. The whole square reads as one large continuous grassland surface seen from very high altitude, the way a terrain layer looks on a zoomed-out strategy map; no recognizable individual grass blades, no grass tufts, no plants. Visible painted texture: irregular short and long brush marks with varied directions, soft pigment layering, gentle overlapping paint passes partially blended into the base color; painted character readable, but never resolving into single blades. Low visual contrast, low detail density, soft transitions between color variations, naturally distributed irregular grain, consistent overall brightness. Uniform ground coverage, edge to edge, no tonal vignette. Flat material texture only, not a scene, not a landscape painting, not a map illustration. 1024x1024 square texture.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "individual sharp grass blades, dense grass strands, long thin grass strokes, highly detailed grass, close-up grass photography, macro vegetation, realistic lawn photography, excessive leaf details, dense tangled vegetation, directional grass patterns, repetitive brush strokes, high frequency details, noisy texture, excessive contrast, harsh highlights, dark shadows, strong color variation, bright neon green, oversaturated colors, yellow patches, brown dirt patches, flowers, bushes, trees, forests, rocks, stones, roads, paths, rivers, buildings, landscape scenery, horizon, sky, clouds, perspective view, isometric view, 3D rendering, depth, lighting effects, cast shadows, gradients, vignette, borders, frames, text, symbols, objects, visible seams, tile boundaries, obvious repeating patterns., scenery, landscape painting, illustration, concept art, game map, map illustration, birds eye view of terrain, terrain with objects, trees, tree canopy, forest, woods, bushes, shrubs, rocks, stones, boulders, dirt paths, roads, trails, water, rivers, lakes, ponds, fields, farmland, clearings, terrain relief, hills, mounds, cliffs, settlements, villages, continents, coastlines, islands, biome map, board game board, terrain tiles, sage grey, dull grey green, olive brown, khaki, muddy tone, uniform diagonal stroke flow, brushed metal, velvet, fabric weave, plastic surface",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261234,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_grassland_v03_g4_20261234",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER Grassland Texture G round - world-scale painterly (MAP-PILOT-04)",
+    "params": "SDXL Base only, NO ControlNet Tile; 1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0; ComfyUI 0.42.1 @ 10.1.1.200:8188 RTX 5070",
+    "variant": "g4 (adapter + material-swatch wording, anti-scene negatives)",
+    "seed": 20261234,
+    "executed_prompt_id": null,
+    "output": "monster_grassland_v03_g4_.png"
+  }
+}

@@ -44,7 +44,11 @@ photorealistic, macro photography, realistic grass photography, extreme close up
 | D 混合（A 基础+适量 B 细节，2026-12-15） | 同 A 逐字，唯一增量：后置中 `large calm green areas` → `large calm green areas with a few scattered crisp grass blade accents` | 同 A 逐字（不变） |
 | F 世界尺度（2026-12-15，待评） | A 前置 `flat green grass surface with large calm green areas, ` + 任务原文 World-Scale 正向全文 + 适配层后置 + 反线性特征句 `, smooth uniform painted surface, flat solid color fields with only soft cloudy tonal variation, no linear features, no veins, no cracks, no grooves` | A 负向 + 任务原文 World-Scale 负向全文 + 适配层负向后置 + `, line art, cracks, veins, healed fissures, grooves, embossed relief, bas-relief, path network, winding lines, river banks, contour lines, topographic lines, map lines, embroidery pattern, marbling, ink lines` |
 
+| G 世界尺度手绘（2026-12-15，待评，MAP-PILOT-04） | 用「材质样本」语汇替代地图语汇：`Seamless tileable grass ground material texture, flat ground surface sample, material swatch.` + 正交俯视 + 亮草绿基色（`bright fresh grass green base with soft yellow green and light olive variation`）+ `the whole square reads as one large continuous grassland surface seen from very high altitude` + 画笔感句（`irregular short and long brush marks with varied directions, soft pigment layering`）+ `Flat material texture only, not a scene, not a landscape painting, not a map illustration.` | 任务 G V1 负向全文 + 适配层负向后置 + `, scenery, landscape painting, illustration, concept art, game map, map illustration, ... terrain with objects, trees, tree canopy, ... dirt paths, roads, trails, water, rivers, lakes, ponds, ... sage grey, dull grey green, olive brown, khaki, muddy tone, uniform diagonal stroke flow, brushed metal, velvet, fabric weave, plastic surface` | 任务原文逐字不可用（4/4 场景），见下方 G 档记录 |
+
 **F 档实测记录（MAP-PILOT-03 续轮，2026-12-15，seed 20261220 复用 A）**：① 任务原文逐字单独不足——"world map / strategy" 先验直接长出森林块、道路与丘陵台地（reject）；② 仅加适配层得到平坦绿地，但出现蜿蜒裂缝/道路状线性纹（reject）；③ 再加反线性特征正向句与裂缝/血管/路径负向清单后成立，输出为连续草绿地表、无可辨识草叶，无线性纹与物件。代价是表面质感转向「平滑噪声」，手绘笔触感弱于 A，属未解决限制。详见 [MAP-PILOT-03 README](../assets/source/_working/world-map-pilot-v1/MAP-PILOT-03/README.md)。
+
+**G 档实测记录（MAP-PILOT-04，2026-12-15，seed 20261231/32/33/34 四个独立）**：同一组 seed 跑四轮，差异只归因于提示词。① 任务原文逐字 → 4/4 回退成世界地图场景（树丛、土路、水塘）；② 仅加适配层 → 平坦材质成立但色调落成灰橄榄/鼠尾草绿、单向笔触流，偏离 A/F 亮草绿；③ 把色调改回 bright grass green → 4/4 重新长出树木、溪流、岩石，说明「亮绿 + 手绘地图」在 SDXL Base 上强耦合到场景先验；④ 主体改为材质样本语汇（material swatch / `not a scene, not a landscape painting, not a map illustration`）+ 负向追加 scenery/illustration/灰橄榄/单向笔触 → 4/4 成立：连续亮草绿、无可辨识草叶、无物件。结论：**要同时保住亮草绿与「非场景」，提示词主体必须是材质样本，画笔感只能以从属修饰出现**。详见 [MAP-PILOT-04 README](../../assets/source/_working/world-map-pilot-v1/MAP-PILOT-04/README.md)。
 
 **D 档实测记录（MAP-PILOT-03 续轮，2026-12-15）**：草叶词一旦出现，"scattered/calm" 类限定词压不住满铺先验（v1 `visible short hand painted grass strokes...`、v2 `a few crisp...blade accents scattered over...` 两度满铺被拒）；成立措辞是把平静绿场放在主语位、草叶作从属修饰（`large calm green areas with a few scattered crisp grass blade accents`），并复用 A 的种子锚定构图。D 平铺指标与 A 同级（H 2.12 / V 3.24 vs A 2.22 / 2.98），无写实感回归。详见 [MAP-PILOT-03 README](../assets/source/_working/world-map-pilot-v1/MAP-PILOT-03/README.md)。
 
@@ -55,7 +59,7 @@ photorealistic, macro photography, realistic grass photography, extreme close up
 | 分辨率 / Batch | 1024×1024 / 1（本轮不做放大） |
 | Steps / CFG | 28 / 6.5 |
 | Sampler / Scheduler | dpmpp_2m / karras，denoise 1.0 |
-| Seeds | A=20261220，B=20261221，C=20261222，D=20261220（复用 A 种子改提示词，锚定构图；各自固定，可复现），F=20261220（同 A，隔离提示词变量） |
+| Seeds | A=20261220，B=20261221，C=20261222，D=20261220（复用 A 种子改提示词，锚定构图；各自固定，可复现），F=20261220（同 A，隔离提示词变量），G=20261231/20261232/20261233/20261234（四个独立 seed，各 1 张） |
 | ControlNet Tile | 本轮不使用 |
 
 ## 已知限制（MAP-PILOT-03 实测）
@@ -65,4 +69,5 @@ photorealistic, macro photography, realistic grass photography, extreme close up
 
 ## 版本记录
 
+- 2.1.0（2026-12-15）：新增 D/F/G 三个世界尺度与手绘变体行及实测记录（MAP-PILOT-03 续轮、MAP-PILOT-04）；核心正/负向原文与 2.0.0 一致，未改变既有档位语义。
 - 2.0.0（2026-12-14）：视觉方向 major 变更——去写实摄影化，转风格化手绘；新增适配层与密度三档变体记录。1.0.0 保留不变（见 grassland-ground-texture-v1.md）。
