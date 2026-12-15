@@ -346,6 +346,28 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 未做 sRGB↔线性转换与色板校准；直载绕过导入器，压缩/mipmap/移动端编码未测；
 - 计数为 2D 口径参考；未测真实显存预算、连续缩放闪烁；未接入主游戏地表表现层；贴图为 CANDIDATE，未通过真人双审核。
 
+### 探针 P：sampler `source_color` 提示 × HDR 2D 开关对照（2026-12-15，Forward Plus）
+
+目的：关闭探针 K 遗留的「带 source_color 标志的采样纹理在同一后端是否转换」OPEN。`source_color` 是 Shader 内 sampler2D  uniform 提示（不是导入器选项；Godot 4.7 LDR 纹理导入侧无 sRGB 开关，仅有 HDR 图的 `hdr_as_srgb`）。工程 `D:\kudi-godot\map-pilot05-source-color-harness`；代码快照 [harness/godot-harness-source-color/](harness/godot-harness-source-color/)；截图与统计 [validation/godot/source-color/](validation/godot/source-color/)；对照 `source-color-comparison.png`，统计 `source-color-stats.json`，离线脚本 [harness/source_color_compare.py](harness/source_color_compare.py)。单张 R2M 细节层顶部裁剪 1024×576，四组合：无提示/HDR2D 关、`source_color`/HDR2D 关、无提示/HDR2D 开、`source_color`/HDR2D 开。
+
+| 组合 | MAE/通道 | 最大通道差 | 亮度均值（参考 90.68） | 亮度差 | 亮度 sd（参考 7.18） |
+|---|---|---|---|---|---|
+| plain-off（无提示，HDR2D 关） | 0.000 | 0 | 90.684 | 0.000 | 7.18 |
+| srgb-off（提示，HDR2D 关） | 0.000 | 0 | 90.684 | 0.000 | 7.18 |
+| plain-on（无提示，HDR2D 开） | 1.000 | 1 | 89.684 | −1.000 | 7.18 |
+| srgb-on（提示，HDR2D 开） | 55.831 | 74 | 34.853 | −55.831 | 5.399 |
+
+配对差：HDR2D 关时 srgb vs plain MAE 0.0；HDR2D 开时 srgb vs plain MAE 54.831。
+
+**结论（AI 初筛）：**
+- **HDR 2D 关闭（当前主游戏默认配置，FP 工程未开 `rendering/viewport/hdr_2d`）：** `source_color` 提示在 canvas_item 2D 直出路径上无可观察效果，采样字节与源 PNG 一致（MAE 0）；现有 harness 与候选截图口径可视为 sRGB 参考系。
+- **HDR 2D 开启：** 无提示采样基本保持原口径（仅 −1.0 亮度取整级）；带 `source_color` 提示时采样端按 sRGB→线性转换，而直出帧缓冲未回 sRGB，画面压暗到均值 34.85、sd 7.18→5.40（与探针 K linear-only 同方向）。若未来启用 HDR 2D 或接入 3D/光照管线，正式 Shader 必须在输出前完成线性→sRGB 回算，禁止把线性值直送 LDR 帧缓冲。
+- Godot 着色器无内置 sRGB/线性转换函数（探针 K 已记），分段公式须手写。
+
+**探针 P 仍未覆盖（OPEN）：**
+- 未测主游戏正式 Shader 组合下接入光照/overlay/HDR 的色板校准；未测导入纹理（非直载）在 `source_color` 提示下的行为；
+- 未测真实显存/帧时间/Draw Call、移动端编码、连续缩放闪烁；贴图为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

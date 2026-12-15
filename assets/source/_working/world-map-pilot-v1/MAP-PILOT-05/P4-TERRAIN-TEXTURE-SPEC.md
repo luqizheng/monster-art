@@ -96,7 +96,8 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 - 探针 L（2026-12-15，Forward Plus）三层组合：两图层基线各档正常；首版近景层（复用细节层、512 周期、强度 0.25）洗淡对比、未补高频。对照 `validation/godot/three-layer/three-layer-comparison.png`，统计 `three-layer-stats.json`，快照 `harness/godot-harness-three-layer/`。
 - 探针 M/N（2026-12-15，Forward Plus，链式屏读架构）：M 近景源改为细节层 1/4 降采样 512²；N 近景源改为高斯高通残差（σ=6，gain 1.6）加法叠加。两探针在链式架构下均观察到提亮/压对比；N 恒等直通诊断复现同样洗淡，定位为陈旧后缓冲伪影，与近景素材无关。快照 `harness/godot-harness-near-layer/`、`harness/godot-harness-residual-near/`，截图统计 `validation/godot/near-layer/`、`validation/godot/residual-near/`。
 - 探针 O（2026-12-15，Forward Plus）单 Shader 三层合成：底图 Sprite2D + 单个合成 rect，中景 mix 与近景残差同片元完成；两图层基线 vs 残差 0.15/0.30 四档缩放，亮度差 −0.06~−0.16、对比 sd +0.13~+0.63、MAE 1.17–2.61/通道，洗淡伪影消除，draw call 稳定 2。对照 `validation/godot/compositor/compositor-comparison.png`，统计 `compositor-stats.json`，快照 `harness/godot-harness-compositor/`。
-- 探针 B/C/D/I/K/L/M/N/O 仍未覆盖：`source_color` 导入纹理与光照/overlay/HDR 口径下的转换与色板校准、近景层正确源图/频段/增益/振幅/周期/缩放门控、连续缩放闪烁、真实显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测。上述仍是 OPEN 门禁，不得据探针 A–O 视为 Shader 验证通过。
+- 探针 P（2026-12-15，Forward Plus）sampler `source_color` 提示 × HDR 2D 开关：HDR2D 关（主游戏当前默认）时提示无可观察效果、MAE 0；HDR2D 开 + `source_color` 采样转线性未回 sRGB，均值压暗 −55.83、sd 7.18→5.40。对照 `validation/godot/source-color/source-color-comparison.png`，统计 `source-color-stats.json`，快照 `harness/godot-harness-source-color/`。
+- 探针 B/C/D/I/K/L/M/N/O/P 仍未覆盖：光照/overlay/HDR 正式组合下的色板校准、导入纹理（非直载）在 source_color 提示下的行为、近景层正确源图/频段/增益/振幅/周期/缩放门控、连续缩放闪烁、真实显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测。上述仍是 OPEN 门禁，不得据探针 A–P 视为 Shader 验证通过。
 
 ## 8. 程序化层输入契约（OPEN，待原型确定）
 

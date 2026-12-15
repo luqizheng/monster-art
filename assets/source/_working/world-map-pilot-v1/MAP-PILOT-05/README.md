@@ -130,6 +130,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - 探针 M 近景 1/4 降采样复测：[validation/godot/near-layer/near-layer-comparison.png](validation/godot/near-layer/near-layer-comparison.png)（细节层 LANCZOS 降采样 512²、周期 512，强度 0.25/0.40；链式屏读架构下仍提亮 +10.4~14.1、压对比；该洗淡属 harness 架构缺陷，见探针 O 修正）
 - 探针 N 高频残差近景层：[validation/godot/residual-near/residual-near-comparison.png](validation/godot/residual-near/residual-near-comparison.png)（高斯高通残差 σ=6/gain 1.6，加法叠加 0.15/0.30；链式架构下提亮 +19.4~19.8、压对比；恒等直通诊断复现同样洗淡，定位为陈旧后缓冲伪影）
 - 探针 O 单 Shader 三层合成：[validation/godot/compositor/compositor-comparison.png](validation/godot/compositor/compositor-comparison.png)（底图 + 单个合成 rect，中景 mix 与近景残差同片元完成；亮度差 −0.06~−0.16、对比 sd +0.13~+0.63，洗淡伪影消除；近景频段/振幅/周期/门控仍 OPEN）
+- 探针 P source_color × HDR2D：[validation/godot/source-color/source-color-comparison.png](validation/godot/source-color/source-color-comparison.png)（HDR2D 关时提示无影响、MAE 0；HDR2D 开 + source_color 采样转线性未回算，压暗均值 −55.83；主游戏当前默认 HDR2D 关，未来开 HDR/3D 管线须输出前回算 sRGB）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
