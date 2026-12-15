@@ -1,0 +1,74 @@
+{
+  "0.3125": {
+    "mae_per_channel": 23.2049,
+    "max_channel_diff": 77,
+    "two_layer_brightness_mean": 94.262,
+    "three_layer_brightness_mean": 108.058,
+    "brightness_delta": 13.797,
+    "two_layer_brightness_sd": 5.947,
+    "three_layer_brightness_sd": 3.458,
+    "contrast_delta_sd": -2.489,
+    "draw_calls": 2,
+    "texture_mem_bytes": 62446592,
+    "avg_frame_ms": 8.067,
+    "three_layer": {
+      "draw_calls": 3,
+      "texture_mem_bytes": 62446592,
+      "avg_frame_ms": 6.733
+    }
+  },
+  "1.0000": {
+    "mae_per_channel": 23.0463,
+    "max_channel_diff": 79,
+    "two_layer_brightness_mean": 94.162,
+    "three_layer_brightness_mean": 107.984,
+    "brightness_delta": 13.821,
+    "two_layer_brightness_sd": 6.066,
+    "three_layer_brightness_sd": 3.211,
+    "contrast_delta_sd": -2.855,
+    "draw_calls": 2,
+    "texture_mem_bytes": 62446592,
+    "avg_frame_ms": 6.667,
+    "three_layer": {
+      "draw_calls": 3,
+      "texture_mem_bytes": 62446592,
+      "avg_frame_ms": 6.6
+    }
+  },
+  "2.0000": {
+    "mae_per_channel": 23.4424,
+    "max_channel_diff": 71,
+    "two_layer_brightness_mean": 94.163,
+    "three_layer_brightness_mean": 108.213,
+    "brightness_delta": 14.051,
+    "two_layer_brightness_sd": 6.067,
+    "three_layer_brightness_sd": 3.032,
+    "contrast_delta_sd": -3.035,
+    "draw_calls": 2,
+    "texture_mem_bytes": 62446592,
+    "avg_frame_ms": 6.6,
+    "three_layer": {
+      "draw_calls": 3,
+      "texture_mem_bytes": 62446592,
+      "avg_frame_ms": 6.6
+    }
+  },
+  "4.0000": {
+    "mae_per_channel": 23.6115,
+    "max_channel_diff": 73,
+    "two_layer_brightness_mean": 94.679,
+    "three_layer_brightness_mean": 108.46,
+    "brightness_delta": 13.781,
+    "two_layer_brightness_sd": 6.061,
+    "three_layer_brightness_sd": 2.925,
+    "contrast_delta_sd": -3.136,
+    "draw_calls": 2,
+    "texture_mem_bytes": 62446592,
+    "avg_frame_ms": 6.733,
+    "three_layer": {
+      "draw_calls": 3,
+      "texture_mem_bytes": 62446592,
+      "avg_frame_ms": 6.6
+    }
+  }
+}

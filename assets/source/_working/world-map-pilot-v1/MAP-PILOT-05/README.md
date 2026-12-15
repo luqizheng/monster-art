@@ -126,6 +126,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - 探针 I 压缩模式对照：[validation/r2m-compress-comparison.png](validation/r2m-compress-comparison.png)（lossless 8.53MB / lossy 0.39MB / BPTC 6.82MB；三档无严重色块，移动端编码与色彩空间门禁仍 OPEN）
 - 探针 J one-hot 通道软过渡：[validation/partition-soft-hard-vs-soft.png](validation/partition-soft-hard-vs-soft.png)（H 硬切 vs J 通道软混合并排；单通道索引 mask 不可用于软过渡，须逐标签 one-hot；过渡带宽/栅格分辨率仍 OPEN）
 - 探针 K 色彩空间口径：[validation/godot/r2m-colorspace/colorspace-comparison.png](validation/godot/r2m-colorspace/colorspace-comparison.png)（raw/γ往返/精确 sRGB 往返与源 PNG 逐像素一致，MAE 0；线性直出压暗 −55.35；隐式转换不存在，source_color/光照/HDR 口径仍 OPEN）
+- 探针 L 三层贴图层：[validation/godot/three-layer/three-layer-comparison.png](validation/godot/three-layer/three-layer-comparison.png)（两图层基线正常；复用细节层加密平铺的近景层四档提亮约 14、压平对比 sd 6.0→2.9~3.5，未补出高频颗粒；近景源图/振幅/周期/缩放门控仍 OPEN）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 

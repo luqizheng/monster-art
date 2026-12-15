@@ -290,7 +290,11 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 
 **探针 B/C 仍未覆盖（§14.2 门禁未关闭）：**
 - 仅测无损压缩，VRAM/ETC2/BPTC 压缩模式的色块伪影未测；`.import` 无显式 sRGB 参数，Shader 未做 sRGB↔线性空间转换，离线 A 与引擎数值口径不同、不可直接对比；
-- 连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入未测；近景 1/4 缩放层未在引擎内叠加。
+- 连续缩放闪烁、显存/帧时间/Draw Call、主游戏渲染结构接入未测。
+
+**探针 K/L（2026-12-15，Forward Plus，见 MAP-PILOT-05 `GODOT-VALIDATION.md`）：**
+- 探针 K：无光照 2D 直出路径普通 sampler 与源 PNG 逐像素一致（MAE 0），引擎无隐式 sRGB/线性转换；线性值误直出会压暗亮度约 55。source_color/光照/HDR 口径仍 OPEN。
+- 探针 L：三层组合首次进引擎。两图层基线各档正常；首版近景层复用细节层、512 周期、强度 0.25，四档提亮约 14、压平对比（sd 6.0→2.9~3.5），未补出高频颗粒。近景源图高频分离/降采样、振幅、周期与缩放档门控均 OPEN，三层组合未通过验证。
 
 **接入评估（2026-12-15，只读 `monster` 仓库，未改动主游戏）：**
 - 主游戏 Godot 4.7.2 mono / Forward Plus / C#；主场景 `Main.tscn` 为 Node + Control DebugHud，场景内无 Node2D/Sprite2D/TileMap 地表层。
