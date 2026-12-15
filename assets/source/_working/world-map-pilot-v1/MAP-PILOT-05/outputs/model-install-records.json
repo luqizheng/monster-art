@@ -48,7 +48,20 @@
     },
     {
       "model_id": "civitai-2164519-dnd-battlemaps-generator",
-      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可未核实。"
+      "model_name": "DnD Battlemaps Generator",
+      "author_handle": "therealfixedbot776",
+      "version": "v1.0",
+      "version_id": "2437520",
+      "type": "LoRA",
+      "base_model": "SDXL 1.0",
+      "published": "2025-11-25",
+      "source_page": "https://civitai.com/models/2164519",
+      "download_url": "https://civitai.com/api/download/models/2437520",
+      "filename": "pytorch_lora_weights.safetensors",
+      "precision": "fp16",
+      "trigger_words": ["dnd battle map", "top down view", "2d"],
+      "license": "未核实：服务端与本机出站均不可达，无法读取模型卡许可原文；商用前必须复核",
+      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可未核实。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。"
     }
   ]
 }

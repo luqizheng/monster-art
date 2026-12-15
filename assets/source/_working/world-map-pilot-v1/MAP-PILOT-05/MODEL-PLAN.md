@@ -30,7 +30,7 @@
 | 模型   | HF 镜像 `Fixedbot/sdxl_dnd_battlemap_lora`；安装名 `dnd-battlemaps-sdxl-base10-fp16.safetensors` |
 | 基座   | SDXL 1.0（`stabilityai/stable-diffusion-xl-base-1.0`，与现有 Base 匹配）                 |
 | 用途   | 俯视手绘有机地形（泥土、石地、草地、作物表面），压制等距 / 3D / 网格；模型卡自述专攻 top-down battle mats |
-| 来源替代 | 原计划 Civitai 2164519《DnD Battlemaps Generator》两端均不可达；本模型为同一目标类别替代，选型待确认 |
+| 来源替代 | 原计划 Civitai `2164519`《DnD Battlemaps Generator》（作者 `therealfixedbot776`，v1.0 / version `2437520`，fp16；模型页 civitai.com/models/2164519）两端不可达；本模型为同一目标类别 HF 替代，选型待确认。二者作者名相似，是否同源未证实 |
 | 触发词  | 模型卡未记录显式触发词；下一轮沿用现有地形提示词叠加 LoRA 实测                                |
 | 建议参数 | LoRA 权重 0.7–0.9（0.8 为参考甜点，待实测）；CFG 4.5–6.0；Steps 30–40；1024×1024            |
 | 负向参考 | `blurry, grainy, 3d render, isometric, perspective, tilted, grid, watermark, text` |
