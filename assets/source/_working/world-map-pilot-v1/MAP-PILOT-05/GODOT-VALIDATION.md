@@ -146,6 +146,16 @@ R2M 正式 Shader 组合验证仅**部分关闭**：三模式引擎内渲染与 
 - 后端差异：本试点 harness 全部跑在 **GLES3（Compatibility）**，主游戏目标为 **Forward Plus**；纹理采样、sRGB、压缩与性能表现需在 Forward Plus 场景复测，harness 证据不能直接搬用。
 - 运行时口径：主仓库 ADR-0003 记录 Bevy/Rust 迁移为 Accepted；用户 2026-12-15 明确「暂时停止 Bevy，按 Godot 推进」。本试点以 Godot 为当前目标运行时；ADR-0003 主仓库原文未改动，若后续迁移重启，美术资产的运行时适配需重新评估。
 
+### R2M 探针 D：Forward Plus 后端复测（2026-12-15，Vulkan 1.3）
+
+探针 C 在 GLES3（Compatibility）完成；主游戏目标后端为 Forward Plus，故同工程复制一份切到 `forward_plus` 复测。工程 `D:\kudi-godot\map-pilot05-r2m-fp-harness`；快照 [harness/godot-harness-r2m-fp/](harness/godot-harness-r2m-fp/)；截图 [validation/godot/r2m-fp/](validation/godot/r2m-fp/)；总览 `validation/r2m-fp-backend-comparison.png`。
+
+- 后端：Vulkan 1.3.289 / Forward+ / RTX 4060 Laptop；三路 direct / import / mip，三档缩放，与探针 C 同口径。
+- **跨后端对比（FP 视口截图 vs GLES3 探针 C 同名截图）**：MAE 0.118–0.127，最大绝对差 1，属像素取整级；三档缩放、三路一致。
+- FP 内部：import 与 direct 逐像素一致（MAE 0）；mip 仅 z0.3125 缩小档与 direct 有差（MAE 1.938 / max 24），1.0/4.0 档一致——与 GLES3 行为相同。
+
+**结论（AI 初筛）：** 在本双图层 mix 合成上，GLES3 与 Forward Plus 后端无可观察差异；探针 B/C 的观感结论可沿用到 FP。探针 D 仍未覆盖：帧时间/显存/Draw Call、sRGB↔线性转换、VRAM/ETC2/BPTC 压缩伪影、连续缩放闪烁、近景 1/4 缩放层；且仍在独立 harness，未进主游戏地图表现层场景。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

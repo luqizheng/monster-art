@@ -295,7 +295,7 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 **接入评估（2026-12-15，只读 `monster` 仓库，未改动主游戏）：**
 - 主游戏 Godot 4.7.2 mono / Forward Plus / C#；主场景 `Main.tscn` 为 Node + Control DebugHud，场景内无 Node2D/Sprite2D/TileMap 地表层。
 - `WorldMap.cs` 为纯 C# 拓扑（四城环 + 商道），投影到 HUD 文本；`game-map` world extent 4096×2304、`terrain.bin` 512×288 i16 栅格，当前未绑定贴图。
-- 本试点 harness 后端为 GLES3，与目标 Forward Plus 不一致；纹理采样、压缩、性能需在 Forward Plus 场景复测。
+- 后端复测（探针 D，2026-12-15）：同合成在 Forward Plus / Vulkan 1.3 与 GLES3 间 MAE 0.118–0.127、max 差 1（取整级），FP 内部无损导入与直载一致、mip 仅缩小档生效，行为与 GLES3 相同。总览 `validation/r2m-fp-backend-comparison.png`，截图 `validation/godot/r2m-fp/`，快照 `harness/godot-harness-r2m-fp/`。性能、压缩伪影与色彩空间仍需在主游戏地图场景复测。
 - 用户口径：暂时停止 Bevy，按 Godot 推进；主仓库 ADR-0003 原文未改动，迁移若重启需重估美术资产适配。
 - 主游戏尚无地表渲染结构可对接；挂载点、相机/LOD/混合 Shader 归属待地图表现层立项后再评估，本阶段不修改主游戏。
 

@@ -118,6 +118,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - R2M 混合探针 A：[validation/r2m-blend-comparison.png](validation/r2m-blend-comparison.png)（alpha / overlay / multiply 离线 CPU 合成对照）
 - R2M 混合探针 B：[validation/r2m-shader-engine-comparison.png](validation/r2m-shader-engine-comparison.png)（Godot 4.7.2 GLES3 引擎内 Shader 三模式 × 三档缩放；导入管线/色彩空间/性能门禁仍 OPEN）
 - R2M 导入探针 C：[validation/r2m-import-pipeline-comparison.png](validation/r2m-import-pipeline-comparison.png)（直载 / 无损导入 / 导入+mipmap 三路对照；压缩模式/色彩空间/性能门禁仍 OPEN）
+- R2M 后端探针 D：[validation/r2m-fp-backend-comparison.png](validation/r2m-fp-backend-comparison.png)（Forward Plus/Vulkan 复测，与 GLES3 取整级一致；性能/色彩空间门禁仍 OPEN）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
