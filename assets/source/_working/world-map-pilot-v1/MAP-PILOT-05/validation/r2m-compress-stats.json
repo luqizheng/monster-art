@@ -1,0 +1,71 @@
+{
+  "passes": {
+    "lossless": {
+      "0.3125": {
+        "mae": 0.0,
+        "max": 0,
+        "lum_mean": 117.14,
+        "lum_sd": 6.82
+      },
+      "1.0000": {
+        "mae": 0.0,
+        "max": 0,
+        "lum_mean": 116.83,
+        "lum_sd": 6.95
+      },
+      "4.0000": {
+        "mae": 0.0,
+        "max": 0,
+        "lum_mean": 117.7,
+        "lum_sd": 6.87
+      }
+    },
+    "lossy": {
+      "0.3125": {
+        "mae": 2.494,
+        "max": 40,
+        "lum_mean": 117.19,
+        "lum_sd": 6.52
+      },
+      "1.0000": {
+        "mae": 2.948,
+        "max": 26,
+        "lum_mean": 116.89,
+        "lum_sd": 6.62
+      },
+      "4.0000": {
+        "mae": 2.38,
+        "max": 23,
+        "lum_mean": 117.74,
+        "lum_sd": 6.61
+      }
+    },
+    "bptc": {
+      "0.3125": {
+        "mae": 2.591,
+        "max": 22,
+        "lum_mean": 116.26,
+        "lum_sd": 7.34
+      },
+      "1.0000": {
+        "mae": 3.63,
+        "max": 24,
+        "lum_mean": 115.98,
+        "lum_sd": 7.93
+      },
+      "4.0000": {
+        "mae": 2.586,
+        "max": 19,
+        "lum_mean": 116.83,
+        "lum_sd": 7.38
+      }
+    }
+  },
+  "zooms": {},
+  "ctex_bytes": {
+    "lossless": 8530432,
+    "lossy": 390954,
+    "bptc": 6815848
+  },
+  "sheet": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/r2m-compress-comparison.png"
+}

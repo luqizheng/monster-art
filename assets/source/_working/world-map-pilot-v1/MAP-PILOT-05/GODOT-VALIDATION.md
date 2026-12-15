@@ -215,6 +215,36 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 未接真实地形类别目录与主游戏 `WorldMap` 拓扑；裸土无已批准材质；
 - 未做 sRGB↔线性转换、压缩模式与性能测量；草地/麦田贴图均为 CANDIDATE，未通过真人双审核。
 
+### 探针 I：R2M 纹理压缩模式对照（2026-12-15，Forward Plus）
+
+目的：补齐探针 C 只测无损的缺口，对照 Godot 4.7 纹理导入的压缩模式。工程 `D:\kudi-godot\map-pilot05-r2m-compress-harness`；代码快照 [harness/godot-harness-r2m-compress/](harness/godot-harness-r2m-compress/)；截图 [validation/godot/r2m-compress/](validation/godot/r2m-compress/)；总览 `validation/r2m-compress-comparison.png`；统计 `validation/r2m-compress-stats.json`；脚本 [harness/compress_compare.py](harness/compress_compare.py)。
+
+**Godot 4.7 实际编码口径（实测侧车，非假设）：**
+
+| `compress/mode` | 导入类型 | 本机产物 | ctex 合计 |
+|---|---|---|---|
+| 0 | Lossless 无损 | 普通 ctex，`vram_texture=false` | 8.53 MB |
+| 1 | Lossy | 普通 ctex，`vram_texture=false` | 0.39 MB |
+| 2 | VRAM 压缩 | `imported_formats=["s3tc_bptc"]`，`vram_texture=true` | 6.82 MB |
+
+> 纹理导入器没有单独的“未压缩”模式；mode=2 在本机桌面端产出 BPTC/BC7。本机不产出 ETC2/ASTC，移动端编码不在本探针验证范围。
+
+**以 lossless 为基准的视口截图差异（MAE / max，三档缩放）：**
+
+| 压缩档 | z0.3125 | z1.0000 | z4.0000 | 亮度 sd 变化 |
+|---|---|---|---|---|
+| lossless | 0 / 0 | 0 / 0 | 0 / 0 | 6.82 / 6.95 / 6.87 |
+| lossy | 2.494 / 40 | 2.948 / 26 | 2.380 / 23 | 6.52 / 6.62 / 6.61（略平滑） |
+| bptc | 2.591 / 22 | 3.630 / 24 | 2.586 / 19 | 7.34 / 7.93 / 7.38（对比略抬、均值略低） |
+
+**观察（AI 初筛）：** 三档在默认/1×/4× 档均未出现严重色块伪影或可辨方块；lossy 体积最小（0.39 MB）但笔触细节被轻微抹平，亮度 sd 下降；bptc 体积 6.82 MB，笔触略软、局部色彩轻微漂移。压缩档取舍属美术/性能权衡，须结合实测显存与帧时间后定版，本探针不指定生产压缩模式。
+
+**探针 I 仍未覆盖（OPEN）：**
+- sRGB↔线性色彩空间转换与色差校准未做；直载/导入口径仍未与正式 Shader 对齐；
+- 未测移动端 ETC2/ASTC 编码；未测 mipmap 与压缩组合、压缩后各向异性/过滤行为；
+- 未测真实显存、帧时间、Draw Call；连续缩放闪烁未评估；
+- 贴图仍为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
