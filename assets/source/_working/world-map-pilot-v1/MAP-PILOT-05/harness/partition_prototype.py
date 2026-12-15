@@ -74,6 +74,16 @@ preview_img.save(preview_path)
 mask_path = os.path.join(OUT, "partition-prototype-mask.png")
 Image.fromarray(labels.astype(np.uint8), mode="L").save(mask_path)
 
+# 逐标签 one-hot 通道 PNG：R=草地，G=麦田，B=裸土。
+# 单通道索引值在线性过滤下会在非相邻标签边界产生错误中间值（如 1↔3 变 2 召唤麦田），
+# 软过渡必须按独立通道分别过滤，故程序化层输出以此为准。
+onehot = np.zeros((H, W, 3), dtype=np.uint8)
+onehot[labels == LABELS["grass"], 0] = 255
+onehot[labels == LABELS["wheat"], 1] = 255
+onehot[labels == LABELS["soil"], 2] = 255
+onehot_path = os.path.join(OUT, "partition-prototype-mask-onehot.png")
+Image.fromarray(onehot).save(onehot_path)
+
 total = H * W
 counts = {name: int((labels == lid).sum()) for name, lid in LABELS.items()}
 stats = {
@@ -87,6 +97,7 @@ stats = {
     "fractions": {k: round(v / total, 4) for k, v in counts.items()},
     "preview": os.path.join(OUT_REL, "partition-prototype-preview.png").replace("\\", "/"),
     "mask": os.path.join(OUT_REL, "partition-prototype-mask.png").replace("\\", "/"),
+    "mask_onehot": os.path.join(OUT_REL, "partition-prototype-mask-onehot.png").replace("\\", "/"),
     "note": "placeholder prototype; rules/thresholds OPEN; soil label has no approved material",
 }
 stats_path = os.path.join(OUT, "partition-prototype-stats.json")
@@ -97,6 +108,8 @@ with open(preview_path, "rb") as f:
     stats["preview_sha256"] = hashlib.sha256(f.read()).hexdigest()
 with open(mask_path, "rb") as f:
     stats["mask_sha256"] = hashlib.sha256(f.read()).hexdigest()
+with open(onehot_path, "rb") as f:
+    stats["mask_onehot_sha256"] = hashlib.sha256(f.read()).hexdigest()
 with open(stats_path, "w", encoding="utf-8") as f:
     json.dump(stats, f, ensure_ascii=False, indent=2)
 

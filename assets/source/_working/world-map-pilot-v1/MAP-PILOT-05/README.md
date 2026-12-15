@@ -124,6 +124,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - 探针 G 程序化分区原型：[validation/procedural/partition-prototype-preview.png](validation/procedural/partition-prototype-preview.png)（512×288 离线确定性栅格，草地/麦田/裸土占位；阈值/倍频/占比规则与拓扑对接仍 OPEN）
 - 探针 H mask 驱动多标签渲染：[validation/godot/partition-render/t2-h-partition-z1.0000.png](validation/godot/partition-render/t2-h-partition-z1.0000.png)（FP 内按 G 标签 mask 分区采样贴图；硬标签边界，过渡/色彩空间/压缩门禁仍 OPEN）
 - 探针 I 压缩模式对照：[validation/r2m-compress-comparison.png](validation/r2m-compress-comparison.png)（lossless 8.53MB / lossy 0.39MB / BPTC 6.82MB；三档无严重色块，移动端编码与色彩空间门禁仍 OPEN）
+- 探针 J one-hot 通道软过渡：[validation/partition-soft-hard-vs-soft.png](validation/partition-soft-hard-vs-soft.png)（H 硬切 vs J 通道软混合并排；单通道索引 mask 不可用于软过渡，须逐标签 one-hot；过渡带宽/栅格分辨率仍 OPEN）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 

@@ -46,7 +46,9 @@
   },
   "preview": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-preview.png",
   "mask": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-mask.png",
+  "mask_onehot": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/validation/procedural/partition-prototype-mask-onehot.png",
   "note": "placeholder prototype; rules/thresholds OPEN; soil label has no approved material",
   "preview_sha256": "0306cefbed9357429ecb8db9d98fb3f686803dd1c78870b524c04a566b4065c7",
-  "mask_sha256": "930fd825e432eac77140ac9c3d198698478d7ccd9faac95beb63dd3a3b3552f8"
+  "mask_sha256": "930fd825e432eac77140ac9c3d198698478d7ccd9faac95beb63dd3a3b3552f8",
+  "mask_onehot_sha256": "b951dc007885f11ec52168334cf7c9ce832d6ef59327085db1079f2c7f493db5"
 }

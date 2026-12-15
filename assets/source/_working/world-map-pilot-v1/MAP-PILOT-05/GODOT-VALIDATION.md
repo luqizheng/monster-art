@@ -245,6 +245,18 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 未测真实显存、帧时间、Draw Call；连续缩放闪烁未评估；
 - 贴图仍为 CANDIDATE，未通过真人双审核。
 
+### 探针 J：逐标签 one-hot 通道软过渡渲染（2026-12-15，Forward Plus）
+
+目的：在探针 H 多标签场景上把硬切边换成通道级软混合，验证过渡能否由 mask 直接驱动。工程 `D:\kudi-godot\map-pilot05-partition-soft-harness`；代码快照 [harness/godot-harness-partition-soft/](harness/godot-harness-partition-soft/)；截图 [validation/godot/partition-soft/](validation/godot/partition-soft/)；H/J 对照 `validation/partition-soft-hard-vs-soft.png`。
+
+- **关键约束（实测发现）：** 单通道索引 mask（值 1/2/3）做线性过滤时，非相邻标签边界会产生错误中间值（如草地 1 ↔ 裸土 3 插值出 2，错误召唤麦田）。程序化层必须输出**逐标签 one-hot 通道 mask**（R 草地 / G 麦田 / B 裸土），各通道独立过滤后归一混合。探针 G 已补导出 `partition-prototype-mask-onehot.png`。
+- 引擎内观察：one-hot 通道软混合未出现错误标签；边界比 H 硬切略柔，但过渡带很窄——当前 mask 栅格 512×288，线性过滤只覆盖约一个 texel（本画布下约 8 世界单位）；要更宽的自然过渡带需要 mask 模糊/距离场或更高栅格分辨率，正式带宽仍按契约 OPEN。
+
+**探针 J 仍未覆盖（OPEN）：**
+- 过渡带宽、扰动与中间覆盖层未在本探针定版；未验证多邻接三方混合的观感；
+- 未接真实地形类别目录与主游戏拓扑；裸土仍为占位色；
+- sRGB↔线性转换、压缩、性能测量未做；贴图为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
