@@ -14,7 +14,7 @@
 
 ## 生成环境（可复现）
 
-- ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB；底模 `sd_xl_base_1.0.safetensors`；已装候选 LoRA `dnd-battlemaps-sdxl-base10-fp16.safetensors`（P1，待评审，安装明细见 `outputs/model-install-records.json`）
+- ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB；底模 `sd_xl_base_1.0.safetensors`；已装候选 LoRA `dnd-battlemaps-sdxl-base10-fp16.safetensors`（P1，待评审）与 `watercolor-style-sdxl-apache20.safetensors`（P2.1 水彩探针，待评审）；安装明细见 `outputs/model-install-records.json`
 - R1–R3 基准：1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0；未使用 ControlNet。R4 叠加 P1 LoRA：steps 32 / cfg 5.0，其余采样口径不变（参数见 MODEL-PLAN.md §3 P1）
 - R1 提示词：`MONSTER-TOP-DOWN-NATURE-SPRITE@1.0.0`、`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.0.0`
 - R2 提示词：同上 ID `@1.1.0`（按 R1 reject 结论收紧视角/背景/表面语汇）
@@ -22,7 +22,7 @@
 - R4 提示词：沿用 R3 版本（1.2.0 / 1.0.0），未改提示词文本；LoRA 属工具适配层
 - 工作流：[workflows/](workflows/)（`wf-<变体>[-r2|-r3|-r4]-<seed>.json`，含逐字提示词、seed 与 LoRA 记录）
 - 脚本：[harness/build_workflows.py](harness/build_workflows.py)、[harness/build_workflows_r2.py](harness/build_workflows_r2.py)、[harness/build_workflows_r3.py](harness/build_workflows_r3.py)、[harness/build_workflows_r4.py](harness/build_workflows_r4.py)、[harness/submit_candidates.py](harness/submit_candidates.py)、[harness/submit_candidates_r2.py](harness/submit_candidates_r2.py)、[harness/submit_candidates_r3.py](harness/submit_candidates_r3.py)、[harness/submit_candidates_r4.py](harness/submit_candidates_r4.py)
-- 哈希与服务 prompt_id：[outputs/generation-records.json](outputs/generation-records.json)（R1）、[outputs/generation-records-r2.json](outputs/generation-records-r2.json)（R2）、[outputs/generation-records-r3.json](outputs/generation-records-r3.json)（R3）、[outputs/generation-records-r4.json](outputs/generation-records-r4.json)（R4）、[outputs/generation-records-r5.json](outputs/generation-records-r5.json)（R5）
+- 哈希与服务 prompt_id：[outputs/generation-records.json](outputs/generation-records.json)（R1）、[outputs/generation-records-r2.json](outputs/generation-records-r2.json)（R2）、[outputs/generation-records-r3.json](outputs/generation-records-r3.json)（R3）、[outputs/generation-records-r4.json](outputs/generation-records-r4.json)（R4）、[outputs/generation-records-r5.json](outputs/generation-records-r5.json)（R5）、[outputs/generation-records-r6.json](outputs/generation-records-r6.json)（R6）
 
 ## R1 候选（提示词 1.0.0，未评审）
 
@@ -93,6 +93,18 @@ R5 同 seed、同采样口径（steps 32 / cfg 5.0 / 1024²）对照三条件：
 
 **R5 结论：** 0.6–0.8 权重区间内 LoRA 对画面影响很弱，三类地表问题在裸 Base 上同样出现；**继续调 LoRA 权重已无收益**，问题来自 SDXL Base 先验与提示词语汇，不是 LoRA 强度。R5 未另起 Godot harness（与 R4 代表候选近重复，平铺结论沿用 R4）。
 
+## R6 候选（裸 Base + 水彩风格 LoRA 1.0，未评审）
+
+R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apache-2.0，候选，许可仍待真人/法务复核），无触发词；提示词文本、采样口径（steps 32 / cfg 5.0 / 1024²）与 seed 全部沿用 R5，基准对照为 R5 裸 Base 图。共 3 张新候选。
+
+| 文件 | Seed | 条件 | 类别 | 目检结论（AI 初筛） |
+|---|---|---|---|---|
+| [field-wheat-a-r6-wc-20261271](outputs/field-wheat-a-r6-wc-20261271-1024.png) | 20261271 | 水彩 LoRA 1.0 | 麦田 | **不通过**：麦田主体被冲成空白米色 wash，边缘留白纸缺口，无作物/垄行结构 |
+| [nature-rock-ground-a-r6-wc-20261275](outputs/nature-rock-ground-a-r6-wc-20261275-1024.png) | 20261275 | 水彩 LoRA 1.0 | 裸岩地表 | **另议**：仍是干裂石板裂纹马赛克，仅边缘柔化，未改善结构 |
+| [field-green-a-r6-wc-20261277](outputs/field-green-a-r6-wc-20261277-1024.png) | 20261277 | 水彩 LoRA 1.0 | 青绿作物 | **不通过**：方格地块先验未消，地块被水彩晕染柔化，但仍是田块网格 |
+
+**R6 结论：** 水彩 LoRA 1.0 风格化过强——麦田主体细节被抹掉，裸岩裂纹与青绿网格两类结构先验依旧；风格叠加没有解决 R1–R5 已暴露的结构性问题。R6 未另起 Godot harness（静态目检阶段，平铺结论沿用 R4/R5）。是否再试更低 LoRA 强度（0.5–0.7）以保留主体，列为 OPEN 备选，本轮不再消耗候选。
+
 ## 候选总览图（AI 初筛标注）
 
 - R1：[validation/candidates-overview-r1.png](validation/candidates-overview-r1.png)
@@ -100,6 +112,7 @@ R5 同 seed、同采样口径（steps 32 / cfg 5.0 / 1024²）对照三条件：
 - R3：[validation/candidates-overview-r3.png](validation/candidates-overview-r3.png)
 - R4：[validation/candidates-overview-r4.png](validation/candidates-overview-r4.png)（SDXL Base + P1 LoRA）
 - R5：[validation/candidates-overview-r5.png](validation/candidates-overview-r5.png)（裸 Base / LoRA 0.6 / LoRA 0.8 同行对照）
+- R6：[validation/candidates-overview-r6.png](validation/candidates-overview-r6.png)（裸 Base / 水彩 LoRA 1.0 同行对照）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
@@ -118,6 +131,7 @@ R5 同 seed、同采样口径（steps 32 / cfg 5.0 / 1024²）对照三条件：
 5. 地块贴图平铺重复规律与接缝可见；尚未应用草地试点的 offset+inpaint 无缝方案。
 6. **R4 叠加 P1 LoRA 后**：LoRA 把手绘水彩色调压柔调绿，但三类地表核心问题未解决；青绿作物被战棋地图先验带回方格村落场景，麦田偏向近景密穗、裸岩仍是干裂石板。纯 LoRA 风格叠加本轮未达到 demo 手绘地图观感。
 7. **R5 权重隔离扫描排除了 LoRA 强度因素**：裸 Base、LoRA 0.6、LoRA 0.8 同 seed 画面近一致；0.6–0.8 区间调权重无收益，核心先验来自 SDXL Base 与提示词语汇。
+8. **R6 水彩风格 LoRA 未解决结构问题**：1.0 强度把麦田主体冲成空 wash；裸岩裂纹、青绿网格先验依旧。风格 LoRA 只改变表面观感，不能约束地形布局；降强度是否能保留主体列为备选，本轮不再试。
 
 ## 模型选型补充评估（2026-12-15，同事建议，PROPOSED/OPEN）
 
@@ -131,7 +145,7 @@ R5 同 seed、同采样口径（steps 32 / cfg 5.0 / 1024²）对照三条件：
 - 未做去底抠图、透明 PNG、轴心与尺度统一；未出 LOD；未测运行性能。
 - 未做地块贴图的边缘退化与无缝化；麦田/青绿作物的季节与生长阶段变体待设计确认。
 - 树木、岩石的具体品类与地域外观目录仍属 OPEN；干裂旱地是否单独立为地表变体待确认。
-- P1 俯视战役地图 LoRA 已作为候选安装并完成 R4 对照、Godot harness 复测与 R5 权重扫描（待真人评审，许可待复核）；R5 已排除 LoRA 强度因素，继续调权重无收益。是否加装 P2 手绘底模、是否引入 P3 ControlNet/参考图约束，或转程序化地形 + 手绘贴图路线，仍属待确认选型决策。候选清单、许可风险与安装通道见 [MODEL-PLAN.md](MODEL-PLAN.md)。
+- P1 俯视战役地图 LoRA 已作为候选安装并完成 R4 对照、Godot harness 复测与 R5 权重扫描（待真人评审，许可待复核）；R5 已排除 LoRA 强度因素，继续调权重无收益。R6 水彩风格 LoRA 探针已出候选：风格化过强、未解决结构先验。是否加装 P2 手绘底模、是否引入 P3 ControlNet/参考图约束，或转程序化地形 + 手绘贴图路线，仍属待确认选型决策。候选清单、许可风险与安装通道见 [MODEL-PLAN.md](MODEL-PLAN.md)。
 
 ## 下一步建议（PROPOSED，需人工/美术方向确认）
 

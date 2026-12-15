@@ -51,18 +51,35 @@
 | 对照方案 | 暂缓：本轮不做 A/B。仅在后续需要第二种战斗地图风格时，再与 Fixedbot 同 Base/seed/分辨率对照（权重 0.8 参考） |
 | 现状   | 未安装；**PROPOSED 暂缓（2026-12-15，用户确认可不用）**。与 Fixedbot 同属战斗地图 LoRA，不解决世界地图核心素材问题；许可与登录下载阻塞项一并保留备查 |
 
-### P2 — 手绘风格 SDXL Checkpoint（可选，改变基底画风）
+### P2 — 手绘风格 SDXL Checkpoint（调研完成，未安装；2026-12-15 经 HF 镜像核实）
 
-| 项    | 值                                                                                                 |
-| ---- | ------------------------------------------------------------------------------------------------- |
-| 候选   | DreamShaper XL（Lykon），偏手绘 / 风格化游戏美术                                                               |
-| 体积   | 约 6.46 GB（fp16 safetensors）                                                                       |
-| 安装路径 | `ComfyUI/models/checkpoints/`                                                                     |
-| 许可风险 | **来源记录不一致**：一处标注 SDXL Turbo 非商业研究社区许可，另一处标注 OpenRAIL++；必须以 HF/Civitai 模型卡原文为准。若游戏为商用，未确认许可前不得入库使用 |
-| 参数注意 | Turbo 基座采样口径不同（低 CFG、少步数），需单独保留一套参数预设，不能沿用 SDXL Base 的 28 steps / CFG 6.5                         |
-| 备选评估 | Juggernaut XL v9（OpenRAIL-M，偏写实人像，含付费 API 条款）、RealVisXL V5（OpenRAIL++，偏写实）；二者风格是否贴合手绘地图待网络恢复后实测   |
+镜像可达性与文件事实（服务端出站仅 hf-mirror.com；本机经代理 10808 可达 huggingface.co）：
 
-> 决策点：P2 是否加装取决于 "是否需要换基底画风"。当前三轮证据显示，裸 Base 主要卡在写实感与场景先验；若 P1 LoRA 实测能把地形拉回手绘风，可暂不换 checkpoint。
+| 候选 | 基座/格式 | 体积 | 许可（镜像标签） | 事实与注意 |
+| ---- | ---- | ---- | ---- | ---- |
+| Lykon/dreamshaper-xl-v2-turbo（`DreamShaperXL_Turbo_V2-SFW.safetensors`） | SDXL 1.0，单文件 checkpoint | 6617 MB | openrail++ | 蒸馏 Turbo：README 推荐 6 steps / guidance 2，采样口径与现有 32 steps / cfg 5.0 完全不同，需另存预设；风格为通用半风格化，是否贴合手绘地图未实测 |
+| Lykon/dreamshaper-xl-1-0 | SDXL 1.0，**仅 diffusers 分片**（text_encoder/unet/vae，无根目录单文件） | — | openrail++ | ComfyUI `CheckpointLoaderSimple` 不能直读；需先转单文件或改走 UNet/CLIP/VAE 分节点加载 |
+| Lykon/dreamshaper-xl-lightning | SDXL 1.0，单文件 | 6617 MB | openrail++ | 蒸馏 Lightning，同 Turbo 低步数口径 |
+| OnomaAIResearch/Illustrious-XL-v2.0 | SDXL 1.0 | 待核 | creativeml-openrail-m | 动漫人像向，地形/地图方向不匹配，排除 |
+| Juggernaut XL v9 / RealVisXL V5 | SDXL 1.0 | 待核 | OpenRAIL-M / OpenRAIL++ | 偏写实，与手绘地图目标不符，排除 |
+
+> 磁盘：服务端 `/home` 剩 623G，单 checkpoint 落地无压力；12GB 显存内 fp16 SDXL checkpoint + 单 LoRA 可行，但 Turbo 蒸馏模型需独立采样预设。OpenRAIL++/OpenRAIL-M 商用条款仍须真人/法务复核，复核前只出候选、不进生产。
+
+### P2.1 — 轻量风格 LoRA 探针（拟先于换底模验证）
+
+在不动 6.6GB 底模的前提下，先用小体积水彩/手绘风格 LoRA 叠加裸 Base，验证风格化是否改善地表观感：
+
+| 候选 | 基座 | 体积 | 许可 | 备注 |
+| ---- | ---- | ---- | ---- | ---- |
+| ostris/watercolor_style_lora_sdxl（`watercolor_v1_sdxl.safetensors`） | SDXL 1.0 | 11.3 MB | apache-2.0 | 体积最小、许可最清晰，作为 R6 首选探针；触发词/强度待模型卡核对 |
+| Muapi/watercolor-style-sdxl | SDXL 1.0 | 218 MB | openrail++ | 备选水彩 LoRA |
+| kchoi/lora-sdxl-watercolor | SDXL 1.0 | 354 MB | openrail++ | 含训练 checkpoint 快照，备选 |
+
+> R5 已证明 Fixedbot 战斗地图 LoRA 在 0.6–0.8 影响很弱；水彩 LoRA 是不同风格目标，效果需实测，不能由 R5 结果直接推断。
+
+**R6 实测结果（2026-12-15，已落库候选）：** 已安装 `watercolor-style-sdxl-apache20.safetensors`（ostris/watercolor_style_lora_sdxl，11,860,808 字节，SHA-256 `d375ae7e…86e9ac`，1680 张量键，API 已识别）。LoRA 1.0、同 R5 seed/采样口径出 3 张：麦田主体被冲成空白 wash、裸岩仍是裂纹马赛克、青绿仍是方格地块。**结论：风格 LoRA 只改变表面观感，不能约束地形布局；1.0 强度还会抹掉主体细节。** 备选 Muapi / kchoi 水彩 LoRA 本轮不装；降低 ostris 强度到 0.5–0.7 是否能保住主体，列为 OPEN 备选，不再本轮消耗候选。
+
+> 决策点：P2 是否加装取决于 "是否需要换基底画风"。当前三轮证据显示，裸 Base 主要卡在写实感与场景先验；R6 进一步证明在 Base 上叠加风格 LoRA 无法消除结构先验；若 P1 LoRA 实测能把地形拉回手绘风，可暂不换 checkpoint。
 
 ### P3 — 精灵隔离用 ControlNet（暂缓，缺参考稿）
 
@@ -118,7 +135,7 @@
 ## 7. 待确认事项（OPEN）
 
 * **Fixedbot ↔ Civitai 2164519 同源与许可核对**：2026-12-15 经代理读取 Civitai 公开 API：Image ✓（生成图可商用）、Rent/RentCivit ✓、Sell ✗、Derivatives ✓、无需署名；HF 重下权重与已装文件哈希一致。仍待：① 登录 Civitai 下载二进制做 SHA-256 同源比对；② 真人/法务复核两套许可表述（apache-2.0 标签 vs Civitai 自定义标志）及训练集来源，复核通过前不得进入生产。
-* P1 LoRA 已安装为候选并完成 R4 对照、Godot harness 复测与 R5 权重扫描；许可待真人/法务复核。R5 已排除 LoRA 强度因素，继续调 0.6–0.8 权重无收益；下一步要么 P2 换手绘底模、要么 P3 参考图/ControlNet 约束，要么转程序化地形 + 手绘贴图路线，待方向确认。
+* P1 LoRA 已安装为候选并完成 R4 对照、Godot harness 复测与 R5 权重扫描；许可待真人/法务复核。R5 已排除 LoRA 强度因素，继续调 0.6–0.8 权重无收益；R6 水彩 LoRA 探针证明风格叠加不解决结构先验。下一步要么 P2 换手绘底模、要么 P3 参考图/ControlNet 约束，要么转程序化地形 + 手绘贴图路线，待方向确认。
 * ~~P1.5 Mapcraft~~：已决定暂缓、不纳入本轮主线（用户确认可不用）；许可与登录下载阻塞项保留备查，需要第二种战斗地图风格时再重启。
 * 是否加装 P2 手绘 checkpoint；若加装，采用哪一版及其许可结论。
 * P3 ControlNet 待精灵参考稿方向确定后再选型。

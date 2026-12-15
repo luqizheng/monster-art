@@ -1,0 +1,49 @@
+{
+  "records": [
+    {
+      "workflow": "wf-green-a-r6-wc-20261277.json",
+      "canonical_output": "outputs/field-green-a-r6-wc-20261277-1024.png",
+      "server_prompt_id": "1d8c9374-65da-40ef-81cd-a05eae5a3f04",
+      "seed": 20261277,
+      "condition": "wc",
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.2.0",
+      "lora_name": "watercolor-style-sdxl-apache20.safetensors",
+      "lora_strength_model": 1.0,
+      "lora_strength_clip": 1.0,
+      "size_bytes": 1639416,
+      "sha256": "84357bf15cbf3cdbe77315379fb3160208a06f51545c4267296d6289b8ad01af",
+      "server_filename": "monster_r6_field_green_a_00001_.png"
+    },
+    {
+      "workflow": "wf-rock-ground-a-r6-wc-20261275.json",
+      "canonical_output": "outputs/nature-rock-ground-a-r6-wc-20261275-1024.png",
+      "server_prompt_id": "49f18c39-516b-4333-812c-ff5368c589e1",
+      "seed": 20261275,
+      "condition": "wc",
+      "prompt_id_ref": "MONSTER-ROCKY-GROUND-TEXTURE",
+      "prompt_version": "1.0.0",
+      "lora_name": "watercolor-style-sdxl-apache20.safetensors",
+      "lora_strength_model": 1.0,
+      "lora_strength_clip": 1.0,
+      "size_bytes": 1657308,
+      "sha256": "56a0d19d91e85ca87cfd1612c3402dc00b12e38146ad7bf734c038c139dc4b59",
+      "server_filename": "monster_r6_rock_ground_a_00001_.png"
+    },
+    {
+      "workflow": "wf-wheat-a-r6-wc-20261271.json",
+      "canonical_output": "outputs/field-wheat-a-r6-wc-20261271-1024.png",
+      "server_prompt_id": "248a7176-d825-4ffc-863c-8eaf581c21bc",
+      "seed": 20261271,
+      "condition": "wc",
+      "prompt_id_ref": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+      "prompt_version": "1.2.0",
+      "lora_name": "watercolor-style-sdxl-apache20.safetensors",
+      "lora_strength_model": 1.0,
+      "lora_strength_clip": 1.0,
+      "size_bytes": 1478387,
+      "sha256": "a1a008689ef3648ddba3e78fbe3d838bd3a2d45834bbd8b3f9ba78e66c32f4ac",
+      "server_filename": "monster_r6_field_wheat_a_00001_.png"
+    }
+  ]
+}

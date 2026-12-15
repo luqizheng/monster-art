@@ -43,6 +43,32 @@
       "model_card_self_statement": "HF README 原文：The style is optimized specifically for battle maps, not world maps, large-scale overworlds, or abstract cartography.（仅面向战斗地图，不面向世界地图/大尺度地表/抽象制图）",
       "cross_ref_note": "HF README 未提及 Civitai 模型 ID。2026-12-15 经代理访问 Civitai 公开 API：作者 therealfixedbot776、SDXL 1.0、文件名一致、文件大小 22,842.21 KB（=23,390,424 字节）与本记录一致；但 Civitai 二进制下载要求登录（Unauthorized），哈希比对仍未完成，不得认定为同一权重镜像。",
       "re_verification_2026_12_15": "经代理从 huggingface.co 重新下载根目录权重：23,390,424 字节，SHA-256 a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b，1120 张量键，与已装文件逐字节一致；已装权重完好、未被篡改。"
+    },
+    {
+      "model_id": "watercolor-style-sdxl-apache20",
+      "role": "P2.1 水彩/手绘风格 LoRA 探针（候选）",
+      "source_repo": "ostris/watercolor_style_lora_sdxl",
+      "source_repo_url": "https://huggingface.co/ostris/watercolor_style_lora_sdxl",
+      "source_repo_mirror_url": "https://hf-mirror.com/ostris/watercolor_style_lora_sdxl",
+      "source_file": "watercolor_v1_sdxl.safetensors",
+      "source_file_url": "https://huggingface.co/ostris/watercolor_style_lora_sdxl/resolve/main/watercolor_v1_sdxl.safetensors",
+      "installed_as": "watercolor-style-sdxl-apache20.safetensors",
+      "install_path_host": "/home/comfyui/data/models/loras/watercolor-style-sdxl-apache20.safetensors",
+      "install_path_container": "/root/ComfyUI/models/loras/watercolor-style-sdxl-apache20.safetensors",
+      "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
+      "license": "HF 元数据 apache-2.0；仍属待真人/法务复核项，复核前不得进入正式生产。",
+      "license_source": "2026-12-15 镜像 API tags: license: apache-2.0, base_model: stabilityai/stable-diffusion-xl-base-1.0；模型卡未声明额外限制条款。",
+      "source_channel": "hf-mirror.com（容器环境变量 HF_ENDPOINT=https://hf-mirror.com，hf_hub_download 经镜像）",
+      "size_bytes": 11860808,
+      "sha256": "d375ae7e68e1377305c168b0550a0fda33925421f570f87870fb19278786e9ac",
+      "header_tensor_keys": 1680,
+      "safetensors_header_valid": true,
+      "recognized_by_api": true,
+      "api_endpoint": "GET /models/loras",
+      "trigger_word": "模型卡：无触发词（No trigger words needed）；强度 1.0 通常可用，可按需增减。",
+      "metadata_note": "safetensors __metadata__ 中 ss_base_model_version 贴纸标为 sd_1.5（ai-toolkit 默认值，疑为误贴）；核对张量键：down_blocks_1/2、up_blocks_0/1/2、mid_block，每个注意力含 10 个 transformer_blocks，与 SDXL UNet 结构一致；R6 提交未见 LoRA 绑定报错。",
+      "validation_status": "R6 已出 3 张候选（麦田/裸岩/青绿，LoRA 1.0，同 R5 seed）；AI 初筛：风格化过强，麦田主体被冲成空白 wash，裸岩仍为裂纹马赛克，青绿仍为方格地块。未做 Godot 引擎实测，未真人审核。",
+      "probe_round": "R6"
     }
   ],
   "deferred_or_not_installed": [

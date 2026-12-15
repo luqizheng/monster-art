@@ -1,0 +1,117 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "8": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "1",
+        1
+      ],
+      "lora_name": "watercolor-style-sdxl-apache20.safetensors",
+      "strength_model": 1.0,
+      "strength_clip": 1.0
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Strict orthographic top-down view, camera directly overhead at 90 degrees, flat ground material swatch, no perspective, no horizon. A dense low green crop ground cover sample seen directly from above: soft fresh grass green and yellow-green short stylized vegetation strokes mixed in organic clumps and calm open patches, hand-painted strategy game terrain texture, short stylized strokes without photographic detail, evenly lit flat surface, uniform diffuse daylight, no plot division, no fence, no path, no props, no objects. The whole square reads as one continuous green ground material filling the frame edge to edge, ground texture only, not a farm field, not a landscape, not a scene, not a map illustration.",
+      "clip": [
+        "8",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic, macro photography, individual sharp crop ears, long thin leaves, highly detailed botanical photography, 3D render, toy plastic look, isometric view, oblique view, angled view, three-quarter perspective, horizon, sky, clouds, landscape scenery, terrain relief, hills, mounds, slopes, trees, forest, bushes, shrubs, rocks, stones, planted rows, seedling beds, raised beds, crop tracks, field grid, track grid, plot divisions, neighboring plots, map grid, dirt paths, roads, trails, hedgerows, fences, walls, water, rivers, ponds, village, buildings, characters, animals, workers, machinery, directional sunlight, long cast shadow, dark black gaps, excessive contrast, oversaturated neon green, glossy surfaces, flowers, text, labels, watermark, UI, frame border, vignette, edge darkening, visible seams, obvious repeating pattern",
+      "clip": [
+        "8",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261277,
+      "steps": 32,
+      "cfg": 5.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "8",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_r6_field_green_a",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 R6 green wc candidate (T2I, prompt MONSTER-CROP-FIELD-PLOT-TEXTURE@1.2.0)",
+    "params": "1024x1024 batch=1 steps=32 cfg=5.0 dpmpp_2m/karras denoise=1.0; watercolor LoRA 1.0; no ControlNet",
+    "prompt_id": "MONSTER-CROP-FIELD-PLOT-TEXTURE",
+    "prompt_version": "1.2.0",
+    "condition": "wc",
+    "lora_name": "watercolor-style-sdxl-apache20.safetensors",
+    "lora_strength_model": 1.0,
+    "lora_strength_clip": 1.0,
+    "seed": 20261277,
+    "round": "R6",
+    "executed_prompt_id": null,
+    "output": null,
+    "status": "DRAFT candidate - not approved, not game content"
+  }
+}
