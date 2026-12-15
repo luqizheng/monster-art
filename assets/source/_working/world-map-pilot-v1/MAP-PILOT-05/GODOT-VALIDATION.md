@@ -255,7 +255,27 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 **探针 J 仍未覆盖（OPEN）：**
 - 过渡带宽、扰动与中间覆盖层未在本探针定版；未验证多邻接三方混合的观感；
 - 未接真实地形类别目录与主游戏拓扑；裸土仍为占位色；
-- sRGB↔线性转换、压缩、性能测量未做；贴图为 CANDIDATE，未通过真人双审核。
+- 压缩、性能测量未做；贴图为 CANDIDATE，未通过真人双审核。
+
+### 探针 K：sRGB↔线性色彩空间口径对照（2026-12-15，Forward Plus）
+
+目的：隔离现有 harness 的色彩空间口径，确认引擎在无光照 2D 直出路径上是否隐式做 sRGB/线性转换。工程 `D:\kudi-godot\map-pilot05-colorspace-harness`；代码快照 [harness/godot-harness-r2m-colorspace/](harness/godot-harness-r2m-colorspace/)；截图与统计 [validation/godot/r2m-colorspace/](validation/godot/r2m-colorspace/)；对照 `colorspace-comparison.png`，统计 `colorspace-stats.json`；离线脚本 [harness/colorspace_compare.py](harness/colorspace_compare.py)。单张 R2M 细节层最近邻采样，四口径与原始 sRGB PNG 顶部裁剪（1024×576）逐像素对照。
+
+| 口径 | MAE/通道 | 最大通道差 | 亮度均值（参考 90.68） | 结论（AI 初筛） |
+|---|---|---|---|---|
+| raw 直出（现有 harness 口径） | 0.0 | 0 | 90.68 | 引擎未对普通采样器直出做隐式 sRGB/线性转换，字节级一致 |
+| gamma 2.2 往返 | 0.0 | 0 | 90.68 | 8-bit 内往返恒等 |
+| 精确 sRGB 分段往返 | 0.0 | 0 | 90.68 | 8-bit 内往返恒等 |
+| 仅转线性、不回 sRGB | 55.35 | 73 | 35.34（−55.35） | 线性值若误直出会显著压暗、对比降低（sd 7.18→5.39） |
+
+**实测结论（AI 初筛）：**
+- 本 FP 无光照 2D 路径下，普通 sampler（未声明 `source_color`）直出与源 PNG 逐像素一致；现有探针 B–J 的截图数值口径可视为 sRGB 参考系。Godot 着色器未暴露内置 sRGB/线性转换函数，分段公式需手写（已收录进快照 shader）。
+- 探针 A 离线均值 116.6 与探针 B 引擎 mix 94.1 的差值，**不能归因于引擎隐式色彩转换**（本探针 raw 口径 MAE 0）；剩余差异来自两层混合强度/图层合成口径，仍须在正式 Shader 定版时对齐。
+- 若后续引入 `source_color` 采样、光照/overlay 混合或 HDR 管线，必须明确每一步的空间转换方向，禁止把线性色值直接送进 sRGB 帧缓冲。
+
+**探针 K 仍未覆盖（OPEN）：**
+- 未测带 `source_color` 标志的导入纹理在同一后端的采样转换；未测主游戏正式 Shader 组合下的色板校准；
+- 未测真实光照/HDR、帧时间/显存/Draw Call；贴图为 CANDIDATE，未通过真人双审核。
 
 ## 4. 验证暴露的共性问题
 

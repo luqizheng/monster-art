@@ -1,0 +1,41 @@
+{
+  "raw": {
+    "mae_per_channel": 0.0,
+    "max_channel_diff": 0,
+    "ref_brightness_mean": 90.684,
+    "shot_brightness_mean": 90.684,
+    "brightness_delta": 0.0,
+    "ref_brightness_sd": 7.18,
+    "shot_brightness_sd": 7.18
+  },
+  "gamma-roundtrip": {
+    "mae_per_channel": 0.0,
+    "max_channel_diff": 0,
+    "ref_brightness_mean": 90.684,
+    "shot_brightness_mean": 90.684,
+    "brightness_delta": 0.0,
+    "ref_brightness_sd": 7.18,
+    "shot_brightness_sd": 7.18
+  },
+  "srgb-roundtrip": {
+    "mae_per_channel": 0.0,
+    "max_channel_diff": 0,
+    "ref_brightness_mean": 90.684,
+    "shot_brightness_mean": 90.684,
+    "brightness_delta": 0.0,
+    "ref_brightness_sd": 7.18,
+    "shot_brightness_sd": 7.18
+  },
+  "linear-only": {
+    "mae_per_channel": 55.3462,
+    "max_channel_diff": 73,
+    "ref_brightness_mean": 90.684,
+    "shot_brightness_mean": 35.338,
+    "brightness_delta": -55.346,
+    "ref_brightness_sd": 7.18,
+    "shot_brightness_sd": 5.386
+  },
+  "detail_source": "../豆包大神/R2/grassland-detail-bandpass-2048-sat078.png",
+  "detail_sha256": "2684ed713330ebe99910ed3471e9f82853fa261418e632262e46e56717a4a1c4",
+  "note": "probe K color-space pipeline comparison; no color grading decided; texture CANDIDATE"
+}

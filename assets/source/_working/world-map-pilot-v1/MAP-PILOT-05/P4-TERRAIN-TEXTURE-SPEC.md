@@ -90,7 +90,8 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 - 接入评估（2026-12-15 只读 `monster` 仓库，未改动）：主游戏 Godot 4.7.2 mono / Forward Plus / C#，当前主场景仅 Node + Control HUD，无 Node2D/Sprite2D/TileMap 地表层；`WorldMap` 为纯拓扑并投影到 HUD 文本；`game-map` 为 4096×2304 extent 的 i16 栅格数据，未绑定贴图。用户口径：暂时停止 Bevy，本试点以 Godot 为目标运行时（主仓库 ADR-0003 原文未改，迁移若重启需重估适配）。
 - 探针 D（2026-12-15，Forward Plus / Vulkan 1.3 复测）：同合成在 FP 与 GLES3 间 MAE 0.118–0.127、max 差 1（取整级）；FP 内部无损导入与直载一致、mip 仅缩小档生效，行为与 GLES3 相同。总览 `validation/r2m-fp-backend-comparison.png`，截图 `validation/godot/r2m-fp/`，快照 `harness/godot-harness-r2m-fp/`。
 - 探针 I（2026-12-15，Forward Plus）补测压缩模式：lossless 8.53 MB / lossy 0.39 MB / BPTC(BC7) 6.82 MB，三档默认/1×/4× 无严重色块；lossy 轻微抹平笔触，BPTC 略软、局部色彩漂移；移动端 ETC2/ASTC 未测。
-- 探针 B/C/D/I 仍未覆盖：sRGB↔线性色彩空间转换、连续缩放闪烁、显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测；近景 1/4 缩放层未在引擎内叠加。上述仍是 OPEN 门禁，不得据探针 A–I 视为 Shader 验证通过。
+- 探针 K（2026-12-15，Forward Plus）色彩空间口径：无光照 2D 直出路径下普通 sampler 与源 PNG 逐像素一致（raw / γ 往返 / 精确 sRGB 往返 MAE 0），引擎未做隐式转换；仅转线性不回 sRGB 会把亮度均值从 90.68 压到 35.34。Godot 着色器无内置转换函数，分段公式须手写。对照 `validation/godot/r2m-colorspace/colorspace-comparison.png`，统计 `colorspace-stats.json`，快照 `harness/godot-harness-r2m-colorspace/`。
+- 探针 B/C/D/I/K 仍未覆盖：`source_color` 导入纹理与光照/overlay/HDR 口径下的转换与色板校准、连续缩放闪烁、显存/帧时间/Draw Call、移动端编码、主游戏地图表现层场景内复测；近景 1/4 缩放层未在引擎内叠加。上述仍是 OPEN 门禁，不得据探针 A–K 视为 Shader 验证通过。
 
 ## 8. 程序化层输入契约（OPEN，待原型确定）
 
