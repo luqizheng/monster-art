@@ -131,6 +131,10 @@ R2M 是当前唯一保留的草地地表候选，作为 P4 第一块标准地表
 
 探针 H 工程改为读取 G 导出的 one-hot 通道 PNG（R 草地 / G 麦田 / B 裸土），各通道独立线性过滤后归一混合；截图 `validation/godot/partition-soft/`，快照 `harness/godot-harness-partition-soft/`，H/J 对照 `validation/partition-soft-hard-vs-soft.png`。引擎内未出现错误召唤标签，边界较 H 硬切略柔；受当前 512×288 栅格分辨率限制，软过渡带仅约一个 texel。仍 OPEN：过渡带宽/模糊半径/距离场方案、栅格分辨率基准、三方邻接混合观感、真实类别目录与主游戏对接、色彩空间/压缩/性能测量。
 
+#### 探针 Q：单 Shader 闭环（2026-12-15，Forward Plus）
+
+把 J 的 one-hot 通道混合与 O 的近景残差加法合进同一 Shader：单 rect 内完成 mask 归一混合草地/麦田/裸土占位 + 近景残差叠加，不读取 SCREEN_TEXTURE。截图 `validation/godot/merged-compositor/`，快照 `harness/godot-harness-merged-compositor/`。三 pass draw call 均为 1，近景相对地形基线亮度差 −0.03~−0.17、对比 sd ±0.19，分区无错误召唤标签。结论：通道 mask 混合与近景层在单 pass 架构下兼容，「程序化 mask → 多标签贴图 → 近细节叠加」最小闭环成立。仍 OPEN：裸土无真实材质、麦田候选待审、过渡带宽/扰动/中间覆盖层、近景频段与门控、色彩空间/压缩/性能/主游戏对接。
+
 ## 9. OPEN / 待实测项
 
 - 程序化地形层的实现位置（Godot 场景/脚本、独立工具或混合方案）与世界单位、网格基准，待原型确定。

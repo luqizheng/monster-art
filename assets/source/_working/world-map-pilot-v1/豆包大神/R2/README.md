@@ -297,7 +297,8 @@ R2M 当前仍为 **CANDIDATE**，不是 APPROVED，也不是可直接接入主�
 - 探针 L：三层组合首次进引擎。两图层基线各档正常；首版近景层复用细节层、512 周期、强度 0.25，四档提亮约 14、压平对比（sd 6.0→2.9~3.5），未补出高频颗粒。
 - 探针 M/N：M 近景源改为细节层 1/4 降采样 512²（0.25/0.40）；N 近景源改为高斯高通残差（σ=6，gain 1.6）加法叠加（0.15/0.30）。两探针在链式屏读架构下仍提亮 +10.4~19.8、压对比。N 恒等直通诊断（不采样任何纹理）复现同样洗淡，定位根因为链式多个 `SCREEN_TEXTURE` 全屏 rect 快照到陈旧后缓冲，**不是近景素材、降采样源或加法叠加方式被否决**。
 - 探针 O：改为底图 Sprite2D + 单个合成 Shader，中景 mix 与近景残差同片元完成。四档缩放亮度差 −0.06~−0.16、对比 sd +0.13~+0.63，洗淡伪影消除，draw call 稳定 2。正式渲染层应采用单 pass 合成；近景频段/增益/振幅/周期/缩放门控、色彩空间、压缩与性能门禁仍 OPEN。
-- 探针 P：`source_color` 是 Shader sampler 提示（非导入选项）。HDR 2D 关（主游戏当前默认）时提示无可观察效果、与源 PNG MAE 0；HDR 2D 开 + source_color 采样转线性未回 sRGB 会压暗均值 −55.83。未来开 HDR/3D/光照管线时，正式 Shader 输出前必须回算 sRGB。详见 MAP-PILOT-05 `GODOT-VALIDATION.md` 探针 L–P 小节。
+- 探针 P：`source_color` 是 Shader sampler 提示（非导入选项）。HDR 2D 关（主游戏当前默认）时提示无可观察效果、与源 PNG MAE 0；HDR 2D 开 + source_color 采样转线性未回 sRGB 会压暗均值 −55.83。未来开 HDR/3D/光照管线时，正式 Shader 输出前必须回算 sRGB。
+- 探针 Q：one-hot mask 多标签混合 + 近景残差叠加合进同一 Shader 闭环，draw call 1，亮度差 −0.03~−0.17，分区无错误召唤标签。裸土为占位色、麦田候选待审，过渡带宽与近景参数仍 OPEN。详见 MAP-PILOT-05 `GODOT-VALIDATION.md` 探针 L–Q 小节。
 
 **接入评估（2026-12-15，只读 `monster` 仓库，未改动主游戏）：**
 - 主游戏 Godot 4.7.2 mono / Forward Plus / C#；主场景 `Main.tscn` 为 Node + Control DebugHud，场景内无 Node2D/Sprite2D/TileMap 地表层。

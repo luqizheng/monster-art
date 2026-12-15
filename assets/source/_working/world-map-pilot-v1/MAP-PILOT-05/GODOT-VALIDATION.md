@@ -368,6 +368,26 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 未测主游戏正式 Shader 组合下接入光照/overlay/HDR 的色板校准；未测导入纹理（非直载）在 `source_color` 提示下的行为；
 - 未测真实显存/帧时间/Draw Call、移动端编码、连续缩放闪烁；贴图为 CANDIDATE，未通过真人双审核。
 
+### 探针 Q：单 Shader 闭环（one-hot mask 地形混合 + 近景残差叠加，2026-12-15，Forward Plus）
+
+目的：把探针 J 的逐标签 one-hot 软混合与探针 O 的近景残差加法合进**同一个 Shader**，验证两段已验证片段在单 pass 闭环内不串味、不触发链式屏读缺陷。工程 `D:\kudi-godot\map-pilot05-merged-compositor-harness`；代码快照 [harness/godot-harness-merged-compositor/](harness/godot-harness-merged-compositor/)；截图与统计 [validation/godot/merged-compositor/](validation/godot/merged-compositor/)；对照 `merged-compositor-comparison.png`，统计 `merged-compositor-stats.json`，离线脚本 [harness/merged_compositor_compare.py](harness/merged_compositor_compare.py)。单 rect 内：one-hot mask（R 草地 / G 麦田 / B 裸土占位色）归一混合地形贴图，再叠加近景残差。对照 terrain-only / near-0.15 / near-0.30，三档缩放。
+
+| 缩放 | near-0.15（亮度差 / sd 差 / MAE / max） | near-0.30（亮度差 / sd 差 / MAE / max） |
+|---|---|---|
+| 0.5000 | −0.029 / −0.045 / 0.292 / 17 | −0.055 / −0.070 / 0.587 / 33 |
+| 1.0000 | −0.082 / +0.031 / 1.162 / 18 | −0.158 / +0.188 / 2.340 / 35 |
+| 2.0000 | −0.098 / +0.031 / 1.158 / 18 | −0.173 / +0.186 / 2.329 / 36 |
+
+- 目检：草地/麦田/裸土分区与 mask 一致，未出现错误召唤标签；近景残差在分区表面补细颗粒，未洗淡草色与麦田笔触；边界形态沿用探针 J 的窄过渡带（mask 栅格分辨率约束）。
+- 运行计数：三 pass draw call 均为 **1**（单 rect 单 Shader）；纹理显存 30,113,792 B；稳态帧时间约 6.5–6.8ms（terrain-only z0.5 首帧 8.07ms 冷启动离群值）。
+
+**结论（AI 初筛）：** 「程序化 one-hot mask → 多标签贴图混合 → 近景残差叠加」可在单 pass Shader 内闭环成立；探针 O 的单 pass 架构与探针 J 的通道 mask 混合没有兼容性问题。
+
+**探针 Q 仍未覆盖（OPEN）：**
+- 裸土为占位纯色，无已批准材质；麦田候选 wheat-r2-55 未通过真人审核；过渡带宽、扰动、中间覆盖层仍按契约 OPEN；
+- 近景残差频段/增益/振幅/周期/缩放门控未定版；未做 sRGB 转换、导入管线、压缩/mipmap/移动端编码；
+- 未接真实地形类别目录与主游戏 `WorldMap` 拓扑；计数为 2D 口径参考；贴图为 CANDIDATE，未通过真人双审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
