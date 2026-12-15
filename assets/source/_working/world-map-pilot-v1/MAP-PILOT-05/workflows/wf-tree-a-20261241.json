@@ -1,0 +1,96 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Orthographic top-down view, straight above, no perspective. A single mature broadleaf tree seen directly from above, complete round-ish canopy filling the center of the frame, clustered leaf masses in layered natural greens with small gaps revealing dark branches, subtle hand-painted game-map illustration texture, believable temperate woodland tree, natural daylight from above, soft even lighting, no cast shadow to one side. The tree stands alone on a plain flat neutral light grey empty background, no ground texture, no grass, no other plants, no terrain, no scene. Isolated single game sprite asset, centered, fully visible with clear empty margin around the canopy.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "photorealistic, macro photography, 3D render, toy plastic look, exaggerated cartoon chibi, isometric view, oblique view, angled view, three-quarter view, side view, horizon, sky, clouds, landscape scenery, map illustration with terrain, rolling hills, slopes, embankment, dirt path, road, river, water, pond, village, buildings, fence, characters, animals, birds, flowers in rows, bushes, shrubs, second tree, extra props, scattered loose stones far from cluster, directional sunlight, long cast shadow, strong contrast, dark black gaps, oversaturated neon green, glossy leaves, text, labels, watermark, UI, frame border, vignette, visible background gradient",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261241,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_nature_tree_a",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 tree candidate (SDXL Base, T2I)",
+    "params": "1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0; no ControlNet; SDXL Base only",
+    "prompt_id": "MONSTER-TOP-DOWN-NATURE-SPRITE",
+    "prompt_version": "1.0.0",
+    "seed": 20261241,
+    "executed_prompt_id": null,
+    "output": null,
+    "status": "DRAFT candidate - not approved, not game content"
+  }
+}
