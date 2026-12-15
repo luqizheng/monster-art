@@ -9,7 +9,7 @@
 | 类别         | 已安装                                                                             | 备注                                              |
 | ---------- | ------------------------------------------------------------------------------- | ----------------------------------------------- |
 | Checkpoint | `sd_xl_base_1.0.safetensors`                                                    | SDXL 1.0 基座，CreativeML OpenRAIL++-M；商业使用受许可条款约束 |
-| LoRA       | `dnd-battlemaps-sdxl-base10-fp16.safetensors`（2026-12-15 安装，候选待评审）        | HF 镜像 `Fixedbot/sdxl_dnd_battlemap_lora`；SDXL 1.0 基座；许可 apache-2.0（待真人复核） |
+| LoRA       | `dnd-battlemaps-sdxl-base10-fp16.safetensors`（2026-12-15 安装，候选待评审，**许可存疑，禁止进入生产**） | HF 镜像 `Fixedbot/sdxl_dnd_battlemap_lora`；SDXL 1.0 基座；HF 标 apache-2.0，但同源候选 Civitai 2437520 转述为商用受限，待同源/许可核对 |
 | ControlNet | `SDXL/controlnet-tile-sdxl-1.0`、`instantid/diffusion_pytorch_model.safetensors` | Tile 用于纹理一致性；InstantID 偏人脸，不用于场景精灵              |
 | VAE        | （空）                                                                             | SDXL Base checkpoint 内已带 VAE，暂不需要单独安装           |
 
@@ -36,7 +36,7 @@
 | 负向参考 | `blurry, grainy, 3d render, isometric, perspective, tilted, grid, watermark, text` |
 | 安装路径 | 容器 `/root/ComfyUI/models/loras/`；宿主机 `/home/comfyui/data/models/loras/`          |
 | 规格   | 23,390,424 字节；SHA-256 `a4ac8812…57a40a6b`；safetensors 头可解析（1120 张量键）；API `GET /models/loras` 已列出 |
-| 许可   | 模型卡元数据标注 **apache-2.0**；仍须真人复核模型卡原文与商用条款，复核前不得进入正式生产            |
+| 许可   | HF 模型卡元数据标注 **apache-2.0**，**但存疑**：同源候选 Civitai 2164519/2437520 经用户 2026-12-15 转述为商用受限、不可用于正式产品；二者同源未经哈希证实。在同源核对与许可复核完成前，本 LoRA 不得进入正式生产            |
 | 验证边界 | 已跑 R4 地形对照 8 张（提示词沿用 R3）+ 3 张代表候选 Godot harness 复测；AI 初筛结论：手绘色调变柔，但麦田缺垄行、青绿退回方格地图、裸岩仍为干裂石板。未做真人审核，未测性能/LOD |
 
 ### P1.5 — Mapcraft SDXL LoRA（建议 A/B 对照，当前阻塞：许可未核实 + 二进制不可达）
@@ -116,7 +116,7 @@
 
 ## 7. 待确认事项（OPEN）
 
-* **Fixedbot ↔ Civitai 2164519 同源核对**：待用户浏览器下载 Civitai fp16 文件后计算 SHA-256，与已装 `a4ac8812…57a40a6b`（23,390,424 字节）比对；一致即同一权重镜像，不一致则记录来源差异并评估是否替换。Civitai 原站 License 字段仍未读到。
+* **Fixedbot ↔ Civitai 2164519 同源与许可核对**：用户转述 Civitai 2437520 为商用受限、不可用于正式产品（具体标签/条款原文未由我方复核）。待浏览器下载 fp16 文件后计算 SHA-256，与已装 `a4ac8812…57a40a6b`（23,390,424 字节）比对：一致则 HF 侧 apache-2.0 标注存疑，已装 LoRA 应撤出生产候选；不一致则分别记录两条来源的许可结论。Civitai 原站 License 字段仍未读到。
 * P1 LoRA 已安装为候选并完成 R4 对照 + Godot harness 复测；其替代选型是否认可、apache-2.0 商用条款复核结论，仍须真人确认。R4 未达到 demo 手绘观感，是否继续调 LoRA 权重/参数，或转 P2 换底模 / P3 参考图约束，待方向确认。
 * P1.5 Mapcraft：取得二进制并核实许可前不安装；A/B 对照是否执行待方向确认。
 * 是否加装 P2 手绘 checkpoint；若加装，采用哪一版及其许可结论。

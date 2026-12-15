@@ -19,8 +19,8 @@
       "install_path_host": "/home/comfyui/data/models/loras/dnd-battlemaps-sdxl-base10-fp16.safetensors",
       "install_path_container": "/root/ComfyUI/models/loras/dnd-battlemaps-sdxl-base10-fp16.safetensors",
       "base_model": "stabilityai/stable-diffusion-xl-base-1.0",
-      "license": "apache-2.0",
-      "license_source": "模型卡 README 元数据 license: apache-2.0；商用前仍须由真人复核模型卡原文与条款",
+      "license": "apache-2.0（HF 模型卡元数据标注；存疑待核）",
+      "license_source": "HF README 元数据 license: apache-2.0；但同源 Civitai 2164519/2437520 经用户 2026-12-15 转述为商用受限不可用，且二者同源未经 SHA-256 证实。在同源核对与许可复核完成前，本 LoRA 不得进入正式生产。",
       "source_channel": "hf-mirror.com（容器环境变量 HF_ENDPOINT=https://hf-mirror.com）",
       "replacement_note": "原计划的 Civitai 2164519《DnD Battlemaps Generator》在服务端与本机均不可达；本模型为同一目标类别（top-down battle map）的 HF 镜像替代，属待确认选型。",
       "size_bytes": 23390424,
@@ -62,9 +62,9 @@
       "filename": "pytorch_lora_weights.safetensors",
       "precision": "fp16",
       "trigger_words": ["dnd battle map", "top down view", "2d"],
-      "license": "未核实：服务端与本机出站均不可达，无法读取模型卡许可原文；商用前必须复核",
-      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可未核实。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。",
-      "hash_compare_pending": "待用户从浏览器下载 fp16 文件后计算 SHA-256，与已装 LoRA a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b（23,390,424 字节）比对；一致方可认定为同一权重镜像。"
+      "license": "用户 2026-12-15 转述：该 Civitai 模型许可不允许我方商用（具体许可标签/条款原文未由我方复核，Civitai 原站不可达，CivArchive 镜像仅存 FAQ 问题未存答案）；不可作为正式生产模型。",
+      "reason": "服务端与本机出站均不可达（DNS/TLS 阻断），本轮未下载；许可按用户转述为商用受限/不可用。作者 handle 与已装 HF 仓 Fixedbot 高度相似，是否同一来源未证实。",
+      "hash_compare_pending": "待用户从浏览器下载 fp16 文件后计算 SHA-256，与已装 LoRA a4ac881262a0683141a8cd85c66a4b9a9b9bccef821107ca4510dd9e57a40a6b（23,390,424 字节）比对；一致方可认定为同一权重镜像。注意：若哈希一致而本模型商用受限，则 HF 侧 apache-2.0 标注存疑，已装 LoRA 不得进入生产。"
     },
     {
       "model_id": "mapcraft-ultimate-ttrpg-mapmaker-sdxl-v1",
