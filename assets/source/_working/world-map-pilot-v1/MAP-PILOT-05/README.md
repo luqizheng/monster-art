@@ -46,6 +46,13 @@
 | [field-green-a-r2-20261257](outputs/field-green-a-r2-20261257-1024.png) | 20261257 | GREEN-CROP-A | 1,566,766 / `4c5bf3fd…caeef3f` | **不通过**：抬升苗床/田块网格 + 浅色路网铺满，非单一作物表面。 |
 | [field-green-a-r2-20261258](outputs/field-green-a-r2-20261258-1024.png) | 20261258 | GREEN-CROP-A | 1,955,394 / `9a0a3f4d…7facfd` | **不通过**：迷宫式路网网格铺满画面。 |
 
+## 候选总览图（AI 初筛标注）
+
+- R1：[validation/candidates-overview-r1.png](validation/candidates-overview-r1.png)
+- R2：[validation/candidates-overview-r2.png](validation/candidates-overview-r2.png)
+
+绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
+
 ## Godot 游戏内验证
 
 独立 harness（仓库外 `D:\kudi-godot\map-pilot05-harness`）对 5 张代表性候选做了正俯视叠加与平铺截图；环境、逐候选结论与限制见 [GODOT-VALIDATION.md](GODOT-VALIDATION.md)，截图在 [validation/godot/](validation/godot/)，harness 快照在 [harness/godot-harness/](harness/godot-harness/)。
