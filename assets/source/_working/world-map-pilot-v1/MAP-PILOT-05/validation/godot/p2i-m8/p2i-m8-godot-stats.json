@@ -1,0 +1,185 @@
+{
+  "schema": "p2i-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "proposal": "per-sprite measured mirrored contact point (shadow_root, local offset vs canvas center) replaces the mirrored-anchor estimate; shadow root aligned to trunk base before light-vector offset; offset length scaled by sprite body height; P2f/P2g/P2h direction, flip_v and per-group weak shadow retained",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2i-m8-harness (copy of p2h-m8; per-sprite measured shadow_root contact offset)",
+  "harness_snapshot": "harness/godot-harness-p2i-m8/",
+  "layout_source": "D:/kudi-godot/map-pilot05-p2e-m8-harness/forest-layout.json (P2e, seed 20261222); layout unchanged",
+  "shadow_params": {
+    "tree": {
+      "offset_factor": [
+        0.55,
+        0.28
+      ],
+      "alpha": 0.32,
+      "scale": 1.0,
+      "flip_v": true,
+      "offset_basis": "body height"
+    },
+    "bush": {
+      "offset_factor": [
+        0.36,
+        0.18
+      ],
+      "alpha": 0.22,
+      "scale": 0.85,
+      "flip_v": true,
+      "offset_basis": "body height"
+    },
+    "scree": {
+      "offset_factor": [
+        0.22,
+        0.1
+      ],
+      "alpha": 0.14,
+      "scale": 0.72,
+      "flip_v": true,
+      "offset_basis": "body height"
+    }
+  },
+  "shadow_groups": {
+    "broadleaf-3q-b/c": "tree",
+    "conifer-3q-a/b": "tree",
+    "cluster-3q-c": "tree",
+    "bush-3q-d/e": "bush",
+    "rock-scree-3q-b": "scree"
+  },
+  "shadow_root_measure": {
+    "l3-tree-broadleaf-3q-b": {
+      "anchor": [
+        1.7,
+        -31.0
+      ],
+      "shadow_root": [
+        -2.5,
+        -31.0
+      ],
+      "canvas": 70,
+      "body_h": 62
+    },
+    "l3-tree-broadleaf-3q-c": {
+      "anchor": [
+        -1.5,
+        -31.0
+      ],
+      "shadow_root": [
+        2.6,
+        -32.0
+      ],
+      "canvas": 74
+    },
+    "l3-tree-conifer-3q-a": {
+      "anchor": [
+        0.8,
+        -31.0
+      ],
+      "shadow_root": [
+        -0.5,
+        -32.0
+      ],
+      "canvas": 70,
+      "body_h": 63
+    },
+    "l3-tree-conifer-3q-b": {
+      "anchor": [
+        1.6,
+        -28.5
+      ],
+      "shadow_root": [
+        -0.6,
+        -29.5
+      ],
+      "canvas": 65
+    },
+    "l3-forest-cluster-3q-c": {
+      "anchor": [
+        -0.5,
+        -58.5
+      ],
+      "shadow_root": [
+        -2.0,
+        -59.5
+      ],
+      "canvas": 157
+    },
+    "l3-bush-3q-e": {
+      "anchor": [
+        1.0,
+        -9.5
+      ],
+      "shadow_root": [
+        -0.2,
+        -10.5
+      ],
+      "canvas": 35
+    },
+    "l3-bush-3q-d": {
+      "anchor": [
+        0.1,
+        -13.5
+      ],
+      "shadow_root": [
+        0.0,
+        -8.5
+      ],
+      "canvas": 39
+    },
+    "l3-rock-scree-3q-b": {
+      "anchor": [
+        2.7,
+        -14.0
+      ],
+      "shadow_root": [
+        -3.9,
+        -15.0
+      ],
+      "canvas": 54
+    }
+  },
+  "placed": 770,
+  "texture_mem_bytes": 77631488,
+  "draw_calls": {
+    "map-fit": 616,
+    "out-2x": 164,
+    "maxzoom-grass": 59,
+    "maxzoom-soil-boundary": 43,
+    "maxzoom-rock-boundary": 24
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.667,
+    "maxzoom-grass": 6.567,
+    "maxzoom-soil-boundary": 6.567,
+    "maxzoom-rock-boundary": 6.633
+  },
+  "textures": {
+    "l3-rock-scree-3q-b-game-50px.png": {
+      "size": [
+        54,
+        54
+      ],
+      "bytes": 5024,
+      "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf"
+    },
+    "l3-bush-3q-d-game-36px-warm.png": {
+      "size": [
+        39,
+        39
+      ],
+      "bytes": 3445,
+      "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e"
+    },
+    "l3-bush-3q-e-game-32px-warm.png": {
+      "size": [
+        35,
+        35
+      ],
+      "bytes": 2536,
+      "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443"
+    }
+  }
+}

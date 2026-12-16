@@ -1,0 +1,24 @@
+; MONSTER MAP-PILOT-05 M4：M7 三地形 + L3 装饰精灵叠加预览 harness（独立工程）
+; Godot 4.7.2.stable.mono / Forward Plus
+config_version=5
+
+[application]
+
+config/name="MONSTER MAP-PILOT-05 M8 Forest Layout Harness"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=576
+window/size/window_width_override=1024
+window/size/window_height_override=576
+window/stretch/mode="disabled"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="forward_plus"
+environment/defaults/default_clear_color=Color(0.12, 0.12, 0.12, 1)
+
