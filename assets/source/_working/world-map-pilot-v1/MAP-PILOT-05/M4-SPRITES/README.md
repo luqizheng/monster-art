@@ -70,7 +70,12 @@
 - 引擎对照：harness `D:\kudi-godot\map-pilot05-p2-tree-persp-harness`（4 节点静态布局：旧 A/B vs 新 B/C 并排，阴影沿用 P1c 左上光右下影；快照 `../harness/godot-harness-p2-tree-persp/`）；截图 `../validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`，统计 `p2-tree-persp-godot-stats.json`（placed 4、draw call 5、纹理 77.3 MB、8.03 ms）。
 - 目检：新候选南侧露短树干、冠形有体积厚度；与 demo 3/4 口径方向一致。**OPEN**：树干长度/粗细是否合适待美术；3/4 树冠在俯视方格地图上的落地偏移、南北朝向一致性未测；针叶/林团/灌木是否同步改视角未决；AI 生成无 seed、许可口径待真人/法务复核。
 - 整林复测（2026-12-16）：两个候选已接入 M8 现役布局做混排探针（1/3 阔叶替换，rot=0 朝南），见 `../M8-FOREST/README.md` §3g 与 `../validation/godot/p2-m8/`。
-- 锚点校准（2026-12-16）：contact 距画布中心 31 px，着地锚点口径 PROPOSED，见 `../M8-FOREST/README.md` §3h 与 `../validation/godot/p2-anchor/`。
+- 锚点校准（2026-12-16）：contact 距画布中心 31 px，着地锚点口径 CONFIRMED，见 `../M8-FOREST/README.md` §3h 与 `../validation/godot/p2-anchor/`。
+
+## 6b. P2b 第二批 3/4 候选：针叶 A/B、林团 C、灌木 E（2026-12-16，CANDIDATE）
+
+- Seedream 透明底 1536² 生成 4 张：`l3-tree-conifer-3q-a`（深翠绿松/杉，冠 64）、`l3-tree-conifer-3q-b`（偏黄绿云杉，冠 60）、`l3-forest-cluster-3q-c`（多冠叠压林团，冠 144）、`l3-bush-3q-e`（低矮橄榄绿灌木，冠 32）。后处理 `../harness/p2b_persp_prep.py`；统计 `validation/p2b-tree-persp-prep-stats.json`；对照表 `p2b-tree-persp-compare-sheet.png`。4 张 V_mean<0.34，均经暖色校正后 gamma 0.84 提亮暗部。
+- 已接入 M8 全林探针（464 个 3q 节点），见 `../M8-FOREST/README.md` §3i 与 `../validation/godot/p2b-m8/`。OPEN：灌木 D（果点）、岩石堆 F 未出 3/4 版本；AI 无 seed、许可待真人/法务复核。
 
 ## 7. 记录
 
@@ -79,3 +84,4 @@
 | 0.1.0 | 2026-12-16 | 初版：4 个透明底俯视精灵（豆包 Seedream）→ 预乘 alpha 母版/游戏尺寸 + 暖色变体 → M7 整图引擎叠加（52 节点，draw call 53，56.7MB，6.5–6.8ms），4 张截图 + 2 张对照表 | CANDIDATE / PROPOSED |
 | 0.2.0 | 2026-12-16 | 模板池扩到 10 个（+针叶 A/B、阔叶 C/D、灌木 E、岩石堆 F）；`m4_sprite_prep.py` 对暗色模板（V<0.34）追加 gamma 0.84 暗部提亮；`-warm` 变体与 `m4-sprite-prep-stats.json` 已按 10 模板重生成（`m4-sprites-sheet.png` 为旧 4 模板表，现行总表见 `../validation/godot/m8-forest/m8-sprites-sheet-10.png`）；后续整图分布与引擎验证见 [../M8-FOREST/README.md](../M8-FOREST/README.md) | CANDIDATE / PROPOSED |
 | 0.3.0 | 2026-12-16 | §6（P2）：31° 3/4 鸟瞰树视角探针，2 个阔叶候选（3q-b/3q-c，南侧露树干）；离线对照表 + 4 节点静态引擎对照 harness 归档；旧俯视模板保留不动 | CANDIDATE / PROPOSED |
+| 0.4.0 | 2026-12-16 | §6b（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E；4 张暖色 + gamma 0.84 提亮；接入 M8 全林探针（464 个 3q 节点），见 §3i | CANDIDATE / PROPOSED |

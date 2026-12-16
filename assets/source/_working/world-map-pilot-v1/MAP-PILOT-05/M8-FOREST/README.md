@@ -116,7 +116,16 @@
 - 测量：`../harness/p2_anchor_measure.py` 输出 `../validation/godot/p2-anchor/p2-anchor-measure.json`（contact/冠心/偏移量）。测得接触锚点偏移：3q-b `(+1.7, -31.0)`、3q-c `(-1.5, -31.0)`（x 右 y 下，世界 px @scale 1）。
 - 探针 harness `D:\kudi-godot\map-pilot05-p2-anchor-harness`（p2-m8 拷贝，仅给两个 3q 模板加 contact 锚点偏移；俯视模板仍中心锚定；快照 `../harness/godot-harness-p2-anchor/`）；截图 `../validation/godot/p2-anchor/m8-p2a-*.png`；锚点示意 `p2-anchor-convention-sheet.png`（左中心锚定/右着地锚点）、近景对照 `p2-anchor-centered-vs-contact-sheet.png`；统计 `p2-anchor-godot-stats.json`。
 - 计数：placed 770；纹理显存 77,262,848 B；稳态 6.53–6.73 ms（冷启动 8.03 ms）；draw call 682 / 181 / 73 / 52 / 26。
-- **PROPOSED 口径**：3/4 精灵 root = 树干着地 contact 点（标准 3/4 放置），树冠位于锚点北侧；俯视精灵维持中心锚定。**待美术拍板**。残留 OPEN：contact 锚定下树冠北移 31 px，现有 24 px 最小间距是按中心锚定调的，北侧邻冠重叠需重抽稀或放宽间距；偏移量基于 AI 候选轮廓实测，素材定版后需复测。
+- **CONFIRMED（2026-12-16 用户拍板，仅限放置口径）**：3/4 精灵 root = 树干着地 contact 点（标准 3/4 放置），树冠位于锚点北侧；俯视精灵维持中心锚定。偏移量基于 AI 候选轮廓实测。残留 OPEN：contact 锚定下树冠北移 31 px，现有 24 px 最小间距是按中心锚定调的，北侧邻冠重叠需重抽稀或放宽间距；素材定版后偏移量需复测。
+
+## 3i. v0.2.8 第二批 3/4 精灵（针叶/林团/灌木 E）接入全林（2026-12-16，CANDIDATE）
+
+- 承接 §3g/§3h：锚点口径 CONFIRMED 后，补齐其余类别的 3/4 候选。Seedream 透明底新生成 4 张：`l3-tree-conifer-3q-a`（深翠绿松/杉）、`l3-tree-conifer-3q-b`（偏黄绿云杉）、`l3-forest-cluster-3q-c`（多树冠叠压林团）、`l3-bush-3q-e`（低矮橄榄绿灌木，不露干）。后处理 `../harness/p2b_persp_prep.py`（复用 M4 流程，4 张 V_mean<0.34 均加 gamma 0.84 暗部提亮）；统计 `../M4-SPRITES/validation/p2b-tree-persp-prep-stats.json`，对照表 `p2b-tree-persp-compare-sheet.png`。
+- 布局（`../harness/p2b_m8_layout_swap.py`，seed 20261222，位置/数量/分布不变）：阔叶仍每 3 棵换 1（108）；针叶 A/B、林团 C、灌木 E **全部替换**为 3q 版本；灌木 D、岩石堆 F 保留俯视。3q 节点共 **464**（阔叶 108 / 针叶 222 / 林团 52 / 灌木E 86），俯视余 266（阔叶 180 / 灌木D 79 / 岩石堆 7）；新模板 rot=0 朝南。替换统计 `../validation/godot/p2b-m8/p2b-m8-layout-swap-stats.json`。
+- 锚点偏移（contact 锚定，PROPOSED→CONFIRMED 口径）：针叶A `(0.8,-31.0)`、针叶B `(1.6,-28.5)`、林团 `(-0.5,-58.5)`、灌木E `(1.0,-9.5)`；测量 `p2b-anchor-measure.json`。
+- harness `D:\kudi-godot\map-pilot05-p2b-m8-harness`（p2-anchor 拷贝；快照 `../harness/godot-harness-p2b-m8/`）；截图 `../validation/godot/p2b-m8/m8-p2b-*.png` + 总览 `m8-p2b-overview-sheet.png` / `m8-p2b-maxzoom-sheet.png`；俯视 vs 3/4 对照 `p2b-topdown-vs-3q-compare-sheet.png`；统计 `p2b-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,612,544 B**；稳态 6.63–6.73 ms（冷启动 8.07 ms）；可见 draw call 682 / 181 / 72 / 53 / 26。
+- 目检：全林视角统一后针叶呈锥形露干、林团多冠叠压、灌木低伏，与 3/4 阔叶共处无明显风格断裂；近景针叶树干几像素高。残留 OPEN：灌木 D（带橙黄果点）、岩石堆 F 仍是俯视，未出 3/4 版本；contact 锚定下树冠北移，24 px 最小间距需重抽稀复核重叠；针叶/林团冠形开放度、树干粗细待美术；AI 素材无 seed、许可口径待真人/法务复核。
 
 ## 4. 本轮修掉的问题
 
@@ -144,4 +153,5 @@
 | 0.2.4 | 2026-12-16 | §3e（P1d）：裸土细节 2048@2048 → 1024-v2@1024（土块世界尺度再减半），Shader 拆 per-terrain tile；p1d harness 复测 5 截图（`validation/godot/p1d-soil/`），纹理 80.3 MB、稳态 6.47–6.70 ms | CANDIDATE / PROPOSED |
 | 0.2.5 | 2026-12-16 | §3f（P1e）：裸土细节 1024-v2@1024 → 512-v3@512（对齐草地细颗粒口径，土块再减半）；p1e harness 复测 5 截图（`validation/godot/p1e-soil/`），纹理 77.1 MB、稳态 6.60–6.70 ms | CANDIDATE / PROPOSED |
 | 0.2.6 | 2026-12-16 | §3g（P2 整林）：1/3 阔叶（108 棵）确定性替换为 3q-b/3q-c 3/4 露树干模板，rot=0 朝南；p2-m8 harness 复测 5 截图（`validation/godot/p2-m8/`），纹理 77.3 MB、稳态 6.50–6.67 ms；其余针叶/林团/灌木仍俯视 | CANDIDATE / PROPOSED |
-| 0.2.7 | 2026-12-16 | §3h（锚点）：实测 contact 距画布中心 31 px；p2-anchor harness 验证着地锚点口径（PROPOSED，待美术）；5 截图 + 锚点示意/对照归档（`validation/godot/p2-anchor/`），纹理 77.3 MB、稳态 6.53–6.73 ms | CANDIDATE / PROPOSED |
+| 0.2.7 | 2026-12-16 | §3h（锚点）：实测 contact 距画布中心 31 px；p2-anchor harness 验证着地锚点口径（CONFIRMED，用户拍板放置口径；素材仍 CANDIDATE）；5 截图 + 锚点示意/对照归档（`validation/godot/p2-anchor/`），纹理 77.3 MB、稳态 6.53–6.73 ms | CANDIDATE / CONFIRMED-anchor |
+| 0.2.8 | 2026-12-16 | §3i（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E 生成并入林；3q 节点 464（阔叶 108/针叶 222/林团 52/灌木E 86），灌木D/岩石堆仍俯视；p2b-m8 harness 复测 5 截图（`validation/godot/p2b-m8/`），纹理 77.6 MB、稳态 6.63–6.73 ms | CANDIDATE / PROPOSED |

@@ -1,0 +1,244 @@
+{
+  "schema": "p2b-tree-persp-prep-stats-v1",
+  "status": "CANDIDATE",
+  "view": "3/4 bird's-eye, ~31° off vertical (standard §6.3.1); trees expose short trunk on south/bottom side; bush stemless",
+  "note": "AI 生成候选；无 seed 记录；许可/商用口径待真人/法务复核；未登记 manifest",
+  "sprites": [
+    {
+      "id": "l3-tree-conifer-3q-a",
+      "role": "3/4 针叶 A（深翠绿松/杉，南侧露树干）",
+      "source": "gen-tree-conifer-3q-a.png",
+      "source_sha256": "9a51932471066bffb1e09798c36313ce43f3af7d37124743b7d84d492014ce3c",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        292,
+        115,
+        1240,
+        1418
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 70,
+      "crown_px": 64,
+      "hsv": {
+        "n": 75579,
+        "H_mean": 112.7,
+        "H_p10": 75.5,
+        "H_p90": 150.0,
+        "S_mean": 0.4,
+        "V_mean": 0.298,
+        "V_p10": 0.157,
+        "V_p90": 0.518,
+        "rgb_mean": [
+          57.4,
+          75.1,
+          48.7
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 75635,
+        "H_mean": 93.4,
+        "H_p10": 66.2,
+        "H_p90": 124.8,
+        "S_mean": 0.4,
+        "V_mean": 0.369,
+        "V_p10": 0.231,
+        "V_p90": 0.565,
+        "rgb_mean": [
+          77.7,
+          92.9,
+          55.7
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.701
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "role": "3/4 针叶 B（偏黄绿云杉，南侧露树干）",
+      "source": "gen-tree-conifer-3q-b.png",
+      "source_sha256": "122477dffbcda86b9798b3d7a87c5a4e0fbd3ef859c6a9b60f7f3a44e543dea6",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        278,
+        104,
+        1255,
+        1421
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 65,
+      "crown_px": 60,
+      "hsv": {
+        "n": 79302,
+        "H_mean": 84.4,
+        "H_p10": 55.1,
+        "H_p90": 123.8,
+        "S_mean": 0.474,
+        "V_mean": 0.293,
+        "V_p10": 0.161,
+        "V_p90": 0.502,
+        "rgb_mean": [
+          66.6,
+          72.7,
+          36.3
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 79380,
+        "H_mean": 70.9,
+        "H_p10": 51.7,
+        "H_p90": 93.8,
+        "S_mean": 0.5,
+        "V_mean": 0.37,
+        "V_p10": 0.231,
+        "V_p90": 0.584,
+        "rgb_mean": [
+          88.3,
+          90.6,
+          43.8
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.689
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "role": "3/4 林团 C（多树冠叠压，南侧露短树干）",
+      "source": "gen-forest-cluster-3q-c.png",
+      "source_sha256": "348d44e51de1c46e6b096b9f1d7164a50b77f3bd998a52f33797af2f1dae5802",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        182,
+        279,
+        1354,
+        1244
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 157,
+      "crown_px": 144,
+      "hsv": {
+        "n": 113553,
+        "H_mean": 87.3,
+        "H_p10": 52.9,
+        "H_p90": 141.4,
+        "S_mean": 0.433,
+        "V_mean": 0.321,
+        "V_p10": 0.149,
+        "V_p90": 0.58,
+        "rgb_mean": [
+          73.7,
+          79.4,
+          44.8
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 113559,
+        "H_mean": 72.8,
+        "H_p10": 49.2,
+        "H_p90": 108.0,
+        "S_mean": 0.457,
+        "V_mean": 0.398,
+        "V_p10": 0.212,
+        "V_p90": 0.675,
+        "rgb_mean": [
+          95.3,
+          96.6,
+          51.8
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.56
+    },
+    {
+      "id": "l3-bush-3q-e",
+      "role": "3/4 灌木 E（低矮橄榄绿叶团，不露干）",
+      "source": "gen-bush-3q-e.png",
+      "source_sha256": "f3a8d26930257b72a297ded783dc227e6c06750ec609d2f792145e94511ac631",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        223,
+        409,
+        1311,
+        1127
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 35,
+      "crown_px": 32,
+      "hsv": {
+        "n": 90884,
+        "H_mean": 86.4,
+        "H_p10": 65.5,
+        "H_p90": 112.5,
+        "S_mean": 0.401,
+        "V_mean": 0.294,
+        "V_p10": 0.137,
+        "V_p90": 0.537,
+        "rgb_mean": [
+          66.1,
+          75.0,
+          44.1
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 91517,
+        "H_mean": 71.9,
+        "H_p10": 58.5,
+        "H_p90": 90.0,
+        "S_mean": 0.436,
+        "V_mean": 0.362,
+        "V_p10": 0.22,
+        "V_p90": 0.553,
+        "rgb_mean": [
+          86.9,
+          92.0,
+          50.9
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.644
+    }
+  ]
+}

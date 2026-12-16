@@ -1,0 +1,122 @@
+{
+  "schema": "p2b-anchor-measure-v1",
+  "status": "CANDIDATE",
+  "sprites": {
+    "l3-tree-conifer-3q-a": {
+      "canvas": 70,
+      "bbox": [
+        11,
+        3,
+        57,
+        66
+      ],
+      "center": [
+        35.0,
+        35.0
+      ],
+      "crown_centroid": [
+        34.5,
+        36.4
+      ],
+      "contact": [
+        34.2,
+        66.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        0.8,
+        -31.0
+      ],
+      "crown_north_of_contact": [
+        0.3,
+        -29.6
+      ]
+    },
+    "l3-tree-conifer-3q-b": {
+      "canvas": 65,
+      "bbox": [
+        10,
+        3,
+        54,
+        61
+      ],
+      "center": [
+        32.5,
+        32.5
+      ],
+      "crown_centroid": [
+        32.0,
+        33.6
+      ],
+      "contact": [
+        30.9,
+        61.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        1.6,
+        -28.5
+      ],
+      "crown_north_of_contact": [
+        1.1,
+        -27.4
+      ]
+    },
+    "l3-forest-cluster-3q-c": {
+      "canvas": 157,
+      "bbox": [
+        6,
+        19,
+        150,
+        137
+      ],
+      "center": [
+        78.5,
+        78.5
+      ],
+      "crown_centroid": [
+        78.8,
+        72.4
+      ],
+      "contact": [
+        79.0,
+        137.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        -0.5,
+        -58.5
+      ],
+      "crown_north_of_contact": [
+        -0.2,
+        -64.6
+      ]
+    },
+    "l3-bush-3q-e": {
+      "canvas": 35,
+      "bbox": [
+        1,
+        7,
+        33,
+        27
+      ],
+      "center": [
+        17.5,
+        17.5
+      ],
+      "crown_centroid": [
+        16.9,
+        16.4
+      ],
+      "contact": [
+        16.5,
+        27.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        1.0,
+        -9.5
+      ],
+      "crown_north_of_contact": [
+        0.3,
+        -10.6
+      ]
+    }
+  }
+}

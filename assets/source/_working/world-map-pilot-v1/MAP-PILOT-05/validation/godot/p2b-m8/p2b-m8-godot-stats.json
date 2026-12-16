@@ -1,0 +1,80 @@
+{
+  "schema": "p2b-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2b-m8-harness (copy of p2-anchor; conifers/cluster/bush-e + 1/3 broadleaf → 3q, contact anchor)",
+  "harness_snapshot": "harness/godot-harness-p2b-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout.json (seed 20261222); rules in p2b-m8-layout-swap-stats.json",
+  "anchor_convention": "CONFIRMED: root = trunk contact for 3/4 sprites; top-down keep center anchor; offsets in p2b-anchor-measure.json",
+  "placed": 770,
+  "texture_mem_bytes": 77612544,
+  "draw_calls": {
+    "map-fit": 682,
+    "out-2x": 181,
+    "maxzoom-grass": 72,
+    "maxzoom-soil-boundary": 53,
+    "maxzoom-rock-boundary": 26
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.7,
+    "maxzoom-grass": 6.733,
+    "maxzoom-soil-boundary": 6.633,
+    "maxzoom-rock-boundary": 6.7
+  },
+  "anchor_offsets_px": {
+    "l3-tree-conifer-3q-a": [
+      0.8,
+      -31.0
+    ],
+    "l3-tree-conifer-3q-b": [
+      1.6,
+      -28.5
+    ],
+    "l3-forest-cluster-3q-c": [
+      -0.5,
+      -58.5
+    ],
+    "l3-bush-3q-e": [
+      1.0,
+      -9.5
+    ]
+  },
+  "textures": {
+    "l3-tree-conifer-3q-a-game-64px-warm.png": {
+      "size": [
+        70,
+        70
+      ],
+      "bytes": 7170,
+      "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876"
+    },
+    "l3-tree-conifer-3q-b-game-60px-warm.png": {
+      "size": [
+        65,
+        65
+      ],
+      "bytes": 6462,
+      "sha256": "bf06e0b13053b74b3a96a940cdab0e7993c6001a34279aea6f8b0fcc60371c81"
+    },
+    "l3-forest-cluster-3q-c-game-144px-warm.png": {
+      "size": [
+        157,
+        157
+      ],
+      "bytes": 35384,
+      "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292"
+    },
+    "l3-bush-3q-e-game-32px-warm.png": {
+      "size": [
+        35,
+        35
+      ],
+      "bytes": 2536,
+      "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443"
+    }
+  }
+}

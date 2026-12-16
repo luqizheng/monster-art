@@ -202,7 +202,9 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P2 整林复测（2026-12-16，CANDIDATE）：** 用户确认单棵观感后，3q-b/3q-c 接入现役 M8 整片布局：1/3 阔叶（108 棵）确定性替换，rot=0 树干朝南；`validation/godot/p2-m8/`（5 截图 + 俯视 vs 3/4 对照 + stats），纹理 77.3 MB、稳态 6.50–6.67 ms。混排读感连贯；针叶/林团/灌木仍俯视，落地锚点与朝向一致性待美术。
 
-**P2 锚点校准（2026-12-16，CANDIDATE / PROPOSED）：** 实测树干 contact 距画布中心 31 px；`validation/godot/p2-anchor/` 验证着地锚点口径（root=树干 contact，树冠居北），偏移 3q-b `(+1.7,-31.0)`、3q-c `(-1.5,-31.0)`；待美术拍板，contact 锚定下间距抽稀需复核。
+**P2 锚点校准（2026-12-16，CANDIDATE / CONFIRMED 口径）：** 实测树干 contact 距画布中心 31 px；`validation/godot/p2-anchor/` 验证着地锚点口径（root=树干 contact，树冠居北），偏移 3q-b `(+1.7,-31.0)`、3q-c `(-1.5,-31.0)`；口径已经用户拍板 CONFIRMED，contact 锚定下间距抽稀仍需复核。
+
+**P2b 全林 3/4（2026-12-16，CANDIDATE）：** 补齐针叶 A/B、林团 C、灌木 E 的 3/4 候选；3q 节点 464（阔叶 108/针叶 222/林团 52/灌木E 86），灌木D、岩石堆仍俯视；`validation/godot/p2b-m8/`（5 截图 + 对照 + stats），纹理 77.6 MB、稳态 6.63–6.73 ms。
 
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 

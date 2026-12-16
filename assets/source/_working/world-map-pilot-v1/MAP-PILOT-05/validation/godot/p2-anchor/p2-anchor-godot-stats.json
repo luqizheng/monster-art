@@ -7,7 +7,7 @@
   "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
   "harness": "D:/kudi-godot/map-pilot05-p2-anchor-harness (copy of p2-m8; 3q-b/c apply contact-anchor offset)",
   "harness_snapshot": "harness/godot-harness-p2-anchor/",
-  "anchor_convention": "PROPOSED: root = trunk contact point; offsets measured in p2-anchor-measure.json; top-down sprites keep center anchor",
+  "anchor_convention": "CONFIRMED by user 2026-12-16 (placement convention only; assets remain CANDIDATE): root = trunk contact point; offsets measured in p2-anchor-measure.json; top-down sprites keep center anchor",
   "anchor_offsets_px": {
     "l3-tree-broadleaf-3q-b": [
       1.7,

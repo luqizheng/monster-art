@@ -557,7 +557,14 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 实测两个 3q 精灵树干 contact 距画布中心约 31 px（冠心在 contact 北侧约 35 px）；现役按画布中心锚定，冠心落在布局点、树干底偏南。测得锚点偏移 3q-b `(+1.7,-31.0)`、3q-c `(-1.5,-31.0)`。
 - harness `D:\kudi-godot\map-pilot05-p2-anchor-harness`（p2-m8 拷贝，仅两个 3q 加 contact 锚点偏移；俯视模板不变；快照 `harness/godot-harness-p2-anchor/`）；截图 `validation/godot/p2-anchor/`；锚点示意 `p2-anchor-convention-sheet.png`、近景对照 `p2-anchor-centered-vs-contact-sheet.png`；统计 `p2-anchor-godot-stats.json`、测量 `p2-anchor-measure.json`。
 - 计数：placed 770；纹理 77,262,848 B；稳态 6.53–6.73 ms；draw call 682 / 181 / 73 / 52 / 26。
-- PROPOSED 口径：3/4 精灵 root = 树干 contact，树冠居锚点北侧；俯视精灵维持中心锚定，待美术拍板。OPEN：contact 锚定下树冠北移 31 px，24 px 最小间距需重抽稀复核重叠；素材定版后偏移量需复测。全部 CANDIDATE。
+- CONFIRMED（2026-12-16 用户拍板，仅限放置口径）：3/4 精灵 root = 树干 contact，树冠居锚点北侧；俯视精灵维持中心锚定。OPEN：contact 锚定下树冠北移 31 px，24 px 最小间距需重抽稀复核重叠；素材定版后偏移量需复测。全部 CANDIDATE。
+
+### P2b 第二批 3/4 精灵（针叶/林团/灌木 E）全林复测（2026-12-16，Forward Plus）
+
+- 新生成 4 张 3/4 候选：针叶 A/B、林团 C、灌木 E；后处理暖色校正 + 暗部 gamma 0.84。布局在 seed 20261222 现役结果上：针叶/林团/灌木E 全替换、阔叶 1/3 替换，3q 共 464 节点；灌木D、岩石堆仍俯视；rot=0 朝南，contact 锚点偏移见 `p2b-anchor-measure.json`。
+- harness `D:\kudi-godot\map-pilot05-p2b-m8-harness`（快照 `harness/godot-harness-p2b-m8/`）；截图 `validation/godot/p2b-m8/`；统计 `p2b-m8-godot-stats.json`、布局替换 `p2b-m8-layout-swap-stats.json`。
+- 计数：placed 770；纹理 77,612,544 B；稳态 6.63–6.73 ms（冷启动 8.07 ms）；draw call 682 / 181 / 72 / 53 / 26。
+- 目检：全林视角统一，针叶锥形露干、林团多冠叠压、灌木低伏，与阔叶 3/4 无明显断裂。OPEN：灌木D/岩石堆仍俯视；contact 锚点下间距抽稀待复核；冠形/树干粗细待美术；AI 素材许可待复核。全部 CANDIDATE。
 
 ## 4. 验证暴露的共性问题
 
