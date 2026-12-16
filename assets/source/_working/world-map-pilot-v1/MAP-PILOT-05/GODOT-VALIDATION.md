@@ -615,6 +615,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 770；纹理 77,631,488 B；稳态 6.57–6.63 ms（冷启动 8.07 ms）；draw call 616 / 164 / 59 / 43 / 24。
 - 目检：针叶/阔叶影子根部与本体树干基部紧贴、向右下出投影，脱开问题消除。OPEN：光向角度/长度/透明度待美术定版；阴影仍复用本体轮廓读作树形，柔和暗斑/压扁羽化未评估。参数 PROPOSED，素材 CANDIDATE。
 
+### P2j 假阴影改为独立软暗斑（2026-12-16，Forward Plus）
+
+- 对照 AI 自然投影参考：镜像复用本体轮廓读作第二棵树、边缘硬、根部易留缝。阴影改为离线生成的径向羽化椭圆暗斑（`shadow-blob.png`）；暗斑按冠幅压扁（宽 = 冠幅×1.0、高 = 冠幅×0.68），根部对齐树干 contact 锚点后沿光向平移；透明度乔木 0.42 / 灌木 0.30 / 碎石 0.20。布局、精灵素材、向右为主光向保留。
+- harness `D:\kudi-godot\map-pilot05-p2j-m8-harness`（快照 `harness/godot-harness-p2j-m8/`，含 `shadow-blob.png`）；截图 `validation/godot/p2j-m8/`；对照 `p2j-shadow-grass-compare-sheet.png`、`p2j-shadow-rock-compare-sheet.png`；统计 `p2j-m8-godot-stats.json`。
+- 计数：placed 770；纹理 77,720,576 B；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1541 / 384 / 136 / 100 / 56（暗斑独立 Sprite，未合批）。
+- 目检：影子不再读作第二棵树，根部贴树干向右下柔和铺开、边缘羽化。OPEN：暗斑形状/压扁/透明度/光向长度待美术定版；统一椭圆未按冠形分形；draw call 移动端预算未评估。参数 PROPOSED，素材 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

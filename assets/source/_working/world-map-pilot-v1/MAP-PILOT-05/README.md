@@ -220,6 +220,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P2i 影子根部实测 contact 点对齐（2026-12-16，CANDIDATE / PROPOSED）：** 8 个现役精灵逐一实测镜像 contact 点局部偏移（shadow_root），替代旧镜像锚点估算，影子树干紧贴本体树干；`validation/godot/p2i-m8/`，纹理 77.6 MB、稳态 6.57–6.63 ms。
 
+**P2j 假阴影改为独立软暗斑（2026-12-16，CANDIDATE / PROPOSED）：** 阴影由镜像贴图改为径向羽化椭圆暗斑，按冠幅压扁、根部贴树干向右下铺开，不再读作第二棵树；`validation/godot/p2j-m8/`，纹理 77.7 MB、稳态 6.50–6.73 ms；暗斑为独立 Sprite，draw call 上升待合批。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

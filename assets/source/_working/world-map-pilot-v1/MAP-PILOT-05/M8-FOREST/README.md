@@ -181,6 +181,13 @@
 - 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.57–6.63 ms（冷启动 8.07 ms）；可见 draw call 616 / 164 / 59 / 43 / 24。
 - 目检：针叶/阔叶影子根部与本体树干基部紧贴、向右下出投影，接壤处脱开问题消除。残留 OPEN：光向角度/阴影长度/透明度仍为探针初值待美术定版；阴影复用本体轮廓仍读作树形，是否改为柔和暗斑、是否压扁羽化未评估；AI 素材许可待复核。
 
+## 3q. v0.2.16 假阴影改为独立软暗斑（2026-12-16，CANDIDATE / PROPOSED）
+
+- 对照 AI 自然投影参考图定位：镜像复用本体轮廓的影子读作「第二棵树」、边缘硬、根部易留缝。对策：阴影不再镜像贴图，改为离线生成的径向羽化椭圆暗斑（`shadow-blob.png`）；暗斑尺寸按冠幅（宽 = 冠幅×1.0、高 = 冠幅×0.68，地面压扁），根部对齐树干 contact 锚点后沿光向平移；透明度乔木 0.42 / 灌木 0.30 / 碎石 0.20。P2i 的布局、精灵素材、向右为主光向保留。
+- harness `D:\kudi-godot\map-pilot05-p2j-m8-harness`（p2i 拷贝；快照 `../harness/godot-harness-p2j-m8/`，含 `shadow-blob.png`）；截图 `../validation/godot/p2j-m8/m8-p2j-*.png` + 总览 `m8-p2j-overview-sheet.png` / `m8-p2j-maxzoom-sheet.png`；对照 `p2j-shadow-grass-compare-sheet.png`、`p2j-shadow-rock-compare-sheet.png`；统计 `p2j-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,720,576 B**；稳态 6.50–6.73 ms（冷启动 8.07 ms）；可见 draw call 1541 / 384 / 136 / 100 / 56（暗斑为独立 Sprite，draw call 较镜像版上升，未图集/未合批）。
+- 目检：影子不再读作第二棵树，根部贴树干向右下柔和铺开，边缘羽化。残留 OPEN：暗斑形状/压扁程度/透明度/光向长度仍为探针初值待美术定版；暗斑为统一椭圆，未按冠形分形；draw call 量级待移动端预算评估；AI 素材许可待复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -216,3 +223,4 @@
 | 0.2.13 | 2026-12-16 | §3n（P2g）：阴影纵向镜像、贴合树干根部，光向改向右为主；p2g-m8 harness 复测 5 截图（`validation/godot/p2g-m8/`），纹理 77.6 MB、稳态 6.60–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.14 | 2026-12-16 | §3o（P2h）：镜像后影子根部对齐本体树干根部再沿光向平移，平移基准改为精灵本体高度；p2h-m8 harness 复测 5 截图（`validation/godot/p2h-m8/`），纹理 77.6 MB、稳态 6.57–6.70 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.15 | 2026-12-16 | §3p（P2i）：8 个现役精灵逐一实测镜像 contact 点局部偏移（shadow_root），替代旧镜像锚点估算；p2i-m8 harness 复测 5 截图（`validation/godot/p2i-m8/`），纹理 77.6 MB、稳态 6.57–6.63 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.16 | 2026-12-16 | §3q（P2j）：假阴影由镜像贴图改为独立径向羽化椭圆软暗斑，按冠幅压扁、根部贴树干；p2j-m8 harness 复测 5 截图（`validation/godot/p2j-m8/`），纹理 77.7 MB、稳态 6.50–6.73 ms；draw call 上升（未合批）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
