@@ -124,16 +124,17 @@ def fix_seam_if_needed(det, seed, use_blend=False):
 
 
 def wrap_down(arr, target=1024, pad=128):
-    """周期 wrap-pad Lanczos 2048→1024（同 M3 旧法，避免边界失真）。"""
+    """周期 wrap-pad Lanczos 2048→target（同 M3 旧法，避免边界失真）。"""
+    factor = 2048 // target
     p = np.pad(arr, ((pad, pad), (pad, pad), (0, 0)), mode="wrap")
-    big = Image.fromarray(p).resize(((2048 + 2 * pad) // 2, (2048 + 2 * pad) // 2), Image.LANCZOS)
-    return np.asarray(big)[pad // 2:pad // 2 + target, pad // 2:pad // 2 + target]
+    big = Image.fromarray(p).resize(((2048 + 2 * pad) // factor, (2048 + 2 * pad) // factor), Image.LANCZOS)
+    return np.asarray(big)[pad // factor:pad // factor + target, pad // factor:pad // factor + target]
 
 
 def main():
     cols = colorsys  # noqa
-    rep = {"schema": "p1-rock-soil-rebuild-stats-v2", "status": "CANDIDATE",
-           "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1d 1024-v2 @ tile 1024 (1 texel=1 world px, 土块世界尺度再减半)"}
+    rep = {"schema": "p1-rock-soil-rebuild-stats-v3", "status": "CANDIDATE",
+           "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1e 512-v3 @ tile 512 (1 texel=1 world px, 土块世界尺度对齐草地细颗粒口径再减半)"}
     jobs = [
         ("rock", ROOT / "M3-ROCK" / "downloads" / "polyhaven-rock_ground_02-diff-2k.jpg",
          ROOT / "M3-ROCK" / "validation" / "rock-rock_ground_02-detail-1024-candidate.png",
@@ -141,8 +142,8 @@ def main():
          38.0, 0.12, 0.45, 0.11, 20261219, 2048),
         ("soil", ROOT / "M1-SOURCE-LIB" / "downloads" / "polyhaven-farm_soil-diff-2k.jpg",
          ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-1024-candidate.png",
-         ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-1024-v2-candidate.png",
-         30.0, 0.42, 0.42, 0.06, 20261218, 1024),
+         ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-512-v3-candidate.png",
+         30.0, 0.42, 0.42, 0.06, 20261218, 512),
     ]
     for name, src, oldp, outp, h_t, s_t, v_m, v_sd, seed, out_res in jobs:
         det = grade(src, h_t, s_t, v_m, v_sd, seed)
@@ -151,8 +152,8 @@ def main():
             # 岩面像素级 wrap 差为内部 1.2×（缩放后 zoom0.5 可见 tile 边界），先羽化无缝化再评缝
             det = make_seamless(det, margin=128)
             blend = True
-        if out_res == 1024:
-            det = wrap_down(det, 1024, pad=128)
+        if out_res < 2048:
+            det = wrap_down(det, out_res, pad=128)
         det2, seam_before, ramped = fix_seam_if_needed(det, seed)
         Image.fromarray(det2).save(outp)
         old = np.asarray(Image.open(oldp).convert("RGB"))

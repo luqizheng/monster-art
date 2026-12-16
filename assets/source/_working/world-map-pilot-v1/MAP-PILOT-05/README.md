@@ -196,6 +196,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P1d 裸土细节尺度再减半（2026-12-16，CANDIDATE）：** 用户反馈「黄土地还是太大了，要小点」——裸土细节由 2048² @ tile 2048 改为 **1024-v2 @ tile 1024 世界 px**（wrap-pad Lanczos 2048→1024，1 texel = 1 世界 px，土块/秸秆世界尺度较 P1b 再减半）；Shader 拆 per-terrain tile（草/岩 2048、土 1024）。产物 `T1-TRANSITION/validation/soil-farm_soil-detail-1024-v2-candidate.png`；复测 `validation/godot/p1d-soil/`（`p1d-soil-compare-sheet.png`、`m8-p1d-maxzoom-sheet.png`）；纹理显存 80.3 MB、稳态 6.47–6.70 ms。类别回查：M3 石头地表定位为**裸岩/碎石坡（砾石）**，不是沙漠；沙地为独立未开工类别。OPEN：写实秸秆残留、土壤深棕色相是否需偏黄。
 
+**P1e 裸土细节再减半（2026-12-16，CANDIDATE）：** 用户指示「按照草地的比例继续缩小」——裸土细节改 **512-v3 @ tile 512 世界 px**（1 texel = 1 世界 px，土块 10–20→5–10 px 级，对齐草地细颗粒口径）。产物 `T1-TRANSITION/validation/soil-farm_soil-detail-512-v3-candidate.png`；复测 `validation/godot/p1e-soil/`（`p1e-soil-compare-sheet.png`、`m8-p1e-maxzoom-sheet.png`）；纹理显存 77.1 MB、稳态 6.60–6.70 ms。OPEN：少量秸秆残留、深棕色相待美术拍板；256 周期平铺对称感需权衡。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

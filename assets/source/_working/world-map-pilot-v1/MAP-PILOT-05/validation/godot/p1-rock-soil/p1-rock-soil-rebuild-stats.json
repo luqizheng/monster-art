@@ -1,7 +1,7 @@
 {
-  "schema": "p1-rock-soil-rebuild-stats-v2",
+  "schema": "p1-rock-soil-rebuild-stats-v3",
   "status": "CANDIDATE",
-  "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1d 1024-v2 @ tile 1024 (1 texel=1 world px, 土块世界尺度再减半)",
+  "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1e 512-v3 @ tile 512 (1 texel=1 world px, 土块世界尺度对齐草地细颗粒口径再减半)",
   "rock": {
     "source": "polyhaven-rock_ground_02-diff-2k.jpg",
     "old_detail_1024": {
@@ -59,37 +59,37 @@
       "grad_ratio_gy_gx": 0.985
     },
     "new_detail": {
-      "name": "soil_new_1024",
-      "luma_mean": 0.3491,
-      "luma_sd": 0.0515,
-      "HP_s1_sd": 0.0205,
-      "HP_s2_sd": 0.03,
-      "LP_s8_sd": 0.023,
-      "grad_ratio_gy_gx": 0.985
+      "name": "soil_new_512",
+      "luma_mean": 0.349,
+      "luma_sd": 0.0475,
+      "HP_s1_sd": 0.0224,
+      "HP_s2_sd": 0.0314,
+      "LP_s8_sd": 0.0151,
+      "grad_ratio_gy_gx": 0.987
     },
     "seam_source_2048": {
-      "seamLR_ratio": 1.5946,
-      "seamTB_ratio": 0.5677,
-      "wrap_x_p95": 17.0,
-      "interior_x_p95": 16.667,
-      "wx_ix_ratio": 0.96,
-      "wy_iy_ratio": 1.002
+      "seamLR_ratio": 1.721,
+      "seamTB_ratio": 0.2031,
+      "wrap_x_p95": 19.483,
+      "interior_x_p95": 18.333,
+      "wx_ix_ratio": 0.987,
+      "wy_iy_ratio": 0.929
     },
     "seam_fixed": {
-      "seamLR_ratio": 0.9545,
-      "seamTB_ratio": 0.3495,
-      "wrap_x_p95": 16.95,
-      "interior_x_p95": 16.667,
-      "wx_ix_ratio": 0.963,
-      "wy_iy_ratio": 1.004
+      "seamLR_ratio": 0.4386,
+      "seamTB_ratio": 0.0898,
+      "wrap_x_p95": 19.333,
+      "interior_x_p95": 18.333,
+      "wx_ix_ratio": 0.993,
+      "wy_iy_ratio": 0.926
     },
     "edge_feather_blend_margin_px": 0,
     "dc_ramp_applied": true,
-    "out": "soil-farm_soil-detail-1024-v2-candidate.png",
+    "out": "soil-farm_soil-detail-512-v3-candidate.png",
     "size": [
-      1024,
-      1024
+      512,
+      512
     ],
-    "tile_world_px": 1024
+    "tile_world_px": 512
   }
 }

@@ -96,6 +96,13 @@
 - 计数：placed 770；纹理显存 **80,289,280 B**（P1c 92.9 MB → 降 12.6 MB，来自土壤细节 2048²→1024²）；稳态 6.47–6.70 ms（冷启动 8.07 ms）；可见 draw call 660 / 180 / 72 / 48 / 25。
 - 目检：土壤土块由 20–40 px 级降到 10–20 px 级，与草叶尺度更协调；out-2x 未见 tile 重复或接缝。残留 OPEN：写实秸秆/枯枝仍可见；土壤偏深棕，是否需更偏黄土色相待美术拍板。
 
+## 3f. v0.2.5 裸土细节再减半（P1e，2026-12-16，CANDIDATE）
+
+- 用户指示「按照草地的比例继续缩小」：裸土细节由 1024-v2 @ tile 1024 再改 **512-v3 @ tile 512 世界 px**（wrap-pad Lanczos 2048→512，1 texel = 1 世界 px；特征世界尺度较 P1d 再减半，目检土块 10–20→5–10 px 级）；色板与低频底图未动。
+- 新 harness `D:\kudi-godot\map-pilot05-p1e-soil-harness`（p1d 拷贝，仅换 detail_soil、`tile_soil=512`；草/岩/阴影/树冠不变；快照 `../harness/godot-harness-p1e-soil/`）；截图 `../validation/godot/p1e-soil/m8-p1e-*.png`（5 张）+ 总览 `m8-p1e-overview-sheet.png` / `m8-p1e-maxzoom-sheet.png`；对比图 `p1e-soil-compare-sheet.png`；统计 `p1e-soil-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,143,552 B**（P1d 80.3 MB → −3.1 MB）；稳态 6.60–6.70 ms（冷启动 8.07 ms）；可见 draw call 660 / 180 / 72 / 48 / 25。
+- 目检：土壤颗粒进一步细化、与草叶细颗粒口径接近；zoom 0.5 下 512 周期可见约 4 个平铺周期，未见明显重复或接缝。残留 OPEN：少量秸秆/枯枝仍可见；深棕色相待美术拍板；若继续压到 256 周期平铺对称感会进一步上升，需权衡。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -120,3 +127,4 @@
 | 0.2.2 | 2026-12-16 | §3c（P1b）：裸岩/裸土细节层 1024²→2048²（1 texel = 1 世界 px），裸岩 128 px 羽化无缝化；p1b harness 重跑 5 截图（`validation/godot/p1-rock-soil/`）；纹理显存 92.9 MB、稳态 6.53–6.73 ms | CANDIDATE / PROPOSED |
 | 0.2.3 | 2026-12-16 | §3d（P1c）：demo 光源/视角实测；阴影偏移 (4,6)px → (0.46,0.63)×半画布（64 px 冠 ≈ (16,22) px）；p1c harness 复测 5 截图（`validation/godot/p1c-light/`），纹理 92.9 MB、稳态 6.5–6.67 ms | CANDIDATE / PROPOSED |
 | 0.2.4 | 2026-12-16 | §3e（P1d）：裸土细节 2048@2048 → 1024-v2@1024（土块世界尺度再减半），Shader 拆 per-terrain tile；p1d harness 复测 5 截图（`validation/godot/p1d-soil/`），纹理 80.3 MB、稳态 6.47–6.70 ms | CANDIDATE / PROPOSED |
+| 0.2.5 | 2026-12-16 | §3f（P1e）：裸土细节 1024-v2@1024 → 512-v3@512（对齐草地细颗粒口径，土块再减半）；p1e harness 复测 5 截图（`validation/godot/p1e-soil/`），纹理 77.1 MB、稳态 6.60–6.70 ms | CANDIDATE / PROPOSED |

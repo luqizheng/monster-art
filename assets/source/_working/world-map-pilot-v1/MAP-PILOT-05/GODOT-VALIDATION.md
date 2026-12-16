@@ -531,6 +531,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：土壤土块由 20–40 px 级降到 10–20 px 级；out-2x 未见 tile 重复或接缝。残留 OPEN：写实秸秆/枯枝仍可见；土壤偏深棕，是否需更偏黄土色相待美术拍板。全部 CANDIDATE。
 - **类别核对（文档回查）**：M3「石头的土地」在规范中定位为 **裸岩 / 碎石坡（scree / 砾石地表）**，不是沙漠；`P4-TERRAIN-TEXTURE-SPEC.md` 类别表与 Art Bible 地表清单中「沙地/沙岸」是独立类别，本仓库未规划沙漠/荒漠地形；当前候选源 `rock_ground_02` 为 3m 碎石 + 砂土扫描。
 
+### P1e 裸土细节再减半（2026-12-16，Forward Plus）
+
+- 用户指示「按照草地的比例继续缩小」：裸土细节由 1024-v2 @ tile 1024 改为 **512-v3 @ tile 512 世界 px**（wrap-pad Lanczos 2048→512，1 texel = 1 世界 px；特征世界尺度较 P1d 再减半）；色板 H30/S0.42/V0.42±0.06 与低频底图未动。
+- harness：`D:\kudi-godot\map-pilot05-p1e-soil-harness`（p1d 拷贝，仅替换 `detail_soil`、`tile_soil=512`；草/岩/阴影/树冠不变；快照 `harness/godot-harness-p1e-soil/`）。
+- 截图 `validation/godot/p1e-soil/`：`m8-p1e-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；总览 `m8-p1e-overview-sheet.png`、`m8-p1e-maxzoom-sheet.png`；对比图 `p1e-soil-compare-sheet.png`（P1d vs P1e 土壤 2× 局部）；`p1e-soil-godot-stats.json`。计数：placed 770、纹理 **77,143,552 B**（P1d 80.3 MB → −3.1 MB）、稳态 6.60–6.70 ms、draw call 660/180/72/48/25。
+- 目检：土块降到 5–10 px 级、与草叶细颗粒口径接近；zoom 0.5 下 512 周期约 4 个平铺周期，未见明显重复/接缝。残留 OPEN：少量秸秆/枯枝；土壤深棕色相待美术拍板；继续压到 256 周期平铺对称感上升，需权衡。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
