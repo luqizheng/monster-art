@@ -516,6 +516,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 指标：placed 770、纹理显存 92,872,192 B（+25.2 MB vs P1 草版）、稳态 6.53–6.73 ms、draw call 660/177/68/47/25；细节层 luma/HP/LP 与旧版基本持平（soil luma 0.349、rock 略降），差异为主观尺度减半。
 - 目检：碎石/土块/秸秆在 zoom 1.0 下尺寸减半，与草叶尺度协调；zoom 0.5 岩区原 tile 边界消失（边缘羽化 128 px 无缝化，wx/ix 1.065 / wy/iy 1.093）；裸岩亮灰与裸土棕调本轮未调色。**技术观感验证，非美术通过；全部 CANDIDATE。**
 
+### P1c 太阳/阴影方向与长度修订（2026-12-16，Forward Plus）
+
+- 用户提出「太阳的照射角度 / demo 未必是 top-down」。对 demo 参考图 1942×1214 原生像素做实测：孤立树周围环形亮度剖面（半径 27–48 px）显示最暗扇区在屏幕 **45–75°（右下）**，阴影向量约 (+0.57, +0.82)；光照来自**左上**；阴影偏移约冠幅 0.5–0.6×（56 px 冠 ≈ (15,21) px）；树冠下可见树干、房屋可见南墙 → 相机为 **3/4 鸟瞰（俯视角约 55–60°，偏离垂直 30–35°，近正交）**，非严格正俯视。
+- 旧 harness 阴影偏移 `Vector2(4, 6) * s`（≈4–6 px）方向近似但长度只有 demo 的约 1/3–1/4。新 harness `D:\kudi-godot\map-pilot05-p1c-light-harness`（p1b 拷贝，仅改 `sh.position = Vector2(0.46, 0.63) * half_canvas * s`，64 px 冠幅 ≈ (16, 22) px；快照 `harness/godot-harness-p1c-light/`）。
+- 截图 `validation/godot/p1c-light/`：`m8-p1c-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；对比图 `p1c-shadow-compare-sheet.png`（demo / 旧 / 新 1:1）；`p1c-light-godot-stats.json`。计数：placed 770、纹理 92,872,192 B、稳态 6.5–6.67 ms、draw call 660/180/72/48/25。
+- 目检：树影拉长到与 demo 同量级后，林带层次与立体感明显增强，单树读作「受左上方阳光照射」；仍为 2D 正俯视表现层，未改游戏视角。**OPEN（待真人拍板）**：① 精灵本身仍是俯视树冠（无南侧树干/南墙），是否需要按 3/4 鸟瞰重出模板；② 地形是否加左上方来光的浮雕明暗（山丘/裸岩起伏）；③ 建筑（L5）将按屋顶 + 南墙绘制。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

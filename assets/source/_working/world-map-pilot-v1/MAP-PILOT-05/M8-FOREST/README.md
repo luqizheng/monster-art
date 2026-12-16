@@ -82,6 +82,13 @@
 - 计数：placed 770；纹理显存 **92,872,192 B**（P1 草地版 67.7 MB → +25.2 MB，来自 rock/soil 两张 2048² 细节）；稳态 6.53–6.73 ms（冷启动 8.07 ms）；可见 draw call 660 / 177 / 68 / 47 / 25 与 P1 版相同。
 - 目检：裸岩碎石由「大块模糊石」变为细碎砾石、与草叶尺度协调；裸土土块/秸秆同样减半，边缘更利落；zoom 0.5 岩区原先可见的 tile 边界已通过羽化无缝化消除。纹理显存累计 92.9 MB，若后续上移动端需评估压缩（OPEN）。
 
+## 3d. v0.2.3 太阳/阴影方向与长度修订（P1c，2026-12-16，CANDIDATE）
+
+- demo 实测（1942×1214 原生）：孤立树环形亮度剖面最暗在 45–75°（屏幕右下），阴影向量 (+0.57, +0.82)；太阳在左上；阴影偏移 ≈ 冠幅 0.5–0.6×；相机 3/4 鸟瞰偏垂直 30–35°。
+- 旧 harness 阴影 `Vector2(4, 6) * s` 过短；新 harness `D:\kudi-godot\map-pilot05-p1c-light-harness`（p1b 拷贝，仅改阴影 `Vector2(0.46, 0.63) * half_canvas * s`，64 px 冠 ≈ (16, 22) px；快照 `../harness/godot-harness-p1c-light/`）。
+- 截图 `../validation/godot/p1c-light/m8-p1c-*.png` + 对比 `p1c-shadow-compare-sheet.png` + `p1c-light-godot-stats.json`；placed 770、纹理 92,872,192 B、稳态 6.5–6.67 ms、draw call 660/180/72/48/25。
+- OPEN：精灵是否按 3/4 鸟瞰重出（南侧树干/南墙）；地形浮雕左上来光；L5 建筑屋顶+南墙。全部 CANDIDATE。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -104,3 +111,4 @@
 | 0.1.0 | 2026-12-16 | 初版：10 模板池（+6 个新 AI 候选）+ 暗色模板 gamma 提亮；分布层 seed 20261222（770 节点，林团 52 / 树 546 / 灌木 165 / 岩石 7，针叶占比 0.41）；M8 harness 5 张截图 + 2 张总览 + 模板表 + stats | CANDIDATE / PROPOSED |
 | 0.2.1 | 2026-12-16 | §3b：树冠放大 60–68 px（林团 144 / 灌木 36·32 / 岩石堆 50），覆盖占比 0.2296→0.2861；换 P1 草重跑 M8 harness（`validation/godot/p1-grass/m8-p1-*`），纹理显存 67.7 MB，稳态 6.6–6.8 ms | CANDIDATE / PROPOSED |
 | 0.2.2 | 2026-12-16 | §3c（P1b）：裸岩/裸土细节层 1024²→2048²（1 texel = 1 世界 px），裸岩 128 px 羽化无缝化；p1b harness 重跑 5 截图（`validation/godot/p1-rock-soil/`）；纹理显存 92.9 MB、稳态 6.53–6.73 ms | CANDIDATE / PROPOSED |
+| 0.2.3 | 2026-12-16 | §3d（P1c）：demo 光源/视角实测；阴影偏移 (4,6)px → (0.46,0.63)×半画布（64 px 冠 ≈ (16,22) px）；p1c harness 复测 5 截图（`validation/godot/p1c-light/`），纹理 92.9 MB、稳态 6.5–6.67 ms | CANDIDATE / PROPOSED |

@@ -1,0 +1,38 @@
+{
+  "schema": "p1c-light-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in",
+  "harness": "D:/kudi-godot/map-pilot05-p1c-light-harness (copy of p1b harness; only shadow offset changed)",
+  "harness_snapshot": "harness/godot-harness-p1c-light/",
+  "change": "sprite drop shadow offset Vector2(4.0, 6.0)*s -> Vector2(0.46, 0.63)*half_canvas*s (pixel-space ~ (16,22) px for 64px crown, matching demo 1:1 measurement)",
+  "demo_measurement": {
+    "method": "angular luma profile ring 27-48px around isolated trees (617,430) & (370,300) in 1942x1214 ref",
+    "shadow_peak_direction_screen_deg": "45-75 (down-right); vector approx (+0.57,+0.82)",
+    "light_direction": "from upper-left (opposite of shadow)",
+    "shadow_offset_px_at_crown_56": [
+      15,
+      21
+    ],
+    "shadow_length_ratio_of_crown": "~0.5-0.6",
+    "camera_tilt_estimate": "~30-35 deg off vertical (pitch 55-60 deg from horizontal), trunk & south wall visible; orthographic-ish"
+  },
+  "placed": 770,
+  "texture_mem_bytes": 92872192,
+  "draw_calls": {
+    "map-fit": 660,
+    "out-2x": 180,
+    "maxzoom-grass": 72,
+    "maxzoom-soil-boundary": 48,
+    "maxzoom-rock-boundary": 25
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.1,
+    "out-2x": 6.6,
+    "maxzoom-grass": 6.667,
+    "maxzoom-soil-boundary": 6.6,
+    "maxzoom-rock-boundary": 6.5
+  }
+}
