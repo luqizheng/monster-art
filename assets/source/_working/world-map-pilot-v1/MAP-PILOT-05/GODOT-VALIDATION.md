@@ -431,6 +431,21 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - T1 的带宽/扰动/边界走向为 PROPOSED 原型参数；mask 为单通道两标签权重，正式多地形须逐标签 one-hot；裸土写实扫描与手绘草风格口径差异待真人美术；
 - 两个 CC0 来源许可待真人/法务复核；全部素材 CANDIDATE，未做真人双审核，未接主游戏 `WorldMap` 拓扑。
 
+### M3 裸岩地表候选：单 Shader detail-on-base（2026-12-16，Forward Plus）
+
+目的：M3 第二批地表第一块材质（L1 裸岩/碎石坡）引擎验证。工程 `D:\kudi-godot\map-pilot05-m3-rock-harness`；代码快照 [harness/godot-harness-m3-rock/](harness/godot-harness-m3-rock/)；截图与统计 [validation/godot/m3-rock/](validation/godot/m3-rock/)（3 张截图 + `m3-rock-godot-stats.json` + `m3-rock-compare-sheet.png`）。结构：单个 ColorRect 4096×2304 + `m3.gdshader`（`w = VERTEX`；底图 `rock-base-lowfreq-2048x1152-candidate.png` `uv = w/world_size`，细节 `rock-rock_ground_02-detail-1024-candidate.png` `uv = w/tile` tile=2048 世界 px；`mean_a` 底图实测 luma 0.4307）。
+
+| zoom | 画面 luma mean / sd | 低频 sd（32×18） | mean RGB | 帧时间 |
+|---|---|---|---|---|
+| 0.5 | 0.4243 / 0.1150 | 0.0577 | 0.4425 / 0.4221 / 0.3876 | 8.07 ms（冷启动） |
+| 1.0 | 0.4048 / 0.0961 | 0.0450 | 0.4209 / 0.4029 / 0.3727 | 6.57 ms |
+| 2.0 | 0.4118 / 0.0892 | 0.0403 | 0.4291 / 0.4098 / 0.3772 | 6.53 ms |
+
+- 运行计数：draw call **1**，纹理显存 **17,793,024 B**，稳态帧时间 6.5–6.6 ms。
+- 引擎 vs 离线：z0.5 对 `M3-ROCK/validation/m3-rock-composite-preview-2048x1152.png` crop (512,288)–(1536,864)：**MAE 0.031 / corr 1.0000**；z1.0/z2.0 离线对照为最近邻放大近似（MAE 6.1/6.5，corr 0.96/0.94）仅参考。
+- 目检：三档无接缝；z0.5 读作灰褐碎石裸地并带低频起伏；z2.0 石块棱角清晰；黄绿苔斑在 z2.0 可见（去留 OPEN）。
+- 未覆盖（OPEN）：色板初值为 PROPOSED 无参考图依据；苔斑去留与写实/手绘口径差异待美术；Poly Haven CC0 许可待真人/法务复核；未做过渡样板（T3）与 one-hot 多标签接入；全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

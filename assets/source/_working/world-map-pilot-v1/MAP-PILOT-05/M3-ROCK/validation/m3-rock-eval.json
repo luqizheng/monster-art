@@ -1,0 +1,282 @@
+{
+  "dark_rock": {
+    "file": "polyhaven-dark_rock-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 2159653,
+    "hsv": {
+      "H": {
+        "q25": 25.714,
+        "med": 30.0,
+        "mean": 28.62,
+        "q75": 32.308,
+        "sd": 4.77
+      },
+      "S": {
+        "q25": 0.25,
+        "med": 0.276,
+        "mean": 0.284,
+        "q75": 0.31,
+        "sd": 0.05
+      },
+      "V": {
+        "q25": 0.114,
+        "med": 0.122,
+        "mean": 0.129,
+        "q75": 0.137,
+        "sd": 0.022
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.13,
+      "intLR": 0.15,
+      "seamLR_ratio": 0.919,
+      "seamTB_abs": 0.11,
+      "intTB": 0.13,
+      "seamTB_ratio": 0.806
+    },
+    "luma_sd": 0.0245
+  },
+  "gray_rocks": {
+    "file": "polyhaven-gray_rocks-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 4036501,
+    "hsv": {
+      "H": {
+        "q25": 35.294,
+        "med": 39.13,
+        "mean": 39.566,
+        "q75": 42.857,
+        "sd": 8.988
+      },
+      "S": {
+        "q25": 0.121,
+        "med": 0.147,
+        "mean": 0.173,
+        "q75": 0.195,
+        "sd": 0.083
+      },
+      "V": {
+        "q25": 0.427,
+        "med": 0.475,
+        "mean": 0.473,
+        "q75": 0.522,
+        "sd": 0.072
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.27,
+      "intLR": 0.45,
+      "seamLR_ratio": 0.605,
+      "seamTB_abs": 0.36,
+      "intTB": 0.46,
+      "seamTB_ratio": 0.786
+    },
+    "luma_sd": 0.0966
+  },
+  "rock_ground": {
+    "file": "polyhaven-rock_ground-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 3133031,
+    "hsv": {
+      "H": {
+        "q25": 30.0,
+        "med": 33.0,
+        "mean": 35.211,
+        "q75": 36.0,
+        "sd": 21.132
+      },
+      "S": {
+        "q25": 0.124,
+        "med": 0.164,
+        "mean": 0.16,
+        "q75": 0.2,
+        "sd": 0.058
+      },
+      "V": {
+        "q25": 0.373,
+        "med": 0.455,
+        "mean": 0.447,
+        "q75": 0.525,
+        "sd": 0.115
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.91,
+      "intLR": 0.68,
+      "seamLR_ratio": 1.345,
+      "seamTB_abs": 0.99,
+      "intTB": 0.81,
+      "seamTB_ratio": 1.221
+    },
+    "luma_sd": 0.1576
+  },
+  "rock_ground_02": {
+    "file": "polyhaven-rock_ground_02-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 3469687,
+    "hsv": {
+      "H": {
+        "q25": 37.895,
+        "med": 40.0,
+        "mean": 42.012,
+        "q75": 42.857,
+        "sd": 13.887
+      },
+      "S": {
+        "q25": 0.146,
+        "med": 0.198,
+        "mean": 0.199,
+        "q75": 0.25,
+        "sd": 0.078
+      },
+      "V": {
+        "q25": 0.388,
+        "med": 0.459,
+        "mean": 0.451,
+        "q75": 0.522,
+        "sd": 0.102
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.11,
+      "intLR": 0.66,
+      "seamLR_ratio": 0.165,
+      "seamTB_abs": 0.14,
+      "intTB": 0.89,
+      "seamTB_ratio": 0.163
+    },
+    "luma_sd": 0.151
+  },
+  "rock_surface": {
+    "file": "polyhaven-rock_surface-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 3750802,
+    "hsv": {
+      "H": {
+        "q25": 30.0,
+        "med": 30.0,
+        "mean": 30.509,
+        "q75": 31.2,
+        "sd": 1.306
+      },
+      "S": {
+        "q25": 0.248,
+        "med": 0.264,
+        "mean": 0.264,
+        "q75": 0.278,
+        "sd": 0.023
+      },
+      "V": {
+        "q25": 0.412,
+        "med": 0.431,
+        "mean": 0.434,
+        "q75": 0.455,
+        "sd": 0.034
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.25,
+      "intLR": 0.31,
+      "seamLR_ratio": 0.799,
+      "seamTB_abs": 0.53,
+      "intTB": 0.25,
+      "seamTB_ratio": 2.088
+    },
+    "luma_sd": 0.0482
+  },
+  "rocks_ground_01": {
+    "file": "polyhaven-rocks_ground_01-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 2654230,
+    "hsv": {
+      "H": {
+        "q25": 33.75,
+        "med": 36.0,
+        "mean": 36.368,
+        "q75": 38.571,
+        "sd": 4.741
+      },
+      "S": {
+        "q25": 0.135,
+        "med": 0.185,
+        "mean": 0.2,
+        "q75": 0.252,
+        "sd": 0.086
+      },
+      "V": {
+        "q25": 0.431,
+        "med": 0.529,
+        "mean": 0.53,
+        "q75": 0.631,
+        "sd": 0.133
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.91,
+      "intLR": 0.49,
+      "seamLR_ratio": 1.851,
+      "seamTB_abs": 0.85,
+      "intTB": 0.61,
+      "seamTB_ratio": 1.388
+    },
+    "luma_sd": 0.1532
+  },
+  "worn_rock_natural_01": {
+    "file": "polyhaven-worn_rock_natural_01-diff-2k.jpg",
+    "size": [
+      2048,
+      2048
+    ],
+    "bytes": 3376056,
+    "hsv": {
+      "H": {
+        "q25": 34.576,
+        "med": 35.625,
+        "mean": 35.6,
+        "q75": 36.61,
+        "sd": 1.72
+      },
+      "S": {
+        "q25": 0.348,
+        "med": 0.372,
+        "mean": 0.374,
+        "q75": 0.397,
+        "sd": 0.04
+      },
+      "V": {
+        "q25": 0.631,
+        "med": 0.663,
+        "mean": 0.66,
+        "q75": 0.69,
+        "sd": 0.044
+      }
+    },
+    "seam": {
+      "seamLR_abs": 0.24,
+      "intLR": 0.22,
+      "seamLR_ratio": 1.111,
+      "seamTB_abs": 0.2,
+      "intTB": 0.24,
+      "seamTB_ratio": 0.817
+    },
+    "luma_sd": 0.0509
+  }
+}
