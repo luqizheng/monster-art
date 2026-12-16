@@ -190,6 +190,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P1 草地修订 + 树冠放大（2026-12-16，CANDIDATE）：** 用户指出「草地看上去比例不对」后实测确认主因是旧 M1 细节层竖向笔触（grad ratio 0.47）、缺低频起伏、偏亮偏艳，外加树冠偏小 10–15%（demo 实测孤立树冠 58–72 px）。处理：`M1-SOURCE-LIB/README.md` §7c（2048² 三尺度 8 向去方向性细节 + 新低频底图 + 调色，grad ratio→1.075、luma 0.524、H 70、S 0.466）；L3 树冠放大到 60–68 px（`M8-FOREST/README.md` §3b，覆盖占比 0.2296→0.2861）；两套 harness 引擎复测截图与指标 `validation/godot/p1-grass/`（`p1-grass-demo-vs-engine.png`、`p1-grass-shots-sheet.png`、`m8-p1-overview-sheet.png`、`m8-p1-maxzoom-sheet.png`）。仍 CANDIDATE，未批准；底图最低频大块明暗、LP/HP 仍略低于 demo 列为 OPEN。
 
+**P1b 裸岩/裸土细节层比例修订（2026-12-16，CANDIDATE）：** 用户要求「小石头的地面也要调整比例，还有黄土地」——裸岩（M3）与裸土（T1）细节层同步由 1024² @ tile 2048（1 texel = 2 世界 px）改为 **2048² @ tile 2048（1 texel = 1 世界 px）**，碎石/土块/秸秆屏幕尺寸减半；裸岩顺带做 128 px 边缘羽化无缝化消除 zoom 0.5 tile 边界。产物 `M3-ROCK/validation/rock-rock_ground_02-detail-2048-candidate.png`、`T1-TRANSITION/validation/soil-farm_soil-detail-2048-candidate.png`（`harness/p1_rock_soil_rebuild.py`）；M8 新 harness 复测截图与对比图在 `validation/godot/p1-rock-soil/`（`p1b-rock-soil-compare-sheet.png`、`m8-p1b-maxzoom-sheet.png`）；纹理显存升至 92.9 MB。颜色/底图未动；「黄土地」若需确认是否偏黄调色，列 OPEN。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

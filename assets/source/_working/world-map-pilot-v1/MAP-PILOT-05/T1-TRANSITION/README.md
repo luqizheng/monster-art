@@ -84,3 +84,4 @@ detail-on-base（Rec.601 luma；detail 周期 1024 底图 px = 2048 世界 px，
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：裸土材质（色板校正 + 低频底图）、确定性 mask 原型、离线 detail-on-base 过渡预览、单 Shader 引擎内验证（draw call 1、41.9MB、帧 6.7–6.8ms、与离线 MAE 0.03/corr 1.0000） | CANDIDATE / PROPOSED |
+| 0.2.0 | 2026-12-16 | **比例修订（用户要求「黄土地调整比例」）**：裸土细节层由 1024² @ tile 2048（1 texel = 2 世界 px，土块/秸秆屏幕尺寸偏大 2×）改为 **2048² @ tile 2048（1 texel = 1 世界 px）**，直接在同色板校正后的 2048² 源上输出（H 30/S 0.42/V 0.42±0.06 口径不变），`harness/p1_rock_soil_rebuild.py` 产出 `validation/soil-farm_soil-detail-2048-candidate.png`（wrap 差 wx/ix 0.989、wy/iy 1.004，无需边缘羽化）；色相/亮度/底图本轮未动（「黄土地」若需更黄土色相，列 OPEN 待确认）；M8 引擎复测 `validation/godot/p1-rock-soil/m8-p1b-*`、对比图 `p1b-rock-soil-compare-sheet.png` | CANDIDATE / PROPOSED |

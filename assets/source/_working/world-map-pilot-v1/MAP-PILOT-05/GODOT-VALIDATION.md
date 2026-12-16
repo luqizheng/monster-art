@@ -509,6 +509,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 性能：p1-grass harness draw call 1、纹理 44,007,424 B、稳态 6.63–6.77 ms；M8 harness placed 770、纹理 67,706,368 B（+12.7 MB）、稳态 6.6–6.8 ms、可见 draw call 660 / 177 / 68 / 47 / 25（`p1-grass-godot-stats.json`）。
 - 目检：草地原「干草堆/竖笔触」噪点在 z0.5/1.0/2.0 与 M8 整图中均收敛为连续细绒草甸；树冠放大后林地更饱满；新底图 4×2 最低频在 zoom 0.25 整图可见较大块明暗，列为 OPEN。**此为技术观感验证，不构成真人美术通过或资产批准；素材仍 CANDIDATE。**
 
+### P1b 裸岩/裸土细节层 2048 比例修订（2026-12-16，Forward Plus）
+
+- harness：`D:\kudi-godot\map-pilot05-p1b-m8-harness`（p1-m8-harness 拷贝，仅替换 `detail_rock`/`detail_soil` 为 2048² 候选；P1 草 + 60–68 px 树冠不变；快照 `harness/godot-harness-p1b-m8/`）。
+- 截图 `validation/godot/p1-rock-soil/`：`m8-p1b-map-fit.png`、`m8-p1b-out-2x.png`、`m8-p1b-maxzoom-{grass,soil-boundary,rock-boundary}.png`；总览 `m8-p1b-overview-sheet.png`、`m8-p1b-maxzoom-sheet.png`；对比 `p1b-rock-soil-compare-sheet.png`（岩/土 旧 1024 vs 新 2048，1:1 + 2× 局部）；`p1-rock-soil-rebuild-stats.json`、`p1b-rock-soil-godot-stats.json`。
+- 指标：placed 770、纹理显存 92,872,192 B（+25.2 MB vs P1 草版）、稳态 6.53–6.73 ms、draw call 660/177/68/47/25；细节层 luma/HP/LP 与旧版基本持平（soil luma 0.349、rock 略降），差异为主观尺度减半。
+- 目检：碎石/土块/秸秆在 zoom 1.0 下尺寸减半，与草叶尺度协调；zoom 0.5 岩区原 tile 边界消失（边缘羽化 128 px 无缝化，wx/ix 1.065 / wy/iy 1.093）；裸岩亮灰与裸土棕调本轮未调色。**技术观感验证，非美术通过；全部 CANDIDATE。**
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

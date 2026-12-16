@@ -67,3 +67,4 @@ Poly Haven API 检索 `rock|stone|cliff|boulder|gravel` 命中 150+ 纹理，按
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：7 个 Poly Haven CC0 裸岩候选评估，选定 rock_ground_02；色板校正 + wrap-pad 降采样 + DC 斜坡（缝 0.13 / 0.16）+ 程序化低频底图 + 离线合成；单 Shader 引擎验证（draw call 1、17.8MB、6.5–8.1ms、z0.5 对离线 MAE 0.031 / corr 1.0000） | CANDIDATE / PROPOSED |
+| 0.2.0 | 2026-12-16 | **比例修订（用户要求「小石头地面调整比例」）**：细节层由 1024² @ tile 2048（1 texel = 2 世界 px，碎石屏幕尺寸偏大 2×）改为 **2048² @ tile 2048（1 texel = 1 世界 px）**，直接在同色板校正后的 2048² 源上输出不再降采样。`harness/p1_rock_soil_rebuild.py` 产出 `validation/rock-rock_ground_02-detail-2048-candidate.png`（色板保持 H 38/S 0.12/V 0.45±0.11 口径；像素级 wrap 差原为内部 1.2×，zoom0.5 可见 tile 边 → 先做 128 px 边缘羽化无缝化 + DC 斜坡：wx/ix 1.065、wy/iy 1.093、seamLR 0.116、seamTB 0.050）；M8 引擎复测 `validation/godot/p1-rock-soil/m8-p1b-*`、对比图 `p1b-rock-soil-compare-sheet.png`；底图未动 | CANDIDATE / PROPOSED |
