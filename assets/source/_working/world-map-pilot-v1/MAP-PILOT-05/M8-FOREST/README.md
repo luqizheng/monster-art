@@ -144,6 +144,15 @@
 - 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.50–6.67 ms（冷启动 8.07 ms）；可见 draw call 616 / 168 / 66 / 47 / 24。
 - 目检：阔叶南侧露短树干，与针叶/林团/灌木/岩石堆视角一致，草-土-岩三地形上无俯视残留。残留 OPEN：contact 锚定下树冠北移，24 px 最小间距需重抽稀复核邻冠重叠；各模板冠形/树干长短粗细待美术定版；AI 素材无 seed、许可待真人/法务复核。
 
+## 3l. v0.2.11 碎石堆细碎化重做（磐石 → 零碎小碎石，2026-12-16，CANDIDATE）
+
+- 用户反馈：31° 鸟瞰下旧磐石堆有与树差不多大的石头，岩石投影读作贴图。新生成 2 张 3/4 碎石候选：`l3-rock-scree-3q-a`（暖灰褐圆钝小碎石+细砾）、`l3-rock-scree-3q-b`（中性冷灰多角碎石+细砾），均为零碎小块、不出现巨石磐石；raw 口径不做暖色校正。后处理 `../harness/p2e_scree_prep.py`；统计 `../M4-SPRITES/validation/p2e-rock-scree-prep-stats.json`；对照表 `p2e-rock-scree-compare-sheet.png`。
+- 选型：接入冷灰 B（与 M3 裸岩/碎石坡地表色调一致）；暖褐 A 保留为未采用候选。布局 `../harness/p2e_m8_layout_swap.py`：在 P2d 全 3/4 布局上把 7 个 `l3-rock-pile-3q-f` 替换为 `l3-rock-scree-3q-b`，其余节点不变；统计 `../validation/godot/p2e-m8/p2e-m8-layout-swap-stats.json`。
+- 锚点偏移：碎石B `(2.7,-14.0)`；测量 `p2e-anchor-measure.json`（碎石较扁平，冠心北偏仅 16.3 px，旧磐石为 23.1 px）。
+- harness `D:\kudi-godot\map-pilot05-p2e-m8-harness`（p2d 拷贝；快照 `../harness/godot-harness-p2e-m8/`）；截图 `../validation/godot/p2e-m8/m8-p2e-*.png` + 总览 `m8-p2e-overview-sheet.png` / `m8-p2e-maxzoom-sheet.png`；磐石 vs 碎石对照 `p2e-rock-boulder-vs-scree-compare-sheet.png`；统计 `p2e-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.50–6.70 ms（冷启动 8.07 ms）；可见 draw call 616 / 168 / 66 / 47 / 24。
+- 目检：碎石呈小而零碎的灰色砾石堆，不再出现与树差不多大的块石；仍按统一引擎阴影投影。残留 OPEN：扁平碎石的阴影目前沿用乔木尺寸/偏移，偏弱偏小的碎石专属阴影口径待美术定；碎石在近景略近灰色灌丛，形态辨识度待复核；旧磐石版 `l3-rock-pile-3q-f` 保留不删；AI 素材无 seed、许可待真人/法务复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -174,3 +183,4 @@
 | 0.2.8 | 2026-12-16 | §3i（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E 生成并入林；3q 节点 464（阔叶 108/针叶 222/林团 52/灌木E 86），灌木D/岩石堆仍俯视；p2b-m8 harness 复测 5 截图（`validation/godot/p2b-m8/`），纹理 77.6 MB、稳态 6.63–6.73 ms | CANDIDATE / PROPOSED |
 | 0.2.9 | 2026-12-16 | §3j（P2c）：第三批 3/4 候选灌木 D、岩石堆 F；除 180 棵俯视阔叶外 590 节点全 3/4；p2c-m8 harness 复测 5 截图（`validation/godot/p2c-m8/`），纹理 77.6 MB、稳态 6.57–6.67 ms | CANDIDATE / PROPOSED |
 | 0.2.10 | 2026-12-16 | §3k（P2d）：剩余 180 棵阔叶全量映射 3q-b/c；770 节点全部 3/4、无俯视残留；p2d-m8 harness 复测 5 截图（`validation/godot/p2d-m8/`），纹理 77.6 MB、稳态 6.50–6.67 ms | CANDIDATE / PROPOSED |
+| 0.2.11 | 2026-12-16 | §3l（P2e）：磐石堆 F 重做零碎小碎石（候选 A 暖褐 / B 冷灰，采用 B）；7 个岩石节点替换；p2e-m8 harness 复测 5 截图（`validation/godot/p2e-m8/`），纹理 77.6 MB、稳态 6.50–6.70 ms | CANDIDATE / PROPOSED |

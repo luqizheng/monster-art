@@ -580,6 +580,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 770；纹理 77,631,488 B；稳态 6.50–6.67 ms（冷启动 8.07 ms）；draw call 616 / 168 / 66 / 47 / 24。
 - 目检：阔叶南侧露干，全林视角统一。OPEN：contact 锚点下间距抽稀复核；冠形/树干粗细待美术；AI 素材许可待复核。全部 CANDIDATE。
 
+### P2e 磐石堆 → 零碎小碎石（2026-12-16，Forward Plus）
+
+- 用户反馈旧磐石块石过大、投影读作贴图；新生成碎石候选 A（暖褐圆钝）/B（冷灰多角），接入冷灰 B；7 个岩石节点替换，其余沿用 P2d 全 3/4 布局。
+- harness `D:\kudi-godot\map-pilot05-p2e-m8-harness`（快照 `harness/godot-harness-p2e-m8/`）；截图 `validation/godot/p2e-m8/`；统计 `p2e-m8-godot-stats.json`、布局替换 `p2e-m8-layout-swap-stats.json`、锚点 `p2e-anchor-measure.json`。
+- 计数：placed 770；纹理 77,631,488 B；稳态 6.50–6.70 ms（冷启动 8.07 ms）；draw call 616 / 168 / 66 / 47 / 24。
+- 目检：碎石为零碎灰色砾石堆，无巨石。OPEN：扁平碎石专属阴影口径（现沿用乔木阴影）待美术；碎石形态辨识度待复核；AI 素材许可待复核。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

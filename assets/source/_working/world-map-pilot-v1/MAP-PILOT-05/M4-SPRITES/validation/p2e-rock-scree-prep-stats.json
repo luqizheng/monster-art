@@ -1,0 +1,86 @@
+{
+  "schema": "p2e-rock-scree-prep-stats-v1",
+  "status": "CANDIDATE",
+  "view": "3/4 bird's-eye, ~31° off vertical (standard §6.3.1)",
+  "note": "AI 生成候选；无 seed 记录；许可/商用口径待真人/法务复核；未登记 manifest；取代旧 l3-rock-pile-3q-f（磐石版），旧版保留不删",
+  "sprites": [
+    {
+      "id": "l3-rock-scree-3q-a",
+      "role": "3/4 暖灰褐圆钝小碎石+细砾",
+      "source": "gen-rock-scree-3q-a.png",
+      "source_sha256": "21ec8b16f672363e99f8b2247961e7c341eb3a6815e95d12ab0caaf52973df54",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        106,
+        405,
+        1430,
+        1138
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 54,
+      "crown_px": 50,
+      "variant": "raw",
+      "hsv": {
+        "n": 80590,
+        "H_mean": 33.6,
+        "H_p10": 21.4,
+        "H_p90": 33.9,
+        "S_mean": 0.283,
+        "V_mean": 0.518,
+        "V_p10": 0.231,
+        "V_p90": 0.816,
+        "rgb_mean": [
+          132.0,
+          114.0,
+          96.3
+        ]
+      },
+      "alpha_frac_master": 0.686
+    },
+    {
+      "id": "l3-rock-scree-3q-b",
+      "role": "3/4 中性冷灰多角碎石+细砾",
+      "source": "gen-rock-scree-3q-b.png",
+      "source_sha256": "6a45b3ca4e33d77ac8a871246da1c56d328b8396ce45dfc85a4e194c503f36ff",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        159,
+        421,
+        1376,
+        1143
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 54,
+      "crown_px": 50,
+      "variant": "raw",
+      "hsv": {
+        "n": 68863,
+        "H_mean": 177.7,
+        "H_p10": 20.0,
+        "H_p90": 240.0,
+        "S_mean": 0.099,
+        "V_mean": 0.46,
+        "V_p10": 0.192,
+        "V_p90": 0.749,
+        "rgb_mean": [
+          110.1,
+          112.3,
+          116.0
+        ]
+      },
+      "alpha_frac_master": 0.726
+    }
+  ]
+}

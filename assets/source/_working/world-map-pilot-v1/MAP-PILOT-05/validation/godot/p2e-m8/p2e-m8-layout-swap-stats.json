@@ -1,0 +1,18 @@
+{
+  "schema": "p2e-m8-layout-swap-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "D:/kudi-godot/map-pilot05-p2d-m8-harness/forest-layout.json (P2d)",
+  "source_seed": 20261222,
+  "rules": "rock-pile-3q-f → rock-scree-3q-b; rot=0; other nodes unchanged",
+  "total_nodes": 770,
+  "counts_by_id": {
+    "l3-forest-cluster-3q-c": 52,
+    "l3-tree-conifer-3q-b": 99,
+    "l3-tree-broadleaf-3q-b": 162,
+    "l3-tree-conifer-3q-a": 123,
+    "l3-tree-broadleaf-3q-c": 162,
+    "l3-bush-3q-d": 79,
+    "l3-bush-3q-e": 86,
+    "l3-rock-scree-3q-b": 7
+  }
+}

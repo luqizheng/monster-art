@@ -1,0 +1,64 @@
+{
+  "schema": "p2e-anchor-measure-v1",
+  "status": "CANDIDATE",
+  "sprites": {
+    "l3-rock-scree-3q-a": {
+      "canvas": 54,
+      "bbox": [
+        2,
+        13,
+        51,
+        40
+      ],
+      "center": [
+        27.0,
+        27.0
+      ],
+      "crown_centroid": [
+        26.2,
+        25.3
+      ],
+      "contact": [
+        25.9,
+        40.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        1.1,
+        -13.0
+      ],
+      "crown_north_of_contact": [
+        0.3,
+        -14.7
+      ]
+    },
+    "l3-rock-scree-3q-b": {
+      "canvas": 54,
+      "bbox": [
+        2,
+        12,
+        51,
+        41
+      ],
+      "center": [
+        27.0,
+        27.0
+      ],
+      "crown_centroid": [
+        26.4,
+        24.7
+      ],
+      "contact": [
+        24.3,
+        41.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        2.7,
+        -14.0
+      ],
+      "crown_north_of_contact": [
+        2.1,
+        -16.3
+      ]
+    }
+  }
+}

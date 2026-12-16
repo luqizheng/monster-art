@@ -210,6 +210,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P2d 阔叶全量 3/4（2026-12-16，CANDIDATE）：** 剩余 180 棵阔叶全部映射 3q-b/c；770 节点全部 3/4、无俯视残留；`validation/godot/p2d-m8/`，纹理 77.6 MB、稳态 6.50–6.67 ms。
 
+**P2e 碎石细碎化（2026-12-16，CANDIDATE）：** 磐石堆 F 重做零碎小碎石（采用冷灰多角 B，暖褐 A 留作候选）；7 个岩石节点替换；`validation/godot/p2e-m8/`，纹理 77.6 MB、稳态 6.50–6.70 ms。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

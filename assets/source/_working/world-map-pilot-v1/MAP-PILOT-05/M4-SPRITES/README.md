@@ -86,6 +86,11 @@
 
 - 不新生成精灵：剩余 180 棵俯视阔叶在布局层全部映射到现有 `l3-tree-broadleaf-3q-b / 3q-c` 轮询；770 节点全部 3/4、无俯视残留。接入记录见 `../M8-FOREST/README.md` §3k 与 `../validation/godot/p2d-m8/`。OPEN：contact 锚点下间距抽稀复核；AI 无 seed、许可待真人/法务复核。
 
+## 6e. P2e 磐石堆重做：零碎小碎石候选（2026-12-16，CANDIDATE）
+
+- 旧 `l3-rock-pile-3q-f` 磐石块石过大，用户要求改为零碎小碎石、不出现巨石。Seedream 透明底 1536² 生成 2 张：`l3-rock-scree-3q-a`（暖灰褐圆钝小碎石+细砾）、`l3-rock-scree-3q-b`（中性冷灰多角碎石+细砾）；raw 口径不做暖色校正。后处理 `../harness/p2e_scree_prep.py`；统计 `validation/p2e-rock-scree-prep-stats.json`；对照表 `p2e-rock-scree-compare-sheet.png`。
+- 采用冷灰 B 接入 M8（7 节点），暖褐 A 保留为未采用候选；旧磐石版保留不删。接入记录见 `../M8-FOREST/README.md` §3l 与 `../validation/godot/p2e-m8/`。OPEN：扁平碎石专属阴影口径待美术；AI 无 seed、许可待真人/法务复核。
+
 ## 7. 记录
 
 | 版本 | 日期 | 内容 | 状态 |
@@ -96,3 +101,4 @@
 | 0.4.0 | 2026-12-16 | §6b（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E；4 张暖色 + gamma 0.84 提亮；接入 M8 全林探针（464 个 3q 节点），见 §3i | CANDIDATE / PROPOSED |
 | 0.5.0 | 2026-12-16 | §6c（P2c）：第三批 3/4 候选灌木 D、岩石堆 F（岩石 raw）；接入 M8 收尾探针（590 个 3q 节点），见 §3j | CANDIDATE / PROPOSED |
 | 0.6.0 | 2026-12-16 | §6d（P2d）：剩余俯视阔叶全量映射现有 3q-b/c，770 节点全部 3/4、无俯视残留；接入 M8 探针，见 §3k | CANDIDATE / PROPOSED |
+| 0.7.0 | 2026-12-16 | §6e（P2e）：磐石堆重做零碎小碎石候选 A/B（raw），采用冷灰 B 接入 M8 7 节点；旧磐石版保留，见 §3l | CANDIDATE / PROPOSED |

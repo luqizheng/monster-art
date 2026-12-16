@@ -1,0 +1,88 @@
+{
+  "schema": "p2e-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2e-m8-harness (copy of p2d-m8; rock-pile-f → scree-3q-b, contact anchor)",
+  "harness_snapshot": "harness/godot-harness-p2e-m8/",
+  "layout_source": "D:/kudi-godot/map-pilot05-p2d-m8-harness/forest-layout.json (P2d, seed 20261222); rules in p2e-m8-layout-swap-stats.json",
+  "anchor_convention": "CONFIRMED: root = trunk/contact for 3/4 sprites; offsets merged from p2/p2b/p2c/p2e anchor measure",
+  "placed": 770,
+  "texture_mem_bytes": 77631488,
+  "draw_calls": {
+    "map-fit": 616,
+    "out-2x": 168,
+    "maxzoom-grass": 66,
+    "maxzoom-soil-boundary": 47,
+    "maxzoom-rock-boundary": 24
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.6,
+    "maxzoom-grass": 6.567,
+    "maxzoom-soil-boundary": 6.5,
+    "maxzoom-rock-boundary": 6.7
+  },
+  "anchor_offsets_px": {
+    "l3-tree-broadleaf-3q-b": [
+      1.7,
+      -31.0
+    ],
+    "l3-tree-broadleaf-3q-c": [
+      -1.5,
+      -31.0
+    ],
+    "l3-tree-conifer-3q-a": [
+      0.8,
+      -31.0
+    ],
+    "l3-tree-conifer-3q-b": [
+      1.6,
+      -28.5
+    ],
+    "l3-forest-cluster-3q-c": [
+      -0.5,
+      -58.5
+    ],
+    "l3-bush-3q-e": [
+      1.0,
+      -9.5
+    ],
+    "l3-bush-3q-d": [
+      0.1,
+      -13.5
+    ],
+    "l3-rock-pile-3q-f": [
+      -5.7,
+      -21.0
+    ],
+    "l3-rock-scree-3q-a": [
+      1.1,
+      -13.0
+    ],
+    "l3-rock-scree-3q-b": [
+      2.7,
+      -14.0
+    ]
+  },
+  "textures": {
+    "l3-rock-scree-3q-b-game-50px.png": {
+      "size": [
+        54,
+        54
+      ],
+      "bytes": 5024,
+      "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf"
+    },
+    "l3-rock-scree-3q-a-game-50px.png": {
+      "size": [
+        54,
+        54
+      ],
+      "bytes": 4702,
+      "sha256": "840455dc3c96eb9364a0a5212c1c9190db6c72397462e7065afd088d4909718d"
+    }
+  }
+}
