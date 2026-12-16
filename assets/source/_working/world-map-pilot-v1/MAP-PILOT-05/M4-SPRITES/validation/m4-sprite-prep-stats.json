@@ -1,0 +1,239 @@
+{
+  "schema": "m4-sprite-prep-stats-v1",
+  "status": "CANDIDATE",
+  "scale_baseline": "world-map-pipeline-standard §6.3.1: 1 world px = 1 screen px @ max zoom-in",
+  "sprites": [
+    {
+      "id": "l3-tree-broadleaf-a",
+      "role": "阔叶树冠 A（浅色带小白花，偏亮）",
+      "source": "gen-tree-broadleaf-a.png",
+      "source_sha256": "2cdffb8554901b6fba42b5df130881c107c414dfb4c9f7961af052837e5d417a",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        51,
+        82,
+        1484,
+        1455
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 61,
+      "crown_px": 56,
+      "hsv": {
+        "n": 140030,
+        "H_mean": 77.0,
+        "H_p10": 59.0,
+        "H_p90": 101.2,
+        "S_mean": 0.512,
+        "V_mean": 0.424,
+        "V_p10": 0.192,
+        "V_p90": 0.741,
+        "rgb_mean": [
+          100.2,
+          107.7,
+          48.8
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 140669,
+        "H_mean": 66.4,
+        "H_p10": 54.1,
+        "H_p90": 82.8,
+        "S_mean": 0.595,
+        "V_mean": 0.449,
+        "V_p10": 0.212,
+        "V_p90": 0.78,
+        "rgb_mean": [
+          110.3,
+          111.1,
+          42.1
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.459
+    },
+    {
+      "id": "l3-tree-broadleaf-b",
+      "role": "阔叶树冠 B（深绿交错，偏暗，层次多）",
+      "source": "gen-tree-broadleaf-b.png",
+      "source_sha256": "83f2a6831dc36a2a0095cdd0f18f8a081c82198c1156ba558f555536108018d5",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        59,
+        78,
+        1479,
+        1451
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 61,
+      "crown_px": 56,
+      "hsv": {
+        "n": 142371,
+        "H_mean": 95.6,
+        "H_p10": 63.9,
+        "H_p90": 142.5,
+        "S_mean": 0.554,
+        "V_mean": 0.408,
+        "V_p10": 0.188,
+        "V_p90": 0.737,
+        "rgb_mean": [
+          84.1,
+          103.9,
+          44.5
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 143037,
+        "H_mean": 83.5,
+        "H_p10": 59.0,
+        "H_p90": 116.8,
+        "S_mean": 0.606,
+        "V_mean": 0.423,
+        "V_p10": 0.216,
+        "V_p90": 0.722,
+        "rgb_mean": [
+          92.6,
+          107.1,
+          38.4
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.446
+    },
+    {
+      "id": "l3-forest-cluster-c",
+      "role": "林团 C（3–4 树冠叠压小树丛）",
+      "source": "gen-forest-cluster-c.png",
+      "source_sha256": "2d0791278b93bf136fc45fc36f57034759f91a16a85b8770772c0278570c495e",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        103,
+        143,
+        1433,
+        1392
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 143,
+      "crown_px": 132,
+      "hsv": {
+        "n": 153730,
+        "H_mean": 117.7,
+        "H_p10": 76.7,
+        "H_p90": 174.3,
+        "S_mean": 0.451,
+        "V_mean": 0.407,
+        "V_p10": 0.216,
+        "V_p90": 0.659,
+        "rgb_mean": [
+          77.3,
+          103.8,
+          62.1
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 153713,
+        "H_mean": 100.9,
+        "H_p10": 68.7,
+        "H_p90": 148.9,
+        "S_mean": 0.492,
+        "V_mean": 0.42,
+        "V_p10": 0.224,
+        "V_p90": 0.675,
+        "rgb_mean": [
+          85.2,
+          107.1,
+          53.5
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.404
+    },
+    {
+      "id": "l3-bush-cluster-d",
+      "role": "灌木/小树丛 D（带橙黄果点）",
+      "source": "gen-bush-cluster-d.png",
+      "source_sha256": "5d17aa0c0f14e4678eb23dcdbd7fa56c213721daf2dd5cf5456bd419398a8a91",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        125,
+        189,
+        1414,
+        1348
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 37,
+      "crown_px": 34,
+      "hsv": {
+        "n": 120401,
+        "H_mean": 88.8,
+        "H_p10": 63.1,
+        "H_p90": 137.1,
+        "S_mean": 0.555,
+        "V_mean": 0.503,
+        "V_p10": 0.259,
+        "V_p90": 0.812,
+        "rgb_mean": [
+          109.1,
+          127.8,
+          54.6
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 119283,
+        "H_mean": 76.1,
+        "H_p10": 58.3,
+        "H_p90": 106.5,
+        "S_mean": 0.612,
+        "V_mean": 0.521,
+        "V_p10": 0.298,
+        "V_p90": 0.808,
+        "rgb_mean": [
+          120.2,
+          131.8,
+          47.2
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.523
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema": "m4-sprites-godot-stats-v1",
+  "status": "CANDIDATE",
+  "engine": "Godot 4.7.2-stable / Forward Plus / RTX 4060 Laptop / 1024x576 window",
+  "harness": "D:/kudi-godot/map-pilot05-m4-harness (snapshot harness/godot-harness-m4)",
+  "sprites": {
+    "tree": "A/B broadleaf crown 56 px",
+    "cluster": "C cluster crown 132 px",
+    "bush": "D bush crown 34 px",
+    "texture": "warm variant (±2% modulate jitter, rotation 0..360, scale 0.92..1.10, engine-side drop shadow offset (4,6) alpha 0.32)"
+  },
+  "placement": "seed 20261221; PROPOSED placeholder: grove @(-160,-70) radii(235,130) tree 26 / cluster 6 @(200,110) / bush 12; boundary grove @(-90,190) radii(120,60) tree 5 / bush 3; total 52 nodes (each node = shadow + body sprite)",
+  "shots": {
+    "m4-map-fit.png": {
+      "zoom": 0.25,
+      "center": [
+        0,
+        0
+      ],
+      "luma_mean_sd": [
+        0.5039,
+        0.123
+      ]
+    },
+    "m4-out-2x.png": {
+      "zoom": 0.5,
+      "center": [
+        0,
+        0
+      ],
+      "luma_mean_sd": [
+        0.4903,
+        0.1152
+      ]
+    },
+    "m4-maxzoom-grass.png": {
+      "zoom": 1.0,
+      "center": [
+        -72,
+        21
+      ],
+      "luma_mean_sd": [
+        0.4819,
+        0.1283
+      ]
+    },
+    "m4-maxzoom-soil-boundary.png": {
+      "zoom": 1.0,
+      "center": [
+        -122,
+        214
+      ],
+      "luma_mean_sd": [
+        0.48,
+        0.1114
+      ]
+    }
+  },
+  "perf": {
+    "draw_calls": [
+      53,
+      53,
+      53,
+      36
+    ],
+    "tex_mem_bytes": 56732672,
+    "avg_frame_ms": [
+      8.067,
+      6.767,
+      6.633,
+      6.467
+    ],
+    "note": "draw call = 1 地形 rect + 每精灵 2（投影+本体）；M7 基线 draw call 1 / 54,493,184 B / 6.5-6.7 ms"
+  },
+  "observations": [
+    "比例：zoom 1.0 下树冠 56 px ≈ 屏宽 5.5%，与 §6.3.1 参考 44-60 px 一致；林团 132 px ≈ 屏宽 12.9%；灌木 34 px。",
+    "首次裸色变体偏蓝青，与草地黄绿口径冲突；暖色校正 [1.10,1.03,0.86] 后融合度明显改善（采用暖色变体进 harness）。",
+    "稀疏单点式散布读作零散灌木；改为 6 个林团互相叠压 + 26 树 + 12 灌木后，林带在 zoom 0.25/0.5/1.0 三档均读作连片林地。",
+    "引擎侧统一投影（光左上→影右下，不烘焙）显著增强树冠立体感与可读性。",
+    "与 demo 差距：缺更大面积连续森林带、水系/岸线（L4）、道路/聚落（L5）、田块（麦田）；草地当前偏黄且高频噪点较强。"
+  ]
+}

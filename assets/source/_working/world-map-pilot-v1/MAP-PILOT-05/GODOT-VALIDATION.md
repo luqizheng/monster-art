@@ -465,6 +465,23 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：三地形软过渡无硬切边，草↔土/草↔岩边界自然；max zoom-in 细节粒度与参考图同量级；整图观感与 demo 的差距主要是缺 L3 精灵、L4 水系、L5 道路，不是材质问题。
 - OPEN：分区几何为 PROPOSED 占位；三套材质既有 OPEN 全部继承（CC0 许可复核、色板、写实/手绘口径、苔斑去留）；未接压缩/导入/LOD/主游戏 `WorldMap`；全部 CANDIDATE。
 
+### M4 L3 装饰精灵第一批：M7 + 树冠 A/B、林团 C、灌木 D（2026-12-16，Forward Plus）
+
+目的：在 M7 整图之上按 §6.3.1（zoom 1.0 = max zoom-in，1 世界 px = 1 屏幕 px）叠加 L3 精灵，核对树冠比例、色板融合与成林读感。工程 `D:\kudi-godot\map-pilot05-m4-harness`；代码快照 [harness/godot-harness-m4/](harness/godot-harness-m4/)；精灵与统计 [M4-SPRITES/](M4-SPRITES/README.md)；截图 [validation/godot/m4-sprites/](validation/godot/m4-sprites/)（4 张截图 + `m4-sprites-godot-stats.json` + `m4-sprites-overview-sheet.png` + `m4-sprites-sheet.png`）。结构：M7 `stitch.gdshader` 单 rect + 52 个精灵节点（投影 + 本体各 1 Sprite2D；`z_index = int(y)+1500`；随机旋转/缩放 0.92–1.10/flip/色偏，seed 20261221；`TEXTURE_FILTER_LINEAR_WITH_MIPMAPS`）。
+
+| 截图 | zoom | 画面 luma mean / sd |
+|---|---|---|
+| `m4-map-fit.png`（整图适配） | 0.25 | 0.5039 / 0.1230 |
+| `m4-out-2x.png`（拉远 2×） | 0.50 | 0.4903 / 0.1152 |
+| `m4-maxzoom-grass.png`（max zoom-in，林带 A） | 1.00 | 0.4819 / 0.1283 |
+| `m4-maxzoom-soil-boundary.png`（max zoom-in，边界林带 B） | 1.00 | 0.4800 / 0.1114 |
+
+- 运行计数：draw call **53**（地形 1 + 52×2；边界视野 36），纹理显存 **56,732,672 B**。稳态帧 **6.47–6.77 ms**（首 shot 8.07 ms 冷启动）；M7 基线 1 / 54,493,184 B / 6.5–6.7 ms。
+- 关键坑：① `z_index` 必须在 −4096..4096，初版 `int(y)+5000` 全部报错；② 直接 Lanczos 缩 RGBA 不做预乘会在透明边缘带白/黑晕，已改预乘 alpha；③ 透明底 PNG 必须 `convert(FORMAT_RGBA8)` 再 `generate_mipmaps`，Sprite2D 用 `LINEAR_WITH_MIPMAPS` 否则 zoom 0.25/0.5 缩小锯齿。
+- 迭代：第一版裸色变体（偏蓝青 H 77–118）+ 稀疏散布 → zoom 0.5 读作零散灌木球；改暖色校正 [1.10,1.03,0.86]（H 降 8–17°）+ 6 林团叠压 / 26 树 / 12 灌木后，三档缩放均读作连片林地。
+- 目检：max zoom-in 下 56 px 树冠 ≈ 屏宽 5.5%，落在 §6.3.1 的 44–60 px 区间；引擎侧统一投影（光左上→右下）立体感明显；与 demo 差距在森林规模/多树种轮廓（需 8–12 模板）、L4 水系、L5 道路聚落、麦田田块，以及草地偏黄/高频噪点较强。
+- OPEN：AI 生成精灵许可/登记口径待真人法务确认（未记 seed，登记须标待补）；放置位置为 PROPOSED 占位；未做图集/合批/LOD/林下过渡；未通过真人审核。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
