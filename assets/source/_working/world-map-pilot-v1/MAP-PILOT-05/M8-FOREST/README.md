@@ -167,6 +167,13 @@
 - 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.60–6.73 ms（冷启动 8.07 ms）；可见 draw call 616 / 159 / 56 / 43 / 24。
 - 目检：影子落到树干右侧、浅向下，接触根部；不再竖直压在树身下。残留 OPEN：光向角度/阴影长度仍为探针初值待美术定版；阴影复用本体轮廓仍读作树形，是否改为柔和暗斑、是否压扁羽化未评估；AI 素材许可待复核。
 
+## 3o. v0.2.14 阴影根部对齐树干根部（接壤贴合）修正（2026-12-16，CANDIDATE / PROPOSED）
+
+- 用户反馈：方向已对，但树木与阴影接壤处不正确；阴影应先向下按树木高度落位，阴影树干要与本体树干紧紧贴近。harness 改动：镜像后影子根部（镜像 contact 点）先对齐本体树干根部 contact 锚点（零偏移紧贴），再沿光向平移出投影；平移长度基准由半画布改为精灵本体高度（contact 到冠顶）；P2g 的 `flip_v`、向右为主光向与分组弱阴影透明度/缩放保留。布局与精灵素材不变。
+- harness `D:\kudi-godot\map-pilot05-p2h-m8-harness`（p2g 拷贝；快照 `../harness/godot-harness-p2h-m8/`）；截图 `../validation/godot/p2h-m8/m8-p2h-*.png` + 总览 `m8-p2h-overview-sheet.png` / `m8-p2h-maxzoom-sheet.png`；对照 `p2h-shadow-grass-compare-sheet.png`、`p2h-shadow-rock-compare-sheet.png`；统计 `p2h-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.57–6.70 ms（冷启动 8.07 ms）；可见 draw call 616 / 174 / 67 / 47 / 24。
+- 目检：影子根部紧接树干基部、向右下出投影，接壤处不再有空档。残留 OPEN：光向角度/阴影长度/透明度仍为探针初值待美术定版；阴影复用本体轮廓仍读作树形，是否改为柔和暗斑、是否压扁羽化未评估；AI 素材许可待复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -200,3 +207,4 @@
 | 0.2.11 | 2026-12-16 | §3l（P2e）：磐石堆 F 重做零碎小碎石（候选 A 暖褐 / B 冷灰，采用 B）；7 个岩石节点替换；p2e-m8 harness 复测 5 截图（`validation/godot/p2e-m8/`），纹理 77.6 MB、稳态 6.50–6.70 ms | CANDIDATE / PROPOSED |
 | 0.2.12 | 2026-12-16 | §3m（P2f）：阴影按高度分组，灌木/碎石改短弱小阴影，乔木不变；p2f-m8 harness 复测 5 截图（`validation/godot/p2f-m8/`），纹理 77.6 MB、稳态 6.53–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.13 | 2026-12-16 | §3n（P2g）：阴影纵向镜像、贴合树干根部，光向改向右为主；p2g-m8 harness 复测 5 截图（`validation/godot/p2g-m8/`），纹理 77.6 MB、稳态 6.60–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.14 | 2026-12-16 | §3o（P2h）：镜像后影子根部对齐本体树干根部再沿光向平移，平移基准改为精灵本体高度；p2h-m8 harness 复测 5 截图（`validation/godot/p2h-m8/`），纹理 77.6 MB、稳态 6.57–6.70 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

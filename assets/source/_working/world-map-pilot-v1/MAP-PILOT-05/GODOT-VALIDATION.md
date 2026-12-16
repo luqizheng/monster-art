@@ -601,6 +601,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 770；纹理 77,631,488 B；稳态 6.60–6.73 ms（冷启动 8.07 ms）；draw call 616 / 159 / 56 / 43 / 24。
 - 目检：影子落树干右侧浅向下、贴合根部，不再竖直下垂。OPEN：光向角度/长度待美术定版；阴影仍复用本体轮廓读作树形，柔和暗斑/压扁羽化未评估。参数 PROPOSED，素材 CANDIDATE。
 
+### P2h 阴影根部对齐树干根部（接壤贴合）修正（2026-12-16，Forward Plus）
+
+- 镜像后影子根部（镜像 contact 点）先对齐本体树干根部 contact 锚点（零偏移紧贴），再沿光向平移；平移长度基准由半画布改为精灵本体高度；P2g 的 flip_v、向右为主光向、分组弱阴影透明度/缩放保留；布局与素材未改。
+- harness `D:\kudi-godot\map-pilot05-p2h-m8-harness`（快照 `harness/godot-harness-p2h-m8/`）；截图 `validation/godot/p2h-m8/`；对照 `p2h-shadow-grass-compare-sheet.png`、`p2h-shadow-rock-compare-sheet.png`；统计 `p2h-m8-godot-stats.json`。
+- 计数：placed 770；纹理 77,631,488 B；稳态 6.57–6.70 ms（冷启动 8.07 ms）；draw call 616 / 174 / 67 / 47 / 24。
+- 目检：影子根部紧接树干基部、向右下出投影，接壤处不再有空档。OPEN：光向角度/长度/透明度待美术定版；阴影仍复用本体轮廓读作树形，柔和暗斑/压扁羽化未评估。参数 PROPOSED，素材 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
