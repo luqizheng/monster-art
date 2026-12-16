@@ -135,6 +135,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - M1 草地候选引擎验证（2026-12-16）：[validation/godot/m1-grass/](validation/godot/m1-grass/)（9 张截图 + `m1-grass-godot-stats.json`；CC0 surfacecurve 手绘草去杂点无缝化 × 程序化低频底图，单 Shader 两模式 × 三档缩放；detail-on-base 低频 luma sd 0.066（z0.5）最接近参考，mix085 偏平；draw call 2、纹理显存 18.4MB、帧 6.5–6.8ms；CANDIDATE 未批准）
 - M1b 细节层 1024 上采样 + T1 过渡样板（草地↔裸土）引擎验证（2026-12-16）：[validation/godot/m1b-upscale-transition/](validation/godot/m1b-upscale-transition/)（14 张截图 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`；单 Shader 全闭环，draw call 1、纹理显存 41.9MB、帧 6.5–6.8ms；修正坐标后引擎与离线合成 MAE 0.03 / corr 1.0000；1024 细节 zoom2 比 512 更实但 Lanczos LR 缝比值 1.79 偏高；T1 带宽 72–192 世界 px 为 PROPOSED；CANDIDATE 未批准）
 - M3 裸岩地表候选引擎验证（2026-12-16）：[validation/godot/m3-rock/](validation/godot/m3-rock/)（3 张截图 + `m3-rock-godot-stats.json` + `m3-rock-compare-sheet.png`；Poly Haven CC0 rock_ground_02 色板校正 + wrap-pad 降采样 + DC 斜坡（缝 0.13/0.16） + 程序化低频底图，单 Shader detail-on-base；draw call 1、纹理显存 17.8MB、帧 6.5–8.1ms；z0.5 对离线合成 MAE 0.031 / corr 1.0000；CANDIDATE 未批准）
+- M8 程序化森林/岩石分布层 + L3 十模板（2026-12-16）：[validation/godot/m8-forest/](validation/godot/m8-forest/)（5 张截图 + `m8-forest-godot-stats.json` + `m8-overview-sheet.png` + `m8-maxzoom-sheet.png` + `m8-sprites-sheet-10.png`；模板池 10 个（+针叶 A/B、阔叶 C/D、灌木 E、岩石堆 F），暗色模板 gamma 0.84 提亮；分布层 seed 20261222 由 M7 one-hot mask + fBm 密度场输出 770 节点（林团 52 / 树 546 / 灌木 165 / 岩石 7，针叶占比 0.41，树+林团冠幅占比 22.96%）；M8 harness 整图 660 可见 draw call、纹理显存 54.95MB、帧 6.5–6.6ms；CANDIDATE 未批准）
 - M4 L3 装饰精灵第一批（2026-12-16）：[validation/godot/m4-sprites/](validation/godot/m4-sprites/)（4 张截图 + `m4-sprites-godot-stats.json` + `m4-sprites-overview-sheet.png` + `m4-sprites-sheet.png`；AI 生成透明底俯视树冠 A/B 56px、林团 C 132px、灌木 D 34px → 预乘 alpha 重采样 + 暖色校正；M7 整图上 52 节点叠加，draw call 53、纹理显存 56.7MB、帧 6.5–6.8ms；CANDIDATE 未批准）
 - M7 世界地图拼接预览（草地+裸土+裸岩三地形，2026-12-16）：[validation/godot/m7-stitch/](validation/godot/m7-stitch/)（7 张截图 + `m7-stitch-godot-stats.json` + `m7-stitch-overview-sheet.png` + `m7-stitch-maxzoom-sheet.png`；one-hot RGB mask 单 Shader 三地形 detail-on-base，draw call 1、纹理显存 54.5MB、帧 6.5–6.7ms；z0.5 对离线 MAE 0.036 / corr 1.0000；整图 zoom 0.25、拉远 0.5、max zoom-in 1.0 五点位；分区几何 PROPOSED 占位；CANDIDATE 未批准）
 
@@ -184,6 +185,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 **M3 裸岩地表（第二批地表，CANDIDATE）：** [M3-ROCK/README.md](M3-ROCK/README.md)（Poly Haven CC0 7 个候选评估 → rock_ground_02 采用；色板初值 H 38 / S 0.12 / V 0.45 为 PROPOSED；wrap-pad 降采样 + DC 斜坡；单 Shader 引擎验证 `validation/godot/m3-rock/`；未做过渡样板；未通过真人美术/法务审核）。
 
 **M7 拼接预览（CANDIDATE，PROPOSED 占位布局）：** [M7-STITCH/README.md](M7-STITCH/README.md)（草/土/岩 one-hot RGB mask 4096×2304 整图，离线合成 + 单 Shader 三地形引擎渲染 `validation/godot/m7-stitch/`；按 §6.3.1 比例基线看 max zoom-in（zoom 1.0）；下一缺口是 L3 精灵、L4 水系、L5 道路；未通过真人美术/法务审核）。
+
+**M8 程序化森林分布层（L3，CANDIDATE）：** [M8-FOREST/README.md](M8-FOREST/README.md)（10 模板池；分布规则基于 M7 mask + fBm 密度场，输出 770 节点布局 JSON + 密度预览；引擎 5 张截图 `validation/godot/m8-forest/`；岩石堆仅 7 个、密林密度不足、林下过渡缺失为 OPEN）。
 
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 

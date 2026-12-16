@@ -59,6 +59,7 @@
         1.03,
         0.86
       ],
+      "dark_lift_gamma": null,
       "alpha_frac_master": 0.459
     },
     {
@@ -117,6 +118,7 @@
         1.03,
         0.86
       ],
+      "dark_lift_gamma": null,
       "alpha_frac_master": 0.446
     },
     {
@@ -175,6 +177,7 @@
         1.03,
         0.86
       ],
+      "dark_lift_gamma": null,
       "alpha_frac_master": 0.404
     },
     {
@@ -233,7 +236,362 @@
         1.03,
         0.86
       ],
+      "dark_lift_gamma": null,
       "alpha_frac_master": 0.523
+    },
+    {
+      "id": "l3-tree-conifer-a",
+      "role": "针叶树 A（松/杉，深翠绿放射星形）",
+      "source": "gen-tree-conifer-a.png",
+      "source_sha256": "f343fca6ad6375793f6d5f42d5fb880027844a79bdaed9cd3cb53a0a18e0a9ef",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        31,
+        36,
+        1505,
+        1500
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 61,
+      "crown_px": 56,
+      "hsv": {
+        "n": 124838,
+        "H_mean": 106.4,
+        "H_p10": 75.9,
+        "H_p90": 138.5,
+        "S_mean": 0.453,
+        "V_mean": 0.312,
+        "V_p10": 0.141,
+        "V_p90": 0.569,
+        "rgb_mean": [
+          59.6,
+          79.5,
+          43.1
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 125121,
+        "H_mean": 89.6,
+        "H_p10": 68.0,
+        "H_p90": 112.9,
+        "S_mean": 0.461,
+        "V_mean": 0.38,
+        "V_p10": 0.22,
+        "V_p90": 0.596,
+        "rgb_mean": [
+          79.7,
+          96.9,
+          50.2
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.51
+    },
+    {
+      "id": "l3-tree-conifer-b",
+      "role": "针叶树 B（云杉，偏黄绿针叶束）",
+      "source": "gen-tree-conifer-b.png",
+      "source_sha256": "06225879e0e3db4bce19e22fb954c45fabeb7e6275037e8119209d32bcb7fb5b",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        20,
+        21,
+        1515,
+        1516
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 57,
+      "crown_px": 52,
+      "hsv": {
+        "n": 118574,
+        "H_mean": 103.8,
+        "H_p10": 73.2,
+        "H_p90": 138.8,
+        "S_mean": 0.415,
+        "V_mean": 0.316,
+        "V_p10": 0.141,
+        "V_p90": 0.561,
+        "rgb_mean": [
+          63.7,
+          80.5,
+          46.5
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 117829,
+        "H_mean": 85.6,
+        "H_p10": 64.9,
+        "H_p90": 108.6,
+        "S_mean": 0.435,
+        "V_mean": 0.384,
+        "V_p10": 0.22,
+        "V_p90": 0.592,
+        "rgb_mean": [
+          84.3,
+          97.9,
+          53.4
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.534
+    },
+    {
+      "id": "l3-tree-broadleaf-c",
+      "role": "阔叶树冠 C（橄榄黄绿圆润叶团）",
+      "source": "gen-tree-broadleaf-c.png",
+      "source_sha256": "182c1841c02134886deec27357c137b36c0250b445b0682f15a3c69fb74047ee",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        63,
+        74,
+        1467,
+        1460
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 67,
+      "crown_px": 62,
+      "hsv": {
+        "n": 147708,
+        "H_mean": 68.1,
+        "H_p10": 58.9,
+        "H_p90": 79.0,
+        "S_mean": 0.576,
+        "V_mean": 0.49,
+        "V_p10": 0.275,
+        "V_p90": 0.753,
+        "rgb_mean": [
+          118.2,
+          124.1,
+          51.0
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 146943,
+        "H_mean": 60.9,
+        "H_p10": 53.6,
+        "H_p90": 69.6,
+        "S_mean": 0.652,
+        "V_mean": 0.521,
+        "V_p10": 0.294,
+        "V_p90": 0.812,
+        "rgb_mean": [
+          130.2,
+          128.2,
+          44.0
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": null,
+      "alpha_frac_master": 0.428
+    },
+    {
+      "id": "l3-tree-broadleaf-d",
+      "role": "阔叶树冠 D（深橄榄宽冠，边缘缺口）",
+      "source": "gen-tree-broadleaf-d.png",
+      "source_sha256": "f1d8dcc4a2fcefa7a1afd5d5be150408919cef27cd34381c1caf1055a34112cf",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        59,
+        98,
+        1478,
+        1435
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 65,
+      "crown_px": 60,
+      "hsv": {
+        "n": 135602,
+        "H_mean": 93.3,
+        "H_p10": 52.6,
+        "H_p90": 135.0,
+        "S_mean": 0.298,
+        "V_mean": 0.278,
+        "V_p10": 0.129,
+        "V_p90": 0.514,
+        "rgb_mean": [
+          64.2,
+          69.6,
+          48.8
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 136058,
+        "H_mean": 71.3,
+        "H_p10": 48.6,
+        "H_p90": 91.8,
+        "S_mean": 0.357,
+        "V_mean": 0.353,
+        "V_p10": 0.204,
+        "V_p90": 0.584,
+        "rgb_mean": [
+          85.3,
+          86.9,
+          55.7
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.467
+    },
+    {
+      "id": "l3-bush-cluster-e",
+      "role": "灌木 E（低矮橄榄绿叶团，无花无果）",
+      "source": "gen-bush-cluster-e.png",
+      "source_sha256": "d29c7278988af0659aed3ee79070d553a0aff1a769c403fe0b22bc40efdf1e02",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        95,
+        154,
+        1461,
+        1378
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 33,
+      "crown_px": 30,
+      "hsv": {
+        "n": 117602,
+        "H_mean": 107.4,
+        "H_p10": 70.2,
+        "H_p90": 158.8,
+        "S_mean": 0.418,
+        "V_mean": 0.284,
+        "V_p10": 0.145,
+        "V_p90": 0.49,
+        "rgb_mean": [
+          58.0,
+          72.3,
+          42.7
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 118295,
+        "H_mean": 87.4,
+        "H_p10": 64.2,
+        "H_p90": 125.7,
+        "S_mean": 0.424,
+        "V_mean": 0.352,
+        "V_p10": 0.227,
+        "V_p90": 0.51,
+        "rgb_mean": [
+          78.5,
+          89.8,
+          50.0
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.535
+    },
+    {
+      "id": "l3-rock-pile-f",
+      "role": "岩石堆 F（暖灰褐磐石小堆，带苔斑）",
+      "source": "gen-rock-pile-f.png",
+      "source_sha256": "63b73fabf422adae3c01dd8c542df48bacb903d7c148fb552bb83249527a9400",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        173,
+        231,
+        1361,
+        1305
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 50,
+      "crown_px": 46,
+      "hsv": {
+        "n": 134372,
+        "H_mean": 31.3,
+        "H_p10": 23.3,
+        "H_p90": 33.7,
+        "S_mean": 0.31,
+        "V_mean": 0.417,
+        "V_p10": 0.196,
+        "V_p90": 0.69,
+        "rgb_mean": [
+          106.3,
+          90.9,
+          75.1
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 134885,
+        "H_mean": 32.7,
+        "H_p10": 28.8,
+        "H_p90": 36.0,
+        "S_mean": 0.459,
+        "V_mean": 0.46,
+        "V_p10": 0.22,
+        "V_p90": 0.753,
+        "rgb_mean": [
+          117.2,
+          93.8,
+          64.8
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": null,
+      "alpha_frac_master": 0.484
     }
   ]
 }

@@ -26,6 +26,13 @@ SPEC = [
     ("l3-tree-broadleaf-b", "gen-tree-broadleaf-b.png", 56, "阔叶树冠 B（深绿交错，偏暗，层次多）"),
     ("l3-forest-cluster-c", "gen-forest-cluster-c.png", 132, "林团 C（3–4 树冠叠压小树丛）"),
     ("l3-bush-cluster-d", "gen-bush-cluster-d.png", 34, "灌木/小树丛 D（带橙黄果点）"),
+    # 第二批（2026-12-16，扩充模板池至 10）
+    ("l3-tree-conifer-a", "gen-tree-conifer-a.png", 56, "针叶树 A（松/杉，深翠绿放射星形）"),
+    ("l3-tree-conifer-b", "gen-tree-conifer-b.png", 52, "针叶树 B（云杉，偏黄绿针叶束）"),
+    ("l3-tree-broadleaf-c", "gen-tree-broadleaf-c.png", 62, "阔叶树冠 C（橄榄黄绿圆润叶团）"),
+    ("l3-tree-broadleaf-d", "gen-tree-broadleaf-d.png", 60, "阔叶树冠 D（深橄榄宽冠，边缘缺口）"),
+    ("l3-bush-cluster-e", "gen-bush-cluster-e.png", 30, "灌木 E（低矮橄榄绿叶团，无花无果）"),
+    ("l3-rock-pile-f", "gen-rock-pile-f.png", 46, "岩石堆 F（暖灰褐磐石小堆，带苔斑）"),
 ]
 MASTER = 512
 FILL = 0.92
@@ -98,16 +105,25 @@ def main():
         game = premul_resize(sq, gc)
         game = np.round(game).astype(np.uint8)
         Image.fromarray(game, "RGBA").save(os.path.join(OUT, f"{name}-game-{crown}px.png"))
-        # 暖色校正变体（候选）：向草地黄绿口径靠拢，R×1.10 G×1.03 B×0.86，去蓝青感
+        # 暖色校正变体（候选）：向草地黄绿口径靠拢，R×1.10 G×1.03 B×0.86，去蓝青感；
+        # 暗色模板（V_mean<0.34：针叶 A/B、阔叶 D、灌木 E）再加 gamma 0.84 提亮暗部，避免在草地上读成黑星
+        base_hsv = hsv_stats(master)
         warm = game.copy()
         wf = warm[..., :3].astype(np.float32) * np.array([1.10, 1.03, 0.86], dtype=np.float32)
         warm[..., :3] = np.clip(np.round(wf), 0, 255).astype(np.uint8)
+        dark_lift = float(base_hsv["V_mean"]) < 0.34
+        if dark_lift:
+            gamma = 0.84
+            w2 = warm[..., :3].astype(np.float32) / 255.0
+            warm[..., :3] = np.clip(np.round((w2 ** gamma) * 255.0), 0, 255).astype(np.uint8)
         Image.fromarray(warm, "RGBA").save(os.path.join(OUT, f"{name}-game-{crown}px-warm.png"))
         warm_hsv = hsv_stats(np.asarray(Image.fromarray(warm, "RGBA").resize((MASTER, MASTER), Image.NEAREST)))
         st = {
             "id": name, "role": role, "source": src, "source_sha256": raw_sha, "source_size": [raw.shape[1], raw.shape[0]],
             "bbox_xyxy": list(bbox), "master": [MASTER, MASTER], "game_canvas_px": gc, "crown_px": crown,
-            "hsv": hsv_stats(master), "hsv_warm_variant": warm_hsv, "warm_grade": [1.10, 1.03, 0.86], "alpha_frac_master": round(float((master[..., 3] < 10).mean()), 3),
+            "hsv": base_hsv, "hsv_warm_variant": warm_hsv, "warm_grade": [1.10, 1.03, 0.86],
+            "dark_lift_gamma": 0.84 if dark_lift else None,
+            "alpha_frac_master": round(float((master[..., 3] < 10).mean()), 3),
         }
         stats["sprites"].append(st)
         print(name, "crown", crown, "canvas", gc, st["hsv"])

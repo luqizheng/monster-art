@@ -1,0 +1,45 @@
+{
+  "schema": "m8-forest-layout-stats-v1",
+  "status": "CANDIDATE",
+  "seed": 20261222,
+  "world": [
+    4096,
+    2304
+  ],
+  "work_grid": [
+    512,
+    288
+  ],
+  "density_thresholds": {
+    "t_core": 0.6958,
+    "t_fringe": 0.5626
+  },
+  "mask_source": "M7-STITCH/validation/stitch-onehot-2048x1152.png",
+  "counts_total": 770,
+  "counts_by_id": {
+    "l3-forest-cluster-c": 52,
+    "l3-tree-conifer-b": 99,
+    "l3-tree-broadleaf-b": 94,
+    "l3-tree-conifer-a": 123,
+    "l3-tree-broadleaf-c": 94,
+    "l3-tree-broadleaf-a": 73,
+    "l3-tree-broadleaf-d": 63,
+    "l3-bush-cluster-d": 79,
+    "l3-bush-cluster-e": 86,
+    "l3-rock-pile-f": 7
+  },
+  "conifer_share_of_trees": 0.407,
+  "trees": 546,
+  "bushes": 165,
+  "rock_piles": 7,
+  "tree_and_cluster_area_share": 0.2296,
+  "spacing_min_px": {
+    "tree": 24,
+    "cluster": 66,
+    "bush": 32,
+    "rock": 42
+  },
+  "biome_thresholds": {
+    "conifer_score": 0.58
+  }
+}

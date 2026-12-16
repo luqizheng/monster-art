@@ -482,6 +482,23 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：max zoom-in 下 56 px 树冠 ≈ 屏宽 5.5%，落在 §6.3.1 的 44–60 px 区间；引擎侧统一投影（光左上→右下）立体感明显；与 demo 差距在森林规模/多树种轮廓（需 8–12 模板）、L4 水系、L5 道路聚落、麦田田块，以及草地偏黄/高频噪点较强。
 - OPEN：AI 生成精灵许可/登记口径待真人法务确认（未记 seed，登记须标待补）；放置位置为 PROPOSED 占位；未做图集/合批/LOD/林下过渡；未通过真人审核。
 
+### M8 程序化森林布局 + L3 十模板（2026-12-16，Forward Plus）
+
+目的：用程序化分布层（M7 one-hot mask + fBm 密度场，seed 20261222）替代手工占位，整图 770 节点（林团 52 / 树 546 / 灌木 165 / 岩石堆 7）渲染验证。工程 `D:\kudi-godot\map-pilot05-m8-harness`；代码快照 [harness/godot-harness-m8/](harness/godot-harness-m8/)；布局与统计 [M8-FOREST/](M8-FOREST/README.md)；截图 [validation/godot/m8-forest/](validation/godot/m8-forest/)（5 张 + `m8-forest-godot-stats.json` + `m8-overview-sheet.png` + `m8-maxzoom-sheet.png` + `m8-sprites-sheet-10.png`）。结构：M7 `stitch.gdshader` 单 rect + `forest-layout.json` 逐节点实体化（本体 + 投影；`z_index=int(y)+1500`；`LINEAR_WITH_MIPMAPS`；岩石堆用 raw 贴图，其余 warm）。
+
+| 截图 | zoom | 可见 draw call | 画面 luma mean / sd |
+|---|---|---|---|
+| `m8-map-fit.png` | 0.25 | 660 | 0.4745 / 0.1316 |
+| `m8-out-2x.png` | 0.50 | 174 | 0.4652 / 0.1277 |
+| `m8-maxzoom-grass.png` | 1.00 | 61 | 0.4630 / 0.1367 |
+| `m8-maxzoom-soil-boundary.png` | 1.00 | 45 | 0.4583 / 0.1291 |
+| `m8-maxzoom-rock-boundary.png` | 1.00 | 24 | 0.4680 / 0.1132 |
+
+- 运行计数：纹理显存 54,953,984 B；稳态帧 6.53–6.60 ms（首 shot 8.07 ms）；可见 draw call 660/174/61/45/24（= 地形 1 + 可见精灵×2；未图集/未合批）。
+- 迭代：① 针叶裸色偏深偏蓝（H≈105 V≈0.31）读作黑海胆 → 暖色 + gamma 0.84 提亮暗部，针叶占比 0.57→0.41（阈值 0.52→0.58）；② 均匀拒绝采样读作草地散点 → 改整图候选池 + 密度权重 `w^1.5` 抽取 + 最小间距抽稀，林团 52 / 树间距 24；③ 修 `m8_forest_layout.py` 岩石过滤向量化 bug。
+- 目检：整图已读作有地形结构的世界地图（林带成片、绕开裸土/裸岩，草地留白）；拉远 2× 与 max zoom-in 针叶/阔叶/林团/灌木层次分明。
+- OPEN：岩石堆仅 7 个（邻接带过窄）；树目标 660 实得 546，核心仍偏疏林；无林下过渡；无 L4 水系/L5 道路聚落；AI 精灵许可登记口径、密林底片、图集合批待后续；全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

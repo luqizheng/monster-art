@@ -66,3 +66,4 @@
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：4 个透明底俯视精灵（豆包 Seedream）→ 预乘 alpha 母版/游戏尺寸 + 暖色变体 → M7 整图引擎叠加（52 节点，draw call 53，56.7MB，6.5–6.8ms），4 张截图 + 2 张对照表 | CANDIDATE / PROPOSED |
+| 0.2.0 | 2026-12-16 | 模板池扩到 10 个（+针叶 A/B、阔叶 C/D、灌木 E、岩石堆 F）；`m4_sprite_prep.py` 对暗色模板（V<0.34）追加 gamma 0.84 暗部提亮；`-warm` 变体与 `m4-sprite-prep-stats.json` 已按 10 模板重生成（`m4-sprites-sheet.png` 为旧 4 模板表，现行总表见 `../validation/godot/m8-forest/m8-sprites-sheet-10.png`）；后续整图分布与引擎验证见 [../M8-FOREST/README.md](../M8-FOREST/README.md) | CANDIDATE / PROPOSED |
