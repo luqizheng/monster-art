@@ -1,0 +1,90 @@
+{
+  "schema": "p2g-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "proposal": "shadow flipped vertically, contact anchored to trunk; light vector right-dominant per demo; per-group weak shadow retained",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2g-m8-harness (copy of p2f-m8; shadow flip_v + contact anchor + revised light vector)",
+  "harness_snapshot": "harness/godot-harness-p2g-m8/",
+  "layout_source": "D:/kudi-godot/map-pilot05-p2e-m8-harness/forest-layout.json (P2e, seed 20261222); layout unchanged",
+  "shadow_params": {
+    "tree": {
+      "offset_factor": [
+        0.55,
+        0.28
+      ],
+      "alpha": 0.32,
+      "scale": 1.0,
+      "flip_v": true
+    },
+    "bush": {
+      "offset_factor": [
+        0.36,
+        0.18
+      ],
+      "alpha": 0.22,
+      "scale": 0.85,
+      "flip_v": true
+    },
+    "scree": {
+      "offset_factor": [
+        0.22,
+        0.1
+      ],
+      "alpha": 0.14,
+      "scale": 0.72,
+      "flip_v": true
+    }
+  },
+  "shadow_groups": {
+    "broadleaf-3q-b/c": "tree",
+    "conifer-3q-a/b": "tree",
+    "cluster-3q-c": "tree",
+    "bush-3q-d/e": "bush",
+    "rock-scree-3q-b": "scree"
+  },
+  "placed": 770,
+  "texture_mem_bytes": 77631488,
+  "draw_calls": {
+    "map-fit": 616,
+    "out-2x": 159,
+    "maxzoom-grass": 56,
+    "maxzoom-soil-boundary": 43,
+    "maxzoom-rock-boundary": 24
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.667,
+    "maxzoom-grass": 6.733,
+    "maxzoom-soil-boundary": 6.7,
+    "maxzoom-rock-boundary": 6.6
+  },
+  "textures": {
+    "l3-rock-scree-3q-b-game-50px.png": {
+      "size": [
+        54,
+        54
+      ],
+      "bytes": 5024,
+      "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf"
+    },
+    "l3-bush-3q-d-game-36px-warm.png": {
+      "size": [
+        39,
+        39
+      ],
+      "bytes": 3445,
+      "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e"
+    },
+    "l3-bush-3q-e-game-32px-warm.png": {
+      "size": [
+        35,
+        35
+      ],
+      "bytes": 2536,
+      "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443"
+    }
+  }
+}

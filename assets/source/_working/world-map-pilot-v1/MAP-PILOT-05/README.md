@@ -214,6 +214,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P2f 矮精灵弱阴影（2026-12-16，CANDIDATE / PROPOSED）：** 阴影按高度分组，灌木/碎石改短弱小阴影，乔木不变；`validation/godot/p2f-m8/`，纹理 77.6 MB、稳态 6.53–6.73 ms；阴影参数待美术定版。
 
+**P2g 阴影方向/贴合修正（2026-12-16，CANDIDATE / PROPOSED）：** 阴影纵向镜像、贴合树干根部，光向改向右为主；`validation/godot/p2g-m8/`，纹理 77.6 MB、稳态 6.60–6.73 ms。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
