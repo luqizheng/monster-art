@@ -1,7 +1,7 @@
 {
-  "schema": "p1-rock-soil-rebuild-stats-v1",
+  "schema": "p1-rock-soil-rebuild-stats-v2",
   "status": "CANDIDATE",
-  "note": "2048² detail @ tile 2048 world px = 1 texel = 1 world/screen px at max zoom-in (same as P1 grass); old detail was 1024² (2 world px/texel)",
+  "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1d 1024-v2 @ tile 1024 (1 texel=1 world px, 土块世界尺度再减半)",
   "rock": {
     "source": "polyhaven-rock_ground_02-diff-2k.jpg",
     "old_detail_1024": {
@@ -13,7 +13,7 @@
       "LP_s8_sd": 0.0229,
       "grad_ratio_gy_gx": 1.155
     },
-    "new_detail_2048": {
+    "new_detail": {
       "name": "rock_new_2048",
       "luma_mean": 0.4298,
       "luma_sd": 0.1032,
@@ -44,7 +44,8 @@
     "size": [
       2048,
       2048
-    ]
+    ],
+    "tile_world_px": 2048
   },
   "soil": {
     "source": "polyhaven-farm_soil-diff-2k.jpg",
@@ -57,37 +58,38 @@
       "LP_s8_sd": 0.023,
       "grad_ratio_gy_gx": 0.985
     },
-    "new_detail_2048": {
-      "name": "soil_new_2048",
+    "new_detail": {
+      "name": "soil_new_1024",
       "luma_mean": 0.3491,
-      "luma_sd": 0.0542,
-      "HP_s1_sd": 0.0181,
-      "HP_s2_sd": 0.0267,
-      "LP_s8_sd": 0.0296,
-      "grad_ratio_gy_gx": 0.988
+      "luma_sd": 0.0515,
+      "HP_s1_sd": 0.0205,
+      "HP_s2_sd": 0.03,
+      "LP_s8_sd": 0.023,
+      "grad_ratio_gy_gx": 0.985
     },
     "seam_source_2048": {
-      "seamLR_ratio": 0.4283,
-      "seamTB_ratio": 1.0372,
-      "wrap_x_p95": 14.333,
-      "interior_x_p95": 14.667,
-      "wx_ix_ratio": 0.989,
-      "wy_iy_ratio": 1.004
+      "seamLR_ratio": 1.5946,
+      "seamTB_ratio": 0.5677,
+      "wrap_x_p95": 17.0,
+      "interior_x_p95": 16.667,
+      "wx_ix_ratio": 0.96,
+      "wy_iy_ratio": 1.002
     },
     "seam_fixed": {
-      "seamLR_ratio": 0.4283,
-      "seamTB_ratio": 1.0372,
-      "wrap_x_p95": 14.333,
-      "interior_x_p95": 14.667,
-      "wx_ix_ratio": 0.989,
+      "seamLR_ratio": 0.9545,
+      "seamTB_ratio": 0.3495,
+      "wrap_x_p95": 16.95,
+      "interior_x_p95": 16.667,
+      "wx_ix_ratio": 0.963,
       "wy_iy_ratio": 1.004
     },
     "edge_feather_blend_margin_px": 0,
     "dc_ramp_applied": true,
-    "out": "soil-farm_soil-detail-2048-candidate.png",
+    "out": "soil-farm_soil-detail-1024-v2-candidate.png",
     "size": [
-      2048,
-      2048
-    ]
+      1024,
+      1024
+    ],
+    "tile_world_px": 1024
   }
 }

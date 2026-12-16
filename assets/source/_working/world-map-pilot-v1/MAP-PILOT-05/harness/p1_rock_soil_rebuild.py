@@ -123,35 +123,45 @@ def fix_seam_if_needed(det, seed, use_blend=False):
     return det, m, False
 
 
+def wrap_down(arr, target=1024, pad=128):
+    """周期 wrap-pad Lanczos 2048→1024（同 M3 旧法，避免边界失真）。"""
+    p = np.pad(arr, ((pad, pad), (pad, pad), (0, 0)), mode="wrap")
+    big = Image.fromarray(p).resize(((2048 + 2 * pad) // 2, (2048 + 2 * pad) // 2), Image.LANCZOS)
+    return np.asarray(big)[pad // 2:pad // 2 + target, pad // 2:pad // 2 + target]
+
+
 def main():
     cols = colorsys  # noqa
-    rep = {"schema": "p1-rock-soil-rebuild-stats-v1", "status": "CANDIDATE",
-           "note": "2048² detail @ tile 2048 world px = 1 texel = 1 world/screen px at max zoom-in (same as P1 grass); old detail was 1024² (2 world px/texel)"}
+    rep = {"schema": "p1-rock-soil-rebuild-stats-v2", "status": "CANDIDATE",
+           "note": "rock 2048² @ tile 2048 (1 texel=1 world px); soil P1d 1024-v2 @ tile 1024 (1 texel=1 world px, 土块世界尺度再减半)"}
     jobs = [
         ("rock", ROOT / "M3-ROCK" / "downloads" / "polyhaven-rock_ground_02-diff-2k.jpg",
          ROOT / "M3-ROCK" / "validation" / "rock-rock_ground_02-detail-1024-candidate.png",
          ROOT / "M3-ROCK" / "validation" / "rock-rock_ground_02-detail-2048-candidate.png",
-         38.0, 0.12, 0.45, 0.11, 20261219),
+         38.0, 0.12, 0.45, 0.11, 20261219, 2048),
         ("soil", ROOT / "M1-SOURCE-LIB" / "downloads" / "polyhaven-farm_soil-diff-2k.jpg",
          ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-1024-candidate.png",
-         ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-2048-candidate.png",
-         30.0, 0.42, 0.42, 0.06, 20261218),
+         ROOT / "T1-TRANSITION" / "validation" / "soil-farm_soil-detail-1024-v2-candidate.png",
+         30.0, 0.42, 0.42, 0.06, 20261218, 1024),
     ]
-    for name, src, oldp, outp, h_t, s_t, v_m, v_sd, seed in jobs:
+    for name, src, oldp, outp, h_t, s_t, v_m, v_sd, seed, out_res in jobs:
         det = grade(src, h_t, s_t, v_m, v_sd, seed)
         blend = False
         if name == "rock":
             # 岩面像素级 wrap 差为内部 1.2×（缩放后 zoom0.5 可见 tile 边界），先羽化无缝化再评缝
             det = make_seamless(det, margin=128)
             blend = True
+        if out_res == 1024:
+            det = wrap_down(det, 1024, pad=128)
         det2, seam_before, ramped = fix_seam_if_needed(det, seed)
         Image.fromarray(det2).save(outp)
         old = np.asarray(Image.open(oldp).convert("RGB"))
         rep[name] = {"source": src.name, "old_detail_1024": metrics(old, f"{name}_old_1024"),
-                     "new_detail_2048": metrics(det2, f"{name}_new_2048"),
+                     "new_detail": metrics(det2, f"{name}_new_{out_res}"),
                      "seam_source_2048": seam_before, "seam_fixed": seam(det2),
                      "edge_feather_blend_margin_px": 128 if blend else 0, "dc_ramp_applied": ramped,
-                     "out": str(outp.name), "size": [int(det2.shape[1]), int(det2.shape[0])]}
+                     "out": str(outp.name), "size": [int(det2.shape[1]), int(det2.shape[0])],
+                     "tile_world_px": out_res}
         print(name, "blend=", blend, "ramped=", ramped, rep[name]["seam_source_2048"], rep[name]["seam_fixed"])
     (OUT_PS / "p1-rock-soil-rebuild-stats.json").write_text(json.dumps(rep, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(rep, ensure_ascii=False, indent=1))

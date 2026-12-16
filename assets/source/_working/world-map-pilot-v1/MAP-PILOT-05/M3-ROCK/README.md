@@ -1,6 +1,6 @@
 # M3 第二批地表：裸岩（CANDIDATE 技术对照）
 
-**状态：** CANDIDATE / PROPOSED。M3 第二批地表第一块材质（L1 地表：裸岩 / 碎石坡），走 M1 同型路线：Poly Haven CC0 扫描打底 → 确定性色板校正 → 周期安全降采样 → 程序化低频底图 → detail-on-base 单 Shader。所有参数为 PROPOSED，未通过真人美术/法务审核，不登记 `manifests/assets.yaml`，不进入 approved 或 Release。
+**状态：** CANDIDATE / PROPOSED。M3 第二批地表第一块材质（L1 地表：**裸岩 / 碎石坡**，scree / 砾石地表；类别回查：本材质不是沙漠/荒漠，「沙地/沙岸」是 Art Bible 地表清单中的独立类别，本仓库尚未开工；见 `P4-TERRAIN-TEXTURE-SPEC.md` 类别表与标准 §6.3.1），走 M1 同型路线：Poly Haven CC0 扫描打底 → 确定性色板校正 → 周期安全降采样 → 程序化低频底图 → detail-on-base 单 Shader。所有参数为 PROPOSED，未通过真人美术/法务审核，不登记 `manifests/assets.yaml`，不进入 approved 或 Release。
 
 ## 1. 候选评估（`../harness/m3_rock_eval.py`）
 
@@ -68,3 +68,4 @@ Poly Haven API 检索 `rock|stone|cliff|boulder|gravel` 命中 150+ 纹理，按
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：7 个 Poly Haven CC0 裸岩候选评估，选定 rock_ground_02；色板校正 + wrap-pad 降采样 + DC 斜坡（缝 0.13 / 0.16）+ 程序化低频底图 + 离线合成；单 Shader 引擎验证（draw call 1、17.8MB、6.5–8.1ms、z0.5 对离线 MAE 0.031 / corr 1.0000） | CANDIDATE / PROPOSED |
 | 0.2.0 | 2026-12-16 | **比例修订（用户要求「小石头地面调整比例」）**：细节层由 1024² @ tile 2048（1 texel = 2 世界 px，碎石屏幕尺寸偏大 2×）改为 **2048² @ tile 2048（1 texel = 1 世界 px）**，直接在同色板校正后的 2048² 源上输出不再降采样。`harness/p1_rock_soil_rebuild.py` 产出 `validation/rock-rock_ground_02-detail-2048-candidate.png`（色板保持 H 38/S 0.12/V 0.45±0.11 口径；像素级 wrap 差原为内部 1.2×，zoom0.5 可见 tile 边 → 先做 128 px 边缘羽化无缝化 + DC 斜坡：wx/ix 1.065、wy/iy 1.093、seamLR 0.116、seamTB 0.050）；M8 引擎复测 `validation/godot/p1-rock-soil/m8-p1b-*`、对比图 `p1b-rock-soil-compare-sheet.png`；底图未动 | CANDIDATE / PROPOSED |
+| 0.2.1 | 2026-12-16 | 类别回查（用户询问「石头的土地原本作为沙漠还是石滩」）：本类定位为**裸岩/碎石坡（砾石 scree）**，非沙漠；沙地为独立未开工类别；rock 细节本轮未变（P1d 仅改裸土） | CANDIDATE / PROPOSED |

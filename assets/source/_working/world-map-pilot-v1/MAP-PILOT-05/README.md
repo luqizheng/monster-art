@@ -194,6 +194,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P1c 光照与视角实测（2026-12-16，CANDIDATE）：** 用户指出「太阳的照射角度 / demo 未必是 top-down」——demo 原生像素实测：太阳在屏幕左上、树影朝右下约 55°、影长 ≈ 冠幅 0.5–0.6×（旧 harness 阴影仅 4–6 px，过短）；demo 为 3/4 鸟瞰（俯视角约 55–60°、偏离垂直 30–35°，可见树干与房屋南墙），非严格正俯视。已在 harness 改阴影偏移 `(0.46, 0.63)×半画布`（64 px 冠 ≈ (16,22) px）并复测：`validation/godot/p1c-light/`（`p1c-shadow-compare-sheet.png`、`m8-p1c-maxzoom-grass.png` 等）；口径写入标准 §6.3.1「光照与阴影」「相机视角」。OPEN：精灵按 3/4 重出、地形浮雕左上来光、建筑屋顶+南墙。
 
+**P1d 裸土细节尺度再减半（2026-12-16，CANDIDATE）：** 用户反馈「黄土地还是太大了，要小点」——裸土细节由 2048² @ tile 2048 改为 **1024-v2 @ tile 1024 世界 px**（wrap-pad Lanczos 2048→1024，1 texel = 1 世界 px，土块/秸秆世界尺度较 P1b 再减半）；Shader 拆 per-terrain tile（草/岩 2048、土 1024）。产物 `T1-TRANSITION/validation/soil-farm_soil-detail-1024-v2-candidate.png`；复测 `validation/godot/p1d-soil/`（`p1d-soil-compare-sheet.png`、`m8-p1d-maxzoom-sheet.png`）；纹理显存 80.3 MB、稳态 6.47–6.70 ms。类别回查：M3 石头地表定位为**裸岩/碎石坡（砾石）**，不是沙漠；沙地为独立未开工类别。OPEN：写实秸秆残留、土壤深棕色相是否需偏黄。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

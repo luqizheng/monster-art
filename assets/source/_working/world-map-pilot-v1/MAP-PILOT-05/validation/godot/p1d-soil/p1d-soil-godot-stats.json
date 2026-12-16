@@ -1,0 +1,53 @@
+{
+  "schema": "p1d-soil-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p1d-soil-harness (copy of p1c-light-harness; soil detail 1024-v2 @ tile 1024; grass/rock/light unchanged)",
+  "harness_snapshot": "harness/godot-harness-p1d-soil/",
+  "placed": 770,
+  "texture_mem_bytes": 80289280,
+  "prev_texture_mem_bytes": 92872192,
+  "draw_calls": {
+    "map-fit": 660,
+    "out-2x": 180,
+    "maxzoom-grass": 72,
+    "maxzoom-soil-boundary": 48,
+    "maxzoom-rock-boundary": 25
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.467,
+    "maxzoom-grass": 6.7,
+    "maxzoom-soil-boundary": 6.633,
+    "maxzoom-rock-boundary": 6.567
+  },
+  "textures": {
+    "soil-farm_soil-detail-1024-v2-candidate.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 1846642,
+      "sha256": "ac95787d57dfd9d8b44ea390342cb0678bb48b8cdab75947bafa34b561db7b6b"
+    },
+    "rock-rock_ground_02-detail-2048-candidate.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 9066418,
+      "sha256": "10a608853a0749558c3a9733f09e26e1935b04be107b617d79125e0c4d42fbdc"
+    },
+    "grass-p1-detail-2048-candidate.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 6288072,
+      "sha256": "ae1abbcedf7f012457e2304b9d6ec0adb0043b70a82cf2cb04ae7c249690a7cc"
+    }
+  }
+}

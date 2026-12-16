@@ -523,6 +523,14 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 截图 `validation/godot/p1c-light/`：`m8-p1c-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；对比图 `p1c-shadow-compare-sheet.png`（demo / 旧 / 新 1:1）；`p1c-light-godot-stats.json`。计数：placed 770、纹理 92,872,192 B、稳态 6.5–6.67 ms、draw call 660/180/72/48/25。
 - 目检：树影拉长到与 demo 同量级后，林带层次与立体感明显增强，单树读作「受左上方阳光照射」；仍为 2D 正俯视表现层，未改游戏视角。**OPEN（待真人拍板）**：① 精灵本身仍是俯视树冠（无南侧树干/南墙），是否需要按 3/4 鸟瞰重出模板；② 地形是否加左上方来光的浮雕明暗（山丘/裸岩起伏）；③ 建筑（L5）将按屋顶 + 南墙绘制。全部 CANDIDATE。
 
+### P1d 裸土细节尺度再减半（2026-12-16，Forward Plus）
+
+- 用户反馈「黄土地还是太大了，要小点」（P1b 后土块/秸秆仍偏大）。裸土细节由 2048² @ tile 2048 改为 **1024-v2 @ tile 1024 世界 px**（wrap-pad Lanczos 2048→1024，1 texel = 1 世界 px；特征世界尺度再减半）；色板 H30/S0.42/V0.42±0.06 与低频底图未动。Shader 由单一 `tile` 拆为 per-terrain：`tile_grass`/`tile_rock`=2048、`tile_soil`=1024。
+- harness：`D:\kudi-godot\map-pilot05-p1d-soil-harness`（p1c 拷贝，仅替换 `detail_soil`；草/岩/阴影/树冠不变；快照 `harness/godot-harness-p1d-soil/`）。
+- 截图 `validation/godot/p1d-soil/`：`m8-p1d-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；总览 `m8-p1d-overview-sheet.png`、`m8-p1d-maxzoom-sheet.png`；对比图 `p1d-soil-compare-sheet.png`（P1b vs P1d 土壤 2× 局部）；`p1d-soil-godot-stats.json`。计数：placed 770、纹理 **80,289,280 B**（P1c 92.9 MB → −12.6 MB）、稳态 6.47–6.70 ms、draw call 660/180/72/48/25。
+- 目检：土壤土块由 20–40 px 级降到 10–20 px 级；out-2x 未见 tile 重复或接缝。残留 OPEN：写实秸秆/枯枝仍可见；土壤偏深棕，是否需更偏黄土色相待美术拍板。全部 CANDIDATE。
+- **类别核对（文档回查）**：M3「石头的土地」在规范中定位为 **裸岩 / 碎石坡（scree / 砾石地表）**，不是沙漠；`P4-TERRAIN-TEXTURE-SPEC.md` 类别表与 Art Bible 地表清单中「沙地/沙岸」是独立类别，本仓库未规划沙漠/荒漠地形；当前候选源 `rock_ground_02` 为 3m 碎石 + 砂土扫描。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

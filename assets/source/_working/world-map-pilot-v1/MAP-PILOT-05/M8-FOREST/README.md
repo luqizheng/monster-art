@@ -89,6 +89,13 @@
 - 截图 `../validation/godot/p1c-light/m8-p1c-*.png` + 对比 `p1c-shadow-compare-sheet.png` + `p1c-light-godot-stats.json`；placed 770、纹理 92,872,192 B、稳态 6.5–6.67 ms、draw call 660/180/72/48/25。
 - OPEN：精灵是否按 3/4 鸟瞰重出（南侧树干/南墙）；地形浮雕左上来光；L5 建筑屋顶+南墙。全部 CANDIDATE。
 
+## 3e. v0.2.4 裸土细节尺度再减半（P1d，2026-12-16，CANDIDATE）
+
+- 用户反馈「黄土地还是太大了，要小点」：P1b 后裸土土块/秸秆仍偏大。裸土细节改 **1024-v2 @ tile 1024 世界 px**（wrap-pad Lanczos 2048→1024，1 texel = 1 世界 px；特征世界尺度较 P1b 2048@2048 再减半）；色板 H30/S0.42/V0.42±0.06 与低频底图未动。Shader 由单一 `tile` 拆为 per-terrain：`tile_grass`/`tile_rock`=2048、`tile_soil`=1024。
+- 新 harness `D:\kudi-godot\map-pilot05-p1d-soil-harness`（p1c 拷贝，仅换 detail_soil；草/岩/阴影/树冠不变；快照 `../harness/godot-harness-p1d-soil/`）；截图 `../validation/godot/p1d-soil/m8-p1d-*.png`（5 张）+ 总览 `m8-p1d-overview-sheet.png` / `m8-p1d-maxzoom-sheet.png`；对比图 `p1d-soil-compare-sheet.png`（P1b vs P1d 土壤 2× 局部）；统计 `p1d-soil-godot-stats.json`。
+- 计数：placed 770；纹理显存 **80,289,280 B**（P1c 92.9 MB → 降 12.6 MB，来自土壤细节 2048²→1024²）；稳态 6.47–6.70 ms（冷启动 8.07 ms）；可见 draw call 660 / 180 / 72 / 48 / 25。
+- 目检：土壤土块由 20–40 px 级降到 10–20 px 级，与草叶尺度更协调；out-2x 未见 tile 重复或接缝。残留 OPEN：写实秸秆/枯枝仍可见；土壤偏深棕，是否需更偏黄土色相待美术拍板。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -112,3 +119,4 @@
 | 0.2.1 | 2026-12-16 | §3b：树冠放大 60–68 px（林团 144 / 灌木 36·32 / 岩石堆 50），覆盖占比 0.2296→0.2861；换 P1 草重跑 M8 harness（`validation/godot/p1-grass/m8-p1-*`），纹理显存 67.7 MB，稳态 6.6–6.8 ms | CANDIDATE / PROPOSED |
 | 0.2.2 | 2026-12-16 | §3c（P1b）：裸岩/裸土细节层 1024²→2048²（1 texel = 1 世界 px），裸岩 128 px 羽化无缝化；p1b harness 重跑 5 截图（`validation/godot/p1-rock-soil/`）；纹理显存 92.9 MB、稳态 6.53–6.73 ms | CANDIDATE / PROPOSED |
 | 0.2.3 | 2026-12-16 | §3d（P1c）：demo 光源/视角实测；阴影偏移 (4,6)px → (0.46,0.63)×半画布（64 px 冠 ≈ (16,22) px）；p1c harness 复测 5 截图（`validation/godot/p1c-light/`），纹理 92.9 MB、稳态 6.5–6.67 ms | CANDIDATE / PROPOSED |
+| 0.2.4 | 2026-12-16 | §3e（P1d）：裸土细节 2048@2048 → 1024-v2@1024（土块世界尺度再减半），Shader 拆 per-terrain tile；p1d harness 复测 5 截图（`validation/godot/p1d-soil/`），纹理 80.3 MB、稳态 6.47–6.70 ms | CANDIDATE / PROPOSED |
