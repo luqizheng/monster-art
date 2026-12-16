@@ -129,13 +129,37 @@
 
 - 目检：三档缩放无接缝；detail-on-base 在引擎内重现离线预览的大尺度明暗斑驳（z0.5 最明显，luma sd 0.114 接近参考草地 V sd 0.121）；mix085 画面偏平。z2.0 细节偏软（512 源在 1024 世界 px 周期 → zoom 2 时 4× 屏幕像素），印证 512² 源分辨率不足。
 - 实现坑记录：① `Image.load_from_file` 的 PNG 可能是 RGBA8，`get_data()` 按 3 字节/像素读会错位，须先 `convert(FORMAT_RGB8)`；② 字节值 0–255 须 /255 再与 shader 的 0–1 比较，否则 detail_on_base 输出全黑。
+- 追记（2026-12-16，m1b 排查）：本 harness 的 shader 用了 `v_world = VERTEX + vec2(-2048.0, -1152.0)`，把以 0 为中心的坐标当 0..4096 的 uv 用，细节层实际相对离线预览**错位半个 tile**（周期重复，目检未暴露）。视觉与统计结论仍成立（无接缝、明暗斑驳幅度一致），但逐像素对照不成立；修正见 §7b 与 `T1-TRANSITION/README.md` §5。
 - 未覆盖（OPEN）：detail-on-base 混合语义尚未定版为正式 shader；光照/overlay/LOD 切换/移动端编码未测；贴图为 CANDIDATE，未通过真人双审核。
+
+## 7b. 细节层上采样复测（512 / 1024 / 2048，2026-12-16）
+
+`harness/m1_surfacecurve_upscale_eval.py` 对 `grass-surfacecurve-clean-seamless-{512,1024,2048}.png` 做接缝/色板复核（`validation/grass-surfacecurve-upscale-stats.json`）：
+
+| 分辨率 | LR 缝绝对差（比值） | TB 缝绝对差（比值） | V mean / sd | 结论 |
+| ---- | ---- | ---- | ---- | ---- |
+| 512（基线） | 1.367（0.709） | 0.009（0.017） | 0.586 / 0.100 | 无缝基线 |
+| 1024 Lanczos | 1.798（1.792） | 0.037（0.1325） | 0.5856 / 0.0932 | **LR 缝比值 1.79 > 1：比内部相邻列差更明显**，上采样把 LR 缝放大 |
+| 2048 Lanczos | 1.989（3.785） | 0.060（0.413） | 0.5856 / 0.0932 | LR 缝更突出（3.79×），不推荐照此定版 |
+
+- 引擎内三档对照（`validation/godot/m1b-upscale-transition/`，单 Shader，1024×576，Forward Plus，draw call 1、纹理显存 41,910,272 B、稳态 6.5–6.8 ms）：
+
+| 变体 | zoom 1.0 画面 luma sd / 低频 sd | zoom 2.0 luma sd | 目检 |
+| ---- | ---- | ---- | ---- |
+| grass512 @tile1024（旧基线） | 0.0856 / 0.0519 | 0.0787 | zoom2 下每 texel 4 屏幕 px，偏软 |
+| grass1024 @tile1024 | 0.1003 / 0.0519 | 0.0870 | zoom2 细节明显变实，印刷颗粒更细 |
+| **grass1024 @tile2048**（= 离线预览周期） | 0.0945 / 0.0569 | 0.0873 | 与离线合成逐像素一致（corr 0.9995），推荐作为 1024 细节的对照口径 |
+
+- 引擎与离线一致性（坐标修正后）：`grass1024-t2048` z0.5 vs `m1-composite-detail_on_base.png` crop (512,288)–(1536,864)：**MAE 1.20 / corr 0.9995**；z1.0 vs crop (768,432)–(1280,720) ×2：MAE 3.72 / corr 0.9942。
+- 结论（PROPOSED）：① 1024 细节层在 zoom2 观感有收益，可用于引擎复测；② 但 Lanczos 1024 的 LR 接缝比值 1.79 偏高，**定版前需先修 LR 缝**（重新做无缝化或改上采样方式），2048 不采用；③ 1024 vs 512 定版待真人美术看 `m1b-upscale-compare-sheet.png`。
+- 代码快照 [../harness/godot-harness-m1b/](../harness/godot-harness-m1b/)；引擎截图与统计 [../validation/godot/m1b-upscale-transition/](../validation/godot/m1b-upscale-transition/)（14 张 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`）。
 
 ## 8. 待办与 OPEN
 
 - 真人美术：确认 surfacecurve 方向是否作为 M1 草地基材；确认调色区间与"长草 vs 短草皮"观感。
 - 法务/真人许可复核：CC0 页面核对为 AI 初筛，正式入库前保留来源 URL、作者、许可页证据。
-- 技术：512→1024/2048 上采样或更高分辨率替代源（OGA 源页只有 3 张 512² 附件，无更高分辨率）；detail-on-base 是否作为正式混合基线（原探针 O/Q 用 mix 0.85）；低频底图 2048×1152 分辨率是否采用（4096×2304 另 OPEN）；接入探针 Q 的 mask 多标签混合与缩放分级门禁。
+- 技术：512→1024/2048 上采样或更高分辨率替代源（OGA 源页只有 3 张 512² 附件，无更高分辨率）；**1024 Lanczos 版 LR 缝比值 1.79 偏高（见 §7b），定版前须修缝**；detail-on-base 是否作为正式混合基线（原探针 O/Q 用 mix 0.85）；低频底图 2048×1152 分辨率是否采用（4096×2304 另 OPEN）；接入探针 Q 的 mask 多标签混合与缩放分级门禁。
+- T1 过渡样板（草地↔裸土）已在 [../T1-TRANSITION/README.md](../T1-TRANSITION/README.md) 完成离线 + 引擎验证（CANDIDATE，参数 PROPOSED）。
 - Poly Haven forrest_ground_01 / farm_soil / grass_path_3 可作后续 M3/M4 林地地面、裸土、道路方向参考（暂不展开）。
 - 低分辨率的 athile 候选已排除。
 
@@ -145,3 +169,4 @@
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：CC0 素材库检索（OGA + Poly Haven）、下载与哈希、离线指标评估、surfacecurve 调色对照与初筛结论 | CANDIDATE / PROPOSED |
 | 0.2.0 | 2026-12-16 | 补 §6 后处理（去杂点+无缝化+程序化低频底图+合成预览，推荐 detail_on_base）与 §7 Godot 单 Shader 引擎验证（9 截图、draw call 2、18.4MB、6.5–6.8ms） | CANDIDATE / PROPOSED |
+| 0.3.0 | 2026-12-16 | 补 §7b 细节层 512/1024/2048 上采样接缝与引擎三档复测（m1b harness，坐标修正后与离线 corr 0.9995）；追记 §7 半 tile 错位 | CANDIDATE / PROPOSED |

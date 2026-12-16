@@ -1,0 +1,28 @@
+{
+  "seed": 20261218,
+  "size": [
+    2048,
+    1152
+  ],
+  "world_scale": "底图 1px = 世界 2px（世界 4096×2304）",
+  "boundary_y_px_range": [
+    557.8,
+    800.5
+  ],
+  "band_halfwidth_px": {
+    "min": 18.0,
+    "mean": 32.2,
+    "max": 47.9
+  },
+  "band_fullwidth_world_px_approx": [
+    72.0,
+    191.8
+  ],
+  "warp_sd_px": 25.27,
+  "area_fraction": {
+    "grass_m<0.01": 0.5353,
+    "band_0.01..0.99": 0.0489,
+    "soil_m>0.99": 0.4158
+  },
+  "note": "CANDIDATE 原型 mask；带宽/扰动/边界走向为 PROPOSED 参数，未定版。"
+}

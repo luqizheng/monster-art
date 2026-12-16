@@ -1,0 +1,38 @@
+{
+  "512": {
+    "seam": {
+      "seamLR_abs": 1.367,
+      "intLR": 1.927,
+      "seamTB_abs": 0.009,
+      "intTB": 0.537,
+      "seamLR_ratio": 0.7092,
+      "seamTB_ratio": 0.017
+    },
+    "v_mean": 0.586,
+    "v_sd": 0.1
+  },
+  "1024": {
+    "seam": {
+      "seamLR_abs": 1.798,
+      "intLR": 1.003,
+      "seamTB_abs": 0.037,
+      "intTB": 0.28,
+      "seamLR_ratio": 1.792,
+      "seamTB_ratio": 0.1325
+    },
+    "v_mean": 0.5856,
+    "v_sd": 0.0932
+  },
+  "2048": {
+    "seam": {
+      "seamLR_abs": 1.989,
+      "intLR": 0.526,
+      "seamTB_abs": 0.06,
+      "intTB": 0.144,
+      "seamLR_ratio": 3.7851,
+      "seamTB_ratio": 0.4134
+    },
+    "v_mean": 0.5856,
+    "v_sd": 0.0932
+  }
+}

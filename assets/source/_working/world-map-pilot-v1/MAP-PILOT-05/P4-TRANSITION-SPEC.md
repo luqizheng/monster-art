@@ -29,7 +29,7 @@ R1–R6 已确认：地形结构可控性是主瓶颈，相邻地形之间需要
 
 | 编号 | 过渡对 | A 侧素材 | B 侧素材 | 状态 |
 | ---- | ---- | ---- | ---- | ---- |
-| T1 | 草地 ↔ 裸土 | R2M 草地候选（`豆包大神/R2/grassland-detail-bandpass-2048-sat078.png` + `grassland-base-lowfreq-4096x2304-sat078.png`，CANDIDATE） | **无候选**：现有岩石地表候选（R2/R3/R4 rock-ground）读作干裂旱地/石板裂纹，不等于裸土；是否复用为裸土方向待真人界定 | OPEN，缺 B 侧材质 |
+| T1 | 草地 ↔ 裸土 | 同 M1 草地候选（`M1-SOURCE-LIB/validation/grass-base-lowfreq-2048x1152-candidate.png` + `grass-surfacecurve-clean-seamless-1024.png`，CANDIDATE） | Poly Haven CC0 `farm_soil` 2K 扫描 → 色板校正 + 程序化低频底图（`T1-TRANSITION/validation/soil-*`，CANDIDATE，许可待复核）；风格口径差异 OPEN | 技术样板完成（离线 + 引擎），参数 PROPOSED，CANDIDATE |
 | T2 | 草地 ↔ 麦田 | 同上 R2M 草地候选 | 麦田现有最好对照 `field-wheat-a-r2-20261255`（R2-55，部分成立 CANDIDATE；垄行成立但残秆条带重复、质感偏写实秸秆） | 两侧均为候选，可先做技术合成验证 |
 
 第二批（森林、裸岩、青绿作物、湿地/河谷）不在本契约范围，待第一批过渡样板验证后再扩。
@@ -79,6 +79,7 @@ R1–R6 已确认：地形结构可控性是主瓶颈，相邻地形之间需要
 - **探针 E 实测记录（离线 CPU，2026-12-15，见 `GODOT-VALIDATION.md` 探针 E）**：0/16/32/64/128px 带宽扫描中，硬切与窄带保留两侧身份但扇贝缝可读；≥64px 麦田垄行透入草地侧，混合带成黄绿混杂条带，纯 cross-fade 缺中间覆盖。
 - **探针 F 实测记录（Forward Plus 引擎内，2026-12-15，见 `GODOT-VALIDATION.md` 探针 F）**：运行时 shader mask 混合在 FP 后端可复现离线合成，过渡带外逐像素一致；边界扰动为正弦占位，正式边界须由程序化层真实噪声/栅格 mask 驱动。带宽档位、中间覆盖层与实现路线仍须美术裁定后定版。
 - **探针 J 实测记录（Forward Plus 引擎内，2026-12-15，见 `GODOT-VALIDATION.md` 探针 J）**：one-hot 通道独立过滤后归一混合未出现错误召唤标签，边界较硬切略柔；512×288 栅格下软过渡带仅约一个 texel，更宽自然过渡需 mask 模糊/距离场或更高栅格分辨率。通道编码、过滤半径与带宽仍 OPEN。
+- **T1 实测记录（离线 + Forward Plus 引擎内，2026-12-16，见 `T1-TRANSITION/README.md`）**：裸土 B 侧改用 Poly Haven CC0 farm_soil（色板校正 + 程序化低频底图，许可待复核）；mask 2048×1152 底图栅格（= 世界 4096×2304），边界 y_b=0.56H + 1D/2D 噪声扰动、半带宽 30·exp(0.35·noise) clip 18–52 底图 px（= 全带宽 72–192 世界 px，PROPOSED）；单 Shader detail-on-base 两侧 + mask mix，引擎与离线 MAE 0.03 / corr 1.0000，draw call 1。带宽/扰动/边界走向仍为 PROPOSED；裸土写实扫描与手绘草风格口径差异 OPEN；正式多地形仍须逐标签 one-hot。
 
 ## 8. 门禁边界
 

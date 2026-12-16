@@ -1,0 +1,23 @@
+{
+  "grass_region": {
+    "area": 0.5352,
+    "luma_mean": 0.534,
+    "luma_sd": 0.1165
+  },
+  "soil_region": {
+    "area": 0.4158,
+    "luma_mean": 0.3718,
+    "luma_sd": 0.0914
+  },
+  "band": {
+    "area": 0.049,
+    "luma_sd": 0.0999
+  },
+  "detail_period_base_px": 1024,
+  "detail_period_world_px": 2048,
+  "boundary_crop_origin": [
+    512,
+    313
+  ],
+  "note": "CANDIDATE 技术对照；未做真人美术评审。"
+}

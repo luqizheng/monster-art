@@ -407,6 +407,29 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 源 512² 的上采样与更高分辨率替代源未定；调色区间与「长草 vs 短草皮」观感待真人美术定调；
 - 贴图为 CANDIDATE，未通过真人双审核；未接掩码多标签（探针 Q）与主游戏 `WorldMap` 拓扑。
 
+### M1b：细节层 1024 上采样 + T1 过渡样板（草地 ↔ 裸土，2026-12-16，Forward Plus）
+
+目的：① 对 1024 Lanczos 细节层在引擎内做三档对照（512@tile1024 旧基线 / 1024@tile1024 / 1024@tile2048 = 离线周期）；② 对 T1 过渡样板（草地 detail-on-base ↔ 裸土 detail-on-base，经烘焙 mask mix）做引擎内单 Shader 全闭环验证。工程 `D:\kudi-godot\map-pilot05-m1b-harness`；代码快照 [harness/godot-harness-m1b/](harness/godot-harness-m1b/)；截图与统计 [validation/godot/m1b-upscale-transition/](validation/godot/m1b-upscale-transition/)（14 张截图 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`）。结构：单个 ColorRect 4096×2304 + `m1b.gdshader`（不读 `SCREEN_TEXTURE`；`w = VERTEX` 作底图坐标 0..4096/0..2304；底图/mask `uv = w/world_size`，细节 `uv = w/tile`；草地与裸土各自 detail-on-base，`has_b=1` 时 `mix(grass, soil, mask.r)`）。
+
+| 变体 | zoom 1.0 luma sd / 低频 sd | zoom 2.0 luma sd | 备注 |
+|---|---|---|---|
+| grass512 @tile1024（旧基线） | 0.0856 / 0.0519 | 0.0787 | zoom2 每 texel 4 屏幕 px，偏软 |
+| grass1024 @tile1024 | 0.1003 / 0.0519 | 0.0870 | zoom2 细节变实 |
+| **grass1024 @tile2048** | 0.0945 / 0.0569 | 0.0873 | 与离线合成逐像素一致（corr 0.9995） |
+| t1-transition | 0.1365 / 0.1207 | 0.1334 | z0.5 0.1245 / 0.1021；z2.0 0.1334 / 0.1173 |
+| t1-boundary（中心对准边界 y=53） | 0.1367 / 0.1222 | 0.1460 | 上缘 luma 124.2 / 下缘 91.0（草上土下） |
+
+- 引擎 vs 离线一致性（修正坐标后）：`m1b-t1-transition-z0.5000.png` vs `T1-TRANSITION/validation/t1-transition-preview-2048x1152.png` crop (512,288)–(1536,864)：**MAE 0.03 / corr 1.0000**；z1.0 vs crop (768,432)–(1280,720) ×2：MAE 2.93 / corr 0.9957；`m1b-grass1024-t2048-z0.5000.png` vs `m1-composite-detail_on_base.png` crop：MAE 1.20 / corr 0.9995。
+- 运行计数：**draw call 1**（全场景单 rect），纹理显存 **41,910,272 B**（6 张常驻纹理），稳态帧时间 **6.5–6.8 ms**（30 帧均值，首个 shot 8.067 ms 为冷启动）。
+- 目检：T1 上草下土，波浪形边界，过渡带软（全带宽约 72–192 世界 px），无硬切边/直线切边；z2.0 下土壤颗粒略软；写实扫描土壤与手绘草的风格口径差异肉眼可见（OPEN）。1024 细节层在 zoom2 比 512 明显更实。
+- **坐标坑（已修正）**：`canvas_item` 的 `VERTEX` 是 ColorRect 局部坐标 0..size；`VERTEX + vec2(-2048.0, -1152.0)` 得到 −2048..2048 的居中坐标，若直接当 0..4096 的 uv 用，底图/mask 的 uv 落在 −0.5..0.5 会被 `repeat_disable` 钳到边缘（表现为「mask 采样恒 0」），细节层错位半个 tile。修正前 m1b 前几版截图即此现象；m1 harness（§上一节）同样中招（细节层相对离线错位半 tile，目检未暴露）。修正后 `mask_tex` 恢复 `filter_linear, repeat_disable`；此前「mask_tex 须 repeat_enable」的记录作废。
+- 实现坑记录（沿用）：`Image.load_from_file` 的 PNG 须先 `convert(FORMAT_RGB8)`；`get_data()` 0–255 须 /255 与 shader 0–1 量纲对齐。
+
+**M1b 仍未覆盖（OPEN）：**
+- 1024 Lanczos 细节层 LR 缝比值 1.79 偏高（见 `M1-SOURCE-LIB/README.md` §7b），定版前须修缝；2048 不采用；
+- T1 的带宽/扰动/边界走向为 PROPOSED 原型参数；mask 为单通道两标签权重，正式多地形须逐标签 one-hot；裸土写实扫描与手绘草风格口径差异待真人美术；
+- 两个 CC0 来源许可待真人/法务复核；全部素材 CANDIDATE，未做真人双审核，未接主游戏 `WorldMap` 拓扑。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
