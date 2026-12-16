@@ -1,0 +1,65 @@
+{
+  "schema": "p2l-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "L5 road probe: verify path-mask-driven dirt road material and soft edge blend in-engine; settlement buildings are out of scope (building kit separately).",
+  "proposal": "Independent road mask (R=road coverage soft, G=surface wear 0 edge->1 center) layered above water; dirt color mixes edge->center by wear, edges blend by coverage; no bridges/fords yet.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2l-m8-harness (copy of p2k-m8; road mask + road blend added to stitch shader)",
+  "harness_snapshot": "harness/godot-harness-p2l-m8/",
+  "road_mask_source": "harness/m7_road_mask.py (seed 20261227, 2048x1152 base; world 4096x2304)",
+  "palette_ref_demo": {
+    "road_median_rgb": [
+      173,
+      151,
+      76
+    ],
+    "note": "demo 抽样混入麦田，仅暖棕偏黄起点，待美术定版"
+  },
+  "road_params": {
+    "road_edge": [
+      0.553,
+      0.47,
+      0.294
+    ],
+    "road_center": [
+      0.678,
+      0.592,
+      0.298
+    ],
+    "main_halfwidth_base_px": 11.0,
+    "branch_halfwidth_base_px": 8.0,
+    "ring_halfwidth_base_px": 8.0,
+    "surface_wear_channel": "mask G 0 edge -> 1 center"
+  },
+  "layout_source": "D:/kudi-godot/map-pilot05-p2j-m8-harness/forest-layout.json (P2j, 770 sprites); layout unchanged",
+  "placed": 770,
+  "texture_mem_bytes": 96594944,
+  "draw_calls": {
+    "map-fit": 1541,
+    "out-2x": 384,
+    "road-main": 136,
+    "road-ring": 217,
+    "road-branch-west": 24
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.7,
+    "road-main": 6.633,
+    "road-ring": 6.6,
+    "road-branch-west": 6.767
+  },
+  "textures": {
+    "road-mask-2048x1152.png": {
+      "size": [
+        2048,
+        1152
+      ],
+      "bytes": 140310,
+      "sha256": "5814b4b48da807e477b3c8b3f28289fc7f98fffd43c338afcd19f69e4af1a2d0"
+    }
+  },
+  "open_items": "正式路网须接模拟层路网 mask，不在画面层自行决定聚落兴衰与走向；土路色板/路面纹理/辙印/桥梁渡口待美术定版；聚落房屋由建筑模块套件另接；当前路径与环路为占位探针。"
+}

@@ -1,0 +1,31 @@
+{
+  "seed": 20261227,
+  "size": [
+    2048,
+    1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "encoding": "RGBA road mask: R=road coverage (soft), G=surface wear 0 edge->1 center, B/A reserved",
+  "features": {
+    "main": "diagonal lower-left to upper-right, half-width 11 base px",
+    "branches": [
+      "east to settlement placeholder",
+      "west to field placeholder"
+    ],
+    "settlement_ring": "ellipse loop rx 0.105W ry 0.085H, half-width 8 base px"
+  },
+  "road_fraction": 0.0173,
+  "wear_mean": 0.7593,
+  "palette_ref_demo": {
+    "road_median_rgb": [
+      173,
+      151,
+      76
+    ],
+    "note": "demo 抽样混入麦田，仅暖棕偏黄起点，待美术定版"
+  },
+  "note": "CANDIDATE 探针；路网走向/带宽/聚落位置为 PROPOSED 占位，不代表最终世界路网；正式路网接模拟层；聚落/房屋由建筑套件另接。"
+}
