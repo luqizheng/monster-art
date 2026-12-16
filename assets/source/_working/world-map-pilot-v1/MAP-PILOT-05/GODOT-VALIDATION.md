@@ -566,6 +566,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 770；纹理 77,612,544 B；稳态 6.63–6.73 ms（冷启动 8.07 ms）；draw call 682 / 181 / 72 / 53 / 26。
 - 目检：全林视角统一，针叶锥形露干、林团多冠叠压、灌木低伏，与阔叶 3/4 无明显断裂。OPEN：灌木D/岩石堆仍俯视；contact 锚点下间距抽稀待复核；冠形/树干粗细待美术；AI 素材许可待复核。全部 CANDIDATE。
 
+### P2c 第三批 3/4（灌木 D、岩石堆 F）全林收尾（2026-12-16，Forward Plus）
+
+- 新生成灌木 D（果点，暖色 + gamma 提亮）、岩石堆 F（raw 保持岩石本色）；布局在 seed 20261222 现役结果上全替换，除 180 棵俯视阔叶外 590 节点全 3/4；rot=0，contact 锚点偏移见 `p2c-anchor-measure.json`。
+- harness `D:\kudi-godot\map-pilot05-p2c-m8-harness`（快照 `harness/godot-harness-p2c-m8/`）；截图 `validation/godot/p2c-m8/`；统计 `p2c-m8-godot-stats.json`、布局替换 `p2c-m8-layout-swap-stats.json`。
+- 计数：placed 770；纹理 77,631,488 B；稳态 6.57–6.67 ms（冷启动 8.07 ms）；draw call 682 / 181 / 72 / 53 / 25。
+- 目检：岩石堆 3/4 磐石块带侧面体积、落草-岩交界；灌木 D 果点可见。OPEN：180 棵阔叶仍俯视，是否全替换待美术；间距抽稀复核；AI 素材许可待复核。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

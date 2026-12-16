@@ -127,6 +127,15 @@
 - 计数：placed 770；纹理显存 **77,612,544 B**；稳态 6.63–6.73 ms（冷启动 8.07 ms）；可见 draw call 682 / 181 / 72 / 53 / 26。
 - 目检：全林视角统一后针叶呈锥形露干、林团多冠叠压、灌木低伏，与 3/4 阔叶共处无明显风格断裂；近景针叶树干几像素高。残留 OPEN：灌木 D（带橙黄果点）、岩石堆 F 仍是俯视，未出 3/4 版本；contact 锚定下树冠北移，24 px 最小间距需重抽稀复核重叠；针叶/林团冠形开放度、树干粗细待美术；AI 素材无 seed、许可口径待真人/法务复核。
 
+## 3j. v0.2.9 第三批 3/4 精灵（灌木 D、岩石堆 F）全林收尾（2026-12-16，CANDIDATE）
+
+- 补齐最后两个俯视类别：`l3-bush-3q-d`（橄榄绿叶团 + 橙黄果点，冠 36，暖色 + gamma 0.84）、`l3-rock-pile-3q-f`（暖灰褐磐石小堆带苔斑，冠 50，raw 不做暖色校正）。后处理 `../harness/p2c_persp_prep.py`；统计 `../M4-SPRITES/validation/p2c-tree-persp-prep-stats.json`，对照表 `p2c-tree-persp-compare-sheet.png`。
+- 布局（`../harness/p2c_m8_layout_swap.py`，seed 20261222）：在 P2b 规则上把灌木 D、岩石堆 F 也全替换为 3q；除保留的 180 棵俯视阔叶外，其余 **590 个节点全部为 3/4 模板**。替换统计 `../validation/godot/p2c-m8/p2c-m8-layout-swap-stats.json`。
+- 锚点偏移：灌木D `(0.1,-13.5)`、岩石堆F `(-5.7,-21.0)`；测量 `p2c-anchor-measure.json`。
+- harness `D:\kudi-godot\map-pilot05-p2c-m8-harness`（p2b 拷贝；快照 `../harness/godot-harness-p2c-m8/`）；截图 `../validation/godot/p2c-m8/m8-p2c-*.png` + 总览 `m8-p2c-overview-sheet.png` / `m8-p2c-maxzoom-sheet.png`；对照 `p2c-topdown-vs-3q-compare-sheet.png`；统计 `p2c-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.57–6.67 ms（冷启动 8.07 ms）；可见 draw call 682 / 181 / 72 / 53 / 25。
+- 目检：岩石堆呈 3/4 磐石块带侧面体积、落在草-岩交界；灌木 D 果点可见；全林视角统一。残留 OPEN：180 棵未替换阔叶仍为俯视（阔叶 1/3 替换是 P2 探针口径，是否全替换待美术）；contact 锚定下间距抽稀待复核；AI 素材无 seed、许可待真人/法务复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -155,3 +164,4 @@
 | 0.2.6 | 2026-12-16 | §3g（P2 整林）：1/3 阔叶（108 棵）确定性替换为 3q-b/3q-c 3/4 露树干模板，rot=0 朝南；p2-m8 harness 复测 5 截图（`validation/godot/p2-m8/`），纹理 77.3 MB、稳态 6.50–6.67 ms；其余针叶/林团/灌木仍俯视 | CANDIDATE / PROPOSED |
 | 0.2.7 | 2026-12-16 | §3h（锚点）：实测 contact 距画布中心 31 px；p2-anchor harness 验证着地锚点口径（CONFIRMED，用户拍板放置口径；素材仍 CANDIDATE）；5 截图 + 锚点示意/对照归档（`validation/godot/p2-anchor/`），纹理 77.3 MB、稳态 6.53–6.73 ms | CANDIDATE / CONFIRMED-anchor |
 | 0.2.8 | 2026-12-16 | §3i（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E 生成并入林；3q 节点 464（阔叶 108/针叶 222/林团 52/灌木E 86），灌木D/岩石堆仍俯视；p2b-m8 harness 复测 5 截图（`validation/godot/p2b-m8/`），纹理 77.6 MB、稳态 6.63–6.73 ms | CANDIDATE / PROPOSED |
+| 0.2.9 | 2026-12-16 | §3j（P2c）：第三批 3/4 候选灌木 D、岩石堆 F；除 180 棵俯视阔叶外 590 节点全 3/4；p2c-m8 harness 复测 5 截图（`validation/godot/p2c-m8/`），纹理 77.6 MB、稳态 6.57–6.67 ms | CANDIDATE / PROPOSED |

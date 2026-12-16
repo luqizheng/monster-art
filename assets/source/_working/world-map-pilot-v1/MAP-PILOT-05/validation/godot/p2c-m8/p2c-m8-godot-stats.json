@@ -1,0 +1,56 @@
+{
+  "schema": "p2c-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2c-m8-harness (copy of p2b-m8; bush-d/rock-f → 3q, contact anchor)",
+  "harness_snapshot": "harness/godot-harness-p2c-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout.json (seed 20261222); rules in p2c-m8-layout-swap-stats.json",
+  "anchor_convention": "CONFIRMED: root = trunk/contact for 3/4 sprites; top-down keep center anchor; offsets in p2c-anchor-measure.json",
+  "placed": 770,
+  "texture_mem_bytes": 77631488,
+  "draw_calls": {
+    "map-fit": 682,
+    "out-2x": 181,
+    "maxzoom-grass": 72,
+    "maxzoom-soil-boundary": 53,
+    "maxzoom-rock-boundary": 25
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.533,
+    "maxzoom-grass": 6.567,
+    "maxzoom-soil-boundary": 6.667,
+    "maxzoom-rock-boundary": 6.6
+  },
+  "anchor_offsets_px": {
+    "l3-bush-3q-d": [
+      0.1,
+      -13.5
+    ],
+    "l3-rock-pile-3q-f": [
+      -5.7,
+      -21.0
+    ]
+  },
+  "textures": {
+    "l3-bush-3q-d-game-36px-warm.png": {
+      "size": [
+        39,
+        39
+      ],
+      "bytes": 3445,
+      "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e"
+    },
+    "l3-rock-pile-3q-f-game-50px.png": {
+      "size": [
+        54,
+        54
+      ],
+      "bytes": 6223,
+      "sha256": "36532cdeea0ed063de575ba6035a6b559922c87e1c4994d5378822526a2d548d"
+    }
+  }
+}

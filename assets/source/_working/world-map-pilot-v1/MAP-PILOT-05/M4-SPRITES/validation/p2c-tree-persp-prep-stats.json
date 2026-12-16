@@ -1,0 +1,124 @@
+{
+  "schema": "p2c-tree-persp-prep-stats-v1",
+  "status": "CANDIDATE",
+  "view": "3/4 bird's-eye, ~31° off vertical (standard §6.3.1)",
+  "note": "AI 生成候选；无 seed 记录；许可/商用口径待真人/法务复核；未登记 manifest",
+  "sprites": [
+    {
+      "id": "l3-bush-3q-d",
+      "role": "3/4 灌木 D（橄榄绿叶团 + 橙黄果点）",
+      "source": "gen-bush-3q-d.png",
+      "source_sha256": "5769da0eeaebd3ea47f8c701f5edf6ccfee18eebf11ae7ab40f2e9f8f0154a52",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        91,
+        201,
+        1449,
+        1333
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 39,
+      "crown_px": 36,
+      "variant": "warm",
+      "hsv": {
+        "n": 119729,
+        "H_mean": 78.5,
+        "H_p10": 62.0,
+        "H_p90": 99.0,
+        "S_mean": 0.552,
+        "V_mean": 0.328,
+        "V_p10": 0.169,
+        "V_p90": 0.565,
+        "rgb_mean": [
+          74.2,
+          83.0,
+          35.0
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 119897,
+        "H_mean": 68.6,
+        "H_p10": 56.7,
+        "H_p90": 83.6,
+        "S_mean": 0.565,
+        "V_mean": 0.401,
+        "V_p10": 0.247,
+        "V_p90": 0.627,
+        "rgb_mean": [
+          96.5,
+          100.9,
+          42.3
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": 0.84,
+      "alpha_frac_master": 0.535
+    },
+    {
+      "id": "l3-rock-pile-3q-f",
+      "role": "3/4 岩石堆 F（暖灰褐磐石小堆，苔斑）",
+      "source": "gen-rock-pile-3q-f.png",
+      "source_sha256": "1d053231fe9cadab4a887d51f6d0464062363430da55776db1a21a83df1a0d59",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        232,
+        302,
+        1304,
+        1234
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 54,
+      "crown_px": 50,
+      "variant": "raw",
+      "hsv": {
+        "n": 141262,
+        "H_mean": 35.5,
+        "H_p10": 22.5,
+        "H_p90": 34.1,
+        "S_mean": 0.302,
+        "V_mean": 0.465,
+        "V_p10": 0.212,
+        "V_p90": 0.765,
+        "rgb_mean": [
+          118.4,
+          101.0,
+          83.7
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 141355,
+        "H_mean": 32.8,
+        "H_p10": 29.4,
+        "H_p90": 35.6,
+        "S_mean": 0.45,
+        "V_mean": 0.513,
+        "V_p10": 0.235,
+        "V_p90": 0.827,
+        "rgb_mean": [
+          130.8,
+          104.5,
+          72.3
+        ]
+      },
+      "warm_grade": null,
+      "dark_lift_gamma": null,
+      "alpha_frac_master": 0.458
+    }
+  ]
+}

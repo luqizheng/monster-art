@@ -1,0 +1,64 @@
+{
+  "schema": "p2c-anchor-measure-v1",
+  "status": "CANDIDATE",
+  "sprites": {
+    "l3-bush-3q-d": {
+      "canvas": 39,
+      "bbox": [
+        2,
+        4,
+        37,
+        33
+      ],
+      "center": [
+        19.5,
+        19.5
+      ],
+      "crown_centroid": [
+        19.0,
+        17.5
+      ],
+      "contact": [
+        19.4,
+        33.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        0.1,
+        -13.5
+      ],
+      "crown_north_of_contact": [
+        -0.4,
+        -15.5
+      ]
+    },
+    "l3-rock-pile-3q-f": {
+      "canvas": 54,
+      "bbox": [
+        2,
+        5,
+        51,
+        48
+      ],
+      "center": [
+        27.0,
+        27.0
+      ],
+      "crown_centroid": [
+        26.1,
+        24.9
+      ],
+      "contact": [
+        32.7,
+        48.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        -5.7,
+        -21.0
+      ],
+      "crown_north_of_contact": [
+        -6.6,
+        -23.1
+      ]
+    }
+  }
+}
