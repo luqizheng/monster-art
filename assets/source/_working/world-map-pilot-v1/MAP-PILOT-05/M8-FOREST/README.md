@@ -153,6 +153,13 @@
 - 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.50–6.70 ms（冷启动 8.07 ms）；可见 draw call 616 / 168 / 66 / 47 / 24。
 - 目检：碎石呈小而零碎的灰色砾石堆，不再出现与树差不多大的块石；仍按统一引擎阴影投影。残留 OPEN：扁平碎石的阴影目前沿用乔木尺寸/偏移，偏弱偏小的碎石专属阴影口径待美术定；碎石在近景略近灰色灌丛，形态辨识度待复核；旧磐石版 `l3-rock-pile-3q-f` 保留不删；AI 素材无 seed、许可待真人/法务复核。
 
+## 3m. v0.2.12 矮精灵弱阴影口径（灌木/碎石专属短弱阴影，2026-12-16，CANDIDATE / PROPOSED）
+
+- 承接 §3l：矮精灵沿用乔木大黑影，影子偏大偏实、读作贴图。harness `main.gd` 新增阴影分组参数（`SHADOW` / `SHADOW_GROUP`，参数为探针初值、待美术定版）：乔木/林团沿用 demo 长阴影（偏移系数 0.46/0.63、alpha 0.32、缩放 1.0）；灌木偏移 (0.30,0.42)、alpha 0.22、缩放 0.85；碎石偏移 (0.18,0.25)、alpha 0.14、缩放 0.72。布局/精灵素材不变，仅改投影参数。
+- harness `D:\kudi-godot\map-pilot05-p2f-m8-harness`（p2e 拷贝；快照 `../harness/godot-harness-p2f-m8/`）；截图 `../validation/godot/p2f-m8/m8-p2f-*.png` + 总览 `m8-p2f-overview-sheet.png` / `m8-p2f-maxzoom-sheet.png`；阴影对照 `p2f-shadow-grass-compare-sheet.png`（灌木）、`p2f-shadow-rock-compare-sheet.png`（碎石）；统计 `p2f-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.53–6.73 ms（冷启动 8.07 ms）；可见 draw call 616 / 166 / 66 / 47 / 24。
+- 目检：灌木/碎石影子明显缩短变淡、缩小，乔木长阴影保持；矮精灵贴图感减弱。残留 OPEN：三组阴影系数/透明度为初值，需美术在 demo 观感下定版；是否需要阴影纵向压扁、边缘羽化尚未评估；AI 素材许可待真人/法务复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -184,3 +191,4 @@
 | 0.2.9 | 2026-12-16 | §3j（P2c）：第三批 3/4 候选灌木 D、岩石堆 F；除 180 棵俯视阔叶外 590 节点全 3/4；p2c-m8 harness 复测 5 截图（`validation/godot/p2c-m8/`），纹理 77.6 MB、稳态 6.57–6.67 ms | CANDIDATE / PROPOSED |
 | 0.2.10 | 2026-12-16 | §3k（P2d）：剩余 180 棵阔叶全量映射 3q-b/c；770 节点全部 3/4、无俯视残留；p2d-m8 harness 复测 5 截图（`validation/godot/p2d-m8/`），纹理 77.6 MB、稳态 6.50–6.67 ms | CANDIDATE / PROPOSED |
 | 0.2.11 | 2026-12-16 | §3l（P2e）：磐石堆 F 重做零碎小碎石（候选 A 暖褐 / B 冷灰，采用 B）；7 个岩石节点替换；p2e-m8 harness 复测 5 截图（`validation/godot/p2e-m8/`），纹理 77.6 MB、稳态 6.50–6.70 ms | CANDIDATE / PROPOSED |
+| 0.2.12 | 2026-12-16 | §3m（P2f）：阴影按高度分组，灌木/碎石改短弱小阴影，乔木不变；p2f-m8 harness 复测 5 截图（`validation/godot/p2f-m8/`），纹理 77.6 MB、稳态 6.53–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
