@@ -136,6 +136,14 @@
 - 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.57–6.67 ms（冷启动 8.07 ms）；可见 draw call 682 / 181 / 72 / 53 / 25。
 - 目检：岩石堆呈 3/4 磐石块带侧面体积、落在草-岩交界；灌木 D 果点可见；全林视角统一。残留 OPEN：180 棵未替换阔叶仍为俯视（阔叶 1/3 替换是 P2 探针口径，是否全替换待美术）；contact 锚定下间距抽稀待复核；AI 素材无 seed、许可待真人/法务复核。
 
+## 3k. v0.2.10 阔叶全量 3/4 化，全林无俯视残留（2026-12-16，CANDIDATE）
+
+- 承接 §3j：把剩余 180 棵俯视阔叶也全部映射到现有 3q-b / 3q-c 轮询，不再新生成精灵。布局 `../harness/p2d_m8_layout_swap.py`（seed 20261222，位置/数量/分布不变）；替换统计 `../validation/godot/p2d-m8/p2d-m8-layout-swap-stats.json`。
+- 全林 **770 节点全部为 3/4 模板**：阔叶 324（3q-b 162 / 3q-c 162）、针叶 222（a123 / b99）、林团 52、灌木E 86、灌木D 79、岩石堆F 7；rot=0 朝南，contact 锚定。
+- harness `D:\kudi-godot\map-pilot05-p2d-m8-harness`（p2c 拷贝；快照 `../harness/godot-harness-p2d-m8/`）；截图 `../validation/godot/p2d-m8/m8-p2d-*.png` + 总览 `m8-p2d-overview-sheet.png` / `m8-p2d-maxzoom-sheet.png`；俯视 vs 3/4 对照 `p2d-topdown-vs-3q-compare-sheet.png`；统计 `p2d-m8-godot-stats.json`。
+- 计数：placed 770；纹理显存 **77,631,488 B**；稳态 6.50–6.67 ms（冷启动 8.07 ms）；可见 draw call 616 / 168 / 66 / 47 / 24。
+- 目检：阔叶南侧露短树干，与针叶/林团/灌木/岩石堆视角一致，草-土-岩三地形上无俯视残留。残留 OPEN：contact 锚定下树冠北移，24 px 最小间距需重抽稀复核邻冠重叠；各模板冠形/树干长短粗细待美术定版；AI 素材无 seed、许可待真人/法务复核。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -165,3 +173,4 @@
 | 0.2.7 | 2026-12-16 | §3h（锚点）：实测 contact 距画布中心 31 px；p2-anchor harness 验证着地锚点口径（CONFIRMED，用户拍板放置口径；素材仍 CANDIDATE）；5 截图 + 锚点示意/对照归档（`validation/godot/p2-anchor/`），纹理 77.3 MB、稳态 6.53–6.73 ms | CANDIDATE / CONFIRMED-anchor |
 | 0.2.8 | 2026-12-16 | §3i（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E 生成并入林；3q 节点 464（阔叶 108/针叶 222/林团 52/灌木E 86），灌木D/岩石堆仍俯视；p2b-m8 harness 复测 5 截图（`validation/godot/p2b-m8/`），纹理 77.6 MB、稳态 6.63–6.73 ms | CANDIDATE / PROPOSED |
 | 0.2.9 | 2026-12-16 | §3j（P2c）：第三批 3/4 候选灌木 D、岩石堆 F；除 180 棵俯视阔叶外 590 节点全 3/4；p2c-m8 harness 复测 5 截图（`validation/godot/p2c-m8/`），纹理 77.6 MB、稳态 6.57–6.67 ms | CANDIDATE / PROPOSED |
+| 0.2.10 | 2026-12-16 | §3k（P2d）：剩余 180 棵阔叶全量映射 3q-b/c；770 节点全部 3/4、无俯视残留；p2d-m8 harness 复测 5 截图（`validation/godot/p2d-m8/`），纹理 77.6 MB、稳态 6.50–6.67 ms | CANDIDATE / PROPOSED |

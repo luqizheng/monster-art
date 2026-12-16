@@ -1,0 +1,80 @@
+{
+  "schema": "p2d-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2d-m8-harness (copy of p2c-m8; all broadleaf → 3q, contact anchor)",
+  "harness_snapshot": "harness/godot-harness-p2d-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout.json (seed 20261222); rules in p2d-m8-layout-swap-stats.json",
+  "anchor_convention": "CONFIRMED: root = trunk/contact for 3/4 sprites; offsets merged from p2/p2b/p2c anchor measure",
+  "placed": 770,
+  "texture_mem_bytes": 77631488,
+  "draw_calls": {
+    "map-fit": 616,
+    "out-2x": 168,
+    "maxzoom-grass": 66,
+    "maxzoom-soil-boundary": 47,
+    "maxzoom-rock-boundary": 24
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.733,
+    "maxzoom-grass": 6.5,
+    "maxzoom-soil-boundary": 6.633,
+    "maxzoom-rock-boundary": 6.667
+  },
+  "anchor_offsets_px": {
+    "l3-tree-broadleaf-3q-b": [
+      1.7,
+      -31.0
+    ],
+    "l3-tree-broadleaf-3q-c": [
+      -1.5,
+      -31.0
+    ],
+    "l3-tree-conifer-3q-a": [
+      0.8,
+      -31.0
+    ],
+    "l3-tree-conifer-3q-b": [
+      1.6,
+      -28.5
+    ],
+    "l3-forest-cluster-3q-c": [
+      -0.5,
+      -58.5
+    ],
+    "l3-bush-3q-e": [
+      1.0,
+      -9.5
+    ],
+    "l3-bush-3q-d": [
+      0.1,
+      -13.5
+    ],
+    "l3-rock-pile-3q-f": [
+      -5.7,
+      -21.0
+    ]
+  },
+  "textures": {
+    "l3-tree-broadleaf-3q-b-game-64px-warm.png": {
+      "size": [
+        70,
+        70
+      ],
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a"
+    },
+    "l3-tree-broadleaf-3q-c-game-68px-warm.png": {
+      "size": [
+        74,
+        74
+      ],
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce"
+    }
+  }
+}

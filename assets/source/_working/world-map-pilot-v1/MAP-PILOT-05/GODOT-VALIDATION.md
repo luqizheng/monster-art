@@ -573,6 +573,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 770；纹理 77,631,488 B；稳态 6.57–6.67 ms（冷启动 8.07 ms）；draw call 682 / 181 / 72 / 53 / 25。
 - 目检：岩石堆 3/4 磐石块带侧面体积、落草-岩交界；灌木 D 果点可见。OPEN：180 棵阔叶仍俯视，是否全替换待美术；间距抽稀复核；AI 素材许可待复核。全部 CANDIDATE。
 
+### P2d 阔叶全量 3/4 化（2026-12-16，Forward Plus）
+
+- 剩余 180 棵俯视阔叶全部映射现有 3q-b/3q-c 轮询，不新增精灵；770 节点全部 3/4、无俯视残留；rot=0，contact 锚点偏移沿用 p2/p2b/p2c 实测值。
+- harness `D:\kudi-godot\map-pilot05-p2d-m8-harness`（快照 `harness/godot-harness-p2d-m8/`）；截图 `validation/godot/p2d-m8/`；统计 `p2d-m8-godot-stats.json`、布局替换 `p2d-m8-layout-swap-stats.json`。
+- 计数：placed 770；纹理 77,631,488 B；稳态 6.50–6.67 ms（冷启动 8.07 ms）；draw call 616 / 168 / 66 / 47 / 24。
+- 目检：阔叶南侧露干，全林视角统一。OPEN：contact 锚点下间距抽稀复核；冠形/树干粗细待美术；AI 素材许可待复核。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

@@ -82,6 +82,10 @@
 - Seedream 透明底 1536² 生成 2 张：`l3-bush-3q-d`（橄榄绿叶团 + 橙黄果点，冠 36，暖色 + gamma 0.84）、`l3-rock-pile-3q-f`（暖灰褐磐石小堆带苔斑，冠 50，raw 不做暖色校正）。后处理 `../harness/p2c_persp_prep.py`；统计 `validation/p2c-tree-persp-prep-stats.json`；对照表 `p2c-tree-persp-compare-sheet.png`。
 - 已接入 M8 全林收尾探针（590 个 3q 节点），见 `../M8-FOREST/README.md` §3j 与 `../validation/godot/p2c-m8/`。OPEN：180 棵阔叶仍俯视；AI 无 seed、许可待真人/法务复核。
 
+## 6d. P2d 阔叶全量 3/4 化（2026-12-16，CANDIDATE）
+
+- 不新生成精灵：剩余 180 棵俯视阔叶在布局层全部映射到现有 `l3-tree-broadleaf-3q-b / 3q-c` 轮询；770 节点全部 3/4、无俯视残留。接入记录见 `../M8-FOREST/README.md` §3k 与 `../validation/godot/p2d-m8/`。OPEN：contact 锚点下间距抽稀复核；AI 无 seed、许可待真人/法务复核。
+
 ## 7. 记录
 
 | 版本 | 日期 | 内容 | 状态 |
@@ -91,3 +95,4 @@
 | 0.3.0 | 2026-12-16 | §6（P2）：31° 3/4 鸟瞰树视角探针，2 个阔叶候选（3q-b/3q-c，南侧露树干）；离线对照表 + 4 节点静态引擎对照 harness 归档；旧俯视模板保留不动 | CANDIDATE / PROPOSED |
 | 0.4.0 | 2026-12-16 | §6b（P2b）：第二批 3/4 候选针叶 A/B、林团 C、灌木 E；4 张暖色 + gamma 0.84 提亮；接入 M8 全林探针（464 个 3q 节点），见 §3i | CANDIDATE / PROPOSED |
 | 0.5.0 | 2026-12-16 | §6c（P2c）：第三批 3/4 候选灌木 D、岩石堆 F（岩石 raw）；接入 M8 收尾探针（590 个 3q 节点），见 §3j | CANDIDATE / PROPOSED |
+| 0.6.0 | 2026-12-16 | §6d（P2d）：剩余俯视阔叶全量映射现有 3q-b/c，770 节点全部 3/4、无俯视残留；接入 M8 探针，见 §3k | CANDIDATE / PROPOSED |
