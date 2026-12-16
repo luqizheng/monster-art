@@ -163,9 +163,10 @@ def main():
 
     # 统计
     cnt = Counter(p["id"] for p in placed)
-    crown = {"l3-tree-broadleaf-a": 56, "l3-tree-broadleaf-b": 56, "l3-tree-broadleaf-c": 62, "l3-tree-broadleaf-d": 60,
-             "l3-tree-conifer-a": 56, "l3-tree-conifer-b": 52, "l3-forest-cluster-c": 132,
-             "l3-bush-cluster-d": 34, "l3-bush-cluster-e": 30, "l3-rock-pile-f": 46}
+    # 王冠: demo 实测孤立树冠 58-72 px → 2026-12-16 P1 修订为 60-68 px（v0.2.1）
+    crown = {"l3-tree-broadleaf-a": 64, "l3-tree-broadleaf-b": 64, "l3-tree-broadleaf-c": 68, "l3-tree-broadleaf-d": 66,
+             "l3-tree-conifer-a": 64, "l3-tree-conifer-b": 60, "l3-forest-cluster-c": 144,
+             "l3-bush-cluster-d": 36, "l3-bush-cluster-e": 32, "l3-rock-pile-f": 50}
     area = sum(np.pi * (crown[p["id"]] / 2.0) ** 2 * p["scale"] ** 2 for p in placed if p["id"].startswith("l3-tree-") or p["id"] == "l3-forest-cluster-c")
     cover = area / (WORLD_W * WORLD_H)
     stats = {"schema": "m8-forest-layout-stats-v1", "status": "CANDIDATE", "seed": SEED,

@@ -1,0 +1,97 @@
+{
+  "schema": "grass-p1-rebuild-stats-v1",
+  "status": "CANDIDATE",
+  "seed": 20261223,
+  "source": "grass-surfacecurve-clean-seamless-512.png",
+  "params": {
+    "K_CONTRAST": 1.25,
+    "W_COARSE": 0.58,
+    "W_FINE": 0.22,
+    "W_TUFT": 0.2,
+    "TARGET_LUMA": 0.445,
+    "TARGET_S": 0.465,
+    "TARGET_H_SHIFT": 8.0
+  },
+  "after_iso_mix": {
+    "name": "after_iso_mix",
+    "luma_mean": 0.5411,
+    "luma_sd": 0.0298,
+    "HP_s1_sd": 0.015,
+    "HP_s2_sd": 0.0239,
+    "LP_s8_sd": 0.0242,
+    "grad_ratio_gy_gx": 1.012,
+    "H": 62.0,
+    "S": 0.543,
+    "V": 0.581,
+    "rgb_mean": [
+      145.2,
+      148.0,
+      67.5
+    ]
+  },
+  "after_contrast": {
+    "name": "after_contrast",
+    "luma_mean": 0.5411,
+    "luma_sd": 0.0357,
+    "HP_s1_sd": 0.0179,
+    "HP_s2_sd": 0.0286,
+    "LP_s8_sd": 0.0243,
+    "grad_ratio_gy_gx": 1.012,
+    "H": 62.0,
+    "S": 0.543,
+    "V": 0.581,
+    "rgb_mean": [
+      145.2,
+      148.0,
+      67.5
+    ]
+  },
+  "after_grade": {
+    "name": "after_grade",
+    "luma_mean": 0.445,
+    "luma_sd": 0.0292,
+    "HP_s1_sd": 0.0147,
+    "HP_s2_sd": 0.0234,
+    "LP_s8_sd": 0.0199,
+    "grad_ratio_gy_gx": 1.012,
+    "H": 70.0,
+    "S": 0.465,
+    "V": 0.482,
+    "rgb_mean": [
+      113.3,
+      122.9,
+      65.6
+    ]
+  },
+  "detail_seam": {
+    "seamLR_ratio": 1.2584,
+    "seamTB_ratio": 0.6505
+  },
+  "base": {
+    "size": [
+      2048,
+      1152
+    ],
+    "luma_mean": 0.445,
+    "luma_sd": 0.1311,
+    "rel_sd": 0.2945,
+    "clip_frac": 0.0
+  },
+  "offline_preview_z1.0": {
+    "name": "offline_preview_1024x576",
+    "luma_mean": 0.5023,
+    "luma_sd": 0.1268,
+    "HP_s1_sd": 0.0191,
+    "HP_s2_sd": 0.0304,
+    "LP_s8_sd": 0.1265,
+    "grad_ratio_gy_gx": 1.067,
+    "H": 70.0,
+    "S": 0.465,
+    "V": 0.544,
+    "rgb_mean": [
+      127.8,
+      138.7,
+      74.0
+    ]
+  }
+}

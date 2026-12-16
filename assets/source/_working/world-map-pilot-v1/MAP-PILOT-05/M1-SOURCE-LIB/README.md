@@ -156,6 +156,34 @@
 - 引擎重跑（m1b harness 的 `detail_grass_1024` 已换为 v2）：`grass1024@t2048` z0.5 对离线 v2 合成 **MAE 0.032 / corr 1.0000**；画面统计与 v1 基本一致（z1.0 luma sd 0.0946、z2.0 0.0876）；`m1b-upscale-compare-sheet.png` / `m1b-t1-transition-sheet.png` / `m1b-godot-stats.json` 已更新。T1 离线预览仍为 v1 生成，引擎 v2 对其 MAE 0.129 / corr 0.9999（差异仅限缝处斜坡）。
 - 代码快照 [../harness/godot-harness-m1b/](../harness/godot-harness-m1b/)；引擎截图与统计 [../validation/godot/m1b-upscale-transition/](../validation/godot/m1b-upscale-transition/)（14 张 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`）。
 
+## 7c. P1 草地修订（2026-12-16，用户确认「草地看上去比例不对」后执行，CANDIDATE）
+
+诊断（1:1 原生像素，`M8/maxzoom-grass` 与 demo 参考对照）：旧 M1 v2 在 zoom 1.0 下 grad ratio gy/gx **0.468**（竖向笔触主导），笔触 3–4 px 宽 × 12–24 px 长而树冠仅 56 px；LP σ8 sd 0.071（缺成片明暗起伏）；luma 0.569、H 61.8、S 0.545 偏亮偏艳。demo 纯草地实测区间：grad ratio 1.07–1.21、LP σ8 sd 0.10–0.13、luma 0.40–0.53、HP σ1 0.028–0.031、HP σ2 0.043–0.047、H 60–71、S 0.45–0.57；孤立树冠 58–72 px。
+
+处理（`harness/m1_p1_grass_rebuild.py`，seed 20261223，确定性）：
+1. **尺度**：同一 512 无缝源三路铺设——2×2 wrap-Lanczos 到 2048（1 源 px = 2 世界 px 细颗粒，权重 0.22）、4×4 直接铺（1 源 px = 1 世界 px 颗粒，0.20）、wrap 平铺到 2048（1 源 px = 4 世界 px 草墩，0.58）；输出细节层 **2048²**（而非旧 1024²），tile 仍 2048 世界 px → zoom 1.0 下 **1 texel = 1 世界/屏幕 px**；
+2. **去方向性**：每层与其 90°/180°/270° 旋转 + 水平镜像共 8 份，按周期平滑 softmax 权重（正弦叠加 kx,ky∈[2,5]）混合；各副本仍周期 → 结果仍无缝；
+3. **对比**：luma 高斯 σ=4 高通后乘 K_CONTRAST=1.25 回接；**必须 wrap 周期卷积**——初版 `mode="same"` 零填充在纹理边缘产生明亮十字接缝线（已改 `np.pad(mode="wrap")`，wrap 邻差 p95 10.09 < 内部 12.49）；
+4. **调色**：H +8（61.8→70）、S→0.465、目标 luma 0.445（引擎合成后实测约 0.52）；float HSV 实现（规避 PIL 8-bit 低饱和误差）；
+5. **低频底图重做**：4×2/8×5/16×9/32×18 四倍频权重 0.50/0.28/0.15/0.07，V = 0.545 ± 0.175·n（clip 0.22–0.90），S 0.42±0.03，H 70±2.5，再整图线性缩放到 luma mean 0.445（clip_frac 0）。
+- 产物：`validation/grass-p1-detail-2048-candidate.png`（luma 0.445 / sd 0.033 / HP σ1 0.017 / HP σ2 0.027 / LP 0.023 / grad ratio 1.012）、`validation/grass-p1-base-lowfreq-2048x1152-candidate.png`（luma sd 0.149）、`validation/grass-p1-offline-preview-1024x576.png`、`validation/grass-p1-rebuild-stats.json`。
+- 引擎验证（`validation/godot/p1-grass/`，两套独立 harness：`map-pilot05-p1-grass-harness` 与 `map-pilot05-p1-m8-harness`，快照 `harness/godot-harness-p1-grass/`、`harness/godot-harness-p1-m8/`）：
+
+| 画面（1024×576，zoom 1.0） | luma mean | luma sd | HP σ1 | HP σ2 | LP σ8 | grad ratio | H | S |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| demo 纯草地 crop0 | 0.529 | 0.103 | 0.0283 | 0.0430 | 0.1027 | 1.200 | 63.5 | 0.568 |
+| demo crop1 | 0.449 | 0.136 | 0.0305 | 0.0469 | 0.1126 | 1.142 | 70.5 | 0.513 |
+| demo crop2 | 0.397 | 0.145 | 0.0313 | 0.0473 | 0.1287 | 1.177 | 59.6 | 0.452 |
+| 旧 M1 v2（engine z1，单草） | 0.569 | 0.095 | 0.0164 | 0.0355 | 0.0712 | **0.468** | 61.8 | 0.545 |
+| **P1 新草（engine z1，单草）** | **0.524** | 0.088 | 0.0208 | 0.0330 | 0.0853 | **1.075** | 70.0 | 0.466 |
+| P1 新草（engine z0.5） | 0.502 | 0.126 | 0.0239 | 0.0311 | 0.1266 | 1.013 | 70.0 | 0.465 |
+| 旧 M8 草地 crop（含树影） | 0.534 | 0.092 | 0.0235 | 0.0435 | 0.0703 | 0.519 | 61.8 | 0.538 |
+| **P1 M8 草地 crop** | 0.585 | 0.069 | 0.0282 | 0.0451 | 0.0767 | 1.025 | 70.1 | 0.469 |
+
+- 对齐结论：方向性（0.47→1.08）、亮度（0.569→0.524）、饱和度（0.545→0.466）、色相（61.8→70）已回到 demo 区间；LP σ8 sd 0.085 与 demo 0.10–0.13 仍略低，HP σ1/σ2 略低（画面比 demo 略「均匀细绒」），为 OPEN 的下一轮微调项（可再提 base 幅度或加深细节中频簇感）。
+- 目检：`p1-grass-shots-sheet.png`（旧/新 z0.5/1.0/2.0）、`p1-grass-demo-vs-engine.png`（demo / 旧 / 新 1:1 + 2× 局部）、`m8-p1-overview-sheet.png`、`m8-p1-maxzoom-sheet.png`；M8 整图上草地噪点感明显收敛，读作连续草甸；**新底图 4×2 最低频分量在 zoom 0.25 整图仍可见较大块明暗（暗斑）**，是否削弱列入 OPEN。
+- 记录：`p1-grass-engine-metrics.json`、`p1-grass-godot-stats.json`（引擎 4.7.2 Forward+ / RTX 4060 Laptop；p1-grass harness 单草 draw call 1、纹理 44,007,424 B、稳态 6.63–6.77 ms；M8 harness 770 节点、纹理 67,706,368 B（旧 54,953,984 B，+12.7 MB 来自 2048² 细节层）、稳态 6.6–6.8 ms）。纹理：detail 2048² 6,288,072 B `sha256 ae1abbce…`、base 2048×1152 633,052 B `sha256 1b0c0c59…`（全值见 stats）。两组 harness 均自包含替换旧 M1 纹理，旧 M8 截图目录 `validation/godot/m8-forest/` 保留为历史证据不覆盖。
+
 ## 8. 待办与 OPEN
 
 - 真人美术：确认 surfacecurve 方向是否作为 M1 草地基材；确认调色区间与"长草 vs 短草皮"观感。
@@ -173,3 +201,4 @@
 | 0.2.0 | 2026-12-16 | 补 §6 后处理（去杂点+无缝化+程序化低频底图+合成预览，推荐 detail_on_base）与 §7 Godot 单 Shader 引擎验证（9 截图、draw call 2、18.4MB、6.5–6.8ms） | CANDIDATE / PROPOSED |
 | 0.3.0 | 2026-12-16 | 补 §7b 细节层 512/1024/2048 上采样接缝与引擎三档复测（m1b harness，坐标修正后与离线 corr 0.9995）；追记 §7 半 tile 错位 | CANDIDATE / PROPOSED |
 | 0.4.0 | 2026-12-16 | 1024 上采样接缝修正 v2（wrap-pad Lanczos + DC 斜坡：LR 1.79→0.271，TB 0.0372）；m1b 引擎换 v2 重跑（z0.5 对离线 MAE 0.032 / corr 1.0000） | CANDIDATE / PROPOSED |
+| 0.5.0 | 2026-12-16 | 新增 §7c P1 草地修订：2048² 细节（三尺度+8 向去方向性，grad ratio 0.47→1.08）+ 新低频底图（V ±0.175）+ 调色回落到 demo 区间（luma 0.524 / H 70 / S 0.466）；wrap 周期对比消接缝；两套 harness 引擎复测（`validation/godot/p1-grass/`） | CANDIDATE / PROPOSED |

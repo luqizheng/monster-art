@@ -22,17 +22,17 @@ os.makedirs(OUT, exist_ok=True)
 
 # name, 源文件, 游戏尺寸目标树冠直径(世界px), 用途
 SPEC = [
-    ("l3-tree-broadleaf-a", "gen-tree-broadleaf-a.png", 56, "阔叶树冠 A（浅色带小白花，偏亮）"),
-    ("l3-tree-broadleaf-b", "gen-tree-broadleaf-b.png", 56, "阔叶树冠 B（深绿交错，偏暗，层次多）"),
-    ("l3-forest-cluster-c", "gen-forest-cluster-c.png", 132, "林团 C（3–4 树冠叠压小树丛）"),
-    ("l3-bush-cluster-d", "gen-bush-cluster-d.png", 34, "灌木/小树丛 D（带橙黄果点）"),
+    ("l3-tree-broadleaf-a", "gen-tree-broadleaf-a.png", 64, "阔叶树冠 A（浅色带小白花，偏亮）"),
+    ("l3-tree-broadleaf-b", "gen-tree-broadleaf-b.png", 64, "阔叶树冠 B（深绿交错，偏暗，层次多）"),
+    ("l3-forest-cluster-c", "gen-forest-cluster-c.png", 144, "林团 C（3–4 树冠叠压小树丛）"),
+    ("l3-bush-cluster-d", "gen-bush-cluster-d.png", 36, "灌木/小树丛 D（带橙黄果点）"),
     # 第二批（2026-12-16，扩充模板池至 10）
-    ("l3-tree-conifer-a", "gen-tree-conifer-a.png", 56, "针叶树 A（松/杉，深翠绿放射星形）"),
-    ("l3-tree-conifer-b", "gen-tree-conifer-b.png", 52, "针叶树 B（云杉，偏黄绿针叶束）"),
-    ("l3-tree-broadleaf-c", "gen-tree-broadleaf-c.png", 62, "阔叶树冠 C（橄榄黄绿圆润叶团）"),
-    ("l3-tree-broadleaf-d", "gen-tree-broadleaf-d.png", 60, "阔叶树冠 D（深橄榄宽冠，边缘缺口）"),
-    ("l3-bush-cluster-e", "gen-bush-cluster-e.png", 30, "灌木 E（低矮橄榄绿叶团，无花无果）"),
-    ("l3-rock-pile-f", "gen-rock-pile-f.png", 46, "岩石堆 F（暖灰褐磐石小堆，带苔斑）"),
+    ("l3-tree-conifer-a", "gen-tree-conifer-a.png", 64, "针叶树 A（松/杉，深翠绿放射星形）"),
+    ("l3-tree-conifer-b", "gen-tree-conifer-b.png", 60, "针叶树 B（云杉，偏黄绿针叶束）"),
+    ("l3-tree-broadleaf-c", "gen-tree-broadleaf-c.png", 68, "阔叶树冠 C（橄榄黄绿圆润叶团）"),
+    ("l3-tree-broadleaf-d", "gen-tree-broadleaf-d.png", 66, "阔叶树冠 D（深橄榄宽冠，边缘缺口）"),
+    ("l3-bush-cluster-e", "gen-bush-cluster-e.png", 32, "灌木 E（低矮橄榄绿叶团，无花无果）"),
+    ("l3-rock-pile-f", "gen-rock-pile-f.png", 50, "岩石堆 F（暖灰褐磐石小堆，带苔斑）"),
 ]
 MASTER = 512
 FILL = 0.92
@@ -151,3 +151,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

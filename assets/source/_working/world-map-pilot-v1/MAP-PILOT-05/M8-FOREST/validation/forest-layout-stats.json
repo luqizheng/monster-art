@@ -32,7 +32,7 @@
   "trees": 546,
   "bushes": 165,
   "rock_piles": 7,
-  "tree_and_cluster_area_share": 0.2296,
+  "tree_and_cluster_area_share": 0.2861,
   "spacing_min_px": {
     "tree": 24,
     "cluster": 66,

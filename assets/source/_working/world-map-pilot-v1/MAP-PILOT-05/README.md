@@ -188,6 +188,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **M8 程序化森林分布层（L3，CANDIDATE）：** [M8-FOREST/README.md](M8-FOREST/README.md)（10 模板池；分布规则基于 M7 mask + fBm 密度场，输出 770 节点布局 JSON + 密度预览；引擎 5 张截图 `validation/godot/m8-forest/`；岩石堆仅 7 个、密林密度不足、林下过渡缺失为 OPEN）。
 
+**P1 草地修订 + 树冠放大（2026-12-16，CANDIDATE）：** 用户指出「草地看上去比例不对」后实测确认主因是旧 M1 细节层竖向笔触（grad ratio 0.47）、缺低频起伏、偏亮偏艳，外加树冠偏小 10–15%（demo 实测孤立树冠 58–72 px）。处理：`M1-SOURCE-LIB/README.md` §7c（2048² 三尺度 8 向去方向性细节 + 新低频底图 + 调色，grad ratio→1.075、luma 0.524、H 70、S 0.466）；L3 树冠放大到 60–68 px（`M8-FOREST/README.md` §3b，覆盖占比 0.2296→0.2861）；两套 harness 引擎复测截图与指标 `validation/godot/p1-grass/`（`p1-grass-demo-vs-engine.png`、`p1-grass-shots-sheet.png`、`m8-p1-overview-sheet.png`、`m8-p1-maxzoom-sheet.png`）。仍 CANDIDATE，未批准；底图最低频大块明暗、LP/HP 仍略低于 demo 列为 OPEN。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

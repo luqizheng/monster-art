@@ -1,0 +1,95 @@
+{
+  "schema": "p1-grass-engine-metrics-v1",
+  "status": "CANDIDATE",
+  "basis": "1:1 native screen px, zoom 1.0 = game max zoom-in; demo crop coords in 1942x1214 ref",
+  "metrics": {
+    "demo_ref_crop0": {
+      "luma_mean": 0.5291,
+      "luma_sd": 0.1033,
+      "HP_s1_sd": 0.0283,
+      "HP_s2_sd": 0.043,
+      "LP_s8_sd": 0.1027,
+      "grad_ratio_gy_gx": 1.2,
+      "H_mean": 63.5,
+      "S_mean": 0.568,
+      "V_mean": 0.573
+    },
+    "demo_ref_crop1": {
+      "luma_mean": 0.4486,
+      "luma_sd": 0.1355,
+      "HP_s1_sd": 0.0305,
+      "HP_s2_sd": 0.0469,
+      "LP_s8_sd": 0.1126,
+      "grad_ratio_gy_gx": 1.142,
+      "H_mean": 70.5,
+      "S_mean": 0.513,
+      "V_mean": 0.488
+    },
+    "demo_ref_crop2": {
+      "luma_mean": 0.3967,
+      "luma_sd": 0.145,
+      "HP_s1_sd": 0.0313,
+      "HP_s2_sd": 0.0473,
+      "LP_s8_sd": 0.1287,
+      "grad_ratio_gy_gx": 1.177,
+      "H_mean": 59.6,
+      "S_mean": 0.452,
+      "V_mean": 0.436
+    },
+    "engine_old_m1v2_z1": {
+      "luma_mean": 0.5692,
+      "luma_sd": 0.0946,
+      "HP_s1_sd": 0.0164,
+      "HP_s2_sd": 0.0355,
+      "LP_s8_sd": 0.0712,
+      "grad_ratio_gy_gx": 0.468,
+      "H_mean": 61.8,
+      "S_mean": 0.545,
+      "V_mean": 0.616
+    },
+    "engine_p1_z1": {
+      "luma_mean": 0.5238,
+      "luma_sd": 0.0882,
+      "HP_s1_sd": 0.0208,
+      "HP_s2_sd": 0.033,
+      "LP_s8_sd": 0.0853,
+      "grad_ratio_gy_gx": 1.075,
+      "H_mean": 70.0,
+      "S_mean": 0.466,
+      "V_mean": 0.567
+    },
+    "engine_p1_z0.5": {
+      "luma_mean": 0.5019,
+      "luma_sd": 0.126,
+      "HP_s1_sd": 0.0239,
+      "HP_s2_sd": 0.0311,
+      "LP_s8_sd": 0.1266,
+      "grad_ratio_gy_gx": 1.013,
+      "H_mean": 70.0,
+      "S_mean": 0.465,
+      "V_mean": 0.544
+    },
+    "m8_p1_grass_only": {
+      "luma_mean": 0.5847,
+      "luma_sd": 0.0692,
+      "HP_s1_sd": 0.0282,
+      "HP_s2_sd": 0.0451,
+      "LP_s8_sd": 0.0767,
+      "grad_ratio_gy_gx": 1.025,
+      "H_mean": 70.1,
+      "S_mean": 0.469,
+      "V_mean": 0.634
+    },
+    "m8_old_grass_only": {
+      "luma_mean": 0.5339,
+      "luma_sd": 0.0923,
+      "HP_s1_sd": 0.0235,
+      "HP_s2_sd": 0.0435,
+      "LP_s8_sd": 0.0703,
+      "grad_ratio_gy_gx": 0.519,
+      "H_mean": 61.8,
+      "S_mean": 0.538,
+      "V_mean": 0.578
+    }
+  }
+}

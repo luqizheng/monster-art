@@ -66,6 +66,15 @@
 - 运行计数：纹理显存 54,953,984 B；稳态帧 6.53–6.60 ms（首 shot 8.07 ms 冷启动）；可见 draw call 整图 660 / 拉远 174 / 近景 24–61（视锥内可见精灵×2 + 地形 1，未合批/未图集）。
 - 目检：整图 zoom 0.25 已读作「有地形结构的世界地图」——林带成片沿草地密度高分区聚集、自然绕开裸岩/裸土；拉远 2× 与 max zoom-in 下针叶松林 / 阔叶阔叶林 / 林团 / 灌木层次分明。
 
+## 3b. v0.2.1 树冠放大 + P1 草重跑（2026-12-16，CANDIDATE）
+
+- 依据 §6.3.1 v0.2.1：demo 实测孤立树冠 58–72 px，`harness/m4_sprite_prep.py` 的 crown 由 52–132 px 放大到 **阔叶 A/B 64、C 68、D 66；针叶 A 64、B 60；林团 C 144；灌木 D 36、E 32；岩石堆 F 50**（1.10–1.15×）；旧尺寸 `-game-*px*.png` 已从 M4 `validation/` 移除，`m4-sprites-sheet.png` 与 `m4-sprite-prep-stats.json` 同步更新。
+- `harness/m8_forest_layout.py` 的 crown 字典与 `m4_sprite_prep.py` 对齐后同 seed 重跑：位置/数量不变（770 节点；林团 52 / 树 546 / 灌木 165 / 岩石 7；针叶占比 0.407），树+林团冠幅覆盖占比 **0.2296 → 0.2861**（`forest-layout-stats.json` 更新）。
+- 草地换 P1 新贴图（2048² 细节 1 texel = 1 world px + 新低频底图，见 `../M1-SOURCE-LIB/README.md` §7c），M8 harness 独立拷贝 `D:\kudi-godot\map-pilot05-p1-m8-harness`（快照 `../harness/godot-harness-p1-m8/`），旧 `validation/godot/m8-forest/` 保留为 v0.1 历史证据。
+- 新截图与总览在 `../validation/godot/p1-grass/`：`m8-p1-map-fit.png`(z0.25) / `m8-p1-out-2x.png`(z0.5) / `m8-p1-maxzoom-grass.png` / `m8-p1-maxzoom-soil-boundary.png` / `m8-p1-maxzoom-rock-boundary.png`（z1.0，取景同 v0.1）；`m8-p1-overview-sheet.png`、`m8-p1-maxzoom-sheet.png`；`p1-grass-engine-metrics.json`、`p1-grass-godot-stats.json`。
+- 计数：placed 770；纹理显存 **67,706,368 B**（旧 54,953,984 B，+12.7 MB = 2048² 细节层）；稳态 6.6–6.8 ms（冷启动 8.07 ms）；可见 draw call 660 / 177 / 68 / 47 / 25（比 v0.1 略升，因树冠放大后视锥内可见精灵变多，未合批/未图集）。
+- 目检：草地噪点/「干草堆」感收敛为连续细绒草甸，方向性消除；树冠放大 10–15% 后与 demo 比例更接近，林带更饱满；**zoom 0.25 整图可见新底图最低频（4×2）造成的较大块明暗（暗斑）**，列为 OPEN；密林仍偏疏林、岩石堆仍仅 7 个。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -86,3 +95,4 @@
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：10 模板池（+6 个新 AI 候选）+ 暗色模板 gamma 提亮；分布层 seed 20261222（770 节点，林团 52 / 树 546 / 灌木 165 / 岩石 7，针叶占比 0.41）；M8 harness 5 张截图 + 2 张总览 + 模板表 + stats | CANDIDATE / PROPOSED |
+| 0.2.1 | 2026-12-16 | §3b：树冠放大 60–68 px（林团 144 / 灌木 36·32 / 岩石堆 50），覆盖占比 0.2296→0.2861；换 P1 草重跑 M8 harness（`validation/godot/p1-grass/m8-p1-*`），纹理显存 67.7 MB，稳态 6.6–6.8 ms | CANDIDATE / PROPOSED |

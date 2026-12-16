@@ -15,12 +15,14 @@ SHOTS = r"D:\kudi-godot\map-pilot05-m8-harness\shots"
 OUT = os.path.join(ROOT, "validation", "godot", "m8-forest")
 os.makedirs(OUT, exist_ok=True)
 
+# v0.2.1（2026-12-16）：树冠游戏尺寸放大到 60–68 px；v0.1 旧尺寸文件已移除。
+# 注意：本脚本输出目录为 v0.1 的 validation/godot/m8-forest/（历史证据）；P1 重跑归档见 harness/p1_grass_archive.py。
 ITEMS = [
-    ("l3-tree-broadleaf-a", 56, "A broadleaf 56"), ("l3-tree-broadleaf-b", 56, "B broadleaf 56"),
-    ("l3-tree-broadleaf-c", 62, "C broadleaf 62"), ("l3-tree-broadleaf-d", 60, "D broadleaf 60"),
-    ("l3-tree-conifer-a", 56, "Conifer A 56"), ("l3-tree-conifer-b", 52, "Conifer B 52"),
-    ("l3-forest-cluster-c", 132, "Cluster C 132"), ("l3-bush-cluster-d", 34, "Bush D 34"),
-    ("l3-bush-cluster-e", 30, "Bush E 30"), ("l3-rock-pile-f", 46, "Rock pile F 46"),
+    ("l3-tree-broadleaf-a", 64, "A broadleaf 64"), ("l3-tree-broadleaf-b", 64, "B broadleaf 64"),
+    ("l3-tree-broadleaf-c", 68, "C broadleaf 68"), ("l3-tree-broadleaf-d", 66, "D broadleaf 66"),
+    ("l3-tree-conifer-a", 64, "Conifer A 64"), ("l3-tree-conifer-b", 60, "Conifer B 60"),
+    ("l3-forest-cluster-c", 144, "Cluster C 144"), ("l3-bush-cluster-d", 36, "Bush D 36"),
+    ("l3-bush-cluster-e", 32, "Bush E 32"), ("l3-rock-pile-f", 50, "Rock pile F 50"),
 ]
 BG = (137, 150, 72)
 cell, pad, cap = 220, 12, 22

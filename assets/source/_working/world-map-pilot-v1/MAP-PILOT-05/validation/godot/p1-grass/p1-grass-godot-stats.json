@@ -1,0 +1,56 @@
+{
+  "schema": "p1-grass-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "p1_grass_harness": {
+    "draw_calls": 1,
+    "texture_mem_bytes": 44007424,
+    "avg_frame_ms": {
+      "old-z0.5": 8.067,
+      "old-z1.0": 6.767,
+      "old-z2.0": 6.633,
+      "p1-z0.5": 6.733,
+      "p1-z1.0": 6.667,
+      "p1-z2.0": 6.733
+    }
+  },
+  "p1_m8_harness": {
+    "placed": 770,
+    "texture_mem_bytes": 67706368,
+    "draw_calls": {
+      "map-fit": 660,
+      "out-2x": 177,
+      "maxzoom-grass": 68,
+      "maxzoom-soil-boundary": 47,
+      "maxzoom-rock-boundary": 25
+    },
+    "avg_frame_ms": {
+      "map-fit": 8.067,
+      "out-2x": 6.733,
+      "maxzoom-grass": 6.7,
+      "maxzoom-soil-boundary": 6.767,
+      "maxzoom-rock-boundary": 6.6
+    }
+  },
+  "textures": {
+    "grass-p1-detail-2048-candidate.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 6288072,
+      "sha256": "ae1abbcedf7f012457e2304b9d6ec0adb0043b70a82cf2cb04ae7c249690a7cc"
+    },
+    "grass-p1-base-lowfreq-2048x1152-candidate.png": {
+      "size": [
+        2048,
+        1152
+      ],
+      "bytes": 633052,
+      "sha256": "1b0c0c5921de578957f01d63810d01289f2170248b1988e761f1626574fa74b0"
+    }
+  }
+}

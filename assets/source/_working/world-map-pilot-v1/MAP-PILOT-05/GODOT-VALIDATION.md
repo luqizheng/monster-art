@@ -499,6 +499,16 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：整图已读作有地形结构的世界地图（林带成片、绕开裸土/裸岩，草地留白）；拉远 2× 与 max zoom-in 针叶/阔叶/林团/灌木层次分明。
 - OPEN：岩石堆仅 7 个（邻接带过窄）；树目标 660 实得 546，核心仍偏疏林；无林下过渡；无 L4 水系/L5 道路聚落；AI 精灵许可登记口径、密林底片、图集合批待后续；全部 CANDIDATE。
 
+### P1 草地修订 + 树冠放大引擎复测（2026-12-16，Forward Plus）
+
+两套独立 harness（仓库外 `D:\kudi-godot\map-pilot05-p1-grass-harness`、`D:\kudi-godot\map-pilot05-p1-m8-harness`；快照 `harness/godot-harness-p1-grass/`、`harness/godot-harness-p1-m8/`），环境同 §1（4.7.2-stable / RTX 4060 Laptop / Vulkan Forward+ / 1024×576，zoom 1.0 = max zoom-in）。
+
+- 单草 A/B（同一 m1b 单 Shader 公式，旧 M1 v2 1024 细节 vs P1 2048² 细节 + 新底图）：`validation/godot/p1-grass/p1-{old-m1v2,p1-grass}-t2048-z{0.5,1.0,2.0}.png`；总览 `p1-grass-shots-sheet.png`、`p1-grass-demo-vs-engine.png`（demo 原生 1:1 vs 旧 vs 新 + 2× 局部）。
+- M8 整图（P1 草 + 树冠 60–68 px，同 seed 布局 770 节点）：`validation/godot/p1-grass/m8-p1-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；总览 `m8-p1-overview-sheet.png`、`m8-p1-maxzoom-sheet.png`。
+- 指标（1:1 屏幕像素，`p1-grass-engine-metrics.json`）：单草 z1.0 — 旧 grad ratio 0.468 / luma 0.569 / S 0.545 / H 61.8 / LP σ8 0.0712 → **P1 grad ratio 1.075 / luma 0.524 / S 0.466 / H 70.0 / LP σ8 0.0853**；demo 纯草地三块 crop 区间 grad ratio 1.14–1.20、luma 0.40–0.53、S 0.45–0.57、H 59.6–70.5、LP σ8 0.103–0.129。P1 已消除竖向笔触并回到 demo 亮度/色彩区间；LP σ8 与 HP 仍略低于 demo（OPEN 微调）。
+- 性能：p1-grass harness draw call 1、纹理 44,007,424 B、稳态 6.63–6.77 ms；M8 harness placed 770、纹理 67,706,368 B（+12.7 MB）、稳态 6.6–6.8 ms、可见 draw call 660 / 177 / 68 / 47 / 25（`p1-grass-godot-stats.json`）。
+- 目检：草地原「干草堆/竖笔触」噪点在 z0.5/1.0/2.0 与 M8 整图中均收敛为连续细绒草甸；树冠放大后林地更饱满；新底图 4×2 最低频在 zoom 0.25 整图可见较大块明暗，列为 OPEN。**此为技术观感验证，不构成真人美术通过或资产批准；素材仍 CANDIDATE。**
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
