@@ -424,6 +424,7 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：T1 上草下土，波浪形边界，过渡带软（全带宽约 72–192 世界 px），无硬切边/直线切边；z2.0 下土壤颗粒略软；写实扫描土壤与手绘草的风格口径差异肉眼可见（OPEN）。1024 细节层在 zoom2 比 512 明显更实。
 - **坐标坑（已修正）**：`canvas_item` 的 `VERTEX` 是 ColorRect 局部坐标 0..size；`VERTEX + vec2(-2048.0, -1152.0)` 得到 −2048..2048 的居中坐标，若直接当 0..4096 的 uv 用，底图/mask 的 uv 落在 −0.5..0.5 会被 `repeat_disable` 钳到边缘（表现为「mask 采样恒 0」），细节层错位半个 tile。修正前 m1b 前几版截图即此现象；m1 harness（§上一节）同样中招（细节层相对离线错位半 tile，目检未暴露）。修正后 `mask_tex` 恢复 `filter_linear, repeat_disable`；此前「mask_tex 须 repeat_enable」的记录作废。
 - 实现坑记录（沿用）：`Image.load_from_file` 的 PNG 须先 `convert(FORMAT_RGB8)`；`get_data()` 0–255 须 /255 与 shader 0–1 量纲对齐。
+- **重跑记录（1024 v2 细节，2026-12-16）**：`detail_grass_1024` 换为 `grass-surfacecurve-clean-seamless-1024-v2.png`（wrap-pad Lanczos + DC 斜坡，LR 缝比值 1.79→0.271）后重跑全 14 张；`grass1024-t2048` z0.5 对离线 v2 合成 MAE 0.032 / corr 1.0000；t1-transition 对旧 v1 离线预览 MAE 0.129 / corr 0.9999（差异仅限缝处斜坡）；帧 6.5–6.9 ms、draw call 1、显存 41,910,272 B 不变。
 
 **M1b 仍未覆盖（OPEN）：**
 - 1024 Lanczos 细节层 LR 缝比值 1.79 偏高（见 `M1-SOURCE-LIB/README.md` §7b），定版前须修缝；2048 不采用；

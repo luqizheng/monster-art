@@ -2,7 +2,7 @@
   "harness": "D:/kudi-godot/map-pilot05-m1b-harness",
   "engine": "Godot 4.7.2.stable.mono official",
   "renderer": "Vulkan 1.3.289 Forward+ / NVIDIA GeForce RTX 4060 Laptop GPU",
-  "shader": "harness/godot-harness-m1b/m1b.gdshader (v_world = VERTEX; 2026-12-16 修正坐标)",
+  "shader": "harness/godot-harness-m1b/m1b.gdshader (w = VERTEX)",
   "viewport": [
     1024,
     576
@@ -11,13 +11,14 @@
     4096,
     2304
   ],
+  "detail_grass_1024": "grass-surfacecurve-clean-seamless-1024-v2.png (wrap-pad Lanczos + DC ramp)",
   "passes": {
     "grass512-t1024": "detail_grass_512 @ tile 1024",
-    "grass1024-t1024": "detail_grass_1024 @ tile 1024",
-    "grass1024-t2048": "detail_grass_1024 @ tile 2048",
-    "t1-transition": "grass(detail_grass_1024@2048) x soil(detail_soil_1024@2048) mix by mask"
+    "grass1024-t1024": "detail_grass_1024(v2) @ tile 1024",
+    "grass1024-t2048": "detail_grass_1024(v2) @ tile 2048",
+    "t1-transition": "grass(detail_grass_1024(v2)@2048) x soil(detail_soil_1024@2048) mix by mask"
   },
-  "notes": "坐标修正后 engine 与离线合成像素级一致(corr>=0.994)。帧耗时含 30 帧均值; draw_calls=1 为全场景总绘制调用。所有素材 CANDIDATE。",
+  "notes": "本文件为 1024 v2 接缝修正后的重跑结果；离线 t1 preview 仍用 1024 v1 生成，t1 两行一致性为参考值。所有素材 CANDIDATE。",
   "shots": {
     "m1b-t1-transition-z0.5000.png": {
       "size": [
@@ -25,14 +26,14 @@
         576
       ],
       "luma_mean": 0.467,
-      "luma_sd": 0.1245,
-      "lowfreq_luma_sd_32x18": 0.1021,
+      "luma_sd": 0.1244,
+      "lowfreq_luma_sd_32x18": 0.102,
       "mean_rgb": [
-        0.5173,
+        0.5174,
         0.4806,
         0.2646
       ],
-      "avg_frame_ms": 6.8,
+      "avg_frame_ms": 6.5,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -41,15 +42,15 @@
         1024,
         576
       ],
-      "luma_mean": 0.4803,
+      "luma_mean": 0.4804,
       "luma_sd": 0.1365,
-      "lowfreq_luma_sd_32x18": 0.1207,
+      "lowfreq_luma_sd_32x18": 0.1208,
       "mean_rgb": [
-        0.5254,
-        0.4995,
+        0.5256,
+        0.4997,
         0.2626
       ],
-      "avg_frame_ms": 6.7,
+      "avg_frame_ms": 6.567,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -58,15 +59,15 @@
         1024,
         576
       ],
-      "luma_mean": 0.527,
-      "luma_sd": 0.1334,
-      "lowfreq_luma_sd_32x18": 0.1173,
+      "luma_mean": 0.5274,
+      "luma_sd": 0.1336,
+      "lowfreq_luma_sd_32x18": 0.1176,
       "mean_rgb": [
-        0.5655,
-        0.5565,
+        0.566,
+        0.5569,
         0.2741
       ],
-      "avg_frame_ms": 6.733,
+      "avg_frame_ms": 6.533,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -75,15 +76,15 @@
         1024,
         576
       ],
-      "luma_mean": 0.4655,
-      "luma_sd": 0.1367,
-      "lowfreq_luma_sd_32x18": 0.1222,
+      "luma_mean": 0.4657,
+      "luma_sd": 0.1368,
+      "lowfreq_luma_sd_32x18": 0.1223,
       "mean_rgb": [
-        0.5151,
-        0.4797,
+        0.5154,
+        0.4799,
         0.2628
       ],
-      "avg_frame_ms": 6.833,
+      "avg_frame_ms": 6.767,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -92,15 +93,15 @@
         1024,
         576
       ],
-      "luma_mean": 0.4971,
-      "luma_sd": 0.146,
-      "lowfreq_luma_sd_32x18": 0.1333,
+      "luma_mean": 0.4977,
+      "luma_sd": 0.1465,
+      "lowfreq_luma_sd_32x18": 0.1338,
       "mean_rgb": [
-        0.5395,
-        0.5205,
+        0.5402,
+        0.521,
         0.2661
       ],
-      "avg_frame_ms": 6.8,
+      "avg_frame_ms": 6.9,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -134,7 +135,7 @@
         0.6074,
         0.277
       ],
-      "avg_frame_ms": 6.5,
+      "avg_frame_ms": 6.533,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -168,7 +169,7 @@
         0.6016,
         0.2746
       ],
-      "avg_frame_ms": 6.5,
+      "avg_frame_ms": 6.6,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -179,13 +180,13 @@
       ],
       "luma_mean": 0.5664,
       "luma_sd": 0.1003,
-      "lowfreq_luma_sd_32x18": 0.0519,
+      "lowfreq_luma_sd_32x18": 0.052,
       "mean_rgb": [
         0.5963,
         0.6074,
         0.277
       ],
-      "avg_frame_ms": 6.633,
+      "avg_frame_ms": 6.567,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -194,15 +195,15 @@
         1024,
         576
       ],
-      "luma_mean": 0.5789,
-      "luma_sd": 0.087,
-      "lowfreq_luma_sd_32x18": 0.0392,
+      "luma_mean": 0.579,
+      "luma_sd": 0.0871,
+      "lowfreq_luma_sd_32x18": 0.0394,
       "mean_rgb": [
         0.6092,
-        0.6206,
+        0.6207,
         0.2848
       ],
-      "avg_frame_ms": 6.733,
+      "avg_frame_ms": 6.7,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -212,10 +213,10 @@
         576
       ],
       "luma_mean": 0.5606,
-      "luma_sd": 0.1092,
-      "lowfreq_luma_sd_32x18": 0.0688,
+      "luma_sd": 0.1093,
+      "lowfreq_luma_sd_32x18": 0.0689,
       "mean_rgb": [
-        0.5901,
+        0.5902,
         0.6013,
         0.2742
       ],
@@ -229,14 +230,14 @@
         576
       ],
       "luma_mean": 0.5692,
-      "luma_sd": 0.0945,
-      "lowfreq_luma_sd_32x18": 0.0569,
+      "luma_sd": 0.0946,
+      "lowfreq_luma_sd_32x18": 0.0571,
       "mean_rgb": [
         0.5992,
         0.6108,
         0.2761
       ],
-      "avg_frame_ms": 6.567,
+      "avg_frame_ms": 6.767,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     },
@@ -246,42 +247,38 @@
         576
       ],
       "luma_mean": 0.5819,
-      "luma_sd": 0.0873,
-      "lowfreq_luma_sd_32x18": 0.0514,
+      "luma_sd": 0.0876,
+      "lowfreq_luma_sd_32x18": 0.0519,
       "mean_rgb": [
         0.6128,
         0.6238,
         0.2852
       ],
-      "avg_frame_ms": 6.733,
+      "avg_frame_ms": 6.667,
       "draw_calls": 1,
       "texture_mem_bytes": 41910272
     }
   },
   "engine_vs_offline": {
-    "t1-transition-z0.5000": {
-      "vs": "offline-crop-(512,288)-(1536,864)",
+    "grass1024-t2048-z0.5000": {
+      "vs": "offline composite with 1024-v2 detail, crop (512,288)-(1536,864)",
       "MAE": 0.032,
       "corr": 1.0
     },
-    "grass1024-t2048-z0.5000": {
-      "vs": "offline-crop-(512,288)-(1536,864)",
-      "MAE": 1.201,
-      "corr": 0.9995
+    "grass1024-t2048-z1.0000": {
+      "vs": "same offline crop (768,432)-(1280,720) upscaled x2",
+      "MAE": 3.541,
+      "corr": 0.9947
+    },
+    "t1-transition-z0.5000": {
+      "vs": "offline t1 preview (old 1024 v1 grass detail; informational)",
+      "MAE": 0.129,
+      "corr": 0.9999
     },
     "t1-transition-z1.0000": {
-      "vs": "offline-crop-(768,432)-(1280,720) upscaled x2",
-      "MAE": 2.926,
-      "corr": 0.9957
-    },
-    "grass1024-t2048-z1.0000": {
-      "vs": "offline-crop-(768,432)-(1280,720) upscaled x2",
-      "MAE": 3.716,
-      "corr": 0.9942
-    },
-    "t1-transition-z2.0000": {
-      "vs": "offline-crop-(896,504)-(1152,648) upscaled x4 (period-1 nearest approx)",
-      "note": "未计算(2x nearest 误差主导)"
+      "vs": "offline t1 preview (old 1024 v1 grass detail; informational)",
+      "MAE": 2.945,
+      "corr": 0.9956
     }
   }
 }

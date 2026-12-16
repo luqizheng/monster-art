@@ -1,0 +1,37 @@
+{
+  "source": "grass-surfacecurve-clean-seamless-512.png",
+  "wrap_pad_px": 64,
+  "after_wrap_lanczos": {
+    "seamLR_abs": 0.933,
+    "intLR": 1.003,
+    "seamTB_abs": 0.014,
+    "intTB": 0.28,
+    "seamLR_ratio": 0.9298,
+    "seamTB_ratio": 0.0511
+  },
+  "dc_ramp": {
+    "dcol_top_minus_bottom": [
+      1.353,
+      1.229,
+      0.218
+    ],
+    "drow_left_minus_right": [
+      0.008,
+      -0.025,
+      0.01
+    ],
+    "dither_seed": 20261216
+  },
+  "after_dc_ramp": {
+    "seamLR_abs": 0.272,
+    "intLR": 1.003,
+    "seamTB_abs": 0.01,
+    "intTB": 0.28,
+    "seamLR_ratio": 0.271,
+    "seamTB_ratio": 0.0372
+  },
+  "v_mean": 0.5857,
+  "v_sd": 0.0932,
+  "output": "grass-surfacecurve-clean-seamless-1024-v2.png",
+  "note": "CANDIDATE 技术对照；确定性（seed 固定），无新素材来源。"
+}

@@ -174,7 +174,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **生产管线总规范（PROPOSED，2026-12-15）：** 七层画面栈、三级观察层级 LOD、资产类别目录、M0–M7 生产顺序、材质/精灵/色板契约与验收门禁，见 `docs/art-direction/world-map-pipeline-standard-v1.0.md`；本目录两份 P4 规范是其地表材质与过渡分层的专项草案。
 
-**M1 草地（进行中，CANDIDATE）：** 色板对照 `M1-GRASS-PALETTE-BASELINE.md`；CC0 素材库路线 `M1-SOURCE-LIB/README.md` v0.3.0（surfacecurve 手绘草入围 → 去杂点 + 无缝化 + 程序化低频底图 + 推荐 `detail_on_base` 合成 → Godot 单 Shader 引擎验证 `validation/godot/m1-grass/` → 1024 上采样复测 `m1b-upscale-transition/` 与 `M1-SOURCE-LIB/README.md` §7b；未通过真人美术/法务审核）。
+**M1 草地（进行中，CANDIDATE）：** 色板对照 `M1-GRASS-PALETTE-BASELINE.md`；CC0 素材库路线 `M1-SOURCE-LIB/README.md` v0.3.0（surfacecurve 手绘草入围 → 去杂点 + 无缝化 + 程序化低频底图 + 推荐 `detail_on_base` 合成 → Godot 单 Shader 引擎验证 `validation/godot/m1-grass/` → 1024 上采样复测 `m1b-upscale-transition/` 与 `M1-SOURCE-LIB/README.md` §7b（1024 接缝修正 v2：wrap-pad Lanczos + DC 斜坡，LR 缝 1.79→0.271，引擎已换 v2 重跑）；未通过真人美术/法务审核）。
 
 **T1 过渡样板 草地↔裸土（CANDIDATE，PROPOSED 参数）：** [T1-TRANSITION/README.md](T1-TRANSITION/README.md)（Poly Haven CC0 裸土 色板校正 + 程序化低频底图；确定性 mask 原型 seed 20261218，带宽 72–192 世界 px；离线 detail-on-base 过渡预览与单 Shader 引擎验证 `validation/godot/m1b-upscale-transition/`；裸土写实 vs 手绘草风格口径差异 OPEN；未通过真人美术/法务审核）。
 

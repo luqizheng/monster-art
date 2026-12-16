@@ -152,6 +152,8 @@
 
 - 引擎与离线一致性（坐标修正后）：`grass1024-t2048` z0.5 vs `m1-composite-detail_on_base.png` crop (512,288)–(1536,864)：**MAE 1.20 / corr 0.9995**；z1.0 vs crop (768,432)–(1280,720) ×2：MAE 3.72 / corr 0.9942。
 - 结论（PROPOSED）：① 1024 细节层在 zoom2 观感有收益，可用于引擎复测；② 但 Lanczos 1024 的 LR 接缝比值 1.79 偏高，**定版前需先修 LR 缝**（重新做无缝化或改上采样方式），2048 不采用；③ 1024 vs 512 定版待真人美术看 `m1b-upscale-compare-sheet.png`。
+- **1024 接缝修正 v2（2026-12-16，用户确认 1024 方向「合适」后执行）**：`harness/m1_surfacecurve_upscale_seamfix.py` 对 512 无缝源先周期 wrap-pad（每侧 64 px）再 Lanczos 2× 放大裁回 1024²，使重采样核在 wrap 边界连续；残差 LR 比值 0.93 再以固定种子抖动 DC 斜坡（同 `m1_surfacecurve_clean.py` 法）压到 **LR 0.271（绝对差 0.272）/ TB 0.0372**，V mean 0.5857 / sd 0.0932。产物 `validation/grass-surfacecurve-clean-seamless-1024-v2.png`、`grass-surfacecurve-upscale-seamfix-stats.json`、对照图 `grass-surfacecurve-upscale-seamfix-compare.png`（旧 1.79 vs 新 0.27，LR 缝 2×2 平铺近景）。
+- 引擎重跑（m1b harness 的 `detail_grass_1024` 已换为 v2）：`grass1024@t2048` z0.5 对离线 v2 合成 **MAE 0.032 / corr 1.0000**；画面统计与 v1 基本一致（z1.0 luma sd 0.0946、z2.0 0.0876）；`m1b-upscale-compare-sheet.png` / `m1b-t1-transition-sheet.png` / `m1b-godot-stats.json` 已更新。T1 离线预览仍为 v1 生成，引擎 v2 对其 MAE 0.129 / corr 0.9999（差异仅限缝处斜坡）。
 - 代码快照 [../harness/godot-harness-m1b/](../harness/godot-harness-m1b/)；引擎截图与统计 [../validation/godot/m1b-upscale-transition/](../validation/godot/m1b-upscale-transition/)（14 张 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`）。
 
 ## 8. 待办与 OPEN
@@ -170,3 +172,4 @@
 | 0.1.0 | 2026-12-16 | 初版：CC0 素材库检索（OGA + Poly Haven）、下载与哈希、离线指标评估、surfacecurve 调色对照与初筛结论 | CANDIDATE / PROPOSED |
 | 0.2.0 | 2026-12-16 | 补 §6 后处理（去杂点+无缝化+程序化低频底图+合成预览，推荐 detail_on_base）与 §7 Godot 单 Shader 引擎验证（9 截图、draw call 2、18.4MB、6.5–6.8ms） | CANDIDATE / PROPOSED |
 | 0.3.0 | 2026-12-16 | 补 §7b 细节层 512/1024/2048 上采样接缝与引擎三档复测（m1b harness，坐标修正后与离线 corr 0.9995）；追记 §7 半 tile 错位 | CANDIDATE / PROPOSED |
+| 0.4.0 | 2026-12-16 | 1024 上采样接缝修正 v2（wrap-pad Lanczos + DC 斜坡：LR 1.79→0.271，TB 0.0372）；m1b 引擎换 v2 重跑（z0.5 对离线 MAE 0.032 / corr 1.0000） | CANDIDATE / PROPOSED |
