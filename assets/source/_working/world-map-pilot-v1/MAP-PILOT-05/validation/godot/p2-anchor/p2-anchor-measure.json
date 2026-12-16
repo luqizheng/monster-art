@@ -1,0 +1,64 @@
+{
+  "schema": "p2-anchor-measure-v1",
+  "status": "CANDIDATE",
+  "sprites": {
+    "l3-tree-broadleaf-3q-b": {
+      "canvas": 70,
+      "bbox": [
+        3,
+        4,
+        66,
+        66
+      ],
+      "center": [
+        35.0,
+        35.0
+      ],
+      "crown_centroid": [
+        34.4,
+        30.9
+      ],
+      "contact": [
+        33.3,
+        66.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        1.7,
+        -31.0
+      ],
+      "crown_north_of_contact": [
+        1.2,
+        -35.1
+      ]
+    },
+    "l3-tree-broadleaf-3q-c": {
+      "canvas": 74,
+      "bbox": [
+        3,
+        5,
+        70,
+        68
+      ],
+      "center": [
+        37.0,
+        37.0
+      ],
+      "crown_centroid": [
+        36.3,
+        33.2
+      ],
+      "contact": [
+        38.5,
+        68.0
+      ],
+      "sprite_offset_to_contact_at_center": [
+        -1.5,
+        -31.0
+      ],
+      "crown_north_of_contact": [
+        -2.2,
+        -34.8
+      ]
+    }
+  }
+}

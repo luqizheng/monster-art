@@ -70,6 +70,7 @@
 - 引擎对照：harness `D:\kudi-godot\map-pilot05-p2-tree-persp-harness`（4 节点静态布局：旧 A/B vs 新 B/C 并排，阴影沿用 P1c 左上光右下影；快照 `../harness/godot-harness-p2-tree-persp/`）；截图 `../validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`，统计 `p2-tree-persp-godot-stats.json`（placed 4、draw call 5、纹理 77.3 MB、8.03 ms）。
 - 目检：新候选南侧露短树干、冠形有体积厚度；与 demo 3/4 口径方向一致。**OPEN**：树干长度/粗细是否合适待美术；3/4 树冠在俯视方格地图上的落地偏移、南北朝向一致性未测；针叶/林团/灌木是否同步改视角未决；AI 生成无 seed、许可口径待真人/法务复核。
 - 整林复测（2026-12-16）：两个候选已接入 M8 现役布局做混排探针（1/3 阔叶替换，rot=0 朝南），见 `../M8-FOREST/README.md` §3g 与 `../validation/godot/p2-m8/`。
+- 锚点校准（2026-12-16）：contact 距画布中心 31 px，着地锚点口径 PROPOSED，见 `../M8-FOREST/README.md` §3h 与 `../validation/godot/p2-anchor/`。
 
 ## 7. 记录
 

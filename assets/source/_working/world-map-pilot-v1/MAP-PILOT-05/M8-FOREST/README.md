@@ -110,6 +110,14 @@
 - 计数：placed 770；纹理显存 **77,262,848 B**（与 P1e 77.1 MB 基本持平，两张新精灵仅 70/74 px）；稳态 6.50–6.67 ms（冷启动 8.07 ms）；可见 draw call 682 / 180 / 73 / 52 / 26（比 P1e 略升，新精灵轮廓后视锥内可见数微增，未合批/未图集）。
 - 目检：混排林带整体读感连贯，3/4 树冠与俯视树冠、针叶松林共处没有明显风格断裂；近景树干仅几像素高，max zoom-in 下需放大才显形。残留 OPEN：新模板落地偏移（冠心/树干着地锚点）未在整片布局中校准；针叶/林团/灌木仍是俯视，视角不统一；树干长短粗细、南/北朝向一致性待美术定版；AI 生成无 seed、许可口径待真人/法务复核。
 
+## 3h. v0.2.7 P2 新树落地锚点校准（2026-12-16，CANDIDATE / PROPOSED）
+
+- 问题：3/4 精灵的树干着地点在画布中偏南（contact 距画布中心约 31 px，树冠质心在 contact 北侧约 35 px）；现役 harness 按画布中心锚定，等于把冠心放在布局点上，树干底落在布局点南侧。
+- 测量：`../harness/p2_anchor_measure.py` 输出 `../validation/godot/p2-anchor/p2-anchor-measure.json`（contact/冠心/偏移量）。测得接触锚点偏移：3q-b `(+1.7, -31.0)`、3q-c `(-1.5, -31.0)`（x 右 y 下，世界 px @scale 1）。
+- 探针 harness `D:\kudi-godot\map-pilot05-p2-anchor-harness`（p2-m8 拷贝，仅给两个 3q 模板加 contact 锚点偏移；俯视模板仍中心锚定；快照 `../harness/godot-harness-p2-anchor/`）；截图 `../validation/godot/p2-anchor/m8-p2a-*.png`；锚点示意 `p2-anchor-convention-sheet.png`（左中心锚定/右着地锚点）、近景对照 `p2-anchor-centered-vs-contact-sheet.png`；统计 `p2-anchor-godot-stats.json`。
+- 计数：placed 770；纹理显存 77,262,848 B；稳态 6.53–6.73 ms（冷启动 8.03 ms）；draw call 682 / 181 / 73 / 52 / 26。
+- **PROPOSED 口径**：3/4 精灵 root = 树干着地 contact 点（标准 3/4 放置），树冠位于锚点北侧；俯视精灵维持中心锚定。**待美术拍板**。残留 OPEN：contact 锚定下树冠北移 31 px，现有 24 px 最小间距是按中心锚定调的，北侧邻冠重叠需重抽稀或放宽间距；偏移量基于 AI 候选轮廓实测，素材定版后需复测。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -136,3 +144,4 @@
 | 0.2.4 | 2026-12-16 | §3e（P1d）：裸土细节 2048@2048 → 1024-v2@1024（土块世界尺度再减半），Shader 拆 per-terrain tile；p1d harness 复测 5 截图（`validation/godot/p1d-soil/`），纹理 80.3 MB、稳态 6.47–6.70 ms | CANDIDATE / PROPOSED |
 | 0.2.5 | 2026-12-16 | §3f（P1e）：裸土细节 1024-v2@1024 → 512-v3@512（对齐草地细颗粒口径，土块再减半）；p1e harness 复测 5 截图（`validation/godot/p1e-soil/`），纹理 77.1 MB、稳态 6.60–6.70 ms | CANDIDATE / PROPOSED |
 | 0.2.6 | 2026-12-16 | §3g（P2 整林）：1/3 阔叶（108 棵）确定性替换为 3q-b/3q-c 3/4 露树干模板，rot=0 朝南；p2-m8 harness 复测 5 截图（`validation/godot/p2-m8/`），纹理 77.3 MB、稳态 6.50–6.67 ms；其余针叶/林团/灌木仍俯视 | CANDIDATE / PROPOSED |
+| 0.2.7 | 2026-12-16 | §3h（锚点）：实测 contact 距画布中心 31 px；p2-anchor harness 验证着地锚点口径（PROPOSED，待美术）；5 截图 + 锚点示意/对照归档（`validation/godot/p2-anchor/`），纹理 77.3 MB、稳态 6.53–6.73 ms | CANDIDATE / PROPOSED |

@@ -1,0 +1,55 @@
+{
+  "schema": "p2-anchor-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2-anchor-harness (copy of p2-m8; 3q-b/c apply contact-anchor offset)",
+  "harness_snapshot": "harness/godot-harness-p2-anchor/",
+  "anchor_convention": "PROPOSED: root = trunk contact point; offsets measured in p2-anchor-measure.json; top-down sprites keep center anchor",
+  "anchor_offsets_px": {
+    "l3-tree-broadleaf-3q-b": [
+      1.7,
+      -31.0
+    ],
+    "l3-tree-broadleaf-3q-c": [
+      -1.5,
+      -31.0
+    ]
+  },
+  "placed": 770,
+  "texture_mem_bytes": 77262848,
+  "draw_calls": {
+    "map-fit": 682,
+    "out-2x": 181,
+    "maxzoom-grass": 73,
+    "maxzoom-soil-boundary": 52,
+    "maxzoom-rock-boundary": 26
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.033,
+    "out-2x": 6.533,
+    "maxzoom-grass": 6.733,
+    "maxzoom-soil-boundary": 6.533,
+    "maxzoom-rock-boundary": 6.733
+  },
+  "textures": {
+    "l3-tree-broadleaf-3q-b-game-64px-warm.png": {
+      "size": [
+        70,
+        70
+      ],
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a"
+    },
+    "l3-tree-broadleaf-3q-c-game-68px-warm.png": {
+      "size": [
+        74,
+        74
+      ],
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce"
+    }
+  }
+}
