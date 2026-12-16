@@ -172,6 +172,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **生产管线总规范（PROPOSED，2026-12-15）：** 七层画面栈、三级观察层级 LOD、资产类别目录、M0–M7 生产顺序、材质/精灵/色板契约与验收门禁，见 `docs/art-direction/world-map-pipeline-standard-v1.0.md`；本目录两份 P4 规范是其地表材质与过渡分层的专项草案。
 
+**M1 草地（进行中）：** 色板对照 `M1-GRASS-PALETTE-BASELINE.md`；CC0 素材库路线检索与评估 `M1-SOURCE-LIB/README.md`（surfacecurve 手绘草入围，CANDIDATE 未批准）。
+
 **样板执行顺序（PROPOSED，待实测修订）：**
 1. 固化 P4 地形材质生产规范（见 [P4-TERRAIN-TEXTURE-SPEC.md](P4-TERRAIN-TEXTURE-SPEC.md)，DRAFT）；
 2. 以现有草地候选为基础，完成第一块标准地表；
