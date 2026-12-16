@@ -1,0 +1,47 @@
+{
+  "seed": 20261220,
+  "size": [
+    2048,
+    1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "encoding": "one-hot RGB: R=grass, G=soil, B=rock (8-bit, 归一化保证和为1)",
+  "area_fraction": {
+    "grass": 0.723,
+    "soil": 0.0376,
+    "rock": 0.1199,
+    "transition_band(any>0.02 & >1 label)": 0.1123
+  },
+  "band_halfwidth_base_px": {
+    "min": 16.0,
+    "max": 44.0
+  },
+  "centroids_world_xy": {
+    "grass": [
+      -72,
+      21
+    ],
+    "soil": [
+      -371,
+      349
+    ],
+    "rock": [
+      495,
+      -244
+    ]
+  },
+  "composite": {
+    "luma_mean": 0.5064,
+    "luma_sd": 0.1267,
+    "lowfreq_luma_sd_32x18": 0.0962,
+    "mean_rgb": [
+      136.7,
+      136.3,
+      72.5
+    ]
+  },
+  "note": "CANDIDATE 原型拼图；分区几何/带宽/位置为 PROPOSED 占位，含全部三套候选材质的已知 OPEN 项（许可、色板、风格口径）。"
+}

@@ -1,0 +1,155 @@
+{
+  "harness": "D:/kudi-godot/map-pilot05-stitch-harness",
+  "engine": "Godot 4.7.2.stable.mono official",
+  "renderer": "Vulkan 1.3.289 Forward+ / NVIDIA GeForce RTX 4060 Laptop GPU",
+  "shader": "harness/godot-harness-m7-stitch/stitch.gdshader (one-hot RGB mask: R grass / G soil / B rock; per-terrain detail-on-base)",
+  "viewport": [
+    1024,
+    576
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "means": {
+    "grass": 0.5396,
+    "soil": 0.3478,
+    "rock": 0.4307
+  },
+  "tile_world_px": 2048,
+  "scale_baseline": "zoom 1.0 = max zoom-in (1 world px = 1 screen px); zoom 0.5 = 拉远2x; zoom 0.25 = 整张世界地图",
+  "notes": "素材 CANDIDATE；分区几何为 PROPOSED 占位。",
+  "shots": {
+    "m7-map-fit.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.5063,
+      "luma_sd": 0.1219,
+      "lowfreq_luma_sd_32x18": 0.0924,
+      "mean_rgb": [
+        0.536,
+        0.5344,
+        0.2842
+      ],
+      "avg_frame_ms": 8.067,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-out-2x.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.4996,
+      "luma_sd": 0.1107,
+      "lowfreq_luma_sd_32x18": 0.0737,
+      "mean_rgb": [
+        0.5375,
+        0.5211,
+        0.2901
+      ],
+      "avg_frame_ms": 6.6,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-maxzoom-grass.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.5179,
+      "luma_sd": 0.1061,
+      "lowfreq_luma_sd_32x18": 0.0819,
+      "mean_rgb": [
+        0.5559,
+        0.547,
+        0.2683
+      ],
+      "avg_frame_ms": 6.533,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-maxzoom-soil.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.4826,
+      "luma_sd": 0.0973,
+      "lowfreq_luma_sd_32x18": 0.0772,
+      "mean_rgb": [
+        0.5517,
+        0.4834,
+        0.297
+      ],
+      "avg_frame_ms": 6.633,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-maxzoom-rock.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.4668,
+      "luma_sd": 0.1138,
+      "lowfreq_luma_sd_32x18": 0.0845,
+      "mean_rgb": [
+        0.4948,
+        0.4785,
+        0.3331
+      ],
+      "avg_frame_ms": 6.5,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-maxzoom-soil-boundary.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.4996,
+      "luma_sd": 0.1026,
+      "lowfreq_luma_sd_32x18": 0.081,
+      "mean_rgb": [
+        0.549,
+        0.5176,
+        0.2769
+      ],
+      "avg_frame_ms": 6.7,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    },
+    "m7-maxzoom-rock-boundary.png": {
+      "size": [
+        1024,
+        576
+      ],
+      "luma_mean": 0.4714,
+      "luma_sd": 0.1096,
+      "lowfreq_luma_sd_32x18": 0.0837,
+      "mean_rgb": [
+        0.4948,
+        0.4917,
+        0.3055
+      ],
+      "avg_frame_ms": 6.667,
+      "draw_calls": 1,
+      "texture_mem_bytes": 54493184
+    }
+  },
+  "engine_vs_offline": {
+    "map-fit": {
+      "vs": "offline composite 2048x1152 -> 1024x576 LANCZOS (informational; engine uses its own filtering)",
+      "MAE": 1.781,
+      "corr": 0.9982
+    },
+    "out-2x": {
+      "vs": "offline composite crop (512,288)-(1536,864) = world region shown at zoom 0.5",
+      "MAE": 0.036,
+      "corr": 1.0
+    }
+  }
+}

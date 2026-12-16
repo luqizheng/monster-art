@@ -446,6 +446,25 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 目检：三档无接缝；z0.5 读作灰褐碎石裸地并带低频起伏；z2.0 石块棱角清晰；黄绿苔斑在 z2.0 可见（去留 OPEN）。
 - 未覆盖（OPEN）：色板初值为 PROPOSED 无参考图依据；苔斑去留与写实/手绘口径差异待美术；Poly Haven CC0 许可待真人/法务复核；未做过渡样板（T3）与 one-hot 多标签接入；全部 CANDIDATE。
 
+### M7 世界地图拼接预览：草地 + 裸土 + 裸岩 三地形（2026-12-16，Forward Plus）
+
+目的：把 M1/T1/M3 三套候选材质 + 程序化 one-hot 分区 mask 拼成 4096×2304 整图，验证单 Shader 三地形渲染闭环与 §6.3.1 比例口径。工程 `D:\kudi-godot\map-pilot05-stitch-harness`；代码快照 [harness/godot-harness-m7-stitch/](harness/godot-harness-m7-stitch/)；离线产物 [M7-STITCH/validation/](M7-STITCH/validation/)；截图与统计 [validation/godot/m7-stitch/](validation/godot/m7-stitch/)（7 张截图 + `m7-stitch-godot-stats.json` + 2 张对照表）。结构：单个 ColorRect 4096×2304 + `stitch.gdshader`（mask RGB = 草/土/岩 one-hot，归一后加权；每类各自 detail-on-base，tile 2048 世界 px；`mean_grass` 0.5396 / `mean_soil` 0.3478 / `mean_rock` 0.4307）。
+
+| 截图 | zoom | 画面 luma mean / sd | 低频 sd（32×18） |
+|---|---|---|---|
+| `m7-map-fit.png`（整图适配） | 0.25 | 0.5063 / 0.1219 | 0.0924 |
+| `m7-out-2x.png`（拉远 2×） | 0.50 | 0.4996 / 0.1107 | 0.0737 |
+| `m7-maxzoom-grass.png`（max zoom-in） | 1.00 | 0.5179 / 0.1061 | 0.0819 |
+| `m7-maxzoom-soil.png` | 1.00 | 0.4826 / 0.0973 | 0.0772 |
+| `m7-maxzoom-rock.png` | 1.00 | 0.4668 / 0.1138 | 0.0845 |
+| `m7-maxzoom-soil-boundary.png` | 1.00 | 0.4996 / 0.1026 | 0.0810 |
+| `m7-maxzoom-rock-boundary.png` | 1.00 | 0.4714 / 0.1096 | 0.0837 |
+
+- 运行计数：draw call **1**，纹理显存 **54,493,184 B**（7 张常驻纹理），稳态帧 6.5–6.7 ms（首 shot 8.07 ms 冷启动）。
+- 引擎 vs 离线：`map-fit` 对离线合成 2048→1024 Lanczos：MAE 1.78 / corr 0.9982；`out-2x` 对离线 crop (512,288)–(1536,864)：**MAE 0.036 / corr 1.0000**。
+- 目检：三地形软过渡无硬切边，草↔土/草↔岩边界自然；max zoom-in 细节粒度与参考图同量级；整图观感与 demo 的差距主要是缺 L3 精灵、L4 水系、L5 道路，不是材质问题。
+- OPEN：分区几何为 PROPOSED 占位；三套材质既有 OPEN 全部继承（CC0 许可复核、色板、写实/手绘口径、苔斑去留）；未接压缩/导入/LOD/主游戏 `WorldMap`；全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

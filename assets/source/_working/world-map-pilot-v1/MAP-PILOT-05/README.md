@@ -135,6 +135,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - M1 草地候选引擎验证（2026-12-16）：[validation/godot/m1-grass/](validation/godot/m1-grass/)（9 张截图 + `m1-grass-godot-stats.json`；CC0 surfacecurve 手绘草去杂点无缝化 × 程序化低频底图，单 Shader 两模式 × 三档缩放；detail-on-base 低频 luma sd 0.066（z0.5）最接近参考，mix085 偏平；draw call 2、纹理显存 18.4MB、帧 6.5–6.8ms；CANDIDATE 未批准）
 - M1b 细节层 1024 上采样 + T1 过渡样板（草地↔裸土）引擎验证（2026-12-16）：[validation/godot/m1b-upscale-transition/](validation/godot/m1b-upscale-transition/)（14 张截图 + `m1b-godot-stats.json` + `m1b-upscale-compare-sheet.png` + `m1b-t1-transition-sheet.png`；单 Shader 全闭环，draw call 1、纹理显存 41.9MB、帧 6.5–6.8ms；修正坐标后引擎与离线合成 MAE 0.03 / corr 1.0000；1024 细节 zoom2 比 512 更实但 Lanczos LR 缝比值 1.79 偏高；T1 带宽 72–192 世界 px 为 PROPOSED；CANDIDATE 未批准）
 - M3 裸岩地表候选引擎验证（2026-12-16）：[validation/godot/m3-rock/](validation/godot/m3-rock/)（3 张截图 + `m3-rock-godot-stats.json` + `m3-rock-compare-sheet.png`；Poly Haven CC0 rock_ground_02 色板校正 + wrap-pad 降采样 + DC 斜坡（缝 0.13/0.16） + 程序化低频底图，单 Shader detail-on-base；draw call 1、纹理显存 17.8MB、帧 6.5–8.1ms；z0.5 对离线合成 MAE 0.031 / corr 1.0000；CANDIDATE 未批准）
+- M7 世界地图拼接预览（草地+裸土+裸岩三地形，2026-12-16）：[validation/godot/m7-stitch/](validation/godot/m7-stitch/)（7 张截图 + `m7-stitch-godot-stats.json` + `m7-stitch-overview-sheet.png` + `m7-stitch-maxzoom-sheet.png`；one-hot RGB mask 单 Shader 三地形 detail-on-base，draw call 1、纹理显存 54.5MB、帧 6.5–6.7ms；z0.5 对离线 MAE 0.036 / corr 1.0000；整图 zoom 0.25、拉远 0.5、max zoom-in 1.0 五点位；分区几何 PROPOSED 占位；CANDIDATE 未批准）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
@@ -180,6 +181,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 **T1 过渡样板 草地↔裸土（CANDIDATE，PROPOSED 参数）：** [T1-TRANSITION/README.md](T1-TRANSITION/README.md)（Poly Haven CC0 裸土 色板校正 + 程序化低频底图；确定性 mask 原型 seed 20261218，带宽 72–192 世界 px；离线 detail-on-base 过渡预览与单 Shader 引擎验证 `validation/godot/m1b-upscale-transition/`；裸土写实 vs 手绘草风格口径差异 OPEN；未通过真人美术/法务审核）。
 
 **M3 裸岩地表（第二批地表，CANDIDATE）：** [M3-ROCK/README.md](M3-ROCK/README.md)（Poly Haven CC0 7 个候选评估 → rock_ground_02 采用；色板初值 H 38 / S 0.12 / V 0.45 为 PROPOSED；wrap-pad 降采样 + DC 斜坡；单 Shader 引擎验证 `validation/godot/m3-rock/`；未做过渡样板；未通过真人美术/法务审核）。
+
+**M7 拼接预览（CANDIDATE，PROPOSED 占位布局）：** [M7-STITCH/README.md](M7-STITCH/README.md)（草/土/岩 one-hot RGB mask 4096×2304 整图，离线合成 + 单 Shader 三地形引擎渲染 `validation/godot/m7-stitch/`；按 §6.3.1 比例基线看 max zoom-in（zoom 1.0）；下一缺口是 L3 精灵、L4 水系、L5 道路；未通过真人美术/法务审核）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
 0. **比例基线（用户确认 2026-12-16）**：游戏 max zoom-in ≈ demo 参考图 1942×1214 取景，1 世界 px ≈ 1 屏幕 px；harness 1024×576 下 **zoom 1.0 = max zoom-in 主判定视图**（z0.5 拉远、z2.0 仅细节检查非游戏视角）；见 `docs/art-direction/world-map-pipeline-standard-v1.0.md` §6.3.1；

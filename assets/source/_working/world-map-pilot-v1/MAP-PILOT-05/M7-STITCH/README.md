@@ -1,0 +1,54 @@
+# M7 世界地图拼接预览：草地 + 裸土 + 裸岩（CANDIDATE 技术对照）
+
+**状态：** CANDIDATE / PROPOSED。把 M1 草地、T1 裸土、M3 裸岩三套候选材质 + 程序化 one-hot 分区 mask 拼成 4096×2304 世界地图，单 Shader 三地形 detail-on-base 加权渲染，验证「程序化定结构 → 审核贴图定视觉 → 渲染层保一致」最小整图闭环与比例口径（`docs/art-direction/world-map-pipeline-standard-v1.0.md` §6.3.1）。分区几何是 PROPOSED 占位，不代表世界地图已定稿；三套材质各自的许可/色板/风格 OPEN 项全部继承；不登记 manifest，不进入 approved/Release。
+
+## 1. 做了什么
+
+| 步骤 | 脚本 / 工程 | 产物 |
+| ---- | ---- | ---- |
+| 三标签 one-hot mask + 离线合成 | `../harness/m7_stitch_preview.py` | `validation/stitch-onehot-2048x1152.png`（R=草 G=土 B=岩）、`stitch-offline-composite-2048x1152.png`、`stitch-offline-preview-1942x1214.png`（对齐 demo 图取景）、`stitch-offline-preview-1024x576.png`、`stitch-stats.json` |
+| 引擎内单 Shader 三地形渲染 | `../harness/godot-harness-m7-stitch/`（工程 `D:\kudi-godot\map-pilot05-stitch-harness`） | `../validation/godot/m7-stitch/`（7 张截图 + `m7-stitch-godot-stats.json` + `m7-stitch-overview-sheet.png` + `m7-stitch-maxzoom-sheet.png`） |
+
+## 2. 分区 mask（确定性，seed 20261220，PROPOSED 占位）
+
+- 底图坐标 2048×1152（= 世界 4096×2304 × 0.5；1 底图像素 = 2 世界 px）。
+- 几何：裸岩 = 右上主丘陵（椭圆 0.74W/0.28H，半径 0.20W×0.20H）+ 左下小露头（0.14W/0.83H）；裸土 = 中下斑块（0.38W/0.69H）+ 主丘陵南麓裸土带（0.66W/0.47H）；草地 = 其余。边界加 2D fBm 扰动；软边半带宽 16–44 底图 px（≈ 32–88 世界 px）。
+- 编码：逐标签 one-hot（R=草、G=土、B=岩，8-bit，三通道归一后加权），沿用探针 J 结论，避免单通道索引在多方邻接时插值出错误类别。
+- 面积占比：草 0.723 / 土 0.0376 / 岩 0.1199 / 过渡带（任一标签 >0.02 且多标签）0.1123。
+- 代表点（世界坐标，供 max zoom-in 截图）：草地 (-72, 21)、裸土 (-371, 349)、裸岩 (495, -244)、草↔土边界 (-122, 214)、草↔岩边界 (1308, -106)。
+
+## 3. 离线合成
+
+每类地形各自 detail-on-base（detail 1024 @ 周期 1024 底图 px = 2048 世界 px；base 低频 2048×1152），再按 mask 加权求和：luma mean 0.5064、sd 0.1267、低频 sd（32×18）0.0962、RGB mean 136.7 / 136.3 / 72.5。
+
+## 4. 引擎内验证（Godot 4.7.2 / Forward Plus / RTX 4060 Laptop，1024×576）
+
+- 结构：单个 ColorRect 4096×2304 + `stitch.gdshader`（`w = VERTEX`；底图/mask `uv = w/world_size`；detail `uv = w/tile` tile=2048；mask 归一 `m/max(sum,1e-4)`，只对 m>0.001 的地形采样）。`mean_grass` 0.5396 / `mean_soil` 0.3478 / `mean_rock` 0.4307 均由脚本从底图实测。
+- 运行计数：**draw call 1**，纹理显存 **54,493,184 B**（7 张常驻纹理），稳态帧时间 **6.5–6.7 ms**（首个 shot 8.07 ms 冷启动）。
+
+| 截图 | zoom | 含义 | 画面 luma mean / sd | 低频 sd |
+| ---- | ---- | ---- | ---- | ---- |
+| `m7-map-fit.png` | 0.25 | 整张世界地图 4096×2304 适配视口 | 0.5063 / 0.1219 | 0.0924 |
+| `m7-out-2x.png` | 0.50 | 拉远 2×（≈ demo 1942 取景的半分辨率版） | 0.4996 / 0.1107 | 0.0737 |
+| `m7-maxzoom-grass.png` | 1.00 | **max zoom-in**：草地 | 0.5179 / 0.1061 | 0.0819 |
+| `m7-maxzoom-soil.png` | 1.00 | max zoom-in：裸土斑块 | 0.4826 / 0.0973 | 0.0772 |
+| `m7-maxzoom-rock.png` | 1.00 | max zoom-in：裸岩丘陵 | 0.4668 / 0.1138 | 0.0845 |
+| `m7-maxzoom-soil-boundary.png` | 1.00 | max zoom-in：草↔土边界 | 0.4996 / 0.1026 | 0.0810 |
+| `m7-maxzoom-rock-boundary.png` | 1.00 | max zoom-in：草↔岩边界 | 0.4714 / 0.1096 | 0.0837 |
+
+- 引擎 vs 离线：`m7-map-fit` 对离线合成 2048×1152→1024×576 Lanczos：**MAE 1.78 / corr 0.9982**（差异来自缩小滤波）；`m7-out-2x` 对离线 crop (512,288)–(1536,864)：**MAE 0.036 / corr 1.0000**。
+- 目检（按 §6.3.1 比例基线，zoom 1.0 = max zoom-in）：三地形过渡带软、无硬切边；草↔土、草↔岩边界波浪自然；过渡带内两侧语汇可辨；max zoom-in 下细节粒度与参考图同量级；整图（zoom 0.25）布局为占位，观感与 demo 的丰富度差距主要在缺 L3 精灵（树/林团/建筑）、水系与道路（L4/L5），而非材质本身。
+
+## 5. 未完成与 OPEN
+
+- 分区几何/带宽/位置为 PROPOSED 占位；真实地图分区应由程序化地形层（探针 G 之后续）输出，不以此拼图为准。
+- 三套材质的既有 OPEN 全部继承：CC0 许可待真人/法务复核；色板初值待美术定版；写实扫描与手绘草/参考图风格口径差异；裸岩苔斑去留。
+- 未接 L3 装饰精灵（树/林团/灌木/岩石）、L4 水系/岸线、L5 道路/聚落——demo 图观感的下一步主要缺口。
+- 未做真实压缩/导入管线（`.import`）、LOD 切换、移动端编码、主游戏 `WorldMap` 拓扑接入与真实帧率预算。
+- 全部 CANDIDATE，未通过真人双审核。
+
+## 6. 记录
+
+| 版本 | 日期 | 内容 | 状态 |
+| ---- | ---- | ---- | ---- |
+| 0.1.0 | 2026-12-16 | 初版：三标签 one-hot mask（seed 20261220）+ 离线 detail-on-base 合成 + 单 Shader 三地形引擎渲染（draw call 1、54.5MB、帧 6.5–6.7ms；z0.5 对离线 MAE 0.036 / corr 1.0000；7 张截图含 max zoom-in 五点位） | CANDIDATE / PROPOSED |
