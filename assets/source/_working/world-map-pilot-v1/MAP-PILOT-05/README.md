@@ -182,6 +182,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 **M3 裸岩地表（第二批地表，CANDIDATE）：** [M3-ROCK/README.md](M3-ROCK/README.md)（Poly Haven CC0 7 个候选评估 → rock_ground_02 采用；色板初值 H 38 / S 0.12 / V 0.45 为 PROPOSED；wrap-pad 降采样 + DC 斜坡；单 Shader 引擎验证 `validation/godot/m3-rock/`；未做过渡样板；未通过真人美术/法务审核）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
+0. **比例基线（用户确认 2026-12-16）**：游戏 max zoom-in ≈ demo 参考图 1942×1214 取景，1 世界 px ≈ 1 屏幕 px；harness 1024×576 下 **zoom 1.0 = max zoom-in 主判定视图**（z0.5 拉远、z2.0 仅细节检查非游戏视角）；见 `docs/art-direction/world-map-pipeline-standard-v1.0.md` §6.3.1；
 1. 固化 P4 地形材质生产规范（见 [P4-TERRAIN-TEXTURE-SPEC.md](P4-TERRAIN-TEXTURE-SPEC.md)，DRAFT）；
 2. 以现有草地候选为基础，完成第一块标准地表；
 3. 制作草地 ↔ 裸土、草地 ↔ 麦田过渡样板（分层契约见 [P4-TRANSITION-SPEC.md](P4-TRANSITION-SPEC.md)，DRAFT）；

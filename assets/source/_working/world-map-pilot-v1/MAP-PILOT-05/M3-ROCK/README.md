@@ -53,6 +53,7 @@ Poly Haven API 检索 `rock|stone|cliff|boulder|gravel` 命中 150+ 纹理，按
 
 - 引擎 vs 离线一致性：z0.5 对 `m3-rock-composite-preview-2048x1152.png` crop (512,288)–(1536,864)：**MAE 0.031 / corr 1.0000**；z1.0 / z2.0 因离线对照用最近邻放大近似（MAE 6.1 / 6.5，corr 0.96 / 0.94）仅作参考，不作为误差结论。
 - 目检：三档缩放无接缝；z0.5 读作灰褐色碎石裸地，有低频明暗起伏；z2.0 石块棱角清晰、1024 细节够用（zoom2 下 1 texel = 1 屏幕 px）；黄绿色苔斑在 z2.0 可见（是否保留待美术）。
+- **比例口径（2026-12-16 用户确认）**：游戏 max zoom-in ≈ 参考图 1942×1214 取景，1 世界 px ≈ 1 屏幕 px；harness **zoom 1.0 = max zoom-in 主判定视图**（z0.5 为拉远读远观，z2.0 仅细节检查、非游戏视角）。按此口径本材质在 z1.0：石块颗粒约 10–25 屏幕 px，高频自相关半宽 3/3 px，与参考图岩石/草地抽样（2–3 px）同量级；tile 2048 世界 px 在 max zoom-in 可见宽 1024 世界 px 内不露重复。细则见 `docs/art-direction/world-map-pipeline-standard-v1.0.md` §6.3.1。
 
 ## 4. 未完成与 OPEN
 
