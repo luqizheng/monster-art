@@ -8,6 +8,7 @@
 | ---- | ---- | ---- |
 | 三标签 one-hot mask + 离线合成 | `../harness/m7_stitch_preview.py` | `validation/stitch-onehot-2048x1152.png`（R=草 G=土 B=岩）、`stitch-offline-composite-2048x1152.png`、`stitch-offline-preview-1942x1214.png`（对齐 demo 图取景）、`stitch-offline-preview-1024x576.png`、`stitch-stats.json` |
 | 引擎内单 Shader 三地形渲染 | `../harness/godot-harness-m7-stitch/`（工程 `D:\kudi-godot\map-pilot05-stitch-harness`） | `../validation/godot/m7-stitch/`（7 张截图 + `m7-stitch-godot-stats.json` + `m7-stitch-overview-sheet.png` + `m7-stitch-maxzoom-sheet.png`） |
+| L4 水文 mask（探针，seed 20261226） | `../harness/m7_water_mask.py` | `validation/water-mask-2048x1152.png`（R=水路覆盖软边 / G=水深 0 岸→1 深）、`water-mask-preview.png`、`water-mask-stats.json`；引擎接入见 `../validation/godot/p2k-m8/` |
 
 ## 2. 分区 mask（确定性，seed 20261220，PROPOSED 占位）
 
@@ -43,7 +44,7 @@
 
 - 分区几何/带宽/位置为 PROPOSED 占位；真实地图分区应由程序化地形层（探针 G 之后续）输出，不以此拼图为准。
 - 三套材质的既有 OPEN 全部继承：CC0 许可待真人/法务复核；色板初值待美术定版；写实扫描与手绘草/参考图风格口径差异；裸岩苔斑去留。
-- 未接 L3 装饰精灵（树/林团/灌木/岩石）、L4 水系/岸线、L5 道路/聚落——demo 图观感的下一步主要缺口。
+- 未接 L3 装饰精灵（树/林团/灌木/岩石）；L4 水系已出占位探针（`water-mask-2048x1152.png` + p2k harness），最终水文几何/水色/波纹待美术与数据源；L5 道路/聚落未开工——demo 图观感的下一步主要缺口。
 - 未做真实压缩/导入管线（`.import`）、LOD 切换、移动端编码、主游戏 `WorldMap` 拓扑接入与真实帧率预算。
 - 全部 CANDIDATE，未通过真人双审核。
 
@@ -52,3 +53,4 @@
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：三标签 one-hot mask（seed 20261220）+ 离线 detail-on-base 合成 + 单 Shader 三地形引擎渲染（draw call 1、54.5MB、帧 6.5–6.7ms；z0.5 对离线 MAE 0.036 / corr 1.0000；7 张截图含 max zoom-in 五点位） | CANDIDATE / PROPOSED |
+| 0.1.1 | 2026-12-16 | L4 水文 mask 探针（seed 20261226）：纵向蜿蜒河 + 两池塘，R=覆盖软边 / G=水深；p2k harness 叠加独立水路路、深浅水色插值、岸线软过渡（`validation/godot/p2k-m8/`，纹理 87.2 MB、稳态 6.53–6.67 ms）；几何为占位探针，水色/波纹/岸线植被待美术定版 | CANDIDATE / PROPOSED |

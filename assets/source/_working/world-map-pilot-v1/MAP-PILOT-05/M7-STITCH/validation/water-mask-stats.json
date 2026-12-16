@@ -1,0 +1,35 @@
+{
+  "seed": 20261226,
+  "size": [
+    2048,
+    1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "encoding": "RGBA water mask: R=water coverage (soft), G=depth 0 shore->1 deep, B/A reserved",
+  "features": {
+    "river": "winding vertical, half-width 26-40 base px",
+    "ponds": [
+      "x0.78W y0.24H 64x52",
+      "x0.10W y0.80H 52x42"
+    ]
+  },
+  "water_fraction": 0.0134,
+  "depth_mean": 0.653,
+  "palette_ref_demo": {
+    "deep_rgb": [
+      74,
+      99,
+      108
+    ],
+    "shallow_rgb": [
+      95,
+      123,
+      134
+    ],
+    "source": "demo 1942x1214 抽样，仅调色起点"
+  },
+  "note": "CANDIDATE 探针；水路几何/带宽/位置为 PROPOSED 占位，不代表最终世界水文；水色与波纹待美术定版。"
+}

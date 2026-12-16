@@ -222,6 +222,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P2j 假阴影改为独立软暗斑（2026-12-16，CANDIDATE / PROPOSED）：** 阴影由镜像贴图改为径向羽化椭圆暗斑，按冠幅压扁、根部贴树干向右下铺开，不再读作第二棵树；`validation/godot/p2j-m8/`，纹理 77.7 MB、稳态 6.50–6.73 ms；暗斑为独立 Sprite，draw call 上升待合批。
 
+**L4 水系探针（p2k，2026-12-16，CANDIDATE / PROPOSED）：** M7 三地形拼接之上叠加独立水路 mask（R 覆盖软边 / G 水深），浅水灰绿→深水沉静蓝插值、岸线软过渡；`validation/godot/p2k-m8/`，纹理 87.2 MB、稳态 6.53–6.67 ms；水路几何为占位探针，波纹/反光/岸线植被/最终水色待美术定版。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
