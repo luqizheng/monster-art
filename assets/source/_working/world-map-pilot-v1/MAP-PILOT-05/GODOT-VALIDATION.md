@@ -545,6 +545,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 截图 `validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`；统计 `p2-tree-persp-godot-stats.json`。计数：placed 4、draw call 5、纹理 77.3 MB、8.03 ms（冷启动帧）。
 - 目检：新候选南侧露短树干、冠形有体积厚度，方向与 demo 3/4 口径一致；树干长短粗细、落地偏移与南北朝向一致性待美术定版；针叶/林团/灌木是否同步改视角未决。全部 CANDIDATE，未登记 manifest。
 
+### P2 3/4 树接入 M8 整片林带复测（2026-12-16，Forward Plus）
+
+- 用户确认 3q-b/3q-c 单棵观感后，复用 seed 20261222 现役布局（770 节点，位置/数量/分布不变），阔叶 324 棵中每 3 棵替换 1 棵（108 棵：3q-b 54 / 3q-c 54），新模板 rot=0 树干朝南。
+- harness `D:\kudi-godot\map-pilot05-p2-m8-harness`（p1e-soil 拷贝；快照 `harness/godot-harness-p2-m8/`）；截图 `validation/godot/p2-m8/`；统计 `p2-m8-godot-stats.json`、替换统计 `p2-m8-layout-swap-stats.json`。
+- 计数：placed 770；纹理显存 77,262,848 B；稳态 6.50–6.67 ms（冷启动 8.07 ms）；可见 draw call 682 / 180 / 73 / 52 / 26。
+- 目检：混排林带读感连贯，3/4 树冠与俯视树冠、针叶松林无明显风格断裂；近景树干仅几像素，max zoom-in 需放大显形。OPEN：新精灵落地锚点/偏移未整片校准；针叶/林团/灌木仍俯视，视角未统一；树干尺度与朝向一致性待美术。全部 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

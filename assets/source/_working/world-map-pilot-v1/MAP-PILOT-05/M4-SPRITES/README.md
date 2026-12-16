@@ -69,6 +69,7 @@
 - 后处理：`../harness/p2_tree_persp_prep.py` 复用 M4 去空边/预乘 alpha/暖色校正流程，产出 `validation/l3-tree-broadleaf-3q-b-master-512.png`、`-game-64px-warm.png`，`l3-tree-broadleaf-3q-c-*`（68px）；统计 `validation/p2-tree-persp-prep-stats.json`；离线对照表 `validation/p2-tree-persp-compare-sheet.png`（上排旧俯视 A/B，下排新 3/4 B/C）。
 - 引擎对照：harness `D:\kudi-godot\map-pilot05-p2-tree-persp-harness`（4 节点静态布局：旧 A/B vs 新 B/C 并排，阴影沿用 P1c 左上光右下影；快照 `../harness/godot-harness-p2-tree-persp/`）；截图 `../validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`，统计 `p2-tree-persp-godot-stats.json`（placed 4、draw call 5、纹理 77.3 MB、8.03 ms）。
 - 目检：新候选南侧露短树干、冠形有体积厚度；与 demo 3/4 口径方向一致。**OPEN**：树干长度/粗细是否合适待美术；3/4 树冠在俯视方格地图上的落地偏移、南北朝向一致性未测；针叶/林团/灌木是否同步改视角未决；AI 生成无 seed、许可口径待真人/法务复核。
+- 整林复测（2026-12-16）：两个候选已接入 M8 现役布局做混排探针（1/3 阔叶替换，rot=0 朝南），见 `../M8-FOREST/README.md` §3g 与 `../validation/godot/p2-m8/`。
 
 ## 7. 记录
 

@@ -1,0 +1,26 @@
+{
+  "schema": "p2-m8-layout-swap-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "M8-FOREST/validation/forest-layout.json",
+  "source_seed": 20261222,
+  "swap_rule": "broadleaf file-order, every 3rd; alternate 3q-b/3q-c; rot=0",
+  "total_nodes": 770,
+  "broadleaf_source": 324,
+  "swapped_total": 108,
+  "swapped_3q_b": 54,
+  "swapped_3q_c": 54,
+  "counts_by_id": {
+    "l3-forest-cluster-c": 52,
+    "l3-tree-conifer-b": 99,
+    "l3-tree-broadleaf-3q-b": 54,
+    "l3-tree-conifer-a": 123,
+    "l3-tree-broadleaf-b": 60,
+    "l3-tree-broadleaf-3q-c": 54,
+    "l3-tree-broadleaf-c": 62,
+    "l3-tree-broadleaf-a": 52,
+    "l3-tree-broadleaf-d": 42,
+    "l3-bush-cluster-d": 79,
+    "l3-bush-cluster-e": 86,
+    "l3-rock-pile-f": 7
+  }
+}

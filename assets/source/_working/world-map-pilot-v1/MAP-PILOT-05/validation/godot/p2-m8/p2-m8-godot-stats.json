@@ -1,0 +1,69 @@
+{
+  "schema": "p2-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2-m8-harness (copy of p1e-soil-harness; 1/3 broadleaf swapped to 3q-b/3q-c; grass/rock/soil/light unchanged)",
+  "harness_snapshot": "harness/godot-harness-p2-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout.json (seed 20261222); swap rule: broadleaf every 3rd, alternate 3q-b/3q-c, rot=0",
+  "placed": 770,
+  "texture_mem_bytes": 77262848,
+  "draw_calls": {
+    "map-fit": 682,
+    "out-2x": 180,
+    "maxzoom-grass": 73,
+    "maxzoom-soil-boundary": 52,
+    "maxzoom-rock-boundary": 26
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.5,
+    "maxzoom-grass": 6.667,
+    "maxzoom-soil-boundary": 6.667,
+    "maxzoom-rock-boundary": 6.6
+  },
+  "textures": {
+    "l3-tree-broadleaf-3q-b-game-64px-warm.png": {
+      "size": [
+        70,
+        70
+      ],
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a"
+    },
+    "l3-tree-broadleaf-3q-c-game-68px-warm.png": {
+      "size": [
+        74,
+        74
+      ],
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce"
+    },
+    "soil-farm_soil-detail-512-v3-candidate.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 470636,
+      "sha256": "06b31f1d93036a1f4b7d3ae325a3857c220e99b089c4a38beabb9405cc19f0de"
+    },
+    "rock-rock_ground_02-detail-2048-candidate.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 9066418,
+      "sha256": "10a608853a0749558c3a9733f09e26e1935b04be107b617d79125e0c4d42fbdc"
+    },
+    "grass-p1-detail-2048-candidate.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 6288072,
+      "sha256": "ae1abbcedf7f012457e2304b9d6ec0adb0043b70a82cf2cb04ae7c249690a7cc"
+    }
+  }
+}
