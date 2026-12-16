@@ -1,4 +1,6 @@
-# M1-SOURCE-LIB — M1 草地素材库路线（CC0 候选检索 / 离线评估 / 调色对照）
+# M1-SOURCE-LIB — M1 草地素材库路线（CC0 候选检索 / 离线评估 / 调色对照 / 后处理 / 引擎验证）
+
+**版本：v0.2.0**（2026-12-16）。
 
 **状态：** 全部为 **CANDIDATE 技术对照**，AI 离线初筛，**不构成真人美术/法务审核，不登记 assets manifest，不构成批准**。所有许可结论为 AI 页面核对，最终以真人/法务复核为准。
 
@@ -88,17 +90,58 @@
 - surfacecurve 手绘草是当前最接近参考"明亮黄绿草地质感"的基材：笔触是成簇草叶，不是 R2M 的人字编织纹；校正后色板落入参考区间，2×2 平铺连续。
 - 遗留问题：① 原图 512² 偏小，2× 放大后会软；② 少量粉红/暗红小点被饱和度放大，需清理或降饱和处理；③ 偏长草笔触（>短草皮观感），待美术定调；④ 尚未过无缝化 pass、Godot 单 Shader 组合验证（探针 Q 架构）与缩放分级；⑤ 缺低频色斑底图层（仍需程序化/手绘另做）。
 - 仍需真人美术评审：是否采用 surfacecurve 作为 M1 草地基材方向。
+- §5 遗留的 ②（去红点）、④（无缝化 + Godot 单 Shader 验证）、⑤（低频底图层）已在 §6/§7 以 CANDIDATE 完成；①（512 源分辨率）与 ③（长草观感）仍 OPEN。
 
-## 6. 待办与 OPEN
+## 6. 后处理：去杂点 + 无缝化 + 程序化低频底图 + 离线合成预览
+
+三个确定性脚本（固定 seed，可复现）：
+
+- `harness/m1_surfacecurve_clean.py`（输入 `downloads/oga-surfacecurve-tileable_grass.png`）：
+  1. 杂点清理：HSV h<40 或 h>290 且 S>0.25 判红/粉 → 1px 膨胀 → 5px 邻域均值替换，替换 1,942 px（原始红系 273 px = 0.10%）；
+  2. 色板校正：H→62.1、S→0.541、V mean 0.585（sd 0.100）；
+  3. 无缝化：**在 uint8 调色后图上**按行/列均值差做线性 ramp（顶 −diff/2 → 底 +diff/2），并加固定种子 20261216 的［−0.5, 0.5）抖动量化（diff<1 LSB 会被 8-bit 舍入吞掉，故必须抖动）；
+  4. 输出 `validation/grass-surfacecurve-clean-seamless-{512,1024,2048}.png`（CANDIDATE）+ `grass-surfacecurve-clean-seamless-stats.json`。
+- 无缝化结果：TB 边均值绝对差 **0.009**（比值 0.017，原 0.891 / 3.55），LR 1.367（比值 0.709）；HSV H 62.264 / S 0.542 / V 0.584（sd 0.100）。
+- `harness/m1_grass_lowfreq_base.py`：程序化低频底图 2048×1152（seed 20261216；3 倍频 value noise 6×4 / 12×7 / 24×14，权重 0.60 / 0.28 / 0.12；HSV H 62.1±2.5 / S 0.541±0.03 / V 0.580±0.10）。输出 `validation/grass-base-lowfreq-2048x1152-candidate.png` + `grass-base-lowfreq-stats.json`（V mean 0.5782 sd 0.0994；RGB mean 144.9 / 147.44 / 67.8）。
+- `harness/m1_composite_preview.py`：2048×1152 离线合成预览（底图坐标 = 世界 4096×2304 的 0.5×，细节世界周期 2048 px = 底图坐标 1024 px，2×2 平铺），4 种混合：
+
+| 变体 | 公式 | luma sd（离线，0–255 量纲） | 目检 |
+| ---- | ---- | ---- | ---- |
+| mix085 | base×0.15 + mid×0.85 | 15.08 | 低频斑驳很弱，近探针 O 基线 |
+| mix060 | base×0.40 + mid×0.60 | 13.35 | 低频斑驳弱 |
+| lummul | base × detail_luma/mean | 27.32 | 斑驳明显，但细节被乘进底色易偏 |
+| **detail_on_base** | detail × base_luma/mean（推荐） | 27.30 | 大尺度明暗斑驳最明显，层次最接近参考 |
+
+产物（`validation/`）：`m1-composite-{mix085,mix060,lummul,detail_on_base}.png`、`m1-composite-stats.json`、`m1-composite-compare-sheet.png`（3 变体 + 参考裁块并排）、`m1-composite-{mix085,mix060,detail_on_base}-preview.png`（缩略）。
+
+## 7. Godot 单 Shader 引擎内验证（M1 草地 harness）
+
+- 工程 `D:\kudi-godot\map-pilot05-m1-grass-harness`（仓库外临时工程）；代码快照 [harness/godot-harness-m1-grass/](harness/godot-harness-m1-grass/)；截图与统计 [validation/godot/m1-grass/](validation/godot/m1-grass/)（9 张 + `m1-grass-godot-stats.json` + 对照表 `m1-grass-engine-compare-sheet.png`）。
+- 环境：Godot 4.7.2-stable mono / Forward Plus / Vulkan 1.3.289 / RTX 4060 Laptop GPU，窗口 1024×576。
+- 结构（沿用探针 O 单 pass 架构）：底图 Sprite2D（`grass-base-lowfreq-2048x1152-candidate.png`，scale 2 → 世界 4096×2304）+ 单个 ColorRect 4096×2304 + `m1.gdshader`（`SCREEN_TEXTURE` 读底图，`detail_tex` = `grass-surfacecurve-clean-seamless-512.png`，`repeat_enable`，`mid_tile` 1024 世界 px → zoom 1 时 2× 上采样）。两个模式：`mode 0` = `mix(back, mid, mid_strength)`；`mode 1` = `mid × luma(back)/base_mean`（`base_mean` 由脚本从底图实测 luma 均值，0–1 量纲 0.5396）。
+- 运行计数：**draw call 2**（底图 Sprite + 合成 rect），纹理显存 **18,406,400 B**，稳态帧时间 **6.5–6.8 ms**（mix085 z0.5 首帧 8.067 ms 为冷启动）。
+
+| 变体 | zoom | 画面 luma sd | 低频 luma sd（32×18 块均值） |
+| ---- | ---- | ---- | ---- |
+| mix085 | 0.5 / 1.0 / 2.0 | 0.077 / 0.058 / 0.059 | 0.014 / 0.018 / 0.025 |
+| mix060 | 0.5 / 1.0 / 2.0 | 0.060 / 0.044 / 0.043 | 0.027 / 0.022 / 0.021 |
+| **detail-on-base** | 0.5 / 1.0 / 2.0 | 0.114 / 0.085 / 0.079 | 0.066 / 0.051 / 0.042 |
+
+- 目检：三档缩放无接缝；detail-on-base 在引擎内重现离线预览的大尺度明暗斑驳（z0.5 最明显，luma sd 0.114 接近参考草地 V sd 0.121）；mix085 画面偏平。z2.0 细节偏软（512 源在 1024 世界 px 周期 → zoom 2 时 4× 屏幕像素），印证 512² 源分辨率不足。
+- 实现坑记录：① `Image.load_from_file` 的 PNG 可能是 RGBA8，`get_data()` 按 3 字节/像素读会错位，须先 `convert(FORMAT_RGB8)`；② 字节值 0–255 须 /255 再与 shader 的 0–1 比较，否则 detail_on_base 输出全黑。
+- 未覆盖（OPEN）：detail-on-base 混合语义尚未定版为正式 shader；光照/overlay/LOD 切换/移动端编码未测；贴图为 CANDIDATE，未通过真人双审核。
+
+## 8. 待办与 OPEN
 
 - 真人美术：确认 surfacecurve 方向是否作为 M1 草地基材；确认调色区间与"长草 vs 短草皮"观感。
 - 法务/真人许可复核：CC0 页面核对为 AI 初筛，正式入库前保留来源 URL、作者、许可页证据。
-- 技术：去红点、补无缝化 pass、评估 512→1024/2048 上采样或更高分辨率替代源（OGA 有更高分辨率版本待查）、低频底图层（程序化/手绘）、接入探针 Q 单 Shader harness 与缩放分级检查。
+- 技术：512→1024/2048 上采样或更高分辨率替代源（OGA 源页只有 3 张 512² 附件，无更高分辨率）；detail-on-base 是否作为正式混合基线（原探针 O/Q 用 mix 0.85）；低频底图 2048×1152 分辨率是否采用（4096×2304 另 OPEN）；接入探针 Q 的 mask 多标签混合与缩放分级门禁。
 - Poly Haven forrest_ground_01 / farm_soil / grass_path_3 可作后续 M3/M4 林地地面、裸土、道路方向参考（暂不展开）。
 - 低分辨率的 athile 候选已排除。
 
-## 7. 记录
+## 9. 记录
 
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：CC0 素材库检索（OGA + Poly Haven）、下载与哈希、离线指标评估、surfacecurve 调色对照与初筛结论 | CANDIDATE / PROPOSED |
+| 0.2.0 | 2026-12-16 | 补 §6 后处理（去杂点+无缝化+程序化低频底图+合成预览，推荐 detail_on_base）与 §7 Godot 单 Shader 引擎验证（9 截图、draw call 2、18.4MB、6.5–6.8ms） | CANDIDATE / PROPOSED |

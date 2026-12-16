@@ -1,0 +1,54 @@
+{
+  "steps": [
+    "remove red specks (HSV mask + 1px dilate + 5px neighbor mean)",
+    "vertical wrap DC ramp correction",
+    "HSV grade to reference point",
+    "lanczos upscale 2x / 4x"
+  ],
+  "speck_pixels_replaced": 1942,
+  "seam_before": {
+    "seamLR_abs": 0.647,
+    "intLR": 0.894,
+    "seamTB_abs": 0.891,
+    "intTB": 0.251,
+    "seamLR_ratio": 0.724,
+    "seamTB_ratio": 3.549
+  },
+  "seam_after_grade": {
+    "seamLR_abs": 1.367,
+    "intLR": 1.927,
+    "seamTB_abs": 0.009,
+    "intTB": 0.537,
+    "seamLR_ratio": 0.709,
+    "seamTB_ratio": 0.017
+  },
+  "dc_ramp": {
+    "top_minus_bottom_mean_rgb": [
+      1.941,
+      1.963,
+      1.035
+    ],
+    "dither_seed": 20261216
+  },
+  "hsv_after": {
+    "H": {
+      "q25": 58.938,
+      "med": 62.264,
+      "q75": 65.143,
+      "sd": 5.256
+    },
+    "S": {
+      "q25": 0.479,
+      "med": 0.542,
+      "q75": 0.604,
+      "sd": 0.093
+    },
+    "V": {
+      "q25": 0.522,
+      "med": 0.584,
+      "q75": 0.651,
+      "sd": 0.1
+    }
+  },
+  "note": "CANDIDATE 技术对照；未做真人美术评审与 Godot 引擎验证。"
+}

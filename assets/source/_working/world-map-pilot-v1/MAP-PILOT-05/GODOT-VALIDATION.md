@@ -388,6 +388,25 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 近景残差频段/增益/振幅/周期/缩放门控未定版；未做 sRGB 转换、导入管线、压缩/mipmap/移动端编码；
 - 未接真实地形类别目录与主游戏 `WorldMap` 拓扑；计数为 2D 口径参考；贴图为 CANDIDATE，未通过真人双审核。
 
+### M1 草地候选：单 Shader 底图 × 细节合成（2026-12-16，Forward Plus）
+
+目的：对 M1 草地新路线（CC0 surfacecurve 手绘草 + 确定性后处理 + 程序化低频底图）做引擎内合成验证，对照「mix 0.85 / 0.60」（探针 O 基线混合）与「detail_on_base」（低频亮度调制细节，离线预览推荐变体）。工程 `D:\kudi-godot\map-pilot05-m1-grass-harness`；代码快照 [harness/godot-harness-m1-grass/](harness/godot-harness-m1-grass/)；截图与统计 [validation/godot/m1-grass/](validation/godot/m1-grass/)（9 张截图 + `m1-grass-godot-stats.json`）。结构：底图 Sprite2D（`grass-base-lowfreq-2048x1152-candidate.png`，scale 2 → 世界 4096×2304）+ 单个合成 ColorRect 4096×2304 + `m1.gdshader`（`SCREEN_TEXTURE` 读底图，`detail_tex` = `grass-surfacecurve-clean-seamless-512.png`，`repeat_enable`，`mid_tile` = 1024 世界 px → zoom 1 时 2× 上采样）。三档缩放 0.5 / 1.0 / 2.0。
+
+| 变体 | zoom | 画面 luma sd | 低频 luma sd（32×18 块均值） |
+|---|---|---|---|
+| mix085（mode 0，strength 0.85） | 0.5 / 1.0 / 2.0 | 0.077 / 0.058 / 0.059 | 0.014 / 0.018 / 0.025 |
+| mix060（mode 0，strength 0.60） | 0.5 / 1.0 / 2.0 | 0.060 / 0.044 / 0.043 | 0.027 / 0.022 / 0.021 |
+| **detail-on-base（mode 1）** | 0.5 / 1.0 / 2.0 | 0.114 / 0.085 / 0.079 | 0.066 / 0.051 / 0.042 |
+
+- 目检：三档缩放均无接缝。detail-on-base 在引擎内重现离线预览的大尺度明暗斑驳，z0.5 画面 luma sd 0.114 已接近参考草地 V sd 0.121 的口径；mix085 画面偏平（低频 sd 仅 0.014–0.025）。z2.0 时细节偏软（512 源 → zoom 2 时每 texel 4 屏幕像素），印证 512² 源分辨率不足。
+- 运行计数：draw call **2**（底图 Sprite + 合成 rect），纹理显存 **18,406,400 B**，稳态帧时间 **6.5–6.8 ms**（mix085 z0.5 首帧 8.067 ms 为冷启动离群值）。
+- 实现坑记录：① `Image.load_from_file` 的 PNG 可能是 RGBA8，`get_data()` 按 3 字节/像素读会错位，须先 `convert(FORMAT_RGB8)`；② `get_data()` 字节值 0–255 须 /255 后再与 shader 的 0–1 量纲比较（`base_mean` 实测 0.5396），否则 detail_on_base 输出全黑。
+
+**M1 草地 harness 仍未覆盖（OPEN）：**
+- detail-on-base 混合语义仅作为候选，未定版为正式 shader；光照/overlay/LOD 切换/移动端编码未测；
+- 源 512² 的上采样与更高分辨率替代源未定；调色区间与「长草 vs 短草皮」观感待真人美术定调；
+- 贴图为 CANDIDATE，未通过真人双审核；未接掩码多标签（探针 Q）与主游戏 `WorldMap` 拓扑。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

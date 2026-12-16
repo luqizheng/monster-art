@@ -132,6 +132,7 @@ R6 为 P2.1 轻量风格探针：裸 SDXL Base 叠加 ostris 水彩 LoRA（apach
 - 探针 O 单 Shader 三层合成：[validation/godot/compositor/compositor-comparison.png](validation/godot/compositor/compositor-comparison.png)（底图 + 单个合成 rect，中景 mix 与近景残差同片元完成；亮度差 −0.06~−0.16、对比 sd +0.13~+0.63，洗淡伪影消除；近景频段/振幅/周期/门控仍 OPEN）
 - 探针 P source_color × HDR2D：[validation/godot/source-color/source-color-comparison.png](validation/godot/source-color/source-color-comparison.png)（HDR2D 关时提示无影响、MAE 0；HDR2D 开 + source_color 采样转线性未回算，压暗均值 −55.83；主游戏当前默认 HDR2D 关，未来开 HDR/3D 管线须输出前回算 sRGB）
 - 探针 Q 单 Shader 闭环：[validation/godot/merged-compositor/merged-compositor-comparison.png](validation/godot/merged-compositor/merged-compositor-comparison.png)（one-hot mask 多标签混合 + 近景残差叠加合进同一 Shader；亮度差 −0.03~−0.17、对比 sd ±0.19，draw call 1；分区无错误召唤标签；裸土占位色/过渡带宽/近景参数仍 OPEN）
+- M1 草地候选引擎验证（2026-12-16）：[validation/godot/m1-grass/](validation/godot/m1-grass/)（9 张截图 + `m1-grass-godot-stats.json`；CC0 surfacecurve 手绘草去杂点无缝化 × 程序化低频底图，单 Shader 两模式 × 三档缩放；detail-on-base 低频 luma sd 0.066（z0.5）最接近参考，mix085 偏平；draw call 2、纹理显存 18.4MB、帧 6.5–6.8ms；CANDIDATE 未批准）
 
 绿框＝部分成立/保留方向，黄框＝另议方向，红框＝REJECT；标注为 AI 初筛，不构成真人评审结论。
 
@@ -172,7 +173,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **生产管线总规范（PROPOSED，2026-12-15）：** 七层画面栈、三级观察层级 LOD、资产类别目录、M0–M7 生产顺序、材质/精灵/色板契约与验收门禁，见 `docs/art-direction/world-map-pipeline-standard-v1.0.md`；本目录两份 P4 规范是其地表材质与过渡分层的专项草案。
 
-**M1 草地（进行中）：** 色板对照 `M1-GRASS-PALETTE-BASELINE.md`；CC0 素材库路线检索与评估 `M1-SOURCE-LIB/README.md`（surfacecurve 手绘草入围，CANDIDATE 未批准）。
+**M1 草地（进行中，CANDIDATE）：** 色板对照 `M1-GRASS-PALETTE-BASELINE.md`；CC0 素材库路线 `M1-SOURCE-LIB/README.md` v0.2.0（surfacecurve 手绘草入围 → 去杂点 + 无缝化 + 程序化低频底图 + 推荐 `detail_on_base` 合成 → Godot 单 Shader 引擎验证 `validation/godot/m1-grass/`；未通过真人美术/法务审核）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
 1. 固化 P4 地形材质生产规范（见 [P4-TERRAIN-TEXTURE-SPEC.md](P4-TERRAIN-TEXTURE-SPEC.md)，DRAFT）；
