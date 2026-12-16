@@ -198,6 +198,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **P1e 裸土细节再减半（2026-12-16，CANDIDATE）：** 用户指示「按照草地的比例继续缩小」——裸土细节改 **512-v3 @ tile 512 世界 px**（1 texel = 1 世界 px，土块 10–20→5–10 px 级，对齐草地细颗粒口径）。产物 `T1-TRANSITION/validation/soil-farm_soil-detail-512-v3-candidate.png`；复测 `validation/godot/p1e-soil/`（`p1e-soil-compare-sheet.png`、`m8-p1e-maxzoom-sheet.png`）；纹理显存 77.1 MB、稳态 6.60–6.70 ms。OPEN：少量秸秆残留、深棕色相待美术拍板；256 周期平铺对称感需权衡。
 
+**P2 3/4 鸟瞰树视角探针（2026-12-16，CANDIDATE）：** 按标准 §6.3.1 视角口径（偏离垂直约 31°）生成 2 个南侧露树干的阔叶候选（3q-b/3q-c），与旧俯视树冠做离线 + 引擎并排对照；产物在 `M4-SPRITES/validation/`（母版/游戏尺寸/warm/对照表 `p2-tree-persp-compare-sheet.png`），引擎对照 `validation/godot/p2-tree-persp/`。旧 10 个俯视模板保留不动；树干尺度、落地偏移、其余树种是否同步改视角均 OPEN。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

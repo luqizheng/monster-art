@@ -61,9 +61,19 @@
 - 未做 `.import` 压缩/图集（AtlasTexture）/批量合批，draw call 53 未优化；
 - 草地↔森林底部过渡（林下阴影/落叶层）未做。
 
-## 6. 记录
+## 6. P2 3/4 鸟瞰视角树候选（2026-12-16，CANDIDATE）
+
+依据标准 §6.3.1「相机视角」：demo 偏离垂直约 31° 的 3/4 鸟瞰，树冠南侧应露出短树干。本批为视角探针，不改现有 10 个俯视模板。
+
+- 生成：Seedream 透明底 1536²；候选 A 树冠混入人脸（树妖）已作废不入档；采用 B（深绿交错）、C（浅暖橄榄黄绿）两个阔叶，`downloads/gen-tree-broadleaf-3q-b.png`、`gen-tree-broadleaf-3q-c.png`。
+- 后处理：`../harness/p2_tree_persp_prep.py` 复用 M4 去空边/预乘 alpha/暖色校正流程，产出 `validation/l3-tree-broadleaf-3q-b-master-512.png`、`-game-64px-warm.png`，`l3-tree-broadleaf-3q-c-*`（68px）；统计 `validation/p2-tree-persp-prep-stats.json`；离线对照表 `validation/p2-tree-persp-compare-sheet.png`（上排旧俯视 A/B，下排新 3/4 B/C）。
+- 引擎对照：harness `D:\kudi-godot\map-pilot05-p2-tree-persp-harness`（4 节点静态布局：旧 A/B vs 新 B/C 并排，阴影沿用 P1c 左上光右下影；快照 `../harness/godot-harness-p2-tree-persp/`）；截图 `../validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`，统计 `p2-tree-persp-godot-stats.json`（placed 4、draw call 5、纹理 77.3 MB、8.03 ms）。
+- 目检：新候选南侧露短树干、冠形有体积厚度；与 demo 3/4 口径方向一致。**OPEN**：树干长度/粗细是否合适待美术；3/4 树冠在俯视方格地图上的落地偏移、南北朝向一致性未测；针叶/林团/灌木是否同步改视角未决；AI 生成无 seed、许可口径待真人/法务复核。
+
+## 7. 记录
 
 | 版本 | 日期 | 内容 | 状态 |
 | ---- | ---- | ---- | ---- |
 | 0.1.0 | 2026-12-16 | 初版：4 个透明底俯视精灵（豆包 Seedream）→ 预乘 alpha 母版/游戏尺寸 + 暖色变体 → M7 整图引擎叠加（52 节点，draw call 53，56.7MB，6.5–6.8ms），4 张截图 + 2 张对照表 | CANDIDATE / PROPOSED |
 | 0.2.0 | 2026-12-16 | 模板池扩到 10 个（+针叶 A/B、阔叶 C/D、灌木 E、岩石堆 F）；`m4_sprite_prep.py` 对暗色模板（V<0.34）追加 gamma 0.84 暗部提亮；`-warm` 变体与 `m4-sprite-prep-stats.json` 已按 10 模板重生成（`m4-sprites-sheet.png` 为旧 4 模板表，现行总表见 `../validation/godot/m8-forest/m8-sprites-sheet-10.png`）；后续整图分布与引擎验证见 [../M8-FOREST/README.md](../M8-FOREST/README.md) | CANDIDATE / PROPOSED |
+| 0.3.0 | 2026-12-16 | §6（P2）：31° 3/4 鸟瞰树视角探针，2 个阔叶候选（3q-b/3q-c，南侧露树干）；离线对照表 + 4 节点静态引擎对照 harness 归档；旧俯视模板保留不动 | CANDIDATE / PROPOSED |

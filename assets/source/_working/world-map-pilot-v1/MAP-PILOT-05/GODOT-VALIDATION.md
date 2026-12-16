@@ -538,6 +538,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 截图 `validation/godot/p1e-soil/`：`m8-p1e-{map-fit,out-2x,maxzoom-grass,maxzoom-soil-boundary,maxzoom-rock-boundary}.png`；总览 `m8-p1e-overview-sheet.png`、`m8-p1e-maxzoom-sheet.png`；对比图 `p1e-soil-compare-sheet.png`（P1d vs P1e 土壤 2× 局部）；`p1e-soil-godot-stats.json`。计数：placed 770、纹理 **77,143,552 B**（P1d 80.3 MB → −3.1 MB）、稳态 6.60–6.70 ms、draw call 660/180/72/48/25。
 - 目检：土块降到 5–10 px 级、与草叶细颗粒口径接近；zoom 0.5 下 512 周期约 4 个平铺周期，未见明显重复/接缝。残留 OPEN：少量秸秆/枯枝；土壤深棕色相待美术拍板；继续压到 256 周期平铺对称感上升，需权衡。全部 CANDIDATE。
 
+### P2 3/4 鸟瞰树精灵视角探针（2026-12-16，Forward Plus）
+
+- 目的：验证标准 §6.3.1「相机视角」（偏离垂直约 31°）下，带南侧树干的树精灵与现有俯视树冠在草地上的读感差异。Seedream 透明底生成 2 个阔叶候选（3q-b 深绿交错、3q-c 浅暖黄绿；候选 A 树冠混入人脸已作废）；经 M4 同流程去空边/预乘 alpha/暖色校正。
+- harness：`D:\kudi-godot\map-pilot05-p2-tree-persp-harness`（4 节点静态布局：旧俯视 A/B @x-384/-128，新 3/4 B/C @x128/384，y=0，scale 1.0；阴影沿用 P1c 左上光右下影；快照 `harness/godot-harness-p2-tree-persp/`）。
+- 截图 `validation/godot/p2-tree-persp/p2-tree-persp-engine-compare.png`；统计 `p2-tree-persp-godot-stats.json`。计数：placed 4、draw call 5、纹理 77.3 MB、8.03 ms（冷启动帧）。
+- 目检：新候选南侧露短树干、冠形有体积厚度，方向与 demo 3/4 口径一致；树干长短粗细、落地偏移与南北朝向一致性待美术定版；针叶/林团/灌木是否同步改视角未决。全部 CANDIDATE，未登记 manifest。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

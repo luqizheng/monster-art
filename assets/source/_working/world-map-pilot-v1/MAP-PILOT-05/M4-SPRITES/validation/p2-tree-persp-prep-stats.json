@@ -1,0 +1,126 @@
+{
+  "schema": "p2-tree-persp-prep-stats-v1",
+  "status": "CANDIDATE",
+  "view": "3/4 bird's-eye, ~31° off vertical (standard §6.3.1); trunk exposed on south/bottom side",
+  "note": "AI 生成候选；无 seed 记录；许可/商用口径待真人/法务复核；未登记 manifest",
+  "sprites": [
+    {
+      "id": "l3-tree-broadleaf-3q-b",
+      "role": "3/4 阔叶 B（深绿与黄绿交错，南侧露树干）",
+      "source": "gen-tree-broadleaf-3q-b.png",
+      "source_sha256": "c7865bc051af11fc49cffb69c52ec6966653cc4f86f91b6f20ae127cecc95a3d",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        146,
+        162,
+        1392,
+        1374
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 70,
+      "crown_px": 64,
+      "hsv": {
+        "n": 124054,
+        "H_mean": 88.3,
+        "H_p10": 61.3,
+        "H_p90": 131.2,
+        "S_mean": 0.463,
+        "V_mean": 0.346,
+        "V_p10": 0.173,
+        "V_p90": 0.631,
+        "rgb_mean": [
+          75.7,
+          87.4,
+          45.5
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 124989,
+        "H_mean": 75.5,
+        "H_p10": 56.0,
+        "H_p90": 102.9,
+        "S_mean": 0.54,
+        "V_mean": 0.362,
+        "V_p10": 0.188,
+        "V_p90": 0.639,
+        "rgb_mean": [
+          83.6,
+          90.4,
+          39.4
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": null,
+      "alpha_frac_master": 0.512
+    },
+    {
+      "id": "l3-tree-broadleaf-3q-c",
+      "role": "3/4 阔叶 C（浅暖橄榄黄绿，南侧露树干）",
+      "source": "gen-tree-broadleaf-3q-c.png",
+      "source_sha256": "93a4394a6845cf0c4968e0432866d48cc5cefecc240e66463e79db35ede749e9",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        61,
+        107,
+        1480,
+        1427
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 74,
+      "crown_px": 68,
+      "hsv": {
+        "n": 123623,
+        "H_mean": 62.6,
+        "H_p10": 54.1,
+        "H_p90": 81.4,
+        "S_mean": 0.465,
+        "V_mean": 0.502,
+        "V_p10": 0.275,
+        "V_p90": 0.804,
+        "rgb_mean": [
+          125.5,
+          123.8,
+          65.2
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 123461,
+        "H_mean": 54.5,
+        "H_p10": 48.9,
+        "H_p90": 65.6,
+        "S_mean": 0.569,
+        "V_mean": 0.545,
+        "V_p10": 0.29,
+        "V_p90": 0.875,
+        "rgb_mean": [
+          138.3,
+          127.7,
+          56.2
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "dark_lift_gamma": null,
+      "alpha_frac_master": 0.519
+    }
+  ]
+}

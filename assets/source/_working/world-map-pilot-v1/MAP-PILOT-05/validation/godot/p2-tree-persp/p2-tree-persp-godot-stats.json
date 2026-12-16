@@ -1,0 +1,49 @@
+{
+  "schema": "p2-tree-persp-godot-stats-v1",
+  "status": "CANDIDATE",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2-tree-persp-harness (4-node static layout: old top-down a/b vs new 3/4 3q-b/3q-c)",
+  "harness_snapshot": "harness/godot-harness-p2-tree-persp/",
+  "placed": 4,
+  "texture_mem_bytes": 77262848,
+  "draw_calls": 5,
+  "avg_frame_ms": 8.033,
+  "layout": "old a @x-384, old b @x-128, 3q-b @x128, 3q-c @x384, y=0, scale 1.0",
+  "textures": {
+    "l3-tree-broadleaf-3q-b-game-64px-warm.png": {
+      "size": [
+        70,
+        70
+      ],
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a"
+    },
+    "l3-tree-broadleaf-3q-c-game-68px-warm.png": {
+      "size": [
+        74,
+        74
+      ],
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce"
+    },
+    "l3-tree-broadleaf-3q-b-master-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 331867,
+      "sha256": "222c2630bd88cfa46c6e9fcacab31f8c2dba5423d28854a599d9f37aacf0af4e"
+    },
+    "l3-tree-broadleaf-3q-c-master-512.png": {
+      "size": [
+        512,
+        512
+      ],
+      "bytes": 290611,
+      "sha256": "f10fb5d69b3874711d5e889f2c3d44d53cbc37f7add7dcc45966508e7a8ed95e"
+    }
+  }
+}
