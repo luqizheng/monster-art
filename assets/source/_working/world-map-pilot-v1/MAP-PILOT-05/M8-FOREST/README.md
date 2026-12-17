@@ -285,6 +285,17 @@
 - 计数：placed **862**；纹理显存 **106,776,576 B**；稳态 6.67–6.90 ms（冷启动 7.87 ms）；可见 draw call 1600 / 418 / 114 / 491 / 107 / 161。
 - 复核：field-upper 最小 luma 0.114（p2u 0.108，同量级）；river-bank 水面像素相对 p2u 无任何变暗>0.02、3902 px 变亮（原溢到水面的阴影被裁掉）。残留 OPEN：树类阴影不做 flip 镜像；密林重叠乘色压暗上限未设；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
 
+## 3ac. v0.2.28 阴影口径探针第四轮：树类 flip 镜像 + 密林重叠软上限（p2w，2026-12-17，CANDIDATE / PROPOSED）
+
+- 背景：修 p2v 留下的两项 OPEN——① 约一半树/林团精灵 `flip=true`，阴影剪影却只有未翻转一份，翻转树的树冠形态与影子轮廓对不上；② 阴影用 blend_mul 乘色逐层叠加，密林重叠处越叠越黑、无上限。
+- **flip 镜像**：树类 5 模板各新增手性镜像贴图 `shadow-crown-<sid>-flip.png`（`../harness/m8_shadow_crown_p2w.py`）：投影前先把精灵 alpha 剪影关于树干基部竖轴镜像（xs → 2·tbx − xs），再走与正常版相同的剪切/压扁（光向仍全局 +x，不随翻转改变）、模糊、平台化、沿 +x 尾淡；正常版与 p2v 贴图逐字节一致（脚本内断言 5/5 相同）。`main.gd` 按 `p["flip"]` 选用镜像版（`shadow-crown-meta.json` 每 sid 增 `flip` 条目）。命中 309/862 个树类精灵（阔叶 3q-b 97、3q-c 100、针叶 3q-a 46、3q-b 41、林团 25）。
+- **重叠软上限**：`../harness/m8_shadow_overlap.py` 读布局与贴图 meta，按邻域密度给每个阴影精灵预算衰减系数 `f_i = 1/(1 + D_i/C_CAP)`，`D_i = Σ_{j≠i} strength_j·clamp(1 − d_ij/(R_i+R_j), 0, 1)`，足迹半径 `R = FOOT_R·冠幅·scale`（FOOT_R=0.55）；取 **C_CAP=1.0**，`main.gd` 把 `strength` 乘以 `shadow-overlap-atten.json` 对应项（与 sprites 同序，862 项）。孤立精灵 f=1 不变（372 个 >0.95）；中位 0.877，<0.75 有 311 个、<0.5 有 53 个（密林核心与林团）。
+- **离线覆盖度模拟**（树类剪影 alpha 之和，半分辨率 2048×1152）：不衰减时 max 1.984、p99.9 1.796、>1.0 有 8215 px、>1.5 有 1485 px；C_CAP=1.0 时 max **1.000**、p99.9 0.996、>1.0 **0 px**（软上限 = 单株满强度阴影的覆盖量级）。C=0.7 视觉实测村落阴影发虚、0.7/1.3 对照后取 1.0。
+- 未改：布局（`forest-layout.json` 同 p2r，862 节点）、精灵、地形、乘色 tint、独立阴影层 z=1、水面裁影、灌木/碎石/芦苇平台暗斑（同样乘衰减系数）。
+- harness `D:\kudi-godot\map-pilot05-p2w-m8-harness`（p2v 拷贝 + 5 张 flip 贴图 + `shadow-overlap-atten.json`；快照 `../harness/godot-harness-p2w-m8/`）；截图 `../validation/godot/p2w-m8/`；对照 `p2w-vs-p2v-shadow-compare.png`（p2v / p2w / demo 三栏）、`p2w-overlap-before-after.png`（village-wide、village 2×2）、`p2w-crown-flip-offline.png`（5 模板 normal | flip | 差异×3）；统计 `p2w-m8-godot-stats.json`。
+- 计数：placed **862**；纹理显存 **107,494,912 B**（+5 张 flip 贴图约 0.7 MB）；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 418 / 114 / 491 / 107 / 161（同 p2v）。
+- 复核（p2w vs p2v 同视图逐像素 luma）：village-wide 均值 +0.0024、最亮像素 +0.241、无任何像素变暗>0.03；out-2x 均值 +0.0024、亮度提升>0.03 共 14938 px；village 均值 +0.0008、+0.157（6501 px）；field-upper 仅 1029 px 变化；map-fit 最小 luma 0.064→0.090。正常版贴图与 p2v 字节一致；flip 剪影与正常版 IoU：阔叶 3q-b 0.969 / 3q-c 0.881 / 针叶 3q-a 0.904 / 3q-b 0.928 / 林团 0.982（确有形态差，不是空翻）。残留 OPEN：衰减为离线邻域密度近似（非屏幕空间精确合成）；flip 只覆盖树类 5 模板（灌木/碎石/芦苇为对称暗斑）；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -333,3 +344,4 @@
 | 0.2.25 | 2026-12-17 | §3z（阴影/p2t）：贴地平台型暗斑（平台 42% 半径 + smoothstep 羽化）× 乘色 tint(0.44,0.49,0.55) 保留草纹 + 独立阴影层 z=1；中心=接触点+(0.30,0.10)×冠幅、宽 1.20×冠幅；p2t-m8 harness 复测 6 截图（`validation/godot/p2t-m8/`，含前后对照），纹理 106.1 MB、稳态 6.53–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.26 | 2026-12-17 | §3aa（阴影/p2u）：平台 0.42→0.24 + 沿光向尾淡 40% + 长轴沿光向倾斜 18.4°；灌木强度 0.65→0.45、碎石 0.50→0.35；p2u-m8 harness 复测 6 截图（`validation/godot/p2u-m8/`，含 p2t/p2u/demo 三栏对照），纹理 106.1 MB、稳态 6.53–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.27 | 2026-12-17 | §3ab（阴影/p2v）：树类阴影换树冠剪影投影（剪切+压扁 0.72+模糊 σ0.14c+平台化+尾淡 40%），灌木/碎石/芦苇沿用 p2u 暗斑；shadow.gdshader 增水面裁影（water_mask.r 0.10–0.35）；p2v-m8 harness 复测 6 截图（`validation/godot/p2v-m8/`，含 p2u/p2v/demo 三栏对照），纹理 106.8 MB、稳态 6.67–6.90 ms；布局/精灵未改（862）；水面裁影实测 0 px 变暗；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.28 | 2026-12-17 | §3ac（阴影/p2w）：树类 flip 镜像剪影贴图（-flip.png，光向不变；309/862 个启用）+ 密林重叠软上限（f_i=1/(1+D_i/C_CAP)，C_CAP=1.0、FOOT_R=0.55；离线 max 覆盖 1.984→1.000、>1.0 由 8215 px→0）；p2w-m8 harness 复测 6 截图（`validation/godot/p2w-m8/`，含 p2v/p2w 对照与 flip 离线对照），纹理 107.5 MB、稳态 6.50–6.73 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

@@ -700,6 +700,15 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 106,776,576 B；稳态 6.67–6.90 ms（冷启动 7.87 ms）；draw call 1600 / 418 / 114 / 491 / 107 / 161。
 - 复核：field-upper 最小 luma 0.114（p2u 0.108）；river-bank 水面像素相对 p2u 0 px 变暗>0.02、3902 px 变亮（原溢到水面的阴影被裁掉）。OPEN：树类阴影不做 flip 镜像；密林重叠乘色压暗上限未设；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
 
+### 阴影口径探针第四轮：树类 flip 镜像 + 密林重叠软上限（p2w，2026-12-17，Forward Plus）
+
+- flip 镜像：树类 5 模板各生成手性镜像剪影贴图 `shadow-crown-<sid>-flip.png`（`harness/m8_shadow_crown_p2w.py`：投影前把精灵 alpha 剪影关于树干基部竖轴镜像，剪切/压扁/模糊/平台化/尾淡同 p2v，光向仍 +x；正常版与 p2v 贴图逐字节一致）；`main.gd` 在 `flip=true` 时用镜像版 + 其 meta（origin/size），命中 309/862 个树类精灵。
+- 重叠软上限：`harness/m8_shadow_overlap.py` 读布局与 meta 预算每个阴影精灵的衰减 f_i=1/(1+D_i/C_CAP)（C_CAP=1.0、FOOT_R=0.55、casters=862，D_i=Σ_j strength_j·max(0,1−d_ij/(R_i+R_j))，R=FOOT_R·冠幅·scale），写 `shadow-overlap-atten.json`（与 sprites 同序）；`main.gd` 把 strength 乘该系数（树类剪影与灌木/碎石/芦苇平台暗斑一致适用）。孤立精灵 f=1 不变（372 个 >0.95）；中位 0.877，<0.5 共 53 个。
+- 离线覆盖度模拟（树类剪影 alpha 之和，2048×1152）：不衰减 max 1.984 / p99.9 1.796 / >1.0 有 8215 px；C=1.0 时 max 1.000 / p99.9 0.996 / >1.0 0 px。参数对照：C=0.7 村落阴影发虚，C=1.3 与 1.0 接近，取 1.0。
+- harness `D:\kudi-godot\map-pilot05-p2w-m8-harness`（快照 `harness/godot-harness-p2w-m8/`，含 main.gd、shadow.gdshader、shadow-crown-meta.json、5+5 张 shadow-crown 贴图、shadow-overlap-atten.json、forest-layout.json）；截图 `validation/godot/p2w-m8/`（6 张 + 总览/近景 sheet + `p2w-vs-p2v-shadow-compare.png` + `p2w-overlap-before-after.png` + `p2w-crown-flip-offline.png`）；统计 `p2w-m8-godot-stats.json`。布局/精灵/着色器与 p2v 一致（862 节点）。
+- 计数：placed 862；纹理 107,494,912 B；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 418 / 114 / 491 / 107 / 161。
+- 复核（p2w vs p2v 同视图逐像素 luma 差）：village-wide 均值 +0.0024、最大 +0.241、变暗>0.03 为 0 px；out-2x 均值 +0.0024、变亮>0.03 共 14938 px（>0.10 有 3991 px）；village 均值 +0.0008、最大 +0.157；field-upper 仅 1029 px 变化；map-fit 最小 luma 0.064→0.090。flip 与正常剪影 IoU：0.969 / 0.881 / 0.904 / 0.928 / 0.982。OPEN：衰减为离线邻域密度近似；flip 只覆盖树类 5 模板；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

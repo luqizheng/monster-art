@@ -244,6 +244,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **阴影口径探针第三轮（p2v，2026-12-17，CANDIDATE / PROPOSED）：** 树类阴影由椭圆暗斑升级为树冠剪影投影（按精灵 alpha 剪影沿光向剪切 + 竖向压扁 0.72 + 高斯模糊 0.14 冠幅 + 平台化 + 尾淡 40%，逐模板预生成贴图），灌木/碎石/芦苇沿用 p2u 暗斑；着色器新增水面裁影（树影不再压到水面）；布局/精灵不变（862）；`validation/godot/p2v-m8/`（含 `p2v-vs-p2u-shadow-compare.png` 三栏对照），纹理 106.8 MB、稳态 6.67–6.90 ms；参数为探针初值待美术定版。
 
+**阴影口径探针第四轮（p2w，2026-12-17，CANDIDATE / PROPOSED）：** 修 p2v 两项 OPEN——树类 flip 镜像（5 模板各加手性镜像剪影贴图，投影前关于树干基部镜像、光向仍 +x，309/862 个翻转树类精灵启用）与密林重叠软上限（逐阴影精灵 strength 乘 f_i=1/(1+D_i/C_CAP)，C_CAP=1.0、FOOT_R=0.55，离线模拟 max 覆盖 1.984→1.000、>1.0 像素 8215→0）；布局/精灵/着色器未改；`validation/godot/p2w-m8/`（含 `p2w-vs-p2v-shadow-compare.png`、`p2w-overlap-before-after.png`、`p2w-crown-flip-offline.png`），纹理 107.5 MB、稳态 6.50–6.73 ms；参数为探针初值待美术定版。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

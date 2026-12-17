@@ -1,0 +1,122 @@
+{
+  "l3-tree-broadleaf-3q-b": {
+    "file": "shadow-crown-l3-tree-broadleaf-3q-b.png",
+    "size": [
+      123,
+      84
+    ],
+    "origin": [
+      40.3,
+      36.0
+    ],
+    "crown": 63.0,
+    "flip": {
+      "file": "shadow-crown-l3-tree-broadleaf-3q-b-flip.png",
+      "size": [
+        124,
+        84
+      ],
+      "origin": [
+        40.3,
+        36.0
+      ],
+      "crown": 63.0
+    }
+  },
+  "l3-tree-broadleaf-3q-c": {
+    "file": "shadow-crown-l3-tree-broadleaf-3q-c.png",
+    "size": [
+      128,
+      89
+    ],
+    "origin": [
+      41.5,
+      38.0
+    ],
+    "crown": 67.0,
+    "flip": {
+      "file": "shadow-crown-l3-tree-broadleaf-3q-c-flip.png",
+      "size": [
+        129,
+        89
+      ],
+      "origin": [
+        41.5,
+        38.0
+      ],
+      "crown": 67.0
+    }
+  },
+  "l3-tree-conifer-3q-a": {
+    "file": "shadow-crown-l3-tree-conifer-3q-a.png",
+    "size": [
+      91,
+      71
+    ],
+    "origin": [
+      30.200000000000003,
+      31.0
+    ],
+    "crown": 45.0,
+    "flip": {
+      "file": "shadow-crown-l3-tree-conifer-3q-a-flip.png",
+      "size": [
+        92,
+        71
+      ],
+      "origin": [
+        30.200000000000003,
+        31.0
+      ],
+      "crown": 45.0
+    }
+  },
+  "l3-tree-conifer-3q-b": {
+    "file": "shadow-crown-l3-tree-conifer-3q-b.png",
+    "size": [
+      85,
+      67
+    ],
+    "origin": [
+      27.9,
+      29.0
+    ],
+    "crown": 43.0,
+    "flip": {
+      "file": "shadow-crown-l3-tree-conifer-3q-b-flip.png",
+      "size": [
+        88,
+        67
+      ],
+      "origin": [
+        28.9,
+        29.0
+      ],
+      "crown": 43.0
+    }
+  },
+  "l3-forest-cluster-3q-c": {
+    "file": "shadow-crown-l3-forest-cluster-3q-c.png",
+    "size": [
+      280,
+      181
+    ],
+    "origin": [
+      92.0,
+      76.0
+    ],
+    "crown": 142.0,
+    "flip": {
+      "file": "shadow-crown-l3-forest-cluster-3q-c-flip.png",
+      "size": [
+        280,
+        181
+      ],
+      "origin": [
+        92.0,
+        76.0
+      ],
+      "crown": 142.0
+    }
+  }
+}
