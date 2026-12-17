@@ -371,7 +371,14 @@
 - harness `D:\kudi-godot\map-pilot05-p2z5-m8-harness`（p2z4 拷贝，ROOT/前缀 `m8-p2z5-`）；快照 `../harness/godot-harness-p2z5-m8/`；截图 `../validation/godot/p2z5-m8/`（6 图 + overview/maxzoom sheet + `p2z5-vs-p2z4-bridge-compare.png` 三栏 + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.2 / §4.7.2。
 - 实测：placed 1007；纹理 107,657,728 B；稳态 6.47–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z4）。复核（p2z5 vs p2z4 luma）：river-bank |差|均值 0.00058、|差|>0.02 共 6,231 px（1.06%）；village 4,835；out-2x 2,768；village-wide 1,211；map-fit 691；field-upper **0 px**。OPEN：桥宽与路同宽；栏杆为程序化色带（无独立立体几何）；无桥墩/独立桥台；渡口未区分；参数 PROPOSED 待美术定版。
 
+## 3ak. v0.2.36 栏杆桥头淡出 + 外缘柱点（p2z6，2026-12-17，CANDIDATE / PROPOSED）
 
+- 美术复审 p2z5 后判定：木板方向、灰褐木色和远景桥形成立，但栏杆在水线处硬切，立柱是横贯栏杆带的周期暗块。p2z6 只改 `stitch.gdshader` 栏杆段，路向/木板/桥头/落影/布局/贴图均不变。
+- `rail_fade = smoothstep(0.16,0.50,wsub)` 同时缩放栏顶 mix 与立柱；立柱改为 `post_along`（14 px 周期、半宽 0.14）× `post_across`（`wear 0.28–0.34` 起、`0.40–0.48` 结束的外侧窄带），`wood *= 1−0.34·post`。
+- harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（p2z5 拷贝，ROOT/前缀 `m8-p2z6-`）；快照 `../harness/godot-harness-p2z6-m8/`；截图 `../validation/godot/p2z6-m8/`（6 图 + overview/maxzoom sheet + `p2z6-vs-p2z5-bridge-compare.png` + `p2z6-bridge-detail-zoom.png` + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §4.7.3。
+- 实测：placed 1007；纹理 107,657,728 B；稳态 6.53–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z5）。p2z6 vs p2z5 luma：river-bank |差|>0.02 共 158 px（0.027%）、village 143、out-2x 74、village-wide 35、map-fit 19、field-upper **0 px**。本轮是轻微遮罩修正；栏杆仍非独立几何，无真实桥台/桥墩/端柱，渡口未区分，参数 PROPOSED 待美术定版。
+
+## 5. 未完成与 OPEN
 
 - 岩石堆只有 7 个：`rock_w∈[0.02,0.50]` 且 `grass_w≥0.58` 的草地-裸岩邻接带在 512 网格上很窄；岩区内部未铺散石，裸岩丘陵边缘显得空。下一轮可放宽邻接带或专门做裸岩区散石层；
 - 树木目标 660 实得 546：最小间距 24 在核心区打满后抽取失败次数用尽；若要更密需提高候选池或加「林冠底层贴片」；目前高密度核心仍偏「疏林/公园」而非密林；
@@ -421,3 +428,4 @@
 | 0.2.33 | 2026-12-17 | §3ah（跨河桥/p2z3）：路压水面段换木板桥面占位——12 向圆周（r=30）二阶矩求路切向 + 15° 量化锁定方向；plank 0.42（周期 ~15 px）、seam smoothstep(0.86,0.99)×0.38、木色 (0.43,0.32,0.20)→(0.64,0.51,0.33)、木纹 0.96+0.04·sin、边梁 mix(0.50,1.0,smoothstep(0.10,0.50,wear))；触发 wsub=smoothstep(0.10,0.38,wa_raw)；不改布局/贴图/阴影；p2z3-m8 harness 复测 6 截图（`validation/godot/p2z3-m8/`，含 p2z2/p2z3/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.34 | 2026-12-17 | §3ai（桥面 v2/p2z4）：细横板 7.4 px、板缝 ×0.20、逐板深浅（0.60 board+0.40 plank）、木色 (0.475,0.395,0.275)→(0.615,0.530,0.375)、边梁/外缘压暗、桥头提亮、水面落影 0.26（偏移 7,3.5 采样 road_mask）；不改布局/贴图/阴影/其他层；p2z4-m8 harness 复测 6 截图（`validation/godot/p2z4-m8/`，含 p2z3/p2z4/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.35 | 2026-12-17 | §3aj（桥结构/p2z5）：横板 6 px + 逐板 hash 深浅、木色 (0.420,0.355,0.275)→(0.545,0.475,0.375)；两侧栏杆带 wear 0.28–0.70 + 立柱每 14 px；外侧立面压暗 0.45；桥头暗土收口 (0.395,0.345,0.275)×0.75；水面落影偏移 (12,6) 强度 0.34；不改路向/触发/布局/贴图/其他层；p2z5-m8 harness 复测 6 截图（`validation/godot/p2z5-m8/`，含 p2z4/p2z5/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无桥墩/独立立体栏杆，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.36 | 2026-12-17 | §3ak（桥栏杆修正/p2z6）：`rail_fade=smoothstep(0.16,0.50,wsub)` 让栏杆靠岸淡出；立柱改 `post_along×post_across` 外缘小方点（14 px 周期、压暗 0.34）；其他桥面参数不变；p2z6-m8 harness 复测 6 截图（`validation/godot/p2z6-m8/`，含 p2z5/p2z6/demo 三栏与 4× 局部对照），纹理 107.7 MB、稳态 6.53–6.73 ms；仍无真实桥台/桥墩/独立栏杆几何，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
