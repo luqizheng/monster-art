@@ -1,0 +1,108 @@
+{
+  "schema": "p2z5-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "跨河桥/渡口占位探针 v3 p2z5：不改布局/贴图/阴影/水面/岸带，仅重做 stitch.gdshader 路网段桥面分支——横板周期 6 世界 px（逐板 hash 深浅 0.42→0.545 灰褐 + 板缝 0.22）、两侧栏杆带 wear 0.28–0.70（栏顶色 0.60,0.52,0.40，mix 0.85，立柱每 14 px 压暗 0.30）、外侧立面 wear 0.03–0.26 压暗至 0.45、桥头 wa_raw<0.32 混暗土 (0.395,0.345,0.275)×0.75、水面落影偏移 (12,6) 强度 0.34。",
+  "proposal": "全部为程序化木板占位（非专用素材），木板周期/栏杆/立柱/立面/桥头/落影参数均 PROPOSED 待真人美术定版；桥宽仍与路同宽；无独立桥台/桥墩几何、渡口未单独区分。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z5-m8-harness (copy of p2z4-m8; ROOT/prefix only)",
+  "harness_snapshot": "harness/godot-harness-p2z5-m8/",
+  "placed": 1007,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1885,
+    "out-2x": 530,
+    "village": 121,
+    "village-wide": 597,
+    "field-upper": 106,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.667,
+    "village": 6.567,
+    "village-wide": 6.733,
+    "field-upper": 6.467,
+    "river-bank": 6.733
+  },
+  "shader_params": {
+    "r_sample_world_px": 30,
+    "theta_quant_step_deg": 15,
+    "plank_period_world_px": 6.0,
+    "plank_wobble": "0.30*sin(across*0.04)",
+    "board_hash": "h=fract(sin(floor(pf)*12.9898+4.1)*43758.5453); wood mix (0.42,0.355,0.275)->(0.545,0.475,0.375) by h",
+    "seam": "1-smoothstep(0.03,0.14,fract(pf)); wood *= 1-0.22*seam",
+    "wood_grain": "0.96 + 0.04*sin(across*0.29 + along*0.17)",
+    "rail_band": "smoothstep(0.28,0.42,wear)*(1-smoothstep(0.52,0.70,wear)); rail_col (0.60,0.52,0.40) mix 0.85",
+    "rail_outer_dark": "mix(0.78, 1.0, smoothstep(0.30, 0.50, wear))",
+    "posts": "every 14 px along: 1-smoothstep(0,0.16,min(fract((along+7)/14),1-fract(...))); wood *= 1-0.30*post*railm",
+    "side_face_dark": "mix(0.45, 1.0, smoothstep(0.03, 0.26, wear))",
+    "abutment": "abut=1-smoothstep(0.14,0.32,wa_raw); mix(wood, (0.395,0.345,0.275)*(0.85+0.15*h), abut*0.75)",
+    "water_shadow": "0.34*wsub*sh_r*(1-rail)*wa, sh_r=road_mask(w-(12,6)), rail=smoothstep(0.15,0.50,ra)"
+  },
+  "luma_check_vs_p2z4": {
+    "map-fit": {
+      "diff_mean": -3e-05,
+      "abs_mean": 6e-05,
+      "diff_max_brighter": 0.109,
+      "diff_max_darker": -0.221,
+      "px_absdiff_gt_0.02": 691,
+      "px_absdiff_gt_0.05": 262,
+      "px_absdiff_gt_0.10": 25,
+      "px_absdiff_gt_0.02_frac": 0.00117
+    },
+    "out-2x": {
+      "diff_mean": -0.00013,
+      "abs_mean": 0.00025,
+      "diff_max_brighter": 0.127,
+      "diff_max_darker": -0.223,
+      "px_absdiff_gt_0.02": 2768,
+      "px_absdiff_gt_0.05": 989,
+      "px_absdiff_gt_0.10": 112,
+      "px_absdiff_gt_0.02_frac": 0.00469
+    },
+    "village": {
+      "diff_mean": -0.00023,
+      "abs_mean": 0.00044,
+      "diff_max_brighter": 0.131,
+      "diff_max_darker": -0.224,
+      "px_absdiff_gt_0.02": 4835,
+      "px_absdiff_gt_0.05": 1500,
+      "px_absdiff_gt_0.10": 211,
+      "px_absdiff_gt_0.02_frac": 0.0082
+    },
+    "village-wide": {
+      "diff_mean": -6e-05,
+      "abs_mean": 0.00011,
+      "diff_max_brighter": 0.127,
+      "diff_max_darker": -0.223,
+      "px_absdiff_gt_0.02": 1211,
+      "px_absdiff_gt_0.05": 369,
+      "px_absdiff_gt_0.10": 55,
+      "px_absdiff_gt_0.02_frac": 0.00205
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    },
+    "river-bank": {
+      "diff_mean": -0.0003,
+      "abs_mean": 0.00058,
+      "diff_max_brighter": 0.132,
+      "diff_max_darker": -0.181,
+      "px_absdiff_gt_0.02": 6231,
+      "px_absdiff_gt_0.05": 2500,
+      "px_absdiff_gt_0.10": 210,
+      "px_absdiff_gt_0.02_frac": 0.01056
+    }
+  },
+  "open_items": "桥宽与路同宽；栏杆为程序化色带（无独立几何/立体柱），无桥墩/独立桥台；渡口未单独区分；木板周期/木色/栏杆/落影为 PROPOSED 待美术定版；所有 AI 精灵为候选未过真人双审核/法务。"
+}
