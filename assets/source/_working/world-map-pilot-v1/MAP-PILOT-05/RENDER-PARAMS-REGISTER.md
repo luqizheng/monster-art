@@ -1,0 +1,244 @@
+# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2y-m8）
+
+**状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `acfbaca`（p2y）；harness 快照 [harness/godot-harness-p2y-m8/](harness/godot-harness-p2y-m8/)（与 `D:\kudi-godot\map-pilot05-p2y-m8-harness` 同源）；实测数据见 [validation/godot/p2y-m8/p2y-m8-godot-stats.json](validation/godot/p2y-m8/p2y-m8-godot-stats.json)。
+**维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
+
+## 1. 复现入口
+
+| 项 | 值 |
+| ---- | ---- |
+| 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
+| 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
+| 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2y-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2y-{key}.png`，6 个固定视图 |
+
+**6 个固定视图（`main.gd` 的 `SHOTS`）：**
+
+| key | zoom | center（世界坐标） | 看什么 |
+| ---- | ---- | ---- | ---- |
+| map-fit | 0.25 | (0, 0) | 全图缩略 |
+| out-2x | 0.50 | (0, 0) | 全图 1/2 缩放 |
+| village | 1.00 | (−820, −460) | 聚落/农田近景 |
+| village-wide | 0.50 | (−820, −460) | 聚落中景 |
+| field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
+| river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
+
+**性能实测（p2y）：** 放置精灵 862 个；纹理显存 107,657,728 B；稳态帧时间 6.50–6.73 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1600 / out-2x 416 / village 113 / village-wide 491 / field-upper 106 / river-bank 160。
+
+## 2. 渲染层次（自下而上）
+
+| 层 | z | 实现 | 说明 |
+| ---- | ---- | ---- | ---- |
+| 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 水路叠加 → 路网叠加 → 农田叠加 |
+| 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
+| 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json`，862 节点） | 布局与 p2r 起相同，本文件登记基线未改 |
+| 聚落占位 | `int(py)+1520` | `main.gd` 程序化低模房屋块（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，rng seed 20261229） | 仅占位，非正式建筑资产（建筑套件 P0 另做） |
+
+`main.gd` 启动时把 `mean_grass/mean_soil/mean_rock` 按各 base 贴图实测平均亮度赋值（当前 0.5396 / 0.3478 / 0.4307），并设置 `tile_grass=(2048,2048)`、`tile_soil=(512,512)`、`tile_rock=(2048,2048)`、`water_tile=(256,256)`。
+
+## 3. 颜色总表（shader uniform 与代码常量）
+
+颜色在 shader 里是线性浮点三元组；下表「#近似」是按 `round(v×255)` 折算的 8-bit sRGB 参考值，仅供在取色器里对照，实际以浮点值为准。
+
+### 3.1 水面（`stitch.gdshader`，p2y 现行）
+
+| 用途 | uniform / 表达式 | 浮点 RGB | #近似 | 来源与状态 |
+| ---- | ---- | ---- | ---- | ---- |
+| 浅水底色 | `water_shallow` | (0.373, 0.482, 0.525) | #5F7B86 | demo 抽样起点，CANDIDATE |
+| 深水底色 | `water_deep` | (0.290, 0.388, 0.424) | #4A636C | demo 抽样起点，CANDIDATE |
+| 浅滩提亮色 | `water_shallow × 1.08` | (0.403, 0.521, 0.567) | #678591 | p2y 新增，PROPOSED |
+| 大块柔和亮区（水光斑） | 代码常量 `vec3(0.62, 0.74, 0.78)` | (0.620, 0.740, 0.780) | #9EBDC7 | p2y 新增，PROPOSED |
+| 稀疏碎亮斑（波光） | 代码常量 `vec3(0.80, 0.87, 0.89)` | (0.800, 0.870, 0.890) | #CCDEE3 | p2y 新增，PROPOSED |
+
+### 3.2 路网、农田（`stitch.gdshader`，p2y 未改）
+
+| 用途 | uniform | 浮点 RGB | #近似 | 状态 |
+| ---- | ---- | ---- | ---- | ---- |
+| 土路边 | `road_edge` | (0.553, 0.470, 0.294) | #8D784B | demo 抽样起点，CANDIDATE |
+| 土路心 | `road_center` | (0.678, 0.592, 0.298) | #AD974C | demo 抽样起点，CANDIDATE |
+| 金麦 | `field_wheat` | (0.824, 0.643, 0.302) | #D2A44D | demo 抽样起点，CANDIDATE |
+| 绿菜 | `field_green` | (0.431, 0.518, 0.235) | #6E843C | demo 抽样起点，CANDIDATE |
+
+### 3.3 阴影与聚落（`shadow.gdshader` / `main.gd`，p2y 未改）
+
+| 用途 | 常量 | 浮点 RGB | #近似 | 状态 |
+| ---- | ---- | ---- | ---- | ---- |
+| 阴影乘色（blend_mul） | `SHADOW_TINT` | (0.44, 0.49, 0.55) | #707D8C | p2v 起，PROPOSED |
+| 聚落占位墙体 | `wall_col` | (0.55, 0.48, 0.36) | #8C7A5C | 占位低模，PROPOSED |
+| 聚落占位屋顶（红褐，60%） | `roof_red` | (0.55, 0.30, 0.20) | #8C4C33 | 占位低模，PROPOSED |
+| 聚落占位屋顶（深灰，40%） | `roof_gray` | (0.38, 0.34, 0.30) | #61574C | 占位低模，PROPOSED |
+
+## 4. 水面材质（p2y 本轮重点）
+
+### 4.1 参考口径（demo 实测）
+
+demo 河面采样 59,184 px：平均 RGB (0.335, 0.441, 0.481)，亮度 p5 0.31 / p50 0.426 / p95 0.492。放大目视：平静蓝灰渐变、贴岸略暗、零星极淡柔和亮斑——**不是**焦散网、**不是**细线、**不是**高频白点。据此定下「只做克制处理」的口径。
+
+### 4.2 水纹细节贴图 `water_detail.png`
+
+| 项 | 值 |
+| ---- | ---- |
+| 文件 | `harness/godot-harness-p2y-m8/water_detail.png`（harness 运行路径 `textures/water_detail.png`） |
+| 尺寸 / 格式 | 256×256 RGBA（A 恒 255；R/G/B 各司其职，不存色彩） |
+| 字节 / SHA-256 | 98,472 B / `c29c3ff55209f19cb43c102ade193060f47f35f27e7a1c047e4040e540ccd4a4` |
+| 随机种子 | `numpy.random.default_rng(20261217)` |
+| 无缝原理 | 整数波矢平面波（周期 = 256 贴图像素）+ 卷积核 wrap 模式模糊；天然四方连续 |
+| 生成脚本 | `harness/m8_water_detail.py`（无参运行；输出到 p2y harness `textures/`，同时写 `water_detail-meta.json` 与 2× 最近邻预览 `water_detail_preview.png`） |
+
+**三通道生成参数（脚本内硬编码）：**
+
+| 通道 | 角色 | 生成步骤 | 实测统计 |
+| ---- | ---- | ---- | ---- |
+| R | 柔和低频明暗起伏 | ① `waves(14, 3, 8)` ② `waves(12, 7, 12)` ③ `0.8×① + 0.2×②` → 归一化 0..1 ④ 高斯模糊 σ=1.2 ⑤ 再归一化 0..1 | mean 0.496 |
+| G | 大块柔和亮区（水光斑） | ① `waves(16, 4, 10)` ② 脊状 `ridge = 1 − abs(①)` ③ `ridge²` 归一化 ④ 高斯模糊 σ=4.0 ⑤ 再归一化 | mean 0.515，p95 0.802 |
+| B | 稀疏柔和碎亮斑 | ① 256×256 网格随机撒 180 个点（整数坐标），权重 U(0.6, 1.0) ② 高斯模糊 σ=1.7 ③ 归一化后 `×1.25` 并截到 0..1 | mean 0.0355，max 1.0，`B>0.25` 的像素 3560 个 |
+
+其中 `waves(n, fmin, fmax)`：重复 n 次，每次随机取整数波数 `kx, ky ∈ ±round(U(fmin, fmax))`（各自随机正负；避免 (0,0)）与随机相位 φ∈[0,2π)，累加 `sin(2π(kx·x + ky·y) + φ)`（x,y 为 0..1 归一化贴图坐标），最后除以最大绝对值。`blur(a, σ)`：半径 `round(3σ)` 的高斯核，先横后纵，边界 wrap。
+
+### 4.3 `stitch.gdshader` 水面段：现行公式（p2y v3 定稿）
+
+采样：`water_mask` 用 `w / world_size`；`water_detail` 用 `w / water_tile`（`repeat_enable, filter_linear_mipmap`）。`w = VERTEX`（0..4096 / 2304）。
+
+```glsl
+vec4 wm = texture(water_mask, w / world_size);
+float wa = clamp(wm.r, 0.0, 1.0);            // 覆盖强度（软边）
+float d  = clamp(wm.g, 0.0, 1.0);            // 水深 0 岸 → 1 深
+vec3 water = mix(water_shallow, water_deep, smoothstep(0.0, 1.0, d));
+vec3 wd = texture(water_detail, w / water_tile).rgb;
+float deep = smoothstep(0.05, 0.45, d);
+water *= 1.0 + (wd.r - 0.5) * 0.16 * (0.5 + 0.5 * deep);           // R 起伏
+float sheen = smoothstep(0.55, 0.95, wd.g) * deep;
+water = mix(water, vec3(0.62, 0.74, 0.78), sheen * 0.12);           // G 亮区
+float glint = smoothstep(0.25, 0.90, wd.b) * deep;
+water = mix(water, vec3(0.80, 0.87, 0.89), glint * 0.18);           // B 碎光
+float bank = smoothstep(0.45, 0.88, wa) * (1.0 - smoothstep(0.92, 1.0, wa));
+water *= 1.0 - 0.06 * bank;                                         // 岸影
+float shore = 1.0 - smoothstep(0.0, 0.22, d);
+water = mix(water, water_shallow * 1.08, shore * 0.55);             // 浅滩提亮
+col = mix(col, water, wa);
+```
+
+**参数表（`stitch.gdshader` uniform + 代码常量）：**
+
+| 参数 | 值 | 位置 | 作用 |
+| ---- | ---- | ---- | ---- |
+| `water_detail` | `water_detail.png` | uniform（`main.gd` 载入） | 水纹细节贴图 |
+| `water_tile` | (256.0, 256.0) 世界 px | uniform（`main.gd` 设定） | 水纹平铺尺度 |
+| `water_shallow` | (0.373, 0.482, 0.525) | uniform | 浅水底色 |
+| `water_deep` | (0.290, 0.388, 0.424) | uniform | 深水底色 |
+| 深水权重 `deep` | `smoothstep(0.05, 0.45, d)` | 常量 | 亮区/碎光/大部分起伏只在离岸稍深后出现 |
+| 起伏幅度 | `0.16 × (0.5 + 0.5·deep)` | 常量 | R 通道围绕 0.5 上下摆动 → 最大 ±8%（深水） |
+| 亮区阈值 | `smoothstep(0.55, 0.95, wd.g)` | 常量 | 只取 G 通道最高的那一小片 |
+| 亮区混色 | `× deep`，mix 0.12 → (0.62, 0.74, 0.78) | 常量 | 很淡的大块柔光 |
+| 碎光阈值 | `smoothstep(0.25, 0.90, wd.b)` | 常量 | 只取 B 通道亮斑 |
+| 碎光混色 | `× deep`，mix 0.18 → (0.80, 0.87, 0.89) | 常量 | 少量柔和亮点 |
+| 岸影带 | `smoothstep(0.45, 0.88, wa) × (1 − smoothstep(0.92, 1.0, wa))` | 常量 | 取水覆盖软边中段 |
+| 岸影压暗 | `× (1 − 0.06·bank)` | 常量 | 贴岸水色暗 6% |
+| 浅滩范围 | `shore = 1 − smoothstep(0.0, 0.22, d)` | 常量 | 水深 < 0.22 视为浅滩 |
+| 浅滩提亮 | `mix(water, water_shallow×1.08, shore×0.55)` | 常量 | 浅滩偏亮偏绿，压掉噪点 |
+
+### 4.4 输入 `water_mask.png`
+
+| 项 | 值 |
+| ---- | ---- |
+| 文件 | `textures/water_mask.png`（harness 运行目录；由脚本生成，不随快照入库，重跑脚本即可复现） |
+| 尺寸 / 格式 | 2048×1152 RGBA（1 底图像素 = 2 世界像素），135,761 B |
+| 通道语义 | R = 水路覆盖强度（软边）；G = 水深（0 岸线 → 1 深水，按距岸距离）；B/A 留空 |
+| 生成脚本 | `harness/m7_water_mask.py`（L4，确定性 fBm 扰动 + 正弦蜿蜒河 + 两个池塘，seed 20261226） |
+| 实测（p2y harness 内） | R>0.5 的水域像素 77,088（底图像素计）；R>0.01 128,434；水域内 G 中位 0.808、p10 0.035 |
+| 状态 | 几何为探针占位 CANDIDATE / PROPOSED，不是最终水文事实 |
+
+### 4.5 试调轨迹（记录弃用原因，供美术对照）
+
+| 版本 | 试了什么 | 结果 | 处置 |
+| ---- | ---- | ---- | ---- |
+| p2x 及以前 | 纯色插值 + 一条极弱正弦 | 读作「塑料带」 | 本轮替换 |
+| p2y v1 | 细脊状 caustic 线（`smoothstep(0.80,0.98,wd.g)×0.28`）+ 高频亮点 | 像电路板纹路 | 弃用 |
+| p2y v2 | 改宽缓柔和版，但 glint mix 0.50、岸影 0.10 | 白色亮点过密像撒糖；岸带偏泥 | 弃用 |
+| **p2y v3（现行）** | 见 §4.3：ripple 0.16 / sheen 0.12 / glint 0.18 / bank 0.06 / shore 0.55 | 目视河岸与 out-2x 自然克制 | **定稿（探针初值，PROPOSED 待美术定版）** |
+
+### 4.6 实测复核（p2y vs p2x，同视图逐像素 luma）
+
+| 视图 | 变化均值 | 绝对差均值 | 最亮 / 最暗 | 差值 >0.02 的像素 |
+| ---- | ---- | ---- | ---- | ---- |
+| river-bank | +0.0008 | 0.0013 | +0.117 / −0.046 | 9359（水面类 32,743 px 的 28.6%） |
+| out-2x | — | — | — | 6347 |
+| village-wide | — | — | — | 6479 |
+| village | — | — | — | 926 |
+| field-upper（无水） | 0.0000 | 0.0000 | 0 / 0 | 0 |
+
+水面类像素平均 RGB：p2x (0.315, 0.402, 0.417) → p2y (0.319, 0.406, 0.420)；亮度 p5/p50/p95：0.352/0.374/0.424 → 0.353/0.376/0.430。结论：整体水色与明度基本不动，只加层次；无水区域逐像素不变。
+
+## 5. 其他图层现行参数（速查）
+
+| 图层 | 参数 | 值 / 公式 |
+| ---- | ---- | ---- |
+| 地形混合 | one-hot mask `mask_tex`（R 草 / G 土 / B 岩）归一 | `m /= max(m.r+m.g+m.b, 1e-4)` |
+| 地形着色 | `terrain()` | `bg = base(w/world_size)`；`lg = luma(bg)/mean_t`；`clamp(detail(w/tile_t)·lg, 0, 1)` |
+| 路网 | 覆盖 `rm.r`、磨损 `rm.g` | `road = mix(road_edge, road_center, wear)`；斑驳 `road *= 0.95 + 0.05·sin(w.x×0.05)·sin(w.y×0.043)`；叠在水面之上（跨河为占位桥） |
+| 农田 | 覆盖 `fm.r`、作物 `fm.g`（0 麦 → 1 菜） | `field = mix(field_wheat, field_green, crop)`；垄行 `field *= 0.93 + 0.07·(0.5+0.5·sin(w.y×0.35 + w.x×0.12))`；低频 `field *= 0.97 + 0.03·sin(w.x×0.021)·sin(w.y×0.019)`；叠在路网之上 |
+| 阴影着色 | `shadow.gdshader` | `blend_mul`；`a = tex.a × strength`；水面裁影 `a *= 1 − smoothstep(0.10, 0.35, water_mask.r)`；`COLOR = mix(1, tint, a)` |
+| 阴影分型 | `SHADOW` | tree [0.30, 0.10, 1.00, 0.60]；bush [0.25, 0.08, 0.45, 0.55]；scree [0.20, 0.06, 0.35, 0.45]（依次为偏移 x、偏移 y、强度、宽比）；4 项里第 3 项作为 strength，树类改用剪影贴图时取 `strength × atten` |
+| 暗斑宽 | `SHADOW_W` | 1.20 × 冠幅（灌木/碎石/芦苇贴地平斑） |
+| 树冠剪影（p2v/p2w/p2x） | `shadow-crown-params-p2x.json` | `sigma_f=0.10`（×冠幅）；`smoothstep=[0.24, 0.90]`；`kx=0.62`、`ky=0.21`（投影方向，朝 +x 偏下）；`squash_y=0.72`；`cx_f=0.34`、`cy_f=0.10`；`taper=0.40` |
+| 重叠软上限（p2w） | `shadow-overlap-atten.json` | `C_CAP=1.0`、`FOOT_R=0.55`；`f_i = 1/(1 + D_i/C_CAP)`；`D_i = Σ strength_j·clamp(1 − d_ij/(R_i+R_j), 0, 1)`；`R = FOOT_R×crown×scale`；862 个系数与 `forest-layout.json` 同序 |
+| flip 镜像（p2w） | `forest-layout.json` 的 `flip` | 862 个树类精灵中 309 个启用（阔叶 b 97/173、c 100/175、针叶 a 46/97、b 41/79、林团 25/44） |
+| 剪影贴图 | `shadow-crown-*.png` | 树类 5 模板 ×（正常 + flip）= 10 张，按画布像素 1:1 生成 |
+
+## 6. 工作流（用了哪些 workflow）
+
+**结论先说：p2y 水面材质没有使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
+
+**p2y 水面链路（按执行顺序）：**
+
+| 步 | 做什么 | 脚本 / 文件 | 输入 → 输出 | 产物入库位置 |
+| ---- | ---- | ---- | ---- | ---- |
+| 1 | L4 水文 mask（覆盖 + 水深） | `harness/m7_water_mask.py` | 确定性公式 + seed 20261226 → `water_mask.png` | 沿用 L4，harness 快照内 |
+| 2 | 生成水纹细节贴图 | `harness/m8_water_detail.py` | seed 20261217 → `water_detail.png`、`water_detail-meta.json`、`water_detail_preview.png` | `harness/godot-harness-p2y-m8/`（三件均入库） |
+| 3 | 改 shader 水面段 | `harness/godot-harness-p2y-m8/stitch.gdshader` | 接入 `water_detail` / `water_tile`，§4.3 公式 | 快照内 |
+| 4 | 改载入与输出 | `harness/godot-harness-p2y-m8/main.gd` | 读 `water_detail.png`、设 `water_tile=(256,256)`、ROOT 指 p2y、截图前缀 `m8-p2y-` | 快照内 |
+| 5 | 引擎渲染 6 视图 | Godot 4.7.2 窗口模式 | §1 命令 → `shots/m8-p2y-*.png` | 运行目录（快照外） |
+| 6 | 验收归档 | `harness/p2y_m8_archive.py` | 截图 + 逐像素 luma 对比 → `validation/godot/p2y-m8/` | 6 图、overview/maxzoom sheet、`p2y-vs-p2x-water-compare.png`、`p2y-water-detail-offline.png`、`p2y-m8-godot-stats.json` |
+| 7 | 回写文档与校验 | 文档提交 + `python scripts/validate_art_pipeline.py` + `python -m unittest discover -s tests` | — | `PASS:`，单测 4 项 OK |
+
+**相关但本轮未改的既往工作流（同链路引用）：**
+
+| 轮次 | 脚本 | 作用 |
+| ---- | ---- | ---- |
+| L4 | `harness/m7_water_mask.py` | 水文 mask（水域覆盖/水深） |
+| L5 | `harness/m7_road_mask.py`、`harness/m7_field_mask.py` | 路网 mask、农田 mask |
+| p2o/p2p | `harness/m8_forest_layout_p2o.py`、`m8_forest_layout_p2p.py` | 林带避让水域/路网/农田/聚落 + 补密（862 节点布局，沿用） |
+| p2q/p2r | `harness/m8_shore_layout_p2q.py`、`m8_shore_layout_p2r.py` | 岸线过渡植被（芦苇/矮丛）布局 |
+| p2v | `harness/m8_shadow_crown.py` | 树冠剪影投影贴图 + `shadow.gdshader` |
+| p2w | `harness/m8_shadow_crown_p2w.py`、`m8_shadow_overlap.py` | 剪影 flip 镜像贴图；密林重叠软上限系数表 |
+| p2x | `harness/m8_shadow_crown_p2x.py` | 剪影 sigma/smoothstep 定稿（§5 参数） |
+| — | `harness/p2w_m8_archive.py`、`p2x_m8_archive.py`、`p2y_m8_archive.py` | 各轮验收归档（sheet、对照图、stats） |
+
+**复现命令（PowerShell 7）：**
+
+```powershell
+# 1) 生成水纹贴图（覆盖写入 p2y harness textures/）
+python harness\m8_water_detail.py
+# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2y-m8-harness" --resolution 1024x576
+# 3) 归档 + 校验
+python harness\p2y_m8_archive.py
+python scripts\validate_art_pipeline.py
+python -m unittest discover -s tests
+```
+
+## 7. 状态与 OPEN
+
+- **颜色与权重全部是探针初值（CANDIDATE / PROPOSED）**，待真人美术定版；本文件只做事实登记，不改变任何资产状态。
+- 水纹为程序化噪声，不是手绘/实拍水体；**无流向**（未随河道方向拉伸/旋转水纹）、**无动画**（波纹流动/闪动）、**无方向性高光/反射**；`water_tile` 与各权重为试调取值。
+- 岸影带只按 mask 的覆盖软边 `wa` 取中段（贴岸暗圈），未区分受光/背光岸。
+- 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
+- 其他 OPEN：岸坡裸土滩地口径、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
+
+## 8. 变更记录
+
+| 日期 | 基线提交 | 变更 |
+| ---- | ---- | ---- |
+| 2026-12-17 | `acfbaca`（p2y） | 初版登记：参数/配色/工作流为 p2y-m8 现行基线（水面水纹细节贴图为本轮新增；阴影/路网/农田/聚落为既往轮次沿用）。 |
