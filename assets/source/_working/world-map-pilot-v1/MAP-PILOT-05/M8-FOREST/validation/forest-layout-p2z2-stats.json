@@ -1,0 +1,59 @@
+{
+  "schema": "m8-forest-layout-p2z2-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "M8-FOREST/validation/forest-layout-p2r.json (862 nodes, 现役 p2z harness 同源)",
+  "seed": 20261232,
+  "world": [
+    4096,
+    2304
+  ],
+  "before": 862,
+  "after": 1007,
+  "added_reeds": 121,
+  "reed_clumps": 60,
+  "added_rocks": 24,
+  "counts_by_id": {
+    "l3-forest-cluster-3q-c": 44,
+    "l3-tree-conifer-3q-b": 79,
+    "l3-tree-broadleaf-3q-b": 173,
+    "l3-tree-conifer-3q-a": 97,
+    "l3-tree-broadleaf-3q-c": 175,
+    "l3-bush-3q-d": 70,
+    "l3-bush-3q-e": 97,
+    "l3-rock-scree-3q-b": 31,
+    "l3-reed-bundle-a": 143,
+    "l3-reed-cattail-a": 98
+  },
+  "params": {
+    "shore_water_R": [
+      0.05,
+      0.3
+    ],
+    "rock_water_R_hi": 0.36,
+    "grass_weight_min": 0.6,
+    "reed_clump_size": [
+      2,
+      4
+    ],
+    "reed_clump_inner_dist": [
+      5,
+      12
+    ],
+    "reed_clump_center_gap": 34.0,
+    "clump_to_existing_min": 14.0,
+    "reed_scale": [
+      0.8,
+      1.08
+    ],
+    "cattail_ratio": 0.45,
+    "rock_scale": [
+      0.34,
+      0.52
+    ],
+    "rock_gap": 80.0,
+    "rock_to_existing_min": 16.0,
+    "deep_water_neighbor_block": "3×3 内 R>=0.42 不落（岸石不做此检查）"
+  },
+  "note": "在 p2r 862 节点之后追加 180 左右成丛芦苇 + 24 个缩小版岸石（layer=shore / shore_rock）；不改既有节点与贴图。",
+  "open_items": "芦苇/香蒲精灵本身为 AI 候选，未过真人双审核/法务；密度、丛大小、岸石数量与尺度为探针初值 PROPOSED 待真人美术定版；岸石复用碎石堆精灵缩小，非专用岸石素材；跨河桥/渡口仍为占位。"
+}
