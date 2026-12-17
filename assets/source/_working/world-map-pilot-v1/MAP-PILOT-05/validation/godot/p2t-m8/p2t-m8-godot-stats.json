@@ -1,0 +1,60 @@
+{
+  "schema": "p2t-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "Shadow口径探针 p2t：贴地平台型暗斑 × 乘色（保留草纹）+ 独立阴影层（z=1，低于全部精灵）。布局/精灵素材与 p2r 相同（862 节点），仅改阴影定位、贴图、混合与层序。",
+  "proposal": "暗斑中心=接触点(root 原点，树干基部)+(0.30,0.10)×冠幅；宽 1.20×冠幅、高 0.60×冠幅；平台型径向 alpha（42% 半径满强度，smoothstep 羽化）；乘色 tint=(0.44,0.49,0.55)，强度 tree 1.0/bush 0.65/scree 0.50；不再叠加 sprite anchor，不再使用镜像轮廓。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2t-m8-harness (copy of p2r-m8; shadow params/placement/blend + shadow.gdshader + shadow-blob-plateau.png)",
+  "harness_snapshot": "harness/godot-harness-p2t-m8/",
+  "layout_source": "同 p2r（M8-FOREST/validation/forest-layout-p2r.json）",
+  "placed": 862,
+  "texture_mem_bytes": 106066432,
+  "draw_calls": {
+    "map-fit": 1600,
+    "out-2x": 411,
+    "village": 107,
+    "village-wide": 483,
+    "field-upper": 104,
+    "river-bank": 155
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.0,
+    "out-2x": 6.6,
+    "village": 6.533,
+    "village-wide": 6.567,
+    "field-upper": 6.7,
+    "river-bank": 6.667
+  },
+  "shadow_params": {
+    "tree": [
+      0.3,
+      0.1,
+      1.0,
+      0.6
+    ],
+    "bush": [
+      0.25,
+      0.08,
+      0.65,
+      0.55
+    ],
+    "scree": [
+      0.2,
+      0.06,
+      0.5,
+      0.45
+    ],
+    "width_factor": 1.2,
+    "tint": [
+      0.44,
+      0.49,
+      0.55
+    ],
+    "plateau": 0.42,
+    "layer_z": 1
+  },
+  "open_items": "阴影参数为探针初值（PROPOSED）待真人美术定版；暗斑形态为椭圆平台（未用冠形剪影模糊）；密林重叠乘色的压暗上限未设；层序改为独立阴影层后 z 排序与遮挡关系仍为探针口径；未改动精灵素材与布局。"
+}
