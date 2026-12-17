@@ -1,0 +1,101 @@
+{
+  "schema": "p2z6-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "跨河桥/渡口占位探针 v4 p2z6：不改布局/贴图/阴影/水面/岸带/木板参数，仅修正 p2z5 栏杆端头与立柱形态——rail_fade=smoothstep(0.16,0.50,wsub) 同时缩放栏杆色带与立柱；立柱改为 post_along（14 px 周期、半宽约 2 px）× post_across（wear 0.28–0.48 的栏杆外半幅）的小方点，压暗 0.34。",
+  "proposal": "仍为程序化木板桥占位（非专用桥素材）。栏杆淡入区间、立柱周期/尺寸/压暗均 PROPOSED，待真人美术定版；桥宽仍与路同宽；无独立栏杆几何、桥墩、桥台、台阶；渡口/踏石/支流小桥未区分。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z6-m8-harness (copy of p2z5-m8; ROOT/prefix + bridge shader only)",
+  "harness_snapshot": "harness/godot-harness-p2z6-m8/",
+  "placed": 1007,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1885,
+    "out-2x": 530,
+    "village": 121,
+    "village-wide": 597,
+    "field-upper": 106,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.533,
+    "village": 6.633,
+    "village-wide": 6.7,
+    "field-upper": 6.733,
+    "river-bank": 6.6
+  },
+  "shader_delta": {
+    "rail_fade": "smoothstep(0.16,0.50,wsub); multiplies rail color mix and posts",
+    "rail_color": "unchanged from p2z5: (0.60,0.52,0.40), railm*0.85*rail_fade",
+    "post_along": "1-smoothstep(0.0,0.14,min(fract((along+7)/14),1-fract(...)))",
+    "post_across": "smoothstep(0.28,0.34,wear)*(1-smoothstep(0.40,0.48,wear))",
+    "post_darkening": "wood *= 1-0.34*post (post already includes rail_fade)",
+    "unchanged": "theta/r=30/15deg quantization, plank 6px/hash/seam/wood colors, side face, abutment, water shadow"
+  },
+  "luma_check_vs_p2z5": {
+    "map-fit": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.109,
+      "diff_max_darker": -0.041,
+      "px_absdiff_gt_0.02": 19,
+      "px_absdiff_gt_0.05": 6,
+      "px_absdiff_gt_0.10": 2,
+      "px_absdiff_gt_0.02_frac": 3e-05
+    },
+    "out-2x": {
+      "diff_mean": 1e-05,
+      "abs_mean": 1e-05,
+      "diff_max_brighter": 0.113,
+      "diff_max_darker": -0.051,
+      "px_absdiff_gt_0.02": 74,
+      "px_absdiff_gt_0.05": 31,
+      "px_absdiff_gt_0.10": 5,
+      "px_absdiff_gt_0.02_frac": 0.00013
+    },
+    "village": {
+      "diff_mean": 1e-05,
+      "abs_mean": 2e-05,
+      "diff_max_brighter": 0.114,
+      "diff_max_darker": -0.052,
+      "px_absdiff_gt_0.02": 143,
+      "px_absdiff_gt_0.05": 68,
+      "px_absdiff_gt_0.10": 12,
+      "px_absdiff_gt_0.02_frac": 0.00024
+    },
+    "village-wide": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.107,
+      "diff_max_darker": -0.043,
+      "px_absdiff_gt_0.02": 35,
+      "px_absdiff_gt_0.05": 16,
+      "px_absdiff_gt_0.10": 2,
+      "px_absdiff_gt_0.02_frac": 6e-05
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    },
+    "river-bank": {
+      "diff_mean": 1e-05,
+      "abs_mean": 2e-05,
+      "diff_max_brighter": 0.117,
+      "diff_max_darker": -0.052,
+      "px_absdiff_gt_0.02": 158,
+      "px_absdiff_gt_0.05": 66,
+      "px_absdiff_gt_0.10": 17,
+      "px_absdiff_gt_0.02_frac": 0.00027
+    }
+  },
+  "open_items": "栏杆仍为 shader 色带而非独立几何；桥头淡入是 mask 软过渡，不是真实桥台/端柱；路口/宽路面方向量化偶发不稳；所有过河点同为木桥，未区分渡口/踏石/小桥；参数 PROPOSED 待真人美术审核；AI 精灵未过双审核/法务。"
+}

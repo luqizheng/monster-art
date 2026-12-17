@@ -1,0 +1,18 @@
+{
+ "file": "water_detail.png",
+ "size": 256,
+ "channels": {
+  "R": "soft low-freq ripple (waves 3-12/256, blur 1.2)",
+  "G": "broad soft sheen patches (ridged waves 4-10, blur 4)",
+  "B": "sparse soft glints (180 dots, blur 1.7)"
+ },
+ "seamless": "integer wave-vector plane waves (period = size) + wrap-mode blur",
+ "stats": {
+  "R_mean": 0.496,
+  "G_mean": 0.515,
+  "G_p95": 0.802,
+  "B_mean": 0.0355,
+  "B_max": 1.0,
+  "glint_px_gt_0.25": 3560
+ }
+}
