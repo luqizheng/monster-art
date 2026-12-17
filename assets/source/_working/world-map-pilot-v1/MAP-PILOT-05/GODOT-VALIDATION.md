@@ -693,6 +693,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 106,066,432 B；稳态 6.53–6.70 ms（冷启动 8.07 ms）；draw call 1600 / 418 / 110 / 489 / 107 / 156。
 - 目检：暗斑自树干基部起、沿右下拖出并由深到浅，灌木/碎石暗点减轻；field-upper 同区域核心 min luma 0.153（p2t 0.150），尾部回升更早（y=460 行 x=755 处 0.23 vs 0.16）。OPEN：仍为椭圆平台（未换树冠剪影）；密林重叠乘色压暗上限未设；靠水树木影子未做水面裁影；参数 PROPOSED 待真人美术定版。
 
+### 阴影口径探针第三轮：树类树冠剪影投影 + 水面裁影（p2v，2026-12-17，Forward Plus）
+
+- 树类（阔叶 3q-b/c、针叶 3q-a/b、林团 3q-c）阴影改为离线预生成的树冠剪影投影贴图（`harness/m8_shadow_crown.py`：精灵 alpha 剪影沿光向剪切 x+=0.62h / y+=0.21h、竖向压扁 0.72、高斯模糊 σ=0.14×冠幅、smoothstep(0.22,0.95) 平台化、尾淡 40%；包围盒中心对齐 树干+(0.34,0.10)×冠幅）；灌木/碎石/芦苇沿用 p2u 平台暗斑；`shadow.gdshader` 增水面裁影（water_mask.r 0.10–0.35 软过渡）。
+- harness `D:\kudi-godot\map-pilot05-p2v-m8-harness`（快照 `harness/godot-harness-p2v-m8/`，含 `shadow.gdshader`、`shadow-blob-taper.png`、5 张 `shadow-crown-*.png` 与 `shadow-crown-meta.json`、`forest-layout.json`）；截图 `validation/godot/p2v-m8/`（6 张 + 总览/近景 sheet + `p2v-vs-p2u-shadow-compare.png` 三栏对照）；统计 `p2v-m8-godot-stats.json`。布局/精灵与 p2r 一致（862 节点）。
+- 计数：placed 862；纹理 106,776,576 B；稳态 6.67–6.90 ms（冷启动 7.87 ms）；draw call 1600 / 418 / 114 / 491 / 107 / 161。
+- 复核：field-upper 最小 luma 0.114（p2u 0.108）；river-bank 水面像素相对 p2u 0 px 变暗>0.02、3902 px 变亮（原溢到水面的阴影被裁掉）。OPEN：树类阴影不做 flip 镜像；密林重叠乘色压暗上限未设；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

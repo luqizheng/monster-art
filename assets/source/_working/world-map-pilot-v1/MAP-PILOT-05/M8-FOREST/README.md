@@ -274,6 +274,17 @@
 - 计数：placed **862**；纹理显存 **106,066,432 B**；稳态 6.53–6.70 ms（冷启动 8.07 ms）；可见 draw call 1600 / 418 / 110 / 489 / 107 / 156。
 - 目检：暗斑自树干基部起始、沿右下方向拖出并由深到浅；灌木/碎石的暗点明显减轻；实测 field-upper 同区域暗斑核心 min luma 0.153（p2t 0.150，同深），尾部回升更早（y=460 行 x=755 处 0.23 vs p2t 0.16）。残留 OPEN：仍为椭圆平台（未换树冠剪影）；密林重叠乘色压暗上限未设；阴影层在地形之上，靠水树木的影子会落到水面、未做水面裁影；参数 PROPOSED 待真人美术定版。
 
+## 3ab. v0.2.27 阴影口径探针第三轮：树类换树冠剪影投影 + 水面裁影（p2v，2026-12-17，CANDIDATE / PROPOSED）
+
+- 背景：p2u 的椭圆暗斑形态固定、不够「随冠形」；且阴影层在地形之上，靠水树木的影子会落到水面。本轮按美术评价的「中改」项推进。
+- 树类（阔叶 3q-b/c、针叶 3q-a/b、林团 3q-c）改为离线预生成的**树冠剪影投影**贴图：取精灵 alpha 剪影（阈值 0.35），沿光向剪切（x+=0.62h、y+=0.21h，h=离树干基部高度）并竖向压扁 0.72 → 高斯模糊 σ=0.14×冠幅 → smoothstep(0.22,0.95) 平台化 → 沿 +x 尾淡 40%；投影包围盒中心对齐 树干+(0.34,0.10)×冠幅；生成脚本 `../harness/m8_shadow_crown.py`，输出 `textures/shadow-crown-<sid>.png` 5 张 + `shadow-crown-meta.json`（记录贴图尺寸与树干基部像素坐标）。贴图按画布像素 1:1 使用（scale=s），不做旋转/翻转。
+- 灌木/碎石/芦苇：沿用 p2u 平台暗斑（`shadow-blob-taper.png`，强度 0.45 / 0.35）。
+- `shadow.gdshader` 增**水面裁影**：`varying wp = (MODEL_MATRIX*vec4(VERTEX,0,1)).xy` → `texture(water_mask, (wp−world_origin)/world_size).r` 在 0.10–0.35 软过渡乘掉阴影；路/田/草上仍正常落影。
+- 未改：布局（`forest-layout.json` 同 p2r，862 节点）、精灵素材、地形与图层、乘色 tint 与独立阴影层 z=1。
+- harness `D:\kudi-godot\map-pilot05-p2v-m8-harness`（p2u 拷贝；快照 `../harness/godot-harness-p2v-m8/`，含 `shadow.gdshader`、`shadow-blob-taper.png`、5 张 `shadow-crown-*.png` 与 meta）；截图 `../validation/godot/p2v-m8/`；对照图 `p2v-vs-p2u-shadow-compare.png`（p2u / p2v / demo 三栏）；统计 `p2v-m8-godot-stats.json`。
+- 计数：placed **862**；纹理显存 **106,776,576 B**；稳态 6.67–6.90 ms（冷启动 7.87 ms）；可见 draw call 1600 / 418 / 114 / 491 / 107 / 161。
+- 复核：field-upper 最小 luma 0.114（p2u 0.108，同量级）；river-bank 水面像素相对 p2u 无任何变暗>0.02、3902 px 变亮（原溢到水面的阴影被裁掉）。残留 OPEN：树类阴影不做 flip 镜像；密林重叠乘色压暗上限未设；林团剪影为平滑轮廓；参数 PROPOSED 待真人美术定版。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -321,3 +332,4 @@
 | 0.2.24 | 2026-12-17 | §3y（岸线/p2r）：新生成香蒲/芦苇候选精灵替换 p2q 占位灌木，位置不变（862，岸线替换 120）；p2r-m8 harness 复测 6 截图（`validation/godot/p2r-m8/`），纹理 106.1 MB、稳态 6.53–6.60 ms；避让复核全 0；新精灵 AI 候选待双审核/法务复核 | CANDIDATE / PROPOSED |
 | 0.2.25 | 2026-12-17 | §3z（阴影/p2t）：贴地平台型暗斑（平台 42% 半径 + smoothstep 羽化）× 乘色 tint(0.44,0.49,0.55) 保留草纹 + 独立阴影层 z=1；中心=接触点+(0.30,0.10)×冠幅、宽 1.20×冠幅；p2t-m8 harness 复测 6 截图（`validation/godot/p2t-m8/`，含前后对照），纹理 106.1 MB、稳态 6.53–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.26 | 2026-12-17 | §3aa（阴影/p2u）：平台 0.42→0.24 + 沿光向尾淡 40% + 长轴沿光向倾斜 18.4°；灌木强度 0.65→0.45、碎石 0.50→0.35；p2u-m8 harness 复测 6 截图（`validation/godot/p2u-m8/`，含 p2t/p2u/demo 三栏对照），纹理 106.1 MB、稳态 6.53–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.27 | 2026-12-17 | §3ab（阴影/p2v）：树类阴影换树冠剪影投影（剪切+压扁 0.72+模糊 σ0.14c+平台化+尾淡 40%），灌木/碎石/芦苇沿用 p2u 暗斑；shadow.gdshader 增水面裁影（water_mask.r 0.10–0.35）；p2v-m8 harness 复测 6 截图（`validation/godot/p2v-m8/`，含 p2u/p2v/demo 三栏对照），纹理 106.8 MB、稳态 6.67–6.90 ms；布局/精灵未改（862）；水面裁影实测 0 px 变暗；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

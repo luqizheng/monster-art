@@ -1,0 +1,115 @@
+{
+  "schema": "p2v-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "Shadow口径探针 p2v：树类（阔叶3q-b/c、针叶3q-a/b、林团3q-c）阴影由椭圆暗斑改为「树冠剪影投影」——精灵 alpha 剪影沿光向剪切(kx=0.62,ky=0.21) + 竖向压扁 0.72 → 高斯模糊 σ=0.14×冠幅 → smoothstep(0.22,0.95) 平台化 → 沿 +x 尾淡 40%；投影包围盒中心对齐树干+(0.34,0.10)×冠幅。灌木/碎石/芦苇沿用 p2u 平台暗斑（强度 0.45/0.35）。shadow.gdshader 增水面裁影（water_mask.r 0.10–0.35 软过渡）。布局/精灵/地形不变（862 节点）。",
+  "proposal": "树类阴影贴图为逐模板预生成（harness/m8_shadow_crown.py → shadow-crown-<sid>.png + shadow-crown-meta.json，按画布像素 1:1 使用，scale=s，不做旋转/翻转）；乘色 tint=(0.44,0.49,0.55)、blend_mul、独立阴影层 z=1 与 p2t/p2u 相同。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2v-m8-harness (copy of p2u-m8; crown shadow textures + meta + water-clip shader)",
+  "harness_snapshot": "harness/godot-harness-p2v-m8/",
+  "layout_source": "同 p2r/p2t/p2u（M8-FOREST/validation/forest-layout-p2r.json）",
+  "placed": 862,
+  "texture_mem_bytes": 106776576,
+  "draw_calls": {
+    "map-fit": 1600,
+    "out-2x": 418,
+    "village": 114,
+    "village-wide": 491,
+    "field-upper": 107,
+    "river-bank": 161
+  },
+  "avg_frame_ms": {
+    "map-fit": 7.867,
+    "out-2x": 6.7,
+    "village": 6.767,
+    "village-wide": 6.667,
+    "field-upper": 6.9,
+    "river-bank": 6.767
+  },
+  "shadow_params": {
+    "tree_silhouette": {
+      "kx": 0.62,
+      "ky": 0.21,
+      "squash_y": 0.72,
+      "sigma_f": 0.14,
+      "cx_f": 0.34,
+      "cy_f": 0.1,
+      "taper": 0.4,
+      "smoothstep": [
+        0.22,
+        0.95
+      ]
+    },
+    "bush": [
+      0.25,
+      0.08,
+      0.45,
+      0.55
+    ],
+    "scree": [
+      0.2,
+      0.06,
+      0.35,
+      0.45
+    ],
+    "width_factor": 1.2,
+    "tint": [
+      0.44,
+      0.49,
+      0.55
+    ],
+    "plateau": 0.24,
+    "tail_taper": 0.4,
+    "tilt_deg": 18.4,
+    "water_clip": {
+      "mask_channel": "water_mask.r",
+      "smoothstep": [
+        0.1,
+        0.35
+      ]
+    },
+    "layer_z": 1
+  },
+  "crown_shadow_bbox_crown_units": {
+    "broadleaf-3q-b": [
+      -0.16,
+      0.82,
+      -0.21,
+      0.35
+    ],
+    "broadleaf-3q-c": [
+      -0.19,
+      0.81,
+      -0.19,
+      0.36
+    ],
+    "conifer-3q-a": [
+      -0.16,
+      0.86,
+      -0.2,
+      0.44
+    ],
+    "conifer-3q-b": [
+      -0.16,
+      0.84,
+      -0.19,
+      0.47
+    ],
+    "forest-cluster-3q-c": [
+      -0.15,
+      0.85,
+      -0.17,
+      0.35
+    ]
+  },
+  "luma_check": {
+    "p2v_field_upper_min_luma": 0.114,
+    "p2u_field_upper_min_luma": 0.108,
+    "p2v_p0.5pct": 0.163,
+    "p2u_p0.5pct": 0.159,
+    "water_clip_check": "river-bank 视图水面像素(p2v 与 p2u 比)：水上无任何像素变暗>0.02；3902 px 变亮>0.02（原 p2u 阴影溢到水面的部分被裁掉）"
+  },
+  "open_items": "阴影参数为探针初值（PROPOSED）待真人美术定版；树类阴影不做翻转（flip 时剪影不镜像）；密林重叠乘色压暗上限未设；林团（3q-c）与单独树共用剪影法，叶簇凹凸为平滑轮廓、未做细节叶形；水面裁影仅对 water_mask 生效，路/田上仍正常落影。"
+}
