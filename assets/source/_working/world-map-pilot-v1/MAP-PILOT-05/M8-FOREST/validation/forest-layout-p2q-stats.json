@@ -1,0 +1,34 @@
+{
+  "schema": "m8-forest-layout-p2q-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "M8-FOREST/validation/forest-layout-p2p.json",
+  "seed": 20261231,
+  "world": [
+    4096,
+    2304
+  ],
+  "before_p2p": 742,
+  "after_p2q": 862,
+  "added_shore": 120,
+  "counts_by_id": {
+    "l3-forest-cluster-3q-c": 44,
+    "l3-tree-conifer-3q-b": 79,
+    "l3-tree-broadleaf-3q-b": 173,
+    "l3-tree-conifer-3q-a": 97,
+    "l3-tree-broadleaf-3q-c": 175,
+    "l3-bush-3q-d": 124,
+    "l3-bush-3q-e": 163,
+    "l3-rock-scree-3q-b": 7
+  },
+  "shore_params": {
+    "shore_water_R": [
+      0.05,
+      0.3
+    ],
+    "min_spacing_world_px": 18.0,
+    "target": 120,
+    "grass_weight_min": 0.6,
+    "note": "shore vegetation reuses bush 3q-d/e as placeholder; dedicated reed/cattail sprites are a later asset task"
+  },
+  "open_items": "芦苇/香蒲专用精灵未出，当前为矮丛占位；岸线植被种类/密度/色板/高低层次待真人美术定版；是否在岸坡保留裸土滩地由美术与模拟层决定。"
+}

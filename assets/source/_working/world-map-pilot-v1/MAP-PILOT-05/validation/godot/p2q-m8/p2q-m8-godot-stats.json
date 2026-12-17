@@ -1,0 +1,42 @@
+{
+  "schema": "p2q-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "Shoreline vegetation probe: place low-bush placeholders along the water edge to verify shoreline position, banding and spacing; dedicated reed/cattail sprites are a later asset task.",
+  "proposal": "Deterministic sample on the water shallow-edge band (R 0.05–0.30) and adjacent grass; grass_w>0.60; min spacing 18 world px; avoid deep water (R>=0.30 and 3x3 neighbourhood R>=0.42), roads/shoulders, fields and the settlement ring. Reuses bush 3q-d/e as placeholder sprites.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2q-m8-harness (copy of p2p-m8; forest-layout.json swapped for p2q layout)",
+  "harness_snapshot": "harness/godot-harness-p2q-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout-p2q.json (862 sprites; derived from p2p 742)",
+  "before_p2p": 742,
+  "after_p2q": 862,
+  "added_shore": 120,
+  "post_check": {
+    "shore_in_deep_water": 0,
+    "shore_on_field": 0,
+    "shore_on_road": 0,
+    "shore_in_village": 0
+  },
+  "placed": 862,
+  "placeholders": 14,
+  "texture_mem_bytes": 106032128,
+  "draw_calls": {
+    "map-fit": 1753,
+    "out-2x": 450,
+    "village": 118,
+    "village-wide": 522,
+    "field-upper": 118,
+    "river-bank": 169
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.033,
+    "out-2x": 6.6,
+    "village": 6.567,
+    "village-wide": 6.633,
+    "field-upper": 6.6,
+    "river-bank": 6.633
+  },
+  "open_items": "芦苇/香蒲专用精灵未出，当前为矮丛占位；岸线植被种类/密度/色板/高低层次待真人美术定版；是否在岸坡保留裸土滩地由美术与模拟层决定；本轮未改地形/材质，阴影参数仍挂起。"
+}

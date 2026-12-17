@@ -664,6 +664,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 622 → 742（补乔木/林团 90、灌木 30；碎石 7）；纹理 106,032,128 B；稳态 6.50–6.70 ms（冷启动 8.07 ms）；draw call 1513 / 368 / 111 / 423 / 118。避让复核：on_road / on_field / on_water / 环内非灌木均为 0。
 - 目检：中部与右侧林带较 p2o 更饱满，聚落环内仍只有灌木与占位房屋、田块内无树。OPEN：补密数量/密度权重为探针初值待美术定版；碎石未补发；可行域内是否补足避让损失、饱满度目标由正式分区接模拟层后决定；本轮未改地形/材质，阴影参数仍挂起。参数 PROPOSED，布局 CANDIDATE。
 
+### 岸线过渡植被探针：沿水路边缘放矮丛占位（p2q，2026-12-17，Forward Plus）
+
+- 背景：demo 河岸/池塘边长芦苇与丛树，现役岸线为裸草直接接水。`harness/m8_shore_layout_p2q.py` 在 water mask 贴岸浅边（R 0.05–0.30）及紧邻草地采样矮丛，复用现役灌木 3q-d/e 做占位；专用芦苇/香蒲精灵后续接素材流程。草地权重 grass_w>0.60，最小间距 18 世界 px；避开深水（R≥0.30 且 3×3 邻域 R≥0.42）、路网路肩、农田、聚落环，与既有精灵间距避让。
+- harness `D:\kudi-godot\map-pilot05-p2q-m8-harness`（快照 `harness/godot-harness-p2q-m8/`，含岸线布局 `forest-layout.json`）；截图 `validation/godot/p2q-m8/`（含 `river-bank` 河岸近景）；总览 `m8-p2q-overview-sheet.png` / `m8-p2q-maxzoom-sheet.png`；统计 `p2q-m8-godot-stats.json`；布局 `M8-FOREST/validation/forest-layout-p2q.json`、统计 `forest-layout-p2q-stats.json`。
+- 计数：placed 742 → 862（岸线矮丛 120）；纹理 106,032,128 B；稳态 6.57–6.63 ms（冷启动 8.03 ms）；draw call 1753 / 450 / 118 / 522 / 118 / 169。避让复核：岸线节点落深水/田/路/聚落环均为 0。
+- 目检：矮丛沿河与池塘边缘成带、未压深水，与既有灌木混排读作岸边草灌。OPEN：芦苇/香蒲专用精灵未出，当前为矮丛占位；岸线植被种类/密度/色板/高低层次待美术定版；岸坡是否保留裸土滩地由美术与模拟层决定；本轮未改地形/材质，阴影参数仍挂起。参数 PROPOSED，布局 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

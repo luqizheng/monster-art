@@ -61,3 +61,4 @@
 | 0.1.4 | 2026-12-17 | L5 聚落占位探针 p2n：环路内 14 个程序化低模房屋占位块验证位置/间距/尺度，非可复用资产；p2n harness 复测 5 截图（`validation/godot/p2n-m8/`，纹理 106.0 MB、稳态 6.53–6.73 ms）；正式聚落接模拟层、真房舍走建筑套件 P0 | CANDIDATE / PROPOSED |
 | 0.1.5 | 2026-12-17 | L3 分布层避让探针 p2o：精灵避开水路/路网路肩/农田/聚落环，770→622（移除 148），环内仅留灌木；p2o harness 复测 5 截图（`validation/godot/p2o-m8/`，纹理 106.0 MB、稳态 6.63–6.73 ms）；避让口径 PROPOSED 待美术定版，被移节点本轮不补发 | CANDIDATE / PROPOSED |
 | 0.1.6 | 2026-12-17 | L3 林带补密探针 p2p：避让可行域内按密度加权补抽乔木/灌木，622→742（补 90 树 + 30 灌木，碎石不补）；p2p harness 复测 5 截图（`validation/godot/p2p-m8/`，纹理 106.0 MB、稳态 6.50–6.70 ms）；避让复核全 0，补密数量/权重 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.1.7 | 2026-12-17 | 岸线过渡植被探针 p2q：沿水路浅边及紧邻草地放矮丛占位（复用灌木精灵），742→862（岸线 +120）；p2q harness 复测 6 截图（`validation/godot/p2q-m8/`，纹理 106.0 MB、稳态 6.57–6.63 ms）；避让复核全 0，芦苇专用精灵/种类/密度/色板 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
