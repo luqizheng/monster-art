@@ -1,7 +1,7 @@
-# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2y-m8）
+# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z3-m8）
 
 **状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
-**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `903ab22`（p2z2，含 p2y 水材 + p2z 岸带 + p2z2 岸边装饰）；harness 快照 [harness/godot-harness-p2z2-m8/](harness/godot-harness-p2z2-m8/)（与 `D:\kudi-godot\map-pilot05-p2z2-m8-harness` 同源）；实测数据见 [validation/godot/p2z2-m8/p2z2-m8-godot-stats.json](validation/godot/p2z2-m8/p2z2-m8-godot-stats.json)（p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `d0007fe`（p2z3，含 p2y 水材 + p2z 岸带 + p2z2 岸边装饰 + p2z3 跨河桥面占位）；harness 快照 [harness/godot-harness-p2z3-m8/](harness/godot-harness-p2z3-m8/)（与 `D:\kudi-godot\map-pilot05-p2z3-m8-harness` 同源）；实测数据见 [validation/godot/p2z3-m8/p2z3-m8-godot-stats.json](validation/godot/p2z3-m8/p2z3-m8-godot-stats.json)（p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
 **维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
 
 ## 1. 复现入口
@@ -11,8 +11,8 @@
 | 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
 | 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
-| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z2-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
-| 产出 | `shots/m8-p2z2-{key}.png`，6 个固定视图 |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z3-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2z3-{key}.png`，6 个固定视图 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -25,13 +25,13 @@
 | field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
 | river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
 
-**性能实测（p2z2）：** 放置精灵 **1007** 个（862 + 岸边装饰 145）；纹理显存 107,657,728 B（p2z/p2z2 未新增贴图）；稳态帧时间 6.47–6.70 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（比 p2z 各 +2×新增精灵数，阴影层不增 draw call）。
+**性能实测（p2z3）：** 放置精灵 **1007** 个（同 p2z2）；纹理显存 107,657,728 B（p2z3 未新增贴图）；稳态帧时间 6.47–6.73 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（与 p2z2 完全一致，桥面为片断内计算不增 draw call）。
 
 ## 2. 渲染层次（自下而上）
 
 | 层 | z | 实现 | 说明 |
 | ---- | ---- | ---- | ---- |
-| 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加 → 农田叠加 |
+| 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加（跨河段换木板桥面 p2z3）→ 农田叠加 |
 | 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
 | 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json` = `forest-layout-p2z2.json`，**1007 节点** = p2r 862 + 岸边装饰 145） | 既有 862 节点与 p2r 相同；p2z2 追加 60 丛 121 株芦苇 + 24 个缩小版岸石（见 §5 末行） |
 | 聚落占位 | `int(py)+1520` | `main.gd` 程序化低模房屋块（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，rng seed 20261229） | 仅占位，非正式建筑资产（建筑套件 P0 另做） |
@@ -63,6 +63,8 @@
 | 土路心 | `road_center` | (0.678, 0.592, 0.298) | #AD974C | demo 抽样起点，CANDIDATE |
 | 金麦 | `field_wheat` | (0.824, 0.643, 0.302) | #D2A44D | demo 抽样起点，CANDIDATE |
 | 绿菜 | `field_green` | (0.431, 0.518, 0.235) | #6E843C | demo 抽样起点，CANDIDATE |
+| 桥面木板暗色 | 代码常量 `wood_dark` | (0.430, 0.320, 0.200) | #6E5233 | p2z3 新增，PROPOSED |
+| 桥面木板亮色 | 代码常量 `wood_light` | (0.640, 0.510, 0.330) | #A38254 | p2z3 新增，PROPOSED |
 
 ### 3.3 阴影与聚落（`shadow.gdshader` / `main.gd`，p2y 未改）
 
@@ -206,13 +208,83 @@ col = mix(col, water, wa);
 
 p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略提亮，极值 +0.213/−0.266 即暗泥岸与浅水线），整图亮度均值变化 <0.0013；无水无岸的 field-upper 逐像素 0 变化；水色/水材/阴影/路网/农田/地形/精灵未改。
 
+### 4.7 跨河桥面占位（p2z3）
+
+路压在水面的路段（`wa_raw` 高）不再直接显示黄色路带，而在片断内换成程序化木板桥面（`stitch.gdshader` 路网段，位于 `col = mix(col, road, ra)` 之前）：
+
+```glsl
+float wsub = smoothstep(0.10, 0.38, wa_raw);
+if (wsub > 0.001 && ra > 0.001) {
+    float r = 30.0;  // 圆周半径（世界 px）
+    float mxx = 0.0, mxy = 0.0, myy = 0.0;
+    for (int k = 0; k < 12; k++) {
+        float a = float(k) * 0.5235988;   // 30° 步进
+        vec2 u = vec2(cos(a), sin(a));
+        float rv = texture(road_mask, (w + u * r) / world_size).r;
+        mxx += rv * u.x * u.x; mxy += rv * u.x * u.y; myy += rv * u.y * u.y;
+    }
+    float th = 0.5 * atan(2.0 * mxy, mxx - myy);          // 路切线（mod π）
+    float thq = floor(th / 0.2617994 + 0.5) * 0.2617994;  // 量化 15° 步进
+    vec2 tan = vec2(cos(thq), sin(thq));
+    vec2 nrm = vec2(-tan.y, tan.x);
+    float along = dot(w, tan);
+    float across = dot(w, nrm);
+    float plank = 0.5 + 0.5 * sin(along * 0.42 + 0.5 * sin(across * 0.05));
+    float seam = smoothstep(0.86, 0.99, plank);
+    vec3 wood = mix(vec3(0.43, 0.32, 0.20), vec3(0.64, 0.51, 0.33), plank);
+    wood *= 0.96 + 0.04 * sin(across * 0.33 + along * 0.19);
+    wood *= 1.0 - 0.38 * seam;
+    float edge_dark = mix(0.50, 1.0, smoothstep(0.10, 0.50, wear));
+    wood *= edge_dark;
+    col = mix(col, mix(road, wood, wsub), ra);
+} else {
+    col = mix(col, road, ra);
+}
+```
+
+| 参数 | 值 | 作用 |
+| ---- | ---- | ---- |
+| 触发 `wsub` | `smoothstep(0.10, 0.38, wa_raw)` | 路覆盖且水覆盖达到 0.10–0.38 起逐步换桥面；水外仍是土路 |
+| 方向采样半径 `r` | 30 世界 px，12 方向（30° 步进） | 圆上取 `road_mask.r`（路面内 1、带外 0）做二阶矩；路半宽约 44 px 以内各向异性足够 |
+| 路向 `th` | `0.5·atan(2mxy, mxx−myy)` | 主方向 = 沿路方向（实测中心区约 −40°~−55°，边缘少数乱值） |
+| 方向量化 `thq` | 15°（0.2617994 rad）步进取整 | 同一桥段方向锁成常量，`dot(w,tan)` 沿直线推进；不量化会让条纹随方向渐变卷成指纹状 |
+| 木板条纹 `plank` | `0.5 + 0.5·sin(along·0.42 + 0.5·sin(across·0.05))` | 沿路向周期 2π/0.42≈15 世界 px；across 慢摆 0.5 使木板略弯不完全笔直 |
+| 板缝 `seam` | `smoothstep(0.86, 0.99, plank)`，`wood *= 1 − 0.38·seam` | 木板间深色缝 |
+| 木色 | `mix((0.43,0.32,0.20), (0.64,0.51,0.33), plank)` | 深/浅木色随木板明暗摆动 |
+| 木纹 | `× (0.96 + 0.04·sin(across·0.33 + along·0.19))` | 极弱低频木纹（旧版 `sin(across·2.1)` 周期 ~3 px 是细碎颗粒主因，已弃） |
+| 边梁 `edge_dark` | `mix(0.50, 1.0, smoothstep(0.10, 0.50, wear))` | 路肩处（wear 低）压暗成深色边梁 |
+
+**试调轨迹：**
+
+| 版本 | 试了什么 | 结果 | 处置 |
+| ---- | ---- | ---- | ---- |
+| p2z3 v1 | `wear` G 世界梯度求法线 → 木纹 | G 是 0.8 平台，梯度只在边缘，中心无稳定方向 → 土色噪点 | 弃用 |
+| p2z3 v2 | 12 向圆周二阶矩，r=16 | r≈16 < 路半宽 ~22 → 各向同性，theta 随机 → 细碎颗粒 | 弃用 |
+| p2z3 v3 | r=30，保留 `sin(across·2.1)` 高频木纹 | 方向稳定但 3 px 周期颗粒盖住木板条 | 弃用 |
+| p2z3 v4 | 去掉高频木纹（改 0.33/0.19 低频），方向随像素连续变化 | 条纹卷成指纹状漩涡（`dot(w,tan(w))` 中 ‖w‖·dθ/dx 项把相位梯度放大数倍） | 弃用 |
+| **p2z3 v5（现行）** | 在 v4 基础上 theta 量化 15° 步进 | 跨河段出现清晰平行木板条 + 板缝 + 两侧深色边梁，三处跨河点（河岸视图右上、聚落环路、右下）均生效 | **定稿（探针初值，PROPOSED 待美术定版）** |
+
+### 4.8 实测复核（p2z3 vs p2z2，同视图逐像素 luma）
+
+| 视图 | 变化均值 | 绝对差均值 | 最暗 | abs差>0.02 px | abs差>0.05 px | abs差>0.10 px |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+| river-bank | −0.00164 | 0.00164 | −0.257 | 8,272（1.40%） | 6,974 | 4,654 |
+| village | −0.00129 | 0.00129 | −0.254 | 6,708（1.14%） | 5,576 | 3,778 |
+| out-2x | −0.00073 | 0.00073 | −0.255 | 3,741（0.63%） | 3,134 | 2,101 |
+| village-wide | −0.00032 | 0.00032 | −0.254 | 1,679（0.28%） | 1,399 | 938 |
+| map-fit | −0.00018 | 0.00018 | −0.246 | 947（0.16%） | 790 | 531 |
+| field-upper（无水） | 0.0000 | 0.0000 | 0 | 0 | 0 | 0 |
+
+变化只出现在桥面覆盖的路×水重叠像素（比黄路带暗约 0.25），整体亮度均值变化 ≤0.0017；无水无桥的 field-upper 逐像素 0 变化；其他层未改。
+
 ## 5. 其他图层现行参数（速查）
 
 | 图层 | 参数 | 值 / 公式 |
 | ---- | ---- | ---- |
 | 地形混合 | one-hot mask `mask_tex`（R 草 / G 土 / B 岩）归一 | `m /= max(m.r+m.g+m.b, 1e-4)` |
 | 地形着色 | `terrain()` | `bg = base(w/world_size)`；`lg = luma(bg)/mean_t`；`clamp(detail(w/tile_t)·lg, 0, 1)` |
-| 路网 | 覆盖 `rm.r`、磨损 `rm.g` | `road = mix(road_edge, road_center, wear)`；斑驳 `road *= 0.95 + 0.05·sin(w.x×0.05)·sin(w.y×0.043)`；叠在水面之上（跨河为占位桥） |
+| 路网 | 覆盖 `rm.r`、磨损 `rm.g` | `road = mix(road_edge, road_center, wear)`；斑驳 `road *= 0.95 + 0.05·sin(w.x×0.05)·sin(w.y×0.043)`；叠在水面之上 |
+| 跨河桥面（p2z3） | `wsub = smoothstep(0.10, 0.38, wa_raw)` 且 `ra>0.001` | 路向：12 向圆周（r=30）二阶矩 + 15° 量化；`plank = 0.5+0.5·sin(along·0.42 + 0.5·sin(across·0.05))`；`seam=smoothstep(0.86,0.99,plank)`，`wood *= 1−0.38·seam`；木色 `(0.43,0.32,0.20)→(0.64,0.51,0.33)`；木纹 `× (0.96+0.04·sin(across·0.33+along·0.19))`；边梁 `edge_dark = mix(0.50,1.0,smoothstep(0.10,0.50,wear))`；`col = mix(col, mix(road, wood, wsub), ra)`（详见 §4.7） |
 | 农田 | 覆盖 `fm.r`、作物 `fm.g`（0 麦 → 1 菜） | `field = mix(field_wheat, field_green, crop)`；垄行 `field *= 0.93 + 0.07·(0.5+0.5·sin(w.y×0.35 + w.x×0.12))`；低频 `field *= 0.97 + 0.03·sin(w.x×0.021)·sin(w.y×0.019)`；叠在路网之上 |
 | 阴影着色 | `shadow.gdshader` | `blend_mul`；`a = tex.a × strength`；水面裁影 `a *= 1 − smoothstep(0.10, 0.35, water_mask.r)`；`COLOR = mix(1, tint, a)` |
 | 阴影分型 | `SHADOW` | tree [0.30, 0.10, 1.00, 0.60]；bush [0.25, 0.08, 0.45, 0.55]；scree [0.20, 0.06, 0.35, 0.45]（依次为偏移 x、偏移 y、强度、宽比）；4 项里第 3 项作为 strength，树类改用剪影贴图时取 `strength × atten` |
@@ -225,7 +297,7 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 
 ## 6. 工作流（用了哪些 workflow）
 
-**结论先说：p2y 水面材质没有使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
+**结论先说：p2y 水面材质、p2z 岸带、p2z3 桥面均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
 
 **p2y 水面链路（按执行顺序）：**
 
@@ -240,6 +312,8 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 | 7 | 回写文档与校验 | 文档提交 + `python scripts/validate_art_pipeline.py` + `python -m unittest discover -s tests` | — | `PASS:`，单测 4 项 OK |
 | 8（p2z） | 河岸带 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z-m8/stitch.gdshader` 水面段（复用 `water_detail.r` 与 `detail_soil` 做斑驳与颗粒）+ `main.gd` 改 ROOT/前缀 | 同上 Godot 渲染 6 视图 | `harness/godot-harness-p2z-m8/`；`harness/p2z_m8_archive.py` → `validation/godot/p2z-m8/`（6 图、overview/maxzoom sheet、`p2z-vs-p2y-bank-compare.png` 三栏、`p2z-m8-godot-stats.json`） |
 | 9（p2z2） | 岸边装饰加密 | `harness/m8_shore_decor_p2z2.py`（seed 20261232）：在 `forest-layout-p2r.json` 之后追加成丛芦苇 + 缩小版岸石 → `M8-FOREST/validation/forest-layout-p2z2.json` + stats；`D:\kudi-godot\map-pilot05-p2z2-m8-harness`（p2z 拷贝，仅换 ROOT/前缀与 forest-layout.json） | Godot 渲染 6 视图 | `harness/godot-harness-p2z2-m8/`；`harness/p2z2_m8_archive.py` → `validation/godot/p2z2-m8/`（6 图、overview/maxzoom sheet、`p2z2-vs-p2z-shore-compare.png` 三栏、`p2z2-m8-godot-stats.json`）；layout 与 stats 在 `M8-FOREST/validation/` |
+
+| 10（p2z3） | 跨河桥面占位 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z3-m8/stitch.gdshader` 路网段（`wsub` 桥面分支，§4.7 公式）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z3-m8-harness`（p2z2 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z3-m8/`；`harness/p2z3_m8_archive.py` → `validation/godot/p2z3-m8/`（6 图、overview/maxzoom sheet、`p2z3-vs-p2z2-bridge-compare.png` 三栏、`p2z3-m8-godot-stats.json`） |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -259,10 +333,10 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 ```powershell
 # 1) 生成水纹贴图（覆盖写入 p2y harness textures/）
 python harness\m8_water_detail.py
-# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z2 harness
-& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z2-m8-harness" --resolution 1024x576
-# 3) 归档 + 校验（p2z2 需先生成 layout：python harness\m8_shore_decor_p2z2.py 并复制到 harness\forest-layout.json）
-python harness\p2z2_m8_archive.py
+# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z3 harness
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z3-m8-harness" --resolution 1024x576
+# 3) 归档 + 校验（p2z3 无新增布局/贴图，直接归档）
+python harness\p2z3_m8_archive.py
 python scripts\validate_art_pipeline.py
 python -m unittest discover -s tests
 ```
@@ -275,7 +349,8 @@ python -m unittest discover -s tests
 - 水纹为程序化噪声，不是手绘/实拍水体；**无流向**（未随河道方向拉伸/旋转水纹）、**无动画**（波纹流动/闪动）、**无方向性高光/反射**；`water_tile` 与各权重为试调取值。
 - 岸影带只按 mask 的覆盖软边 `wa` 取中段（贴岸暗圈），未区分受光/背光岸。
 - 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
-- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、**跨河桥/渡口占位（建议下一轮）**、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
+- 跨河桥面（p2z3）为程序化木板占位：木板周期 ~15 世界 px、木色、板缝强度、边梁压暗、15° 方向量化与 r=30 采样均为 PROPOSED；**无栏杆、无桥墩、无桥头/岸边衔接过渡；渡口未单独区分**；桥面风格（纯木板 / 带栏杆 / 与渡口区分）待真人美术定版。
+- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
 
 ## 8. 变更记录
 
@@ -284,3 +359,4 @@ python -m unittest discover -s tests
 | 2026-12-17 | `acfbaca`（p2y） | 初版登记：参数/配色/工作流为 p2y-m8 现行基线（水面水纹细节贴图为本轮新增；阴影/路网/农田/聚落为既往轮次沿用）。 |
 | 2026-12-17 | `7298ce4`（p2z） | 河岸带探针：§3.1 增 3 色（湿泥/砂砾/水线）；§4.3 公式更新为 p2y 水材 + p2z 岸带（收窄水陆过渡、岸带断续、干湿渐变、水线断续，12 项新参数）；§4.5 增 p2z v1/v2；§4.6 增 p2z vs p2y 实测；§6 增第 8 步；基线改为 `7298ce4`。 |
 | 2026-12-17 | `903ab22`（p2z2） | 岸边装饰加密探针：§2 精灵行改为 1007 节点；§5 增「岸边装饰（p2z2）」行（60 丛 121 株芦苇 + 24 岸石的分布/尺度/密度参数，seed 20261232）；§6 增第 9 步；§7 更新；基线改为 `903ab22`。 |
+| 2026-12-17 | `d0007fe`（p2z3） | 跨河桥/渡口占位探针：§3.2 增木色 2 色（wood_dark/wood_light）；§4.7 增桥面片断公式、参数表（r=30/12 向、15° 量化、plank 0.42、seam 0.86–0.99 ×0.38、木纹、边梁）与 v1–v5 试调轨迹；§4.8 增 p2z3 vs p2z2 实测；§5 增「跨河桥面（p2z3）」行、路网行去掉「跨河为占位桥」括注；§6 增第 10 步；§7 更新；基线改为 `d0007fe`。 |
