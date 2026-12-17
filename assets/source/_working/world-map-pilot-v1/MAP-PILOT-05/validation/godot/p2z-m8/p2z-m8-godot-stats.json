@@ -1,0 +1,154 @@
+{
+  "schema": "p2z-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "河岸带探针 p2z：stitch.gdshader 水路段落内加程序化岸带（不新增贴图）——水陆覆盖由 wa 收窄为 smoothstep(0.30,0.70,wa)；岸带 bank_band = smoothstep(0.03,0.22,wa)×(1−smoothstep(0.36,0.62,wa)) × (0.35+0.65·smoothstep(0.28,0.62,bpos))（断续）；颜色 wet_mud (0.365,0.330,0.245) × (0.55+0.45·grain) 到 sand (0.575,0.515,0.385) × (0.60+0.40·grain)，wetw = smoothstep(0.10,0.34,wa)；（grain=土质细节归一化亮度；bpos=water_detail.r 按 water_tile×1.75 大尺度采样）；水线 rim = smoothstep(0.55,0.63,wa)×(1−smoothstep(0.66,0.80,wa)) × (0.30+0.70·smoothstep(0.40,0.62,bpos))，mix 0.17 → (0.70,0.79,0.80)；p2y 水纹起伏/亮区/碎光/岸影/浅滩提亮、水色常量、water_mask、阴影/路网/农田/地形/精灵全部不变。",
+  "proposal": "参数为 p2z v2 定稿探针初值（PROPOSED 待真人美术定版）。",
+  "rejected_variants": "v1：bank_band 0.04–0.24 / 1−smoothstep(0.34,0.58)、斑驳 0.55+0.45、wet_mud (0.335,0.300,0.222)、rim smoothstep(0.56,0.66)×(1−smoothstep(0.70,0.84)) ×0.22 → 窄河段整圈像等宽描边、水线偏亮；v2 定稿见上。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z-m8-harness (copy of p2y-m8; + ROOT/shot prefix; stitch.gdshader water block)",
+  "harness_snapshot": "harness/godot-harness-p2z-m8/",
+  "layout_source": "同 p2r–p2y（未改，862 节点）",
+  "placed": 862,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1600,
+    "out-2x": 416,
+    "village": 113,
+    "village-wide": 491,
+    "field-upper": 106,
+    "river-bank": 160
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.767,
+    "village": 6.733,
+    "village-wide": 6.7,
+    "field-upper": 6.667,
+    "river-bank": 6.667
+  },
+  "bank_params": {
+    "water_alpha_smoothstep": [
+      0.3,
+      0.7
+    ],
+    "band": [
+      [
+        0.03,
+        0.22
+      ],
+      [
+        0.36,
+        0.62
+      ]
+    ],
+    "band_patch": [
+      0.35,
+      0.65,
+      [
+        0.28,
+        0.62
+      ]
+    ],
+    "bpos_tile_mult": 1.75,
+    "wet_mud": [
+      0.365,
+      0.33,
+      0.245
+    ],
+    "wet_mud_grain": [
+      0.55,
+      0.45
+    ],
+    "sand": [
+      0.575,
+      0.515,
+      0.385
+    ],
+    "sand_grain": [
+      0.6,
+      0.4
+    ],
+    "wetw_smoothstep": [
+      0.1,
+      0.34
+    ],
+    "rim": [
+      [
+        0.55,
+        0.63
+      ],
+      [
+        0.66,
+        0.8
+      ]
+    ],
+    "rim_patch": [
+      0.3,
+      0.7,
+      [
+        0.4,
+        0.62
+      ]
+    ],
+    "rim_mix": 0.17,
+    "rim_color": [
+      0.7,
+      0.79,
+      0.8
+    ]
+  },
+  "luma_check_vs_p2y": {
+    "map-fit": {
+      "diff_mean": -0.0006,
+      "abs_mean": 0.0012,
+      "diff_max_brighter": 0.219,
+      "diff_max_darker": -0.368,
+      "px_absdiff_gt_0.02": 10201,
+      "px_absdiff_gt_0.05": 4554
+    },
+    "out-2x": {
+      "diff_mean": -0.0008,
+      "abs_mean": 0.0017,
+      "diff_max_brighter": 0.209,
+      "diff_max_darker": -0.32,
+      "px_absdiff_gt_0.02": 14390,
+      "px_absdiff_gt_0.05": 6363
+    },
+    "village": {
+      "diff_mean": -0.0005,
+      "abs_mean": 0.0005,
+      "diff_max_brighter": 0.034,
+      "diff_max_darker": -0.256,
+      "px_absdiff_gt_0.02": 4266,
+      "px_absdiff_gt_0.05": 1657
+    },
+    "village-wide": {
+      "diff_mean": -0.0013,
+      "abs_mean": 0.0014,
+      "diff_max_brighter": 0.096,
+      "diff_max_darker": -0.345,
+      "px_absdiff_gt_0.02": 11392,
+      "px_absdiff_gt_0.05": 5084
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0
+    },
+    "river-bank": {
+      "diff_mean": -0.0003,
+      "abs_mean": 0.0027,
+      "diff_max_brighter": 0.213,
+      "diff_max_darker": -0.266,
+      "px_absdiff_gt_0.02": 24359,
+      "px_absdiff_gt_0.05": 10243
+    }
+  },
+  "open_items": "岸带只按 mask 覆盖度 wa 取环带，未区分受光/背光岸；岸带宽度/颜色/断续为探针初值 PROPOSED 待真人美术定版；岸边装饰物（芦苇加密、岸石、浅滩碎石、倒木）未做；岸坡裸土滩地口径、跨河桥/渡口占位、土路辙印、农田垄向、聚落真实房屋仍为 OPEN。"
+}
