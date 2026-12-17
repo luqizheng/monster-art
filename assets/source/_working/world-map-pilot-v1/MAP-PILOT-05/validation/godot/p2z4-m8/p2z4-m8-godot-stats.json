@@ -1,0 +1,121 @@
+{
+  "schema": "p2z4-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "跨河桥/渡口占位探针 v2 p2z4：不改布局/贴图/阴影/水面/岸带，仅重做 stitch.gdshader 路网段桥面分支观感——横向细木板（周期 7.4 世界 px、板缝对比 0.20）+ 逐板深浅 + 异向细木纹 + 纵向边梁/外缘压暗 + 桥头提亮 + 水面落影（偏移 7,3.5 采样 road_mask，强度 0.26）。",
+  "proposal": "全部为程序化木板占位（非专用素材），木板周期/明暗/木色/边梁/落影参数均 PROPOSED 待真人美术定版；桥宽未收窄，无栏杆/桥墩/桥头台阶；渡口未单独区分。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z4-m8-harness (copy of p2z3-m8; ROOT/prefix only)",
+  "harness_snapshot": "harness/godot-harness-p2z4-m8/",
+  "placed": 1007,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1885,
+    "out-2x": 530,
+    "village": 121,
+    "village-wide": 597,
+    "field-upper": 106,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.667,
+    "village": 6.567,
+    "village-wide": 6.733,
+    "field-upper": 6.467,
+    "river-bank": 6.733
+  },
+  "shader_params": {
+    "r_sample_world_px": 30,
+    "theta_quant_step_deg": 15,
+    "plank_freq": 0.85,
+    "plank_period_world_px": 7.4,
+    "plank_wobble": "0.35*sin(across*0.05+1.3)",
+    "seam_smoothstep": [
+      0.76,
+      0.995
+    ],
+    "seam_dark_strength": 0.2,
+    "board_tone": "0.60*board + 0.40*plank, board=0.5+0.5*sin(along*0.11+0.7)",
+    "wood_dark": [
+      0.475,
+      0.395,
+      0.275
+    ],
+    "wood_light": [
+      0.615,
+      0.53,
+      0.375
+    ],
+    "wood_grain": "0.96 + 0.04*sin(across*0.29 + along*0.17)",
+    "edge_beam": "mix(0.60, 1.0, smoothstep(0.08, 0.42, wear))",
+    "outer_rim": "mix(0.72, 1.0, smoothstep(0.0, 0.10, wear))",
+    "bridge_head": "mix(1.06, 1.0, smoothstep(0.10, 0.30, wa_raw))",
+    "water_shadow": "0.26*wsub*sh_r*(1-rail)*wa, sh_r=road_mask(w-(7,3.5)), rail=smoothstep(0.20,0.55,ra)"
+  },
+  "luma_check_vs_p2z3": {
+    "map-fit": {
+      "diff_mean": 4e-05,
+      "abs_mean": 8e-05,
+      "diff_max_brighter": 0.191,
+      "diff_max_darker": -0.124,
+      "px_absdiff_gt_0.02": 705,
+      "px_absdiff_gt_0.05": 346,
+      "px_absdiff_gt_0.10": 100,
+      "px_absdiff_gt_0.02_frac": 0.0012
+    },
+    "out-2x": {
+      "diff_mean": 0.00015,
+      "abs_mean": 0.0003,
+      "diff_max_brighter": 0.199,
+      "diff_max_darker": -0.144,
+      "px_absdiff_gt_0.02": 2779,
+      "px_absdiff_gt_0.05": 1339,
+      "px_absdiff_gt_0.10": 395,
+      "px_absdiff_gt_0.02_frac": 0.00471
+    },
+    "village": {
+      "diff_mean": 0.00026,
+      "abs_mean": 0.00053,
+      "diff_max_brighter": 0.205,
+      "diff_max_darker": -0.157,
+      "px_absdiff_gt_0.02": 4944,
+      "px_absdiff_gt_0.05": 2320,
+      "px_absdiff_gt_0.10": 662,
+      "px_absdiff_gt_0.02_frac": 0.00838
+    },
+    "village-wide": {
+      "diff_mean": 6e-05,
+      "abs_mean": 0.00013,
+      "diff_max_brighter": 0.199,
+      "diff_max_darker": -0.144,
+      "px_absdiff_gt_0.02": 1217,
+      "px_absdiff_gt_0.05": 572,
+      "px_absdiff_gt_0.10": 170,
+      "px_absdiff_gt_0.02_frac": 0.00206
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    },
+    "river-bank": {
+      "diff_mean": 0.00035,
+      "abs_mean": 0.00069,
+      "diff_max_brighter": 0.201,
+      "diff_max_darker": -0.141,
+      "px_absdiff_gt_0.02": 6264,
+      "px_absdiff_gt_0.05": 3141,
+      "px_absdiff_gt_0.10": 873,
+      "px_absdiff_gt_0.02_frac": 0.01062
+    }
+  },
+  "open_items": "桥宽与路同宽、无栏杆/桥墩/桥头台阶；渡口未单独区分；木板周期/木色/边梁/落影为 PROPOSED 待美术定版；所有 AI 精灵为候选未过真人双审核/法务。"
+}
