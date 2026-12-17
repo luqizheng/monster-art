@@ -671,6 +671,14 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 742 → 862（岸线矮丛 120）；纹理 106,032,128 B；稳态 6.57–6.63 ms（冷启动 8.03 ms）；draw call 1753 / 450 / 118 / 522 / 118 / 169。避让复核：岸线节点落深水/田/路/聚落环均为 0。
 - 目检：矮丛沿河与池塘边缘成带、未压深水，与既有灌木混排读作岸边草灌。OPEN：芦苇/香蒲专用精灵未出，当前为矮丛占位；岸线植被种类/密度/色板/高低层次待美术定版；岸坡是否保留裸土滩地由美术与模拟层决定；本轮未改地形/材质，阴影参数仍挂起。参数 PROPOSED，布局 CANDIDATE。
 
+### 岸线专用精灵对照：新芦苇/香蒲候选替换占位灌木（p2r，2026-12-17，Forward Plus）
+
+- 为取代 p2q 矮丛占位，先用文生图（Seedream 5.5，透明底）出香蒲 `l3-reed-cattail-a`（冠幅 34 px）与芦苇丛 `l3-reed-bundle-a`（冠幅 30 px）两个候选，经既有去空边/预乘/暖色校正后处理（`harness/m4_reed_prep.py`）成游戏尺寸精灵。
+- 布局 `harness/m8_shore_layout_p2r.py`：位置/避让/间距与 p2q 一致（同 seed），仅把 120 个岸线节点改指新模板（香蒲 45% / 芦苇 55%），其余 742 不变；输出 `M8-FOREST/validation/forest-layout-p2r.json`、`forest-layout-p2r-stats.json`。
+- harness `D:\kudi-godot\map-pilot05-p2r-m8-harness`（快照 `harness/godot-harness-p2r-m8/`）；截图 `validation/godot/p2r-m8/`；对照图 `p2r-vs-p2q-riverbank.png`；统计 `p2r-m8-godot-stats.json`。
+- 计数：placed 862；纹理 106,066,432 B；稳态 6.53–6.60 ms（冷启动 8.07 ms）；draw call 1753 / 450 / 120 / 520 / 118 / 170。避让复核：岸线节点落深水/田/路/聚落环均为 0。
+- 目检：新岸线精灵比矮丛更挺、轮廓可与普通灌木区分，贴岸成带。OPEN：新精灵为 AI 候选，未通过真人美术双审核，商用许可/登记口径待真人/法务复核；种类/密度/色板/层次待定版；阴影参数仍挂起。参数 PROPOSED，布局 CANDIDATE。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

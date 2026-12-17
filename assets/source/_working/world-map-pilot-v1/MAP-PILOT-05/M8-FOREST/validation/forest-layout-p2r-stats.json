@@ -1,0 +1,26 @@
+{
+  "schema": "m8-forest-layout-p2r-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "M8-FOREST/validation/forest-layout-p2q.json",
+  "world": [
+    4096,
+    2304
+  ],
+  "before_p2q": 742,
+  "after_p2r": 862,
+  "shore_replaced": 120,
+  "counts_by_id": {
+    "l3-forest-cluster-3q-c": 44,
+    "l3-tree-conifer-3q-b": 79,
+    "l3-tree-broadleaf-3q-b": 173,
+    "l3-tree-conifer-3q-a": 97,
+    "l3-tree-broadleaf-3q-c": 175,
+    "l3-bush-3q-d": 70,
+    "l3-bush-3q-e": 97,
+    "l3-rock-scree-3q-b": 7,
+    "l3-reed-bundle-a": 69,
+    "l3-reed-cattail-a": 51
+  },
+  "note": "p2r swaps p2q shore placeholder bushes for new reed/cattail candidate sprites; positions unchanged.",
+  "open_items": "新芦苇/香蒲为 AI 候选，未通过真人美术双审核；种类/密度/色板/层次待定版。"
+}

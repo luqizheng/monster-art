@@ -1,0 +1,107 @@
+{
+  "schema": "m4-reed-prep-stats-v1",
+  "status": "CANDIDATE",
+  "scale_baseline": "§6.3.1 岸线草灌 28–36 world px @ max zoom-in",
+  "sprites": [
+    {
+      "id": "l3-reed-cattail-a",
+      "role": "香蒲 A（高茎带褐色蒲棒，岸线点缀）",
+      "source": "gen-reed-cattail-a.png",
+      "source_sha256": "7da27fd5fc6ad25a92ff83319d9986cfe4205bf0bad65abb224c81422304d5f2",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        179,
+        140,
+        1357,
+        1364
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 37,
+      "crown_px": 34,
+      "hsv": {
+        "n": 97428,
+        "H_mean": 65.3,
+        "S_mean": 0.512,
+        "V_mean": 0.433,
+        "rgb_mean": [
+          104.6,
+          103.1,
+          52.8
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 94235,
+        "H_mean": 56.9,
+        "S_mean": 0.601,
+        "V_mean": 0.456,
+        "rgb_mean": [
+          114.1,
+          105.2,
+          44.7
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.609
+    },
+    {
+      "id": "l3-reed-bundle-a",
+      "role": "芦苇丛 A（细高叶丛带浅褐穗，岸线草灌）",
+      "source": "gen-reed-bundle-a.png",
+      "source_sha256": "cd4ee6bcb2fa782cf1970cd700cbd891be607412bb6e5415f921d0408800b8b3",
+      "source_size": [
+        1536,
+        1536
+      ],
+      "bbox_xyxy": [
+        87,
+        107,
+        1453,
+        1420
+      ],
+      "master": [
+        512,
+        512
+      ],
+      "game_canvas_px": 33,
+      "crown_px": 30,
+      "hsv": {
+        "n": 74750,
+        "H_mean": 68.1,
+        "S_mean": 0.465,
+        "V_mean": 0.473,
+        "rgb_mean": [
+          113.3,
+          117.0,
+          65.2
+        ]
+      },
+      "hsv_warm_variant": {
+        "n": 70060,
+        "H_mean": 59.3,
+        "S_mean": 0.556,
+        "V_mean": 0.485,
+        "rgb_mean": [
+          121.5,
+          118.3,
+          54.7
+        ]
+      },
+      "warm_grade": [
+        1.1,
+        1.03,
+        0.86
+      ],
+      "alpha_frac_master": 0.678
+    }
+  ]
+}

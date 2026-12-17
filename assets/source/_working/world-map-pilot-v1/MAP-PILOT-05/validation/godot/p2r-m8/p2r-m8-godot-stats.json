@@ -1,0 +1,39 @@
+{
+  "schema": "p2r-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "Engine comparison: replace p2q shore placeholder bushes with newly generated reed/cattail candidate sprites; positions, spacing and avoidance unchanged.",
+  "proposal": "Two new sprites generated via text-to-image on transparent background, post-processed with the existing trim/premult/warm pipeline; shore nodes re-target to l3-reed-cattail-a (45%) / l3-reed-bundle-a (55%).",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2r-m8-harness (copy of p2q-m8; forest-layout.json swapped for p2r layout)",
+  "harness_snapshot": "harness/godot-harness-p2r-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout-p2r.json (862 sprites; derived from p2q 862)",
+  "shore_replaced": 120,
+  "post_check": {
+    "shore_in_deep_water": 0,
+    "shore_on_field": 0,
+    "shore_on_road": 0,
+    "shore_in_village": 0
+  },
+  "placed": 862,
+  "texture_mem_bytes": 106066432,
+  "draw_calls": {
+    "map-fit": 1753,
+    "out-2x": 450,
+    "village": 120,
+    "village-wide": 520,
+    "field-upper": 118,
+    "river-bank": 170
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.633,
+    "village": 6.533,
+    "village-wide": 6.6,
+    "field-upper": 6.6,
+    "river-bank": 6.9
+  },
+  "open_items": "新芦苇/香蒲为 AI 生成候选，未通过真人美术双审核，商用许可/登记口径待真人/法务复核；种类/密度/色板/高低层次待定版；阴影参数仍挂起；岸坡裸土滩地口径待定。"
+}

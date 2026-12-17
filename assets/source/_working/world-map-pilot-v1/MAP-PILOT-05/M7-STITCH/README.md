@@ -62,3 +62,4 @@
 | 0.1.5 | 2026-12-17 | L3 分布层避让探针 p2o：精灵避开水路/路网路肩/农田/聚落环，770→622（移除 148），环内仅留灌木；p2o harness 复测 5 截图（`validation/godot/p2o-m8/`，纹理 106.0 MB、稳态 6.63–6.73 ms）；避让口径 PROPOSED 待美术定版，被移节点本轮不补发 | CANDIDATE / PROPOSED |
 | 0.1.6 | 2026-12-17 | L3 林带补密探针 p2p：避让可行域内按密度加权补抽乔木/灌木，622→742（补 90 树 + 30 灌木，碎石不补）；p2p harness 复测 5 截图（`validation/godot/p2p-m8/`，纹理 106.0 MB、稳态 6.50–6.70 ms）；避让复核全 0，补密数量/权重 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.1.7 | 2026-12-17 | 岸线过渡植被探针 p2q：沿水路浅边及紧邻草地放矮丛占位（复用灌木精灵），742→862（岸线 +120）；p2q harness 复测 6 截图（`validation/godot/p2q-m8/`，纹理 106.0 MB、稳态 6.57–6.63 ms）；避让复核全 0，芦苇专用精灵/种类/密度/色板 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.1.8 | 2026-12-17 | 岸线专用精灵对照 p2r：新生成香蒲/芦苇候选替换 p2q 占位灌木，位置不变（862，岸线替换 120）；p2r harness 复测 6 截图（`validation/godot/p2r-m8/`，纹理 106.1 MB、稳态 6.53–6.60 ms）；避让复核全 0，新精灵待双审核/法务复核 | CANDIDATE / PROPOSED |
