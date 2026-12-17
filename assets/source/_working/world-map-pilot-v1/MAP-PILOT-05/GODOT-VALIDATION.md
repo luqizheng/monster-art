@@ -773,7 +773,7 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 改动：仅 `stitch.gdshader` 桥面栏杆段——`rail_fade=smoothstep(0.16,0.50,wsub)` 缩放栏杆 mix 与立柱；立柱改为 `post_along`（14 px 周期、半宽 0.14）× `post_across`（wear 0.28–0.34 起、0.40–0.48 结束的外侧窄带），压暗 0.34；路向、触发、木板、木色、外侧立面、桥头混色、水面落影、布局 1007、贴图/阴影/水面/岸带/农田/精灵不变。
 - harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（快照 `harness/godot-harness-p2z6-m8/`）；截图 `validation/godot/p2z6-m8/`（6 张 + overview/maxzoom sheet + `p2z6-vs-p2z5-bridge-compare.png` + `p2z6-bridge-detail-zoom.png`）；统计 `p2z6-m8-godot-stats.json`。
 - 计数：placed **1007**；纹理 107,657,728 B；稳态 6.53–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z5）。
-- 复核（p2z6 vs p2z5 逐像素 luma）：river-bank |差|均值 0.00002、|差|>0.02 共 **158 px（0.027%）**；village 143；out-2x 74；village-wide 35；map-fit 19；field-upper（无水）**0 px**。本轮为轻微遮罩修正；OPEN：栏杆仍为程序化色带、无独立几何/端柱，无真实桥墩/桥台，渡口未区分；参数 PROPOSED 待真人美术定版。
+- 复核（p2z6 vs p2z5 逐像素 luma）：river-bank |差|均值 0.00002、|差|>0.02 共 **158 px（0.027%）**；village 143；out-2x 74；village-wide 35；map-fit 19；field-upper（无水）**0 px**。本轮为轻微遮罩修正；OPEN：美术复核指出桥体应等宽，但当前跟随道路 mask 宽度与 `wsub`/`abut`/`rail_fade` 软过渡，桥头和弯道视觉宽度/大小不稳定（见 `validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`），后续需固定宽度桥面 mask、独立桥体几何或专用桥套件；栏杆仍为程序化色带、无独立几何/端柱，无真实桥墩/桥台，渡口未区分；参数 PROPOSED 待真人美术定版。
 
 ## 4. 验证暴露的共性问题
 
