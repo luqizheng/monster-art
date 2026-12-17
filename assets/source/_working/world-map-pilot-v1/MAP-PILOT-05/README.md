@@ -248,6 +248,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **阴影口径探针第五轮（p2x，2026-12-17，CANDIDATE / PROPOSED）：** 树冠剪影投影加叶簇边缘细节——只改软硬两参数（σ 0.14→0.10×冠幅、smoothstep (0.22,0.95)→(0.24,0.90)），影子不再是光滑蛋形、边缘可见叶簇凹口；几何/尾淡/flip 镜像/重叠上限表/tint/z/水面裁影/灌木碎石芦苇暗斑不变；`validation/godot/p2x-m8/`（含 `p2x-vs-p2w-shadow-compare.png` 三栏、`p2x-sigma-ladder-offline.png` σ 阶梯），纹理 107.3 MB、稳态 6.43–6.70 ms；参数为探针初值待美术定版。
 
+**水面材质探针（p2y，2026-12-17，CANDIDATE / PROPOSED）：** 给水面加可平铺的程序化水纹细节贴图（256²，R 柔和起伏 / G 大块亮区 / B 稀疏碎光），`stitch.gdshader` 水路段落按世界坐标采样：起伏 ±8%、亮区 mix 0.12、碎光 mix 0.18、贴岸水色 ×0.94（岸影）、浅滩提亮同前；水色常量/mask/阴影/地形/精灵不变；`validation/godot/p2y-m8/`（含 `p2y-vs-p2x-water-compare.png` 三栏、`p2y-water-detail-offline.png`），纹理 107.7 MB、稳态 6.50–6.73 ms；参数为探针初值待美术定版。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

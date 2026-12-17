@@ -307,6 +307,17 @@
 - 计数：placed **862**；纹理显存 **107,306,496 B**（比 p2w 少 188,416 B，贴图随 σ 变小）；稳态 6.43–6.70 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
 - 复核（p2x vs p2w 同一视图逐像素 luma）：village 均值 +0.0002、|差|均值 0.0006、最大变亮 +0.062、最大变暗 −0.066（变暗>0.03 有 1053 px，集中在旧软边的收窄处）；village-wide 均值 +0.0003、极值 +0.067/−0.074；field-upper 974 px 变亮 / 995 px 变暗（都是边缘像素，均值 +0.0001）；整图 mean|差| ≤ 0.0009。残留 OPEN：σ/ss 取舍偏主观（折中值）；衰减表沿用 p2w（新贴图下 28 px 略超 1.0）；flip 只覆盖树类 5 模板；林团剪影仍为整团轮廓、未做逐棵小树分瓣；参数 PROPOSED 待真人美术定版。
 
+## 3ae. v0.2.30 水面材质探针：可平铺程序化水纹细节（p2y，2026-12-17，CANDIDATE / PROPOSED）
+
+- 背景：p2x 之前水面只是 stitch.gdshader 里的纯色（water_mask.g 在 shallow/deep 间插值）+ 一条极弱正弦，近景读作「塑料带」；OPEN 列表里的「水面波纹」。demo 河面实测（水面像素 59184）：平均 RGB (0.335,0.441,0.481)、亮度 p5 0.31 / p50 0.426 / p95 0.492，放大看是平静蓝灰渐变 + 贴岸略暗 + 零星极淡的柔和亮斑，不是焦散网、不是细线。
+- 新贴图 `textures/water_detail.png`（256×256，`../harness/m8_water_detail.py`，seed 20261217）：随机整数波矢平面波叠加（天然周期 → 无缝平铺）+ wrap 模式高斯模糊。通道：R 柔和低频起伏（波数 3–12/256，blur 1.2）；G 大块柔和亮区（脊状 4–10 波数后 blur 4）；B 稀疏柔和碎亮斑（180 个随机点 blur 1.7）。
+- `stitch.gdshader` 水路段落改写（新增 uniform `water_detail`（repeat_enable、filter_linear_mipmap）与 `water_tile=(256,256)`，按世界坐标 `w/water_tile` 采样）：水色仍 mix(water_shallow, water_deep, smoothstep(0,1,d))；`water *= 1 + (wd.r−0.5)·0.16·(0.5+0.5·deep)`；G 亮区 `smoothstep(0.55,0.95,w.g)·deep` mix 0.12 → (0.62,0.74,0.78)；B 碎光 `smoothstep(0.25,0.90,w.b)·deep` mix 0.18 → (0.80,0.87,0.89)；贴岸水色 `×(1−0.06·bank)`（bank 为 wa 在 0.45–1.0 之间的窄带，岸影）；浅滩提亮同前（d<0.22 向 water_shallow×1.08 mix 0.55）。deep = smoothstep(0.05,0.45,d)。
+- 水色常量（water_shallow 0.373/0.482/0.525、water_deep 0.290/0.388/0.424）、water_mask、水面遮罩、阴影水面裁影、路网/农田/地形/精灵/阴影全部不变；`main.gd` 仅加读 `water_detail` 与 `water_tile`、ROOT 与截图前缀。
+- 参数对照（弃用记录）：v1 细脊状 caustic 线 + 高频亮点 → 像电路板纹路，弃用；v2 宽缓版但 glint mix 0.50 → 白色亮点过密像撒糖；v3 定稿（glint 0.18、bank 0.06、ripple 0.16、sheen 0.12）。
+- harness `D:\kudi-godot\map-pilot05-p2y-m8-harness`（p2x 拷贝 + water_detail.png/meta；快照 `../harness/godot-harness-p2y-m8/`）；截图 `../validation/godot/p2y-m8/`；对照 `p2y-vs-p2x-water-compare.png`（p2x / p2y / demo 三栏，river-bank 裁剪）、`p2y-water-detail-offline.png`（R/G/B 通道 + 按 shader 公式的合成示意）；统计 `p2y-m8-godot-stats.json`。
+- 计数：placed **862**；纹理显存 **107,657,728 B**（+351,232 B：256² 贴图含 mipmap）；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160（同 p2x）。
+- 复核（p2y vs p2x 逐像素 luma）：变化只在水面——field-upper（无水）0 px 变化；river-bank 均值 +0.0008、|差|均值 0.0013、极值 +0.117/−0.046、|差|>0.02 共 9359 px（水面 32743 px 的 28.6%）；水面类像素平均 RGB p2x (0.315,0.402,0.417) → p2y (0.319,0.406,0.420)，亮度 p5/p50/p95 0.352/0.374/0.424 → 0.353/0.376/0.430（整体色相与明度基本不动，只加层次）。残留 OPEN：水纹为程序化噪声非手绘/实拍；无流向拉伸、无波纹动画、无方向性高光；water_tile 与各权重为探针初值 PROPOSED 待真人美术定版；岸坡裸土滩地、土路辙印、农田垄向、聚落真实房屋（建筑套件 P0）仍 OPEN。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -357,3 +368,4 @@
 | 0.2.27 | 2026-12-17 | §3ab（阴影/p2v）：树类阴影换树冠剪影投影（剪切+压扁 0.72+模糊 σ0.14c+平台化+尾淡 40%），灌木/碎石/芦苇沿用 p2u 暗斑；shadow.gdshader 增水面裁影（water_mask.r 0.10–0.35）；p2v-m8 harness 复测 6 截图（`validation/godot/p2v-m8/`，含 p2u/p2v/demo 三栏对照），纹理 106.8 MB、稳态 6.67–6.90 ms；布局/精灵未改（862）；水面裁影实测 0 px 变暗；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.28 | 2026-12-17 | §3ac（阴影/p2w）：树类 flip 镜像剪影贴图（-flip.png，光向不变；309/862 个启用）+ 密林重叠软上限（f_i=1/(1+D_i/C_CAP)，C_CAP=1.0、FOOT_R=0.55；离线 max 覆盖 1.984→1.000、>1.0 由 8215 px→0）；p2w-m8 harness 复测 6 截图（`validation/godot/p2w-m8/`，含 p2v/p2w 对照与 flip 离线对照），纹理 107.5 MB、稳态 6.50–6.73 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.29 | 2026-12-17 | §3ad（阴影/p2x）：树冠剪影投影加叶簇边缘细节（σ 0.14→0.10×冠幅、smoothstep (0.22,0.95)→(0.24,0.90)；σ .14/.10/.085/.06 阶梯对照后取 .10）；几何/flip 镜像/重叠上限表/tint/z/水面裁影不变；p2x-m8 harness 复测 6 截图（`validation/godot/p2x-m8/`，含 p2w/p2x/demo 三栏与 σ 阶梯），纹理 107.3 MB、稳态 6.43–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.30 | 2026-12-17 | §3ae（水面/p2y）：水面材质探针——程序化无缝水纹贴图 water_detail.png（256²；R 柔和起伏 / G 大块亮区 / B 稀疏碎光），stitch.gdshader 水路段落接入（起伏 ±8%、亮区 mix 0.12、碎光 mix 0.18、岸影 ×0.94、浅滩提亮）；水色常量/mask/阴影/地形/精灵不变；p2y-m8 harness 复测 6 截图（`validation/godot/p2y-m8/`，含 p2x/p2y/demo 三栏与水纹贴图离线对照），纹理 107.7 MB、稳态 6.50–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

@@ -718,6 +718,15 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 107,306,496 B；稳态 6.43–6.70 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
 - 复核（p2x vs p2w 逐像素 luma 差）：village 均值 +0.0002、|差|均值 0.0006、极值 +0.062/−0.066（变暗>0.03 1053 px）；village-wide 均值 +0.0003、极值 +0.067/−0.074；整图 mean|差| ≤ 0.0009。OPEN：σ/ss 取舍偏主观；衰减表沿用 p2w（新贴图下 28 px 略超 1.0）；flip 只覆盖树类 5 模板；林团剪影未做逐棵小树分瓣；参数 PROPOSED 待真人美术定版。
 
+### 水面材质探针：可平铺程序化水纹细节（p2y，2026-12-17，Forward Plus）
+
+- 新贴图 `textures/water_detail.png`（256×256；`harness/m8_water_detail.py`）：随机整数波矢平面波叠加（无缝）+ wrap 模糊；R 柔和低频起伏、G 大块柔和亮区、B 稀疏柔和碎亮斑。demo 河面参考：平均 RGB (0.335,0.441,0.481)、亮度 p5/p50/p95 0.31/0.426/0.492，属平静蓝灰渐变 + 零星淡亮斑。
+- `stitch.gdshader` 水路段落：`water_detail`（repeat_enable, filter_linear_mipmap）+ `water_tile=(256,256)`；`water *= 1+(wd.r−0.5)·0.16·(0.5+0.5·deep)`；G 亮区 `smoothstep(0.55,0.95)·deep` mix 0.12 → (0.62,0.74,0.78)；B 碎光 `smoothstep(0.25,0.90)·deep` mix 0.18 → (0.80,0.87,0.89)；岸影 `×(1−0.06·bank)`；浅滩提亮同前。水色常量/water_mask/阴影裁影/路网/农田/地形/精灵/阴影不变。
+- 弃用变体：v1 细脊 caustic 线像电路板；v2 glint 0.50 亮点过密像撒糖；v3 定稿（glint 0.18、bank 0.06、ripple 0.16、sheen 0.12）。
+- harness `D:\kudi-godot\map-pilot05-p2y-m8-harness`（快照 `harness/godot-harness-p2y-m8/`）；截图 `validation/godot/p2y-m8/`（6 张 + 总览/近景 sheet + `p2y-vs-p2x-water-compare.png` + `p2y-water-detail-offline.png`）；统计 `p2y-m8-godot-stats.json`。布局/精灵/阴影与 p2x 一致（862 节点）。
+- 计数：placed 862；纹理 107,657,728 B；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
+- 复核（p2y vs p2x 逐像素 luma）：field-upper（无水）0 px 变化；river-bank 均值 +0.0008、|差|均值 0.0013、极值 +0.117/−0.046、|差|>0.02 共 9359 px；水面类像素平均 RGB (0.315,0.402,0.417)→(0.319,0.406,0.420)，亮度 p5/p50/p95 0.352/0.374/0.424 → 0.353/0.376/0.430。OPEN：水纹为程序化噪声、无流向/动画/方向性高光；water_tile 与权重为探针初值 PROPOSED 待真人美术定版。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

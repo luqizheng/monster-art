@@ -1,0 +1,296 @@
+{
+  "schema": "p2y-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "水面材质探针 p2y：给水面加可平铺程序化水纹细节（textures/water_detail.png，256×256 无缝；R 柔和低频起伏 / G 大块柔和亮区 / B 稀疏柔和碎亮斑），stitch.gdshader 水路段落按世界坐标采样该贴图：R 起伏 ×(1±0.08·深水权重) · G 亮区 mix 0.12 → (0.62,0.74,0.78) · B 碎光 mix 0.18 → (0.80,0.87,0.89) · 贴岸水色 ×(1−0.06·bank)（岸影）· 浅滩提亮同前；水色 water_shallow/deep、water_mask、水面遮罩、投影裁影与其余图层全部不变。",
+  "proposal": "水纹贴图为程序化生成（harness/m8_water_detail.py，seed 20261217），参数为探针初值 PROPOSED 待真人美术定版。",
+  "rejected_variants": "v1 细脊状 caustic 线 + 高频亮点：像电路板纹路，弃用；v2 宽缓版但 glint mix 0.50：白色亮点过密像撒糖；v3 定稿 glint 0.18 / bank 0.06 / ripple 0.16 / sheen 0.12。",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2y-m8-harness (copy of p2x-m8; + textures/water_detail.png & meta; stitch.gdshader water block; main.gd loads water_detail + water_tile)",
+  "harness_snapshot": "harness/godot-harness-p2y-m8/",
+  "layout_source": "同 p2r–p2x（未改，862 节点）",
+  "placed": 862,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1600,
+    "out-2x": 416,
+    "village": 113,
+    "village-wide": 491,
+    "field-upper": 106,
+    "river-bank": 160
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.733,
+    "village": 6.7,
+    "village-wide": 6.5,
+    "field-upper": 6.733,
+    "river-bank": 6.733
+  },
+  "water_params": {
+    "water_detail": {
+      "file": "water_detail.png",
+      "size": 256,
+      "channels": {
+        "R": "soft low-freq ripple (waves 3-12/256, blur 1.2)",
+        "G": "broad soft sheen patches (ridged waves 4-10, blur 4)",
+        "B": "sparse soft glints (180 dots, blur 1.7)"
+      },
+      "seamless": "integer wave-vector plane waves (period = size) + wrap-mode blur",
+      "stats": {
+        "R_mean": 0.496,
+        "G_mean": 0.515,
+        "G_p95": 0.802,
+        "B_mean": 0.0355,
+        "B_max": 1.0,
+        "glint_px_gt_0.25": 3560
+      }
+    },
+    "water_tile": [
+      256.0,
+      256.0
+    ],
+    "ripple_amp": 0.16,
+    "ripple_deep_weight": [
+      0.5,
+      0.5
+    ],
+    "sheen_mix": 0.12,
+    "sheen_color": [
+      0.62,
+      0.74,
+      0.78
+    ],
+    "sheen_smoothstep": [
+      0.55,
+      0.95
+    ],
+    "glint_mix": 0.18,
+    "glint_color": [
+      0.8,
+      0.87,
+      0.89
+    ],
+    "glint_smoothstep": [
+      0.25,
+      0.9
+    ],
+    "bank_darken": 0.06,
+    "bank_smoothstep": [
+      [
+        0.45,
+        0.88
+      ],
+      [
+        0.92,
+        1.0
+      ]
+    ],
+    "shore_lighten": 0.55,
+    "shore_color": [
+      0.403,
+      0.521,
+      0.567
+    ],
+    "shore_smoothstep": [
+      0.0,
+      0.22
+    ],
+    "water_shallow": [
+      0.373,
+      0.482,
+      0.525
+    ],
+    "water_deep": [
+      0.29,
+      0.388,
+      0.424
+    ],
+    "demo_water_reference": {
+      "mean_rgb": [
+        0.335,
+        0.441,
+        0.481
+      ],
+      "luma_p5_p50_p95": [
+        0.31,
+        0.426,
+        0.492
+      ],
+      "px": 59184
+    }
+  },
+  "luma_check_vs_p2x": {
+    "map-fit": {
+      "diff_mean": 0.0004,
+      "abs_mean": 0.0005,
+      "diff_max_brighter": 0.086,
+      "diff_max_darker": -0.041,
+      "px_absdiff_gt_0.02": 4397,
+      "water_like_px": 14879,
+      "water_mean_rgb_p2x": [
+        0.315,
+        0.399,
+        0.418
+      ],
+      "water_mean_rgb_p2y": [
+        0.322,
+        0.407,
+        0.427
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.338,
+        0.364,
+        0.448
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.348,
+        0.374,
+        0.457
+      ]
+    },
+    "out-2x": {
+      "diff_mean": 0.0005,
+      "abs_mean": 0.0008,
+      "diff_max_brighter": 0.113,
+      "diff_max_darker": -0.048,
+      "px_absdiff_gt_0.02": 6347,
+      "water_like_px": 20336,
+      "water_mean_rgb_p2x": [
+        0.313,
+        0.4,
+        0.419
+      ],
+      "water_mean_rgb_p2y": [
+        0.319,
+        0.407,
+        0.426
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.346,
+        0.367,
+        0.439
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.352,
+        0.375,
+        0.445
+      ]
+    },
+    "village": {
+      "diff_mean": 0.0001,
+      "abs_mean": 0.0002,
+      "diff_max_brighter": 0.107,
+      "diff_max_darker": -0.033,
+      "px_absdiff_gt_0.02": 926,
+      "water_like_px": 5499,
+      "water_mean_rgb_p2x": [
+        0.312,
+        0.403,
+        0.42
+      ],
+      "water_mean_rgb_p2y": [
+        0.315,
+        0.407,
+        0.423
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.351,
+        0.371,
+        0.44
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.355,
+        0.374,
+        0.444
+      ]
+    },
+    "village-wide": {
+      "diff_mean": 0.0005,
+      "abs_mean": 0.0007,
+      "diff_max_brighter": 0.113,
+      "diff_max_darker": -0.037,
+      "px_absdiff_gt_0.02": 6479,
+      "water_like_px": 17459,
+      "water_mean_rgb_p2x": [
+        0.305,
+        0.396,
+        0.414
+      ],
+      "water_mean_rgb_p2y": [
+        0.313,
+        0.406,
+        0.425
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.34,
+        0.359,
+        0.443
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.349,
+        0.371,
+        0.448
+      ]
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "water_like_px": 120,
+      "water_mean_rgb_p2x": [
+        0.248,
+        0.331,
+        0.284
+      ],
+      "water_mean_rgb_p2y": [
+        0.248,
+        0.331,
+        0.284
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.27,
+        0.296,
+        0.354
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.27,
+        0.296,
+        0.354
+      ]
+    },
+    "river-bank": {
+      "diff_mean": 0.0008,
+      "abs_mean": 0.0013,
+      "diff_max_brighter": 0.117,
+      "diff_max_darker": -0.046,
+      "px_absdiff_gt_0.02": 9359,
+      "water_like_px": 32743,
+      "water_mean_rgb_p2x": [
+        0.315,
+        0.402,
+        0.417
+      ],
+      "water_mean_rgb_p2y": [
+        0.319,
+        0.406,
+        0.42
+      ],
+      "water_luma_p5_p50_p95_p2x": [
+        0.352,
+        0.374,
+        0.424
+      ],
+      "water_luma_p5_p50_p95_p2y": [
+        0.353,
+        0.376,
+        0.43
+      ]
+    }
+  },
+  "open_items": "水纹贴图为程序化噪声，不是手绘/实拍水体；无流向（不随河道方向拉伸水纹），无波纹动画/反光高光方向；water_tile 256、各权重为探针初值 PROPOSED 待真人美术定版；岸坡裸土滩地、土路辙印、农田垄向、聚落真实房屋（建筑套件 P0）仍为 OPEN。"
+}
