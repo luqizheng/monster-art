@@ -256,7 +256,9 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **跨河桥/渡口占位探针（p2z3，2026-12-17，CANDIDATE / PROPOSED）：** 路压在水面的路段不再显示扁平黄路带——`stitch.gdshader` 路网段加 `wsub = smoothstep(0.10, 0.38, wa_raw)` 桥面分支：圆周 12 向（r=30）采 `road_mask.r` 二阶矩求路切向并量化 15° 步进，生成沿路向平行木板条（周期 ≈15 px）+ 板缝 + 深浅木色 (#6E5233→#A38254) + 两侧深色边梁；只改 shader，不新增贴图、不动布局/阴影/水面/岸带；`validation/godot/p2z3-m8/`（含 `p2z3-vs-p2z2-bridge-compare.png` 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，桥面风格与颜色为探针初值待美术定版。
 
-**M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
+**跨河桥面观感重做（p2z4，2026-12-17，CANDIDATE / PROPOSED）：** p2z3 粗条纹桥面被否后重做——横向细木板（周期 ≈7.4 px、板缝对比 0.20）+ 逐板深浅 + 低饱和木色 (#796546→#9D8760) + 纵向边梁/外缘压暗 + 桥头略提亮 + 水面落影（`col *= 1 − 0.26·wsub·sh_r·(1−rail)·wa`）；只改 `stitch.gdshader` 桥面片断，布局/贴图/阴影/其他层不变；`validation/godot/p2z4-m8/`（含 `p2z4-vs-p2z3-bridge-compare.png` 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；桥宽同路、无栏杆/桥墩/渡口，参数为探针初值待美术定版。
+
+ [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
 0. **比例基线（用户确认 2026-12-16）**：游戏 max zoom-in ≈ demo 参考图 1942×1214 取景，1 世界 px ≈ 1 屏幕 px；harness 1024×576 下 **zoom 1.0 = max zoom-in 主判定视图**（z0.5 拉远、z2.0 仅细节检查非游戏视角）；见 `docs/art-direction/world-map-pipeline-standard-v1.0.md` §6.3.1；
@@ -269,7 +271,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 R1–R6 原始实验与失败记录全部保留备查；P4 技术验证与文档可继续推进，但**现有贴图/模型不因路线确定而自动批准**，许可与美术验收仍是独立门禁。
 
-**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z3-m8 / `d0007fe`）。
+**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z4-m8 / `8eba001`）。
 
 ## 未完成与 OPEN
 

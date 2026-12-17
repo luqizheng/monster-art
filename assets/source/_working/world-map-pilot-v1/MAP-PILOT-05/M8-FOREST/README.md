@@ -347,7 +347,14 @@
 - harness `D:\kudi-godot\map-pilot05-p2z3-m8-harness`（p2z2 拷贝，仅换 ROOT/前缀 `m8-p2z3-`）；快照 `../harness/godot-harness-p2z3-m8/`；截图 `../validation/godot/p2z3-m8/`（6 图 + overview/maxzoom sheet + `p2z3-vs-p2z2-bridge-compare.png` 三栏 + stats）；参数登记见 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.2 / §4.7 / §4.8。
 - 实测：placed 1007；纹理 107,657,728 B（无新增）；稳态 6.47–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（与 p2z2 一致）。复核（p2z3 vs p2z2 luma）：变化只在桥面覆盖的路×水重叠像素——river-bank |差|>0.02 共 8,272 px（1.40%，均值 −0.00164）、village 6,708、out-2x 3,741、village-wide 1,679、map-fit 947、field-upper（无水）**0 px**。残留 OPEN：无栏杆/桥墩/桥头衔接，渡口未单独区分；木板周期、木色、板缝、边梁、15° 量化与 r=30 均为 PROPOSED 待真人美术定版；岸带/水材/岸边装饰仍为前轮 PROPOSED。
 
-## 4. 本轮修掉的问题
+## 3ai. v0.2.34 跨河桥面观感重做：细横板 + 低对比 + 边梁 + 落影（p2z4，2026-12-17，CANDIDATE / PROPOSED）
+
+- p2z3 桥面目视被否（等距粗条纹像蹄纹/瓦楞板、偏红偏暗无立体感）；p2z4 只重做 `stitch.gdshader` 路网段桥面片断，路向算法（12 向 r=30 二阶矩 + 15° 量化）、触发条件 `wsub`、布局 1007/贴图/阴影/水面/岸带/农田/精灵全不改。
+- 木板：`plank = 0.5+0.5·sin(along·0.85 + 0.35·sin(across·0.05+1.3))`（周期 ≈7.4 世界 px）、`seam = smoothstep(0.76,0.995,plank)` ×0.20、逐板深浅 `board = 0.5+0.5·sin(along·0.11+0.7)`（权重 0.60 board + 0.40 plank）；木色 `(0.475,0.395,0.275) #796546 → (0.615,0.530,0.375) #9D8760`（降饱和靠拢路面）；木纹 ×(0.96+0.04·sin(across·0.29+along·0.17))；纵向边梁 `mix(0.60,1.0,smoothstep(0.08,0.42,wear))` + 外缘 `mix(0.72,1.0,smoothstep(0,0.10,wear))`；桥头 `×mix(1.06,1.0,smoothstep(0.10,0.30,wa_raw))`；水面落影 `col *= 1 − 0.26·wsub·sh_r·(1−rail)·wa`（`sh_r`=road_mask(w−(7,3.5))，`rail`=smoothstep(0.20,0.55,ra)）。
+- harness `D:\kudi-godot\map-pilot05-p2z4-m8-harness`（p2z3 拷贝，换 ROOT/前缀 `m8-p2z4-`）；快照 `../harness/godot-harness-p2z4-m8/`；截图 `../validation/godot/p2z4-m8/`（6 图 + overview/maxzoom sheet + `p2z4-vs-p2z3-bridge-compare.png` 三栏 + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.2 / §4.7.1。
+- 实测：placed 1007；纹理 107,657,728 B；稳态 6.47–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z3）。复核（p2z4 vs p2z3 luma）：river-bank |差|均值 0.00069、|差|>0.02 共 6,264 px（1.06%）；village 4,944；out-2x 2,779；village-wide 1,217；map-fit 705；field-upper **0 px**。OPEN：桥宽与路同宽、无栏杆/桥墩/桥头台阶、渡口未区分；参数 PROPOSED 待美术定版。
+
+
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
 2. **森林读作「草地上的散点」**：第一版采样是均匀拒绝采样，点分布全域铺开。改为「整图候选池 + 密度权重 `w^1.5` 抽取 + 最小间距抽稀」，密度场从「略起伏」变成「成片林带 + 大片留白草地」；配合林团 42→52、间距 78→66、树间距 28→24，核心林带在 zoom 0.5/1.0 读作连片林地；
@@ -401,3 +408,4 @@
 | 0.2.31 | 2026-12-17 | §3af（河岸/p2z）：河岸带探针——stitch.gdshader 水路段落内加程序化岸带：水陆覆盖收窄 smoothstep(0.30,0.70,wa)、湿泥→砂砾窄岸带（断续、复用 water_detail.r 与 detail_soil 颗粒、色 #5D543E→#938362）、水缘淡色细线（断续 ×0.17 → #B3C9CC）；不新增贴图；p2z-m8 harness 复测 6 截图（`validation/godot/p2z-m8/`，含 p2y/p2z/demo 三栏），纹理 107.7 MB、稳态 6.67–6.77 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.32 | 2026-12-17 | §3ag（岸边装饰/p2z2）：成丛芦苇 60 丛 121 株（`l3-reed-cattail-a`/`l3-reed-bundle-a`，丛内距 5–12 px）+ 缩小版岸石 24 个（`l3-rock-scree-3q-b` scale 0.34–0.52）；`m8_shore_decor_p2z2.py`（seed 20261232）追加到 p2r 862 节点后共 1007；布局 `forest-layout-p2z2.json`；p2z2-m8 harness 复测（`validation/godot/p2z2-m8/`，含 p2z/p2z2/demo 三栏），纹理 107.7 MB、稳态 6.47–6.70 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.33 | 2026-12-17 | §3ah（跨河桥/p2z3）：路压水面段换木板桥面占位——12 向圆周（r=30）二阶矩求路切向 + 15° 量化锁定方向；plank 0.42（周期 ~15 px）、seam smoothstep(0.86,0.99)×0.38、木色 (0.43,0.32,0.20)→(0.64,0.51,0.33)、木纹 0.96+0.04·sin、边梁 mix(0.50,1.0,smoothstep(0.10,0.50,wear))；触发 wsub=smoothstep(0.10,0.38,wa_raw)；不改布局/贴图/阴影；p2z3-m8 harness 复测 6 截图（`validation/godot/p2z3-m8/`，含 p2z2/p2z3/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.34 | 2026-12-17 | §3ai（桥面 v2/p2z4）：细横板 7.4 px、板缝 ×0.20、逐板深浅（0.60 board+0.40 plank）、木色 (0.475,0.395,0.275)→(0.615,0.530,0.375)、边梁/外缘压暗、桥头提亮、水面落影 0.26（偏移 7,3.5 采样 road_mask）；不改布局/贴图/阴影/其他层；p2z4-m8 harness 复测 6 截图（`validation/godot/p2z4-m8/`，含 p2z3/p2z4/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
