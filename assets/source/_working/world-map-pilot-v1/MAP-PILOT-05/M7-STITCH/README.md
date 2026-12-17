@@ -10,6 +10,7 @@
 | 引擎内单 Shader 三地形渲染 | `../harness/godot-harness-m7-stitch/`（工程 `D:\kudi-godot\map-pilot05-stitch-harness`） | `../validation/godot/m7-stitch/`（7 张截图 + `m7-stitch-godot-stats.json` + `m7-stitch-overview-sheet.png` + `m7-stitch-maxzoom-sheet.png`） |
 | L4 水文 mask（探针，seed 20261226） | `../harness/m7_water_mask.py` | `validation/water-mask-2048x1152.png`（R=水路覆盖软边 / G=水深 0 岸→1 深）、`water-mask-preview.png`、`water-mask-stats.json`；引擎接入见 `../validation/godot/p2k-m8/` |
 | L5 路网 mask（探针，seed 20261227） | `../harness/m7_road_mask.py` | `validation/road-mask-2048x1152.png`（R=路面覆盖软边 / G=磨损 0 边缘→1 路心）、`road-mask-preview.png`、`road-mask-stats.json`；引擎接入见 `../validation/godot/p2l-m8/` |
+| L5 农田 mask（探针，seed 20261228） | `../harness/m7_field_mask.py` | `validation/field-mask-2048x1152.png`（R=地块覆盖软边 / G=作物类型 0 麦→1 菜）、`field-mask-preview.png`、`field-mask-stats.json`；引擎接入见 `../validation/godot/p2m-m8/` |
 
 ## 2. 分区 mask（确定性，seed 20261220，PROPOSED 占位）
 
@@ -45,7 +46,7 @@
 
 - 分区几何/带宽/位置为 PROPOSED 占位；真实地图分区应由程序化地形层（探针 G 之后续）输出，不以此拼图为准。
 - 三套材质的既有 OPEN 全部继承：CC0 许可待真人/法务复核；色板初值待美术定版；写实扫描与手绘草/参考图风格口径差异；裸岩苔斑去留。
-- 未接 L3 装饰精灵（树/林团/灌木/岩石）；L4 水系已出占位探针（`water-mask-2048x1152.png` + p2k harness），最终水文几何/水色/波纹待美术与数据源；L5 路网已出占位探针（`road-mask-2048x1152.png` + p2l harness），正式路网接模拟层、房屋由建筑套件另接；L5 农田聚落未开工——demo 图观感的下一步主要缺口。
+- 未接 L3 装饰精灵（树/林团/灌木/岩石）；L4 水系已出占位探针（`water-mask-2048x1152.png` + p2k harness），最终水文几何/水色/波纹待美术与数据源；L5 路网已出占位探针（`road-mask-2048x1152.png` + p2l harness），正式路网接模拟层、房屋由建筑套件另接；L5 农田已出占位探针（`field-mask-2048x1152.png` + p2m harness），正式分区接模拟层/地理数据；聚落房屋仍由建筑套件另接——demo 图观感的下一步主要缺口。
 - 未做真实压缩/导入管线（`.import`）、LOD 切换、移动端编码、主游戏 `WorldMap` 拓扑接入与真实帧率预算。
 - 全部 CANDIDATE，未通过真人双审核。
 
@@ -56,3 +57,4 @@
 | 0.1.0 | 2026-12-16 | 初版：三标签 one-hot mask（seed 20261220）+ 离线 detail-on-base 合成 + 单 Shader 三地形引擎渲染（draw call 1、54.5MB、帧 6.5–6.7ms；z0.5 对离线 MAE 0.036 / corr 1.0000；7 张截图含 max zoom-in 五点位） | CANDIDATE / PROPOSED |
 | 0.1.1 | 2026-12-16 | L4 水文 mask 探针（seed 20261226）：纵向蜿蜒河 + 两池塘，R=覆盖软边 / G=水深；p2k harness 叠加独立水路路、深浅水色插值、岸线软过渡（`validation/godot/p2k-m8/`，纹理 87.2 MB、稳态 6.53–6.67 ms）；几何为占位探针，水色/波纹/岸线植被待美术定版 | CANDIDATE / PROPOSED |
 | 0.1.2 | 2026-12-17 | L5 路网 mask 探针（seed 20261227）：斜向主干 + 两岔路 + 聚落环路，R=覆盖软边 / G=磨损；p2l harness 叠加独立路网路、土路边缘→路心调色、软边衔接（`validation/godot/p2l-m8/`，纹理 96.6 MB、稳态 6.53–6.77 ms）；正式路网接模拟层、房屋由建筑套件另接，土路色板/辙印/渡口待美术定版 | CANDIDATE / PROPOSED |
+| 0.1.3 | 2026-12-17 | L5 农田 mask 探针（seed 20261228）：两组团 8 块田，R=覆盖软边 / G=作物类型 0 麦→1 菜；p2m harness 叠加独立农田层、金麦↔绿菜调色 + 垄行 + 软边衔接（`validation/godot/p2m-m8/`，纹理 106.0 MB、稳态 6.53–6.67 ms）；正式分区接模拟层/地理数据，作物色板/垄行/田埂围栏待美术定版 | CANDIDATE / PROPOSED |

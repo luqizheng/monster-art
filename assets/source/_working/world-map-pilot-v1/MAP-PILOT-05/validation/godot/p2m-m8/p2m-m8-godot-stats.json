@@ -1,0 +1,59 @@
+{
+  "schema": "p2m-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "L5 field probe: verify plot-mask-driven crop material (wheat/green crop + ridge rows) and soft edge blend in-engine; fences/fieldsheds/buildings are out of scope (building kit separately).",
+  "proposal": "Independent field mask (R=field coverage soft, G=crop type 0 wheat -> 1 green crop) layered above road; crop color mixes wheat<->green by type; ridge rows + low-freq mottling; edges blend by coverage.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2m-m8-harness (copy of p2l-m8; field mask + field blend added to stitch shader)",
+  "harness_snapshot": "harness/godot-harness-p2m-m8/",
+  "field_mask_source": "harness/m7_field_mask.py (seed 20261228, 2048x1152 base; world 4096x2304)",
+  "palette_ref_demo": {
+    "note": "demo 抽样：金麦 H≈38-43 S≈0.55-0.65 V≈0.7-0.9；绿菜 H≈80-88；仅调色起点，待美术定版"
+  },
+  "field_params": {
+    "field_wheat": [
+      0.824,
+      0.643,
+      0.302
+    ],
+    "field_green": [
+      0.431,
+      0.518,
+      0.235
+    ],
+    "plot_count": 8,
+    "soft_edge_base_px": 9.0,
+    "crop_type_channel": "mask G 0 wheat -> 1 green crop"
+  },
+  "layout_source": "D:/kudi-godot/map-pilot05-p2j-m8-harness/forest-layout.json (P2j, 770 sprites); layout unchanged",
+  "placed": 770,
+  "texture_mem_bytes": 106032128,
+  "draw_calls": {
+    "map-fit": 1541,
+    "out-2x": 384,
+    "field-upper": 165,
+    "field-lower": 98,
+    "field-wide": 442
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.667,
+    "field-upper": 6.567,
+    "field-lower": 6.6,
+    "field-wide": 6.667
+  },
+  "textures": {
+    "field-mask-2048x1152.png": {
+      "size": [
+        2048,
+        1152
+      ],
+      "bytes": 44560,
+      "sha256": "71bf6509f48c71a29653eaaee71e1e6925c8eb29296534db576ffbfe58b32692"
+    }
+  },
+  "open_items": "正式农田分区须接模拟层/地理数据，不在画面层自行决定作物配比与田块边界；作物色板/垄行方向/田埂围栏/收割季节变体待美术定版；聚落房屋由建筑模块套件另接；既有森林布局未避让农田（树/灌木压田内），正式分区接入后由分布层避让；当前田块位置与配比为占位探针。"
+}
