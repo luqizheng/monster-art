@@ -737,6 +737,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 107,657,728 B；稳态 6.67–6.77 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
 - 复核（p2z vs p2y 逐像素 luma）：river-bank 均值 −0.0003、|差|均值 0.0027、极值 +0.213/−0.266、|差|>0.02 共 24,359 px；out-2x 14,390；village-wide 11,392；village 4,266；map-fit 10,201；field-upper（无水无岸）0 px 变化。OPEN：岸带未分受光/背光岸；岸边装饰（芦苇加密、岸石、浅滩碎石、倒木）未做；跨河桥/渡口占位；参数 PROPOSED 待真人美术定版。
 
+### 岸边装饰加密探针：成丛芦苇 + 缩小版岸石（p2z2，2026-12-17，Forward Plus）
+
+- 布局：`harness/m8_shore_decor_p2z2.py`（seed 20261232）在 `forest-layout-p2r.json`（862 节点）后追加 145 节点 → `M8-FOREST/validation/forest-layout-p2z2.json`：60 丛 121 株芦苇（`l3-reed-cattail-a` 45% / `l3-reed-bundle-a` 55%，丛内 5–12 px，丛心距既有 ≥14 px，scale 0.80–1.08）+ 24 个岸石（`l3-rock-scree-3q-b`，scale 0.34–0.52，water R<0.36，岸石间 ≥80 px，与任何精灵 ≥16 px）；共 1007 节点。shader（p2y 水材 + p2z 岸带）、贴图、阴影参数与 p2z 完全一致。
+- harness `D:\kudi-godot\map-pilot05-p2z2-m8-harness`（快照 `harness/godot-harness-p2z2-m8/`）；截图 `validation/godot/p2z2-m8/`（6 张 + overview/maxzoom sheet + `p2z2-vs-p2z-shore-compare.png`）；统计 `p2z2-m8-godot-stats.json`。
+- 计数：placed **1007**；纹理 107,657,728 B；稳态 6.47–6.70 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220。
+- 复核（p2z2 vs p2z 逐像素 luma）：river-bank |差|均值 0.0012、极值 +0.463/−0.459、|差|>0.02 共 6599 px；out-2x 4448；village-wide 4455；map-fit 3450；village 555；field-upper（无新增精灵）**0 px**。OPEN：岸石为碎石堆精灵缩小非专用素材；无倒木/独立浅滩碎石；密度/丛大小/岸石数量 PROPOSED 待真人美术定版；芦苇/香蒲精灵为 AI 候选未过双审核/法务；跨河桥/渡口仍为占位。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

@@ -1,7 +1,7 @@
 # 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2y-m8）
 
 **状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
-**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `7298ce4`（p2z，含 p2y 水材）；harness 快照 [harness/godot-harness-p2z-m8/](harness/godot-harness-p2z-m8/)（与 `D:\kudi-godot\map-pilot05-p2z-m8-harness` 同源）；实测数据见 [validation/godot/p2z-m8/p2z-m8-godot-stats.json](validation/godot/p2z-m8/p2z-m8-godot-stats.json)（p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `903ab22`（p2z2，含 p2y 水材 + p2z 岸带 + p2z2 岸边装饰）；harness 快照 [harness/godot-harness-p2z2-m8/](harness/godot-harness-p2z2-m8/)（与 `D:\kudi-godot\map-pilot05-p2z2-m8-harness` 同源）；实测数据见 [validation/godot/p2z2-m8/p2z2-m8-godot-stats.json](validation/godot/p2z2-m8/p2z2-m8-godot-stats.json)（p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
 **维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
 
 ## 1. 复现入口
@@ -11,8 +11,8 @@
 | 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
 | 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
-| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
-| 产出 | `shots/m8-p2z-{key}.png`，6 个固定视图 |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z2-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2z2-{key}.png`，6 个固定视图 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -25,7 +25,7 @@
 | field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
 | river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
 
-**性能实测（p2z）：** 放置精灵 862 个；纹理显存 107,657,728 B（p2z 未新增贴图）；稳态帧时间 6.67–6.77 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1600 / out-2x 416 / village 113 / village-wide 491 / field-upper 106 / river-bank 160（与 p2y 相同）。
+**性能实测（p2z2）：** 放置精灵 **1007** 个（862 + 岸边装饰 145）；纹理显存 107,657,728 B（p2z/p2z2 未新增贴图）；稳态帧时间 6.47–6.70 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（比 p2z 各 +2×新增精灵数，阴影层不增 draw call）。
 
 ## 2. 渲染层次（自下而上）
 
@@ -33,7 +33,7 @@
 | ---- | ---- | ---- | ---- |
 | 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加 → 农田叠加 |
 | 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
-| 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json`，862 节点） | 布局与 p2r 起相同，本文件登记基线未改 |
+| 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json` = `forest-layout-p2z2.json`，**1007 节点** = p2r 862 + 岸边装饰 145） | 既有 862 节点与 p2r 相同；p2z2 追加 60 丛 121 株芦苇 + 24 个缩小版岸石（见 §5 末行） |
 | 聚落占位 | `int(py)+1520` | `main.gd` 程序化低模房屋块（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，rng seed 20261229） | 仅占位，非正式建筑资产（建筑套件 P0 另做） |
 
 `main.gd` 启动时把 `mean_grass/mean_soil/mean_rock` 按各 base 贴图实测平均亮度赋值（当前 0.5396 / 0.3478 / 0.4307），并设置 `tile_grass=(2048,2048)`、`tile_soil=(512,512)`、`tile_rock=(2048,2048)`、`water_tile=(256,256)`。
@@ -221,6 +221,7 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 | 重叠软上限（p2w） | `shadow-overlap-atten.json` | `C_CAP=1.0`、`FOOT_R=0.55`；`f_i = 1/(1 + D_i/C_CAP)`；`D_i = Σ strength_j·clamp(1 − d_ij/(R_i+R_j), 0, 1)`；`R = FOOT_R×crown×scale`；862 个系数与 `forest-layout.json` 同序 |
 | flip 镜像（p2w） | `forest-layout.json` 的 `flip` | 862 个树类精灵中 309 个启用（阔叶 b 97/173、c 100/175、针叶 a 46/97、b 41/79、林团 25/44） |
 | 剪影贴图 | `shadow-crown-*.png` | 树类 5 模板 ×（正常 + flip）= 10 张，按画布像素 1:1 生成 |
+| 岸边装饰（p2z2） | `forest-layout-p2z2.json`（`harness/m8_shore_decor_p2z2.py`，seed 20261232） | 成丛芦苇 60 丛 121 株：`l3-reed-cattail-a` 45% / `l3-reed-bundle-a` 55%，丛内 2–4 株（实得均值 2.0）、丛内距 5–12 px、丛心距既有 ≥14 px、scale 0.80–1.08、flip 50%、tint U(0.94,1.06) 带通道抖动；岸石 24 个：`l3-rock-scree-3q-b`，scale 0.34–0.52、water R<0.36、与任何精灵 ≥16 px、岸石间 ≥80 px、tint U(0.94,1.04)；均落在 p2q 岸带口径内（water R [0.05,0.30) 浅边环 + 紧邻外侧草地，grass_w>0.60，避开路网/农田/聚落/深水邻域，岸石不做深水邻域检查）；新增节点 `layer=shore / shore_rock`；新节点阴影衰减系数缺省 1.0（软上限只针对密林树类） |
 
 ## 6. 工作流（用了哪些 workflow）
 
@@ -238,6 +239,7 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 | 6 | 验收归档 | `harness/p2y_m8_archive.py` | 截图 + 逐像素 luma 对比 → `validation/godot/p2y-m8/` | 6 图、overview/maxzoom sheet、`p2y-vs-p2x-water-compare.png`、`p2y-water-detail-offline.png`、`p2y-m8-godot-stats.json` |
 | 7 | 回写文档与校验 | 文档提交 + `python scripts/validate_art_pipeline.py` + `python -m unittest discover -s tests` | — | `PASS:`，单测 4 项 OK |
 | 8（p2z） | 河岸带 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z-m8/stitch.gdshader` 水面段（复用 `water_detail.r` 与 `detail_soil` 做斑驳与颗粒）+ `main.gd` 改 ROOT/前缀 | 同上 Godot 渲染 6 视图 | `harness/godot-harness-p2z-m8/`；`harness/p2z_m8_archive.py` → `validation/godot/p2z-m8/`（6 图、overview/maxzoom sheet、`p2z-vs-p2y-bank-compare.png` 三栏、`p2z-m8-godot-stats.json`） |
+| 9（p2z2） | 岸边装饰加密 | `harness/m8_shore_decor_p2z2.py`（seed 20261232）：在 `forest-layout-p2r.json` 之后追加成丛芦苇 + 缩小版岸石 → `M8-FOREST/validation/forest-layout-p2z2.json` + stats；`D:\kudi-godot\map-pilot05-p2z2-m8-harness`（p2z 拷贝，仅换 ROOT/前缀与 forest-layout.json） | Godot 渲染 6 视图 | `harness/godot-harness-p2z2-m8/`；`harness/p2z2_m8_archive.py` → `validation/godot/p2z2-m8/`（6 图、overview/maxzoom sheet、`p2z2-vs-p2z-shore-compare.png` 三栏、`p2z2-m8-godot-stats.json`）；layout 与 stats 在 `M8-FOREST/validation/` |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -257,10 +259,10 @@ p2z 结论：变化集中在河岸环带（岸带处比草地深、水线处略�
 ```powershell
 # 1) 生成水纹贴图（覆盖写入 p2y harness textures/）
 python harness\m8_water_detail.py
-# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z harness
-& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z-m8-harness" --resolution 1024x576
-# 3) 归档 + 校验
-python harness\p2z_m8_archive.py
+# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z2 harness
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z2-m8-harness" --resolution 1024x576
+# 3) 归档 + 校验（p2z2 需先生成 layout：python harness\m8_shore_decor_p2z2.py 并复制到 harness\forest-layout.json）
+python harness\p2z2_m8_archive.py
 python scripts\validate_art_pipeline.py
 python -m unittest discover -s tests
 ```
@@ -268,11 +270,12 @@ python -m unittest discover -s tests
 ## 7. 状态与 OPEN
 
 - **颜色与权重全部是探针初值（CANDIDATE / PROPOSED）**，待真人美术定版；本文件只做事实登记，不改变任何资产状态。
-- 河岸带（p2z）为程序化环带：只按 mask 覆盖度 `wa_raw` 取环，未区分受光/背光岸；岸带宽度/干湿色/断续强度均为初值；岸边装饰物（芦苇加密、岸石、浅滩碎石、倒木）尚未做。
+- 河岸带（p2z）为程序化环带：只按 mask 覆盖度 `wa_raw` 取环，未区分受光/背光岸；岸带宽度/干湿色/断续强度均为初值。
+- 岸边装饰（p2z2）为探针初值：成丛芦苇 60 丛 121 株 + 岸石 24 个；岸石复用碎石堆精灵缩小（非专用岸石素材）；无倒木/独立浅滩碎石精灵；密度、丛大小、岸石数量/尺度均待真人美术定版；芦苇/香蒲精灵本身为 AI 候选未过双审核/法务。
 - 水纹为程序化噪声，不是手绘/实拍水体；**无流向**（未随河道方向拉伸/旋转水纹）、**无动画**（波纹流动/闪动）、**无方向性高光/反射**；`water_tile` 与各权重为试调取值。
 - 岸影带只按 mask 的覆盖软边 `wa` 取中段（贴岸暗圈），未区分受光/背光岸。
 - 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
-- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、跨河桥/渡口占位、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
+- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、**跨河桥/渡口占位（建议下一轮）**、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
 
 ## 8. 变更记录
 
@@ -280,3 +283,4 @@ python -m unittest discover -s tests
 | ---- | ---- | ---- |
 | 2026-12-17 | `acfbaca`（p2y） | 初版登记：参数/配色/工作流为 p2y-m8 现行基线（水面水纹细节贴图为本轮新增；阴影/路网/农田/聚落为既往轮次沿用）。 |
 | 2026-12-17 | `7298ce4`（p2z） | 河岸带探针：§3.1 增 3 色（湿泥/砂砾/水线）；§4.3 公式更新为 p2y 水材 + p2z 岸带（收窄水陆过渡、岸带断续、干湿渐变、水线断续，12 项新参数）；§4.5 增 p2z v1/v2；§4.6 增 p2z vs p2y 实测；§6 增第 8 步；基线改为 `7298ce4`。 |
+| 2026-12-17 | `903ab22`（p2z2） | 岸边装饰加密探针：§2 精灵行改为 1007 节点；§5 增「岸边装饰（p2z2）」行（60 丛 121 株芦苇 + 24 岸石的分布/尺度/密度参数，seed 20261232）；§6 增第 9 步；§7 更新；基线改为 `903ab22`。 |

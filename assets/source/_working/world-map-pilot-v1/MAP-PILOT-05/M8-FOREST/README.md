@@ -328,6 +328,15 @@
 - harness `D:\kudi-godot\map-pilot05-p2z-m8-harness`（p2y 拷贝，只改 ROOT/截图前缀 `m8-p2z-` 与 stitch.gdshader 水面段）；快照 `../harness/godot-harness-p2z-m8/`；截图 `../validation/godot/p2z-m8/`（6 图 + overview/maxzoom sheet + `p2z-vs-p2y-bank-compare.png` 三栏（p2y / p2z / demo 河岸）+ `p2z-m8-godot-stats.json`）。参数与配色同步登记在 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.1 / §4.3 / §4.5 / §4.6。
 - 实测：placed 862；纹理 107,657,728 B（无新增）；稳态 6.67–6.77 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。复核（p2z vs p2y luma）：变化只在河岸环带——river-bank 均值 −0.0003、|差|均值 0.0027、极值 +0.213/−0.266、|差|>0.02 共 24,359 px；out-2x 14,390；village-wide 11,392；village 4,266；map-fit 10,201；field-upper（无水无岸）**0 px**。残留 OPEN：岸带只按 wa 取环未分受光/背光岸；岸边装饰物（芦苇加密、岸石、浅滩碎石、倒木）未做；跨河桥/渡口仍为占位；参数 PROPOSED 待真人美术定版。
 
+## 3ag. v0.2.32 岸边装饰加密探针：成丛芦苇 + 缩小版岸石（p2z2，2026-12-17，CANDIDATE / PROPOSED）
+
+- 接 p2z 河岸带：岸的位置已读得出来，本轮补岸上的装饰——`harness/m8_shore_decor_p2z2.py`（seed 20261232）在 `forest-layout-p2r.json`（862 节点）之后追加 145 个节点，共 **1007**；既有 862 节点与全部贴图/阴影参数不改。
+- 成丛芦苇：目标 60 丛，实得 60 丛 **121 株**（每丛 2–4 株，过滤后均值 2.0）；丛内距 5–12 px、随机角度展开、丛心距既有精灵 ≥14 px、丛心之间 ≥24 px；`l3-reed-cattail-a` 45% / `l3-reed-bundle-a` 55%；scale 0.80–1.08；flip 50%；tint U(0.94,1.06) 带通道抖动；layer=shore。原 p2q/p2r 的 120 株保留（现芦苇/香蒲合计 241 株：bundle 143、cattail 98）。
+- 岸石/浅滩碎石：24 个 `l3-rock-scree-3q-b`，scale 0.34–0.52（缩小当卵石/块石用）；允许 water R<0.36 的极浅水边、grass_w>0.50、不做深水邻域检查；与任何既有/新增精灵 ≥16 px、岸石之间 ≥80 px；tint U(0.94,1.04)；layer=shore_rock。
+- 可行岸带沿用 p2q 口径（water R [0.05,0.30) 浅边环 + 紧邻外侧草地，grass_w>0.60，避开路网/农田/聚落/深水邻域）；新节点阴影衰减系数缺省 1.0（重叠软上限只针对密林树类）。
+- harness `D:\kudi-godot\map-pilot05-p2z2-m8-harness`（p2z 拷贝，仅换 ROOT/前缀 `m8-p2z2-` 与 `forest-layout.json`=p2z2）；快照 `../harness/godot-harness-p2z2-m8/`；layout+stats 在 `validation/forest-layout-p2z2.json`、`forest-layout-p2z2-stats.json`；截图 `../validation/godot/p2z2-m8/`（6 图 + overview/maxzoom sheet + `p2z2-vs-p2z-shore-compare.png` 三栏 + stats）；参数登记在 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §5 末行。
+- 实测：placed 1007；纹理 107,657,728 B（无新增）；稳态 6.47–6.70 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（比 p2z 各 +2×新增精灵数）。复核（p2z2 vs p2z luma）：变化只在有新增精灵的位置——river-bank |差|>0.02 共 6599 px（均值 +0.0002）、out-2x 4448、village-wide 4455、map-fit 3450、village 555、field-upper **0 px**。残留 OPEN：岸石为碎石堆精灵缩小（非专用素材）、无倒木/独立浅滩碎石；密度/丛大小/岸石数量为探针初值 PROPOSED 待真人美术定版；芦苇/香蒲精灵本身为 AI 候选未过双审核/法务；跨河桥/渡口仍为占位（建议下一轮）。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -380,3 +389,4 @@
 | 0.2.29 | 2026-12-17 | §3ad（阴影/p2x）：树冠剪影投影加叶簇边缘细节（σ 0.14→0.10×冠幅、smoothstep (0.22,0.95)→(0.24,0.90)；σ .14/.10/.085/.06 阶梯对照后取 .10）；几何/flip 镜像/重叠上限表/tint/z/水面裁影不变；p2x-m8 harness 复测 6 截图（`validation/godot/p2x-m8/`，含 p2w/p2x/demo 三栏与 σ 阶梯），纹理 107.3 MB、稳态 6.43–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.30 | 2026-12-17 | §3ae（水面/p2y）：水面材质探针——程序化无缝水纹贴图 water_detail.png（256²；R 柔和起伏 / G 大块亮区 / B 稀疏碎光），stitch.gdshader 水路段落接入（起伏 ±8%、亮区 mix 0.12、碎光 mix 0.18、岸影 ×0.94、浅滩提亮）；水色常量/mask/阴影/地形/精灵不变；p2y-m8 harness 复测 6 截图（`validation/godot/p2y-m8/`，含 p2x/p2y/demo 三栏与水纹贴图离线对照），纹理 107.7 MB、稳态 6.50–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.31 | 2026-12-17 | §3af（河岸/p2z）：河岸带探针——stitch.gdshader 水路段落内加程序化岸带：水陆覆盖收窄 smoothstep(0.30,0.70,wa)、湿泥→砂砾窄岸带（断续、复用 water_detail.r 与 detail_soil 颗粒、色 #5D543E→#938362）、水缘淡色细线（断续 ×0.17 → #B3C9CC）；不新增贴图；p2z-m8 harness 复测 6 截图（`validation/godot/p2z-m8/`，含 p2y/p2z/demo 三栏），纹理 107.7 MB、稳态 6.67–6.77 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.32 | 2026-12-17 | §3ag（岸边装饰/p2z2）：成丛芦苇 60 丛 121 株（`l3-reed-cattail-a`/`l3-reed-bundle-a`，丛内距 5–12 px）+ 缩小版岸石 24 个（`l3-rock-scree-3q-b` scale 0.34–0.52）；`m8_shore_decor_p2z2.py`（seed 20261232）追加到 p2r 862 节点后共 1007；布局 `forest-layout-p2z2.json`；p2z2-m8 harness 复测（`validation/godot/p2z2-m8/`，含 p2z/p2z2/demo 三栏），纹理 107.7 MB、稳态 6.47–6.70 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
