@@ -686,6 +686,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 106,066,432 B；稳态 6.53–6.70 ms（冷启动 8.00 ms）；draw call 1600 / 411 / 107 / 483 / 104 / 155。
 - 目检：暗斑自树干基部紧贴起始、向右略下摊开，乘色保留草纹，不再读作挂在树旁的污渍；暗斑核心 luma ≈0.15–0.17 vs 邻近草地 ≈0.33–0.50。OPEN：参数为探针初值（PROPOSED）待真人美术定版；椭圆平台暗斑未用冠形剪影；密林重叠乘色压暗上限未设；芦苇/香蒲沿用灌木组强度。
 
+### 阴影口径探针第二轮：收小平台 + 沿光向尾淡 + 长轴倾斜（p2u，2026-12-17，Forward Plus）
+
+- 在 p2t 基础上按美术评价小改：暗斑平台半径 0.42→0.24、沿贴图 +x 从 u=0.55 起再降最多 40%（`harness/m8_shadow_blob_taper.py` → `shadow-blob-taper.png`）；椭圆长轴 `rotation = atan2(oy, ox)`≈18.4°；强度树 1.00 / 灌木 0.45 / 碎石 0.35。中心偏移、冠幅、tint、独立阴影层 z=1 与 p2t 相同。
+- harness `D:\kudi-godot\map-pilot05-p2u-m8-harness`（快照 `harness/godot-harness-p2u-m8/`，含 `shadow.gdshader`、`shadow-blob-taper.png` 与 `forest-layout.json`）；截图 `validation/godot/p2u-m8/`（6 张 + 总览/近景 sheet + `p2u-vs-p2t-shadow-compare.png` 三栏对照）；统计 `p2u-m8-godot-stats.json`。布局/精灵与 p2r 一致（862 节点）。
+- 计数：placed 862；纹理 106,066,432 B；稳态 6.53–6.70 ms（冷启动 8.07 ms）；draw call 1600 / 418 / 110 / 489 / 107 / 156。
+- 目检：暗斑自树干基部起、沿右下拖出并由深到浅，灌木/碎石暗点减轻；field-upper 同区域核心 min luma 0.153（p2t 0.150），尾部回升更早（y=460 行 x=755 处 0.23 vs 0.16）。OPEN：仍为椭圆平台（未换树冠剪影）；密林重叠乘色压暗上限未设；靠水树木影子未做水面裁影；参数 PROPOSED 待真人美术定版。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
