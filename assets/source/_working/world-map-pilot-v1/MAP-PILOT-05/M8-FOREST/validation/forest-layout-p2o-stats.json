@@ -1,0 +1,188 @@
+{
+  "schema": "m8-forest-layout-p2o-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "deployed p2n forest-layout.json (seed 20261222)",
+  "before": {
+    "total": 770,
+    "trees_and_clusters": 598,
+    "bushes": 165,
+    "rocks": 7
+  },
+  "after": {
+    "total": 622,
+    "trees_and_clusters": 478,
+    "bushes": 137,
+    "rocks": 7
+  },
+  "removed": 148,
+  "removal_reasons": {
+    "water": 31,
+    "field": 65,
+    "village": 31,
+    "road": 50
+  },
+  "removed_samples": [
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": 155.3,
+      "y": 202.7,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": 63.0,
+      "y": -190.1,
+      "reasons": [
+        "water"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": 241.3,
+      "y": 105.3,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": -1461.9,
+      "y": -474.6,
+      "reasons": [
+        "field"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": 5.7,
+      "y": -711.4,
+      "reasons": [
+        "water"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": 309.9,
+      "y": 51.4,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": -1489.9,
+      "y": -534.8,
+      "reasons": [
+        "field"
+      ]
+    },
+    {
+      "id": "l3-forest-cluster-3q-c",
+      "x": -699.0,
+      "y": -393.6,
+      "reasons": [
+        "village"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": 120.3,
+      "y": 125.6,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-tree-broadleaf-3q-c",
+      "x": -776.9,
+      "y": -346.9,
+      "reasons": [
+        "village"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": -1360.5,
+      "y": -465.7,
+      "reasons": [
+        "field"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": -58.9,
+      "y": -873.3,
+      "reasons": [
+        "water"
+      ]
+    },
+    {
+      "id": "l3-tree-broadleaf-3q-c",
+      "x": -873.0,
+      "y": -332.8,
+      "reasons": [
+        "village"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": 90.5,
+      "y": -246.7,
+      "reasons": [
+        "water"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": 57.0,
+      "y": 224.7,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-a",
+      "x": 426.4,
+      "y": -163.6,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": -462.9,
+      "y": -544.2,
+      "reasons": [
+        "road"
+      ]
+    },
+    {
+      "id": "l3-tree-conifer-3q-b",
+      "x": 16.1,
+      "y": -903.9,
+      "reasons": [
+        "water"
+      ]
+    },
+    {
+      "id": "l3-tree-broadleaf-3q-b",
+      "x": -796.2,
+      "y": -291.3,
+      "reasons": [
+        "road",
+        "village"
+      ]
+    },
+    {
+      "id": "l3-tree-broadleaf-3q-b",
+      "x": -965.2,
+      "y": 681.0,
+      "reasons": [
+        "road"
+      ]
+    }
+  ],
+  "open_items": "避让半径/作物内是否允许零星孤树/聚落庭院树口径待真人美术定版；可行域内是否补足被移节点数量由正式分区接模拟层后决定。"
+}
