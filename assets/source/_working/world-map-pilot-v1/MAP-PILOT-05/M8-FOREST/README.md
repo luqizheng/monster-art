@@ -318,6 +318,16 @@
 - 计数：placed **862**；纹理显存 **107,657,728 B**（+351,232 B：256² 贴图含 mipmap）；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160（同 p2x）。
 - 复核（p2y vs p2x 逐像素 luma）：变化只在水面——field-upper（无水）0 px 变化；river-bank 均值 +0.0008、|差|均值 0.0013、极值 +0.117/−0.046、|差|>0.02 共 9359 px（水面 32743 px 的 28.6%）；水面类像素平均 RGB p2x (0.315,0.402,0.417) → p2y (0.319,0.406,0.420)，亮度 p5/p50/p95 0.352/0.374/0.424 → 0.353/0.376/0.430（整体色相与明度基本不动，只加层次）。残留 OPEN：水纹为程序化噪声非手绘/实拍；无流向拉伸、无波纹动画、无方向性高光；water_tile 与各权重为探针初值 PROPOSED 待真人美术定版；岸坡裸土滩地、土路辙印、农田垄向、聚落真实房屋（建筑套件 P0）仍 OPEN。
 
+## 3af. v0.2.31 河岸带探针：湿泥→砂砾岸带 + 收窄水缘 + 淡色水线（p2z，2026-12-17，CANDIDATE / PROPOSED）
+
+- 背景：p2y 水材之后，河岸近景仍是水陆模糊过渡（water_mask 软边宽约 72 世界 px），草直接糊进水，读不出岸；本轮按「先把岸做出来、再谈装饰」的口径，只改 `stitch.gdshader` 水路段落，不新增贴图、不改水色常量/mask/阴影/路网/农田/地形/精灵。
+- 水面覆盖收窄：`wa_raw = clamp(wm.r)` 保留为原始覆盖度；水面混合改用 `wa = smoothstep(0.30, 0.70, wa_raw)`（水陆过渡约 72 → 44 世界 px）；p2y 的岸影带（用 wa_raw 的 0.45–1.0 中段）不变。
+- 岸带：`bank_band = smoothstep(0.03, 0.22, wa_raw) × (1 − smoothstep(0.36, 0.62, wa_raw))`，再乘 `0.35 + 0.65·smoothstep(0.28, 0.62, bpos)` 让岸带忽宽忽窄、时有时无；`bpos = texture(water_detail, w/(water_tile×1.75)).r`（大尺度低频斑驳，周期 448 世界 px，复用 p2y 贴图）。颜色：内圈靠水 `wet_mud = (0.365,0.330,0.245)·(0.55+0.45·grain)`，外圈靠草 `sand = (0.575,0.515,0.385)·(0.60+0.40·grain)`，`wetw = smoothstep(0.10,0.34,wa_raw)`；`grain = clamp(luma(detail_soil/mean_soil), 0.4, 1.6)` 做泥面颗粒。岸带在水混合之前压在陆地地形 col 上。
+- 水线：`rim = smoothstep(0.55,0.63,wa_raw) × (1 − smoothstep(0.66,0.80,wa_raw))`，再乘 `0.30 + 0.70·smoothstep(0.40,0.62,bpos)` 断续；`water = mix(water, vec3(0.70,0.79,0.80), rim×0.17)`，极淡浅色细线、不连续成圈。
+- 试调：v1 岸带 0.04–0.24 / 1−smoothstep(0.34,0.58)、斑驳 0.55+0.45、wet_mud (0.335,0.300,0.222)、水线 0.56–0.66 / 1−smoothstep(0.70,0.84) ×0.22 → 窄河段整圈像等宽描边、水线偏亮，弃用；v2 为现行定稿（岸带 0.03–0.22 / 0.36–0.62、斑驳 0.35+0.65、水线 0.55–0.63 / 0.66–0.80 ×(0.30+0.70·bpos) ×0.17）。
+- harness `D:\kudi-godot\map-pilot05-p2z-m8-harness`（p2y 拷贝，只改 ROOT/截图前缀 `m8-p2z-` 与 stitch.gdshader 水面段）；快照 `../harness/godot-harness-p2z-m8/`；截图 `../validation/godot/p2z-m8/`（6 图 + overview/maxzoom sheet + `p2z-vs-p2y-bank-compare.png` 三栏（p2y / p2z / demo 河岸）+ `p2z-m8-godot-stats.json`）。参数与配色同步登记在 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.1 / §4.3 / §4.5 / §4.6。
+- 实测：placed 862；纹理 107,657,728 B（无新增）；稳态 6.67–6.77 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。复核（p2z vs p2y luma）：变化只在河岸环带——river-bank 均值 −0.0003、|差|均值 0.0027、极值 +0.213/−0.266、|差|>0.02 共 24,359 px；out-2x 14,390；village-wide 11,392；village 4,266；map-fit 10,201；field-upper（无水无岸）**0 px**。残留 OPEN：岸带只按 wa 取环未分受光/背光岸；岸边装饰物（芦苇加密、岸石、浅滩碎石、倒木）未做；跨河桥/渡口仍为占位；参数 PROPOSED 待真人美术定版。
+
 ## 4. 本轮修掉的问题
 
 1. **针叶树读作「黑海胆」**：第一版针叶裸色 H≈105、V≈0.31，暖色校正后仍偏深偏蓝，在黄绿草地上读作孤立黑星。处理：加 gamma 0.84 提亮暗部（V→0.38，H→86–90），针叶占比从 0.57 降到 0.41（阈值 0.52→0.58）；改后读作松林，仍比草地深一档，是正常明度对比；
@@ -369,3 +379,4 @@
 | 0.2.28 | 2026-12-17 | §3ac（阴影/p2w）：树类 flip 镜像剪影贴图（-flip.png，光向不变；309/862 个启用）+ 密林重叠软上限（f_i=1/(1+D_i/C_CAP)，C_CAP=1.0、FOOT_R=0.55；离线 max 覆盖 1.984→1.000、>1.0 由 8215 px→0）；p2w-m8 harness 复测 6 截图（`validation/godot/p2w-m8/`，含 p2v/p2w 对照与 flip 离线对照），纹理 107.5 MB、稳态 6.50–6.73 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.29 | 2026-12-17 | §3ad（阴影/p2x）：树冠剪影投影加叶簇边缘细节（σ 0.14→0.10×冠幅、smoothstep (0.22,0.95)→(0.24,0.90)；σ .14/.10/.085/.06 阶梯对照后取 .10）；几何/flip 镜像/重叠上限表/tint/z/水面裁影不变；p2x-m8 harness 复测 6 截图（`validation/godot/p2x-m8/`，含 p2w/p2x/demo 三栏与 σ 阶梯），纹理 107.3 MB、稳态 6.43–6.70 ms；布局/精灵未改（862）；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.30 | 2026-12-17 | §3ae（水面/p2y）：水面材质探针——程序化无缝水纹贴图 water_detail.png（256²；R 柔和起伏 / G 大块亮区 / B 稀疏碎光），stitch.gdshader 水路段落接入（起伏 ±8%、亮区 mix 0.12、碎光 mix 0.18、岸影 ×0.94、浅滩提亮）；水色常量/mask/阴影/地形/精灵不变；p2y-m8 harness 复测 6 截图（`validation/godot/p2y-m8/`，含 p2x/p2y/demo 三栏与水纹贴图离线对照），纹理 107.7 MB、稳态 6.50–6.73 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.31 | 2026-12-17 | §3af（河岸/p2z）：河岸带探针——stitch.gdshader 水路段落内加程序化岸带：水陆覆盖收窄 smoothstep(0.30,0.70,wa)、湿泥→砂砾窄岸带（断续、复用 water_detail.r 与 detail_soil 颗粒、色 #5D543E→#938362）、水缘淡色细线（断续 ×0.17 → #B3C9CC）；不新增贴图；p2z-m8 harness 复测 6 截图（`validation/godot/p2z-m8/`，含 p2y/p2z/demo 三栏），纹理 107.7 MB、稳态 6.67–6.77 ms；参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

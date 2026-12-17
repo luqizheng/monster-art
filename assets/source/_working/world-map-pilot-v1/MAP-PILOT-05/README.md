@@ -250,6 +250,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **水面材质探针（p2y，2026-12-17，CANDIDATE / PROPOSED）：** 给水面加可平铺的程序化水纹细节贴图（256²，R 柔和起伏 / G 大块亮区 / B 稀疏碎光），`stitch.gdshader` 水路段落按世界坐标采样：起伏 ±8%、亮区 mix 0.12、碎光 mix 0.18、贴岸水色 ×0.94（岸影）、浅滩提亮同前；水色常量/mask/阴影/地形/精灵不变；`validation/godot/p2y-m8/`（含 `p2y-vs-p2x-water-compare.png` 三栏、`p2y-water-detail-offline.png`），纹理 107.7 MB、稳态 6.50–6.73 ms；参数为探针初值待美术定版。
 
+**河岸带探针（p2z，2026-12-17，CANDIDATE / PROPOSED）：** 先给水陆之间做出清楚的岸——水陆覆盖收窄（`smoothstep(0.30,0.70,wa_raw)`），陆地侧贴水加一圈断续的湿泥→砂砾窄岸带（湿泥 #5D543E → 砂砾 #938362，复用 `water_detail.r` 大尺度斑驳与 `detail_soil` 颗粒），水侧水缘加一段段极淡浅色细线（#B3C9CC ×0.17）；只改 `stitch.gdshader` 水面段、不新增贴图、不动水色/mask/阴影/路网/农田/地形/精灵；参数与配色登记见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)；`validation/godot/p2z-m8/`（含 `p2z-vs-p2y-bank-compare.png`），纹理 107.7 MB、稳态 6.67–6.77 ms；参数为探针初值待美术定版。下一步为岸边装饰加密（芦苇成丛 + 岸石/浅滩碎石）。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

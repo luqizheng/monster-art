@@ -727,6 +727,16 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed 862；纹理 107,657,728 B；稳态 6.50–6.73 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
 - 复核（p2y vs p2x 逐像素 luma）：field-upper（无水）0 px 变化；river-bank 均值 +0.0008、|差|均值 0.0013、极值 +0.117/−0.046、|差|>0.02 共 9359 px；水面类像素平均 RGB (0.315,0.402,0.417)→(0.319,0.406,0.420)，亮度 p5/p50/p95 0.352/0.374/0.424 → 0.353/0.376/0.430。OPEN：水纹为程序化噪声、无流向/动画/方向性高光；water_tile 与权重为探针初值 PROPOSED 待真人美术定版。
 
+### 河岸带探针：湿泥→砂砾岸带 + 收窄水缘 + 淡色水线（p2z，2026-12-17，Forward Plus）
+
+- 只改 `stitch.gdshader` 水面段（不新增贴图）：`wa_raw = clamp(wm.r)`；水面混合改用 `wa = smoothstep(0.30, 0.70, wa_raw)`（水陆过渡约 72 → 44 世界 px）。
+- 岸带：`bank_band = smoothstep(0.03,0.22,wa_raw) × (1 − smoothstep(0.36,0.62,wa_raw))`，`× (0.35 + 0.65·smoothstep(0.28,0.62,bpos))` 断续；`bpos = water_detail.r`（`w/(water_tile×1.75)`，448 世界 px 周期）；`wet_mud = (0.365,0.330,0.245)·(0.55+0.45·grain)`、`sand = (0.575,0.515,0.385)·(0.60+0.40·grain)`、`wetw = smoothstep(0.10,0.34,wa_raw)`；`grain = clamp(luma(detail_soil/mean_soil),0.4,1.6)`；`col = mix(col, bank_col, bank_band)` 在水混合之前。
+- 水线：`rim = smoothstep(0.55,0.63,wa_raw) × (1 − smoothstep(0.66,0.80,wa_raw)) × (0.30+0.70·smoothstep(0.40,0.62,bpos))`；`water = mix(water, vec3(0.70,0.79,0.80), rim×0.17)`。p2y 水材（起伏/亮区/碎光/岸影/浅滩提亮）、水色常量、mask、阴影、路网、农田、地形、精灵不变。
+- 弃用 v1：岸带 0.04–0.24 / 0.34–0.58、斑驳 0.55+0.45、wet_mud (0.335,0.300,0.222)、水线 0.56–0.66 / 0.70–0.84 ×0.22 → 窄河段整圈像描边、水线偏亮。v2（现行）见上。
+- harness `D:\kudi-godot\map-pilot05-p2z-m8-harness`（快照 `harness/godot-harness-p2z-m8/`）；截图 `validation/godot/p2z-m8/`（6 张 + overview/maxzoom sheet + `p2z-vs-p2y-bank-compare.png`）；统计 `p2z-m8-godot-stats.json`；参数与配色登记 `RENDER-PARAMS-REGISTER.md` §4.3/§4.5/§4.6。布局/精灵/阴影与 p2y 一致（862 节点）。
+- 计数：placed 862；纹理 107,657,728 B；稳态 6.67–6.77 ms（冷启动 8.07 ms）；draw call 1600 / 416 / 113 / 491 / 106 / 160。
+- 复核（p2z vs p2y 逐像素 luma）：river-bank 均值 −0.0003、|差|均值 0.0027、极值 +0.213/−0.266、|差|>0.02 共 24,359 px；out-2x 14,390；village-wide 11,392；village 4,266；map-fit 10,201；field-upper（无水无岸）0 px 变化。OPEN：岸带未分受光/背光岸；岸边装饰（芦苇加密、岸石、浅滩碎石、倒木）未做；跨河桥/渡口占位；参数 PROPOSED 待真人美术定版。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
