@@ -1,0 +1,44 @@
+{
+  "schema": "p2p-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "scope": "L3 repopulation inside the p2o avoidance feasible region: add trees/bushes back where they still fit grass, re-avoiding water/road/fields/settlement; verify fuller tree cover in-engine. Rocks are not repopulated this round.",
+  "proposal": "Deterministic fBm-density-weighted draw on a 60000-point uniform pool; min spacing tree 24 / bush 32 world px; templates reuse the active 3q set; conifer/broadleaf split follows M8 conifer_score. Field soft-edge margin threshold 0.15; road shoulder margin 14 world px; settlement ring keeps bushes only.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2p-m8-harness (copy of p2o-m8; forest-layout.json swapped for p2p-repopulated layout)",
+  "harness_snapshot": "harness/godot-harness-p2p-m8/",
+  "layout_source": "M8-FOREST/validation/forest-layout-p2p.json (742 sprites; derived from p2o 622)",
+  "before_p2o": 770,
+  "after_p2o": 622,
+  "after_p2p": 742,
+  "added": {
+    "trees": 90,
+    "bushes": 30
+  },
+  "post_check": {
+    "on_road": 0,
+    "on_field": 0,
+    "on_water": 0,
+    "non_bush_in_village": 0
+  },
+  "placed": 742,
+  "placeholders": 14,
+  "texture_mem_bytes": 106032128,
+  "draw_calls": {
+    "map-fit": 1513,
+    "out-2x": 368,
+    "village": 111,
+    "village-wide": 423,
+    "field-upper": 118
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.7,
+    "village": 6.6,
+    "village-wide": 6.5,
+    "field-upper": 6.667
+  },
+  "open_items": "补密数量/密度权重为探针初值，待真人美术定版；碎石未补发；可行域内是否补足避让损失、林带饱满度目标由正式分区接模拟层后决定；本轮未改地形/材质，阴影参数仍挂起。"
+}

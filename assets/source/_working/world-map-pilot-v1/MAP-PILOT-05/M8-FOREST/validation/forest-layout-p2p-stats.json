@@ -1,0 +1,34 @@
+{
+  "schema": "m8-forest-layout-p2p-stats-v1",
+  "status": "CANDIDATE",
+  "source_layout": "M8-FOREST/validation/forest-layout-p2o.json",
+  "seed": 20261230,
+  "world": [
+    4096,
+    2304
+  ],
+  "before_p2o": 770,
+  "after_p2o": 622,
+  "after_p2p": 742,
+  "added_trees": 90,
+  "added_bushes": 30,
+  "counts_by_id": {
+    "l3-forest-cluster-3q-c": 44,
+    "l3-tree-conifer-3q-b": 79,
+    "l3-tree-broadleaf-3q-b": 173,
+    "l3-tree-conifer-3q-a": 97,
+    "l3-tree-broadleaf-3q-c": 175,
+    "l3-bush-3q-d": 70,
+    "l3-bush-3q-e": 97,
+    "l3-rock-scree-3q-b": 7
+  },
+  "repopulate_params": {
+    "target_tree": 90,
+    "target_bush": 30,
+    "min_spacing_tree": 24.0,
+    "min_spacing_bush": 32.0,
+    "mask_threshold": 0.2,
+    "road_margin_world_px": 14.0
+  },
+  "open_items": "补密数量/密度权重为探针初值，待真人美术定版；碎石未补发；可行域内补抽是否补足避让损失、林带饱满度目标由正式分区接模拟层后决定。"
+}
