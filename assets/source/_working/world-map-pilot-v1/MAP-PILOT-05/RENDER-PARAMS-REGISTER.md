@@ -13,6 +13,7 @@
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
 | 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z6-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
 | 产出 | `shots/m8-p2z6-{key}.png`，6 个固定视图 |
+| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-18 只读请求 `/system_stats` 在线，版本 0.42.1、RTX 5070 12 GB，当时 `vram_free≈5.03 GB`）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z6 的水面/岸带/桥截图是 Godot 程序化渲染，不是 ComfyUI 出图 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -412,6 +413,8 @@ wood *= 1.0 - 0.34 * post;
 ## 6. 工作流（用了哪些 workflow）
 
 **结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
+
+**后续若生成桥、河岸装饰、建筑或其他 AI 图片候选，统一提交到 ComfyUI 地址 `http://10.1.1.200:8188`**；必须保存 API workflow JSON、提示词 ID/版本、模型/LoRA、seed、输出文件哈希、ComfyUI `prompt_id` 与生成时间，不能把 Godot 截图或程序化 shader 输出登记为 ComfyUI 生成。
 
 **p2y 水面链路（按执行顺序）：**
 

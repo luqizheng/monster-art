@@ -16,6 +16,7 @@
 
 ## 生成环境（可复现）
 
+- **统一 AI 生图地址：`http://10.1.1.200:8188`**（2026-12-18 只读请求 `/system_stats` 确认在线：ComfyUI 0.42.1、RTX 5070 12GB，当时可用显存约 5.0GB）；后续 AI 候选生成与 `harness/submit_candidates*.py` 均使用该地址。p2y–p2z6 的水面/岸带/桥为 Godot 程序化探针，不属于 ComfyUI 生成。
 - ComfyUI 0.42.1 @ 10.1.1.200:8188，RTX 5070 12GB；底模 `sd_xl_base_1.0.safetensors`；已装候选 LoRA `dnd-battlemaps-sdxl-base10-fp16.safetensors`（P1，待评审）与 `watercolor-style-sdxl-apache20.safetensors`（P2.1 水彩探针，待评审）；安装明细见 `outputs/model-install-records.json`
 - R1–R3 基准：1024×1024 / batch 1 / steps 28 / cfg 6.5 / dpmpp_2m / karras / denoise 1.0；未使用 ControlNet。R4 叠加 P1 LoRA：steps 32 / cfg 5.0，其余采样口径不变（参数见 MODEL-PLAN.md §3 P1）
 - R1 提示词：`MONSTER-TOP-DOWN-NATURE-SPRITE@1.0.0`、`MONSTER-CROP-FIELD-PLOT-TEXTURE@1.0.0`
