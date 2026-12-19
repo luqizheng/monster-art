@@ -1,0 +1,159 @@
+{
+  "schema": "p2z10-m8-godot-stats-v1",
+  "status": "CANDIDATE / PROPOSED",
+  "ai_visual_review": "CONDITIONAL PASS as a minimal deterministic street-frontage layout probe. The rendered south and northeast rows remove the p2z9 house-house overlap and avoid field/water intrusion under the sampled masks; tangent alignment makes the relationship to the ring road more readable. This is not human art approval, final parcel planning, a reusable building asset, or main-game integration.",
+  "scope": "p2z10 settlement layout probe. Terrain, water, road mask/ruts/bridge, fields, vegetation sprites, shadows and the p2z9 procedural roof painter are unchanged; only house count/positions/sizes/orientations/roof assignment input changed via village-layout-p2z10.json.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:\\kudi-godot\\map-pilot05-p2z10-m8-harness",
+  "harness_snapshot": "harness/godot-harness-p2z10-m8/",
+  "layout_source": "M8-FOREST/validation/village-layout-p2z10.json",
+  "layout_generator": "harness/m8_village_layout_p2z10.py",
+  "seed": 20261230,
+  "placed_forest_nodes": 1007,
+  "village_houses": 12,
+  "arc_counts": {
+    "south-frontage": 8,
+    "northeast-frontage": 4
+  },
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1879,
+    "out-2x": 528,
+    "village": 117,
+    "village-wide": 590,
+    "field-upper": 95,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.5,
+    "village": 6.467,
+    "village-wide": 6.533,
+    "field-upper": 6.633,
+    "river-bank": 6.767
+  },
+  "layout_constraints": {
+    "arcs": [
+      {
+        "name": "south-frontage",
+        "start_deg": 58.0,
+        "end_deg": 146.0,
+        "count": 8
+      },
+      {
+        "name": "northeast-frontage",
+        "start_deg": 294.0,
+        "end_deg": 334.0,
+        "count": 4
+      }
+    ],
+    "normal_offset_world_px": [
+      32,
+      74
+    ],
+    "house_gap_world_px": 6.0,
+    "orientation": "ellipse tangent plus deterministic sinusoidal variation within +-0.012 rad; ridge follows local x/long axis",
+    "tangential_position_jitter_world_px": 1.2,
+    "hard_limits": {
+      "footprint_road_q90_max": 0.24,
+      "footprint_field_q90_max": 0.18,
+      "footprint_water_max": 0.14,
+      "forest_clearance_min_world_px": 1.0,
+      "front_road_max_min": 0.5
+    },
+    "forest_nodes_unchanged": 1007
+  },
+  "measured_layout_extremes": {
+    "road_q90_max": 0.2214,
+    "field_q90_max": 0.0,
+    "water_max_max": 0.0,
+    "forest_clearance_min_world_px": 1.82,
+    "front_road_max_min": 1.0,
+    "front_road_outer_mean_min": 0.792,
+    "width_range": [
+      31.0,
+      39.1
+    ],
+    "depth_range": [
+      28.0,
+      34.0
+    ]
+  },
+  "collision_check": {
+    "method": "oriented bounding boxes including 1 px eaves, SAT axes, 6 px target gap",
+    "generator_final_pair_check": "passed"
+  },
+  "luma_check_vs_p2z9": {
+    "map-fit": {
+      "diff_mean": 1e-05,
+      "abs_mean": 0.00061,
+      "diff_max_brighter": 0.417,
+      "diff_max_darker": -0.446,
+      "px_absdiff_gt_0.02": 2136,
+      "px_absdiff_gt_0.05": 1791,
+      "px_absdiff_gt_0.10": 1416,
+      "px_absdiff_gt_0.02_frac": 0.00362
+    },
+    "out-2x": {
+      "diff_mean": -9e-05,
+      "abs_mean": 0.00206,
+      "diff_max_brighter": 0.455,
+      "diff_max_darker": -0.472,
+      "px_absdiff_gt_0.02": 6871,
+      "px_absdiff_gt_0.05": 5831,
+      "px_absdiff_gt_0.10": 4661,
+      "px_absdiff_gt_0.02_frac": 0.01165
+    },
+    "village": {
+      "diff_mean": 0.00028,
+      "abs_mean": 0.00983,
+      "diff_max_brighter": 0.471,
+      "diff_max_darker": -0.512,
+      "px_absdiff_gt_0.02": 33870,
+      "px_absdiff_gt_0.05": 28339,
+      "px_absdiff_gt_0.10": 22568,
+      "px_absdiff_gt_0.02_frac": 0.05742
+    },
+    "village-wide": {
+      "diff_mean": 5e-05,
+      "abs_mean": 0.00244,
+      "diff_max_brighter": 0.455,
+      "diff_max_darker": -0.472,
+      "px_absdiff_gt_0.02": 8479,
+      "px_absdiff_gt_0.05": 7068,
+      "px_absdiff_gt_0.10": 5609,
+      "px_absdiff_gt_0.02_frac": 0.01438
+    },
+    "field-upper": {
+      "diff_mean": 0.00117,
+      "abs_mean": 0.00117,
+      "diff_max_brighter": 0.39,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 2956,
+      "px_absdiff_gt_0.05": 2710,
+      "px_absdiff_gt_0.10": 2353,
+      "px_absdiff_gt_0.02_frac": 0.00501
+    },
+    "river-bank": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    }
+  },
+  "known_visual_limitations": [
+    "Rows are still sparse and regular; no second inner row, yards, fences, paths, wells or public building hierarchy.",
+    "Front-door/driveway connection is represented only by road-mask sampling, not actual doors or path geometry.",
+    "Existing shrubs constrain legal footprints; 12 houses are placed without moving vegetation. Restoring 14 or adding denser parcels requires explicit shrub relocation/parcel editing.",
+    "The road centerline is an ellipse fit; intersections, bridge approaches and future simulation road graph are not authoritative.",
+    "p2z9 roof geometry/material simplicity and bridge equal-width issue remain OPEN and are not fixed by p2z10.",
+    "All outputs are candidate harness validation, not human art/technical release approval or Godot main-project VALIDATION."
+  ]
+}
