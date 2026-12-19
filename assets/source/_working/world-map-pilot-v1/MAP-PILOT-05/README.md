@@ -267,6 +267,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **聚落房屋 AI 精灵探针（p2z8，2026-12-19，CANDIDATE / 未通过初筛）：** 为替换 `p2n` 聚落占位块，新增 `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE` 提示词并通过 `http://10.1.1.200:8188` 用 SDXL Base 生成 R1/R2 共 8 张 1024² 候选（陶瓦/木瓦/茅草/L 形）。R1 多为 3/4 建筑插画并带院落、道具或材质表；R2 收紧为屋顶平面后，三张变成满幅屋面材质、一张仍为透视建筑，因此未做抠图/Godot 接入，现有房屋占位不变。生成记录、真实 seed/prompt_id/SHA、workflow 与两轮联系表见 [validation/buildings-p2z8/README.md](validation/buildings-p2z8/README.md)；提示词为 [v0.1.0](../../../../../prompts/buildings/top-down-village-house-sprite-v0.1.md) / [v0.2.0](../../../../../prompts/buildings/top-down-village-house-sprite-v0.2.md)。下一步建议转为程序化屋顶 footprint + 审核屋面材质/图集，或引入带结构控制且许可可核验的专用建筑素材。
 
+**程序化正俯视屋顶第一版（p2z9，2026-12-19，CANDIDATE / PROPOSED）：** p2z8 AI 单体房屋未通过初筛后，本版保持 p2n 的 14 个房屋位置、尺寸和 seed 不变，把“墙体方块 + 梯形透视屋顶”替换为 Godot `TopDownHouse` 程序化绘制：完整檐口、顺长轴屋脊、两坡微弱明暗、陶瓦/木瓦/茅草三类低对比行线和右下软接触阴影；近环路房屋按椭圆切线/径向给朝向。参数与色板见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md) §3.3、§4.7.5；截图、p2z7/p2z9 对照和 3× 放大见 [validation/godot/p2z9-m8/](validation/godot/p2z9-m8/)。实测 placed 1007、纹理 107.7 MB、稳态 6.50–6.80 ms；village 31,422 px 超过 luma 0.02，river-bank 0 px，field-upper 的少量差异来自视图边缘两栋房屋。AI 初筛为 CONDITIONAL PASS，不是真人美术批准；房屋重叠/压田、院落、道路朝向、正式屋面材质、门窗和 L 形翼房仍 OPEN。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
@@ -280,7 +282,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 R1–R6 原始实验与失败记录全部保留备查；P4 技术验证与文档可继续推进，但**现有贴图/模型不因路线确定而自动批准**，许可与美术验收仍是独立门禁。
 
-**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z7-m8 / `9c95b65`）。
+**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z9-m8 / `c474078`）。
 
 ## 未完成与 OPEN
 

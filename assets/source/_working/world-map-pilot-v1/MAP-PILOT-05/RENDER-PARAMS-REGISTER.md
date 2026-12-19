@@ -1,7 +1,7 @@
-# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z7-m8）
+# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z9-m8）
 
 **状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
-**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `9c95b65`（p2z7，在 p2z6 桥栏杆修正之上增加陆地土路车辙/路面层次探针；桥体等宽问题仍按 p2z6 OPEN 延后）；harness 快照 [harness/godot-harness-p2z7-m8/](harness/godot-harness-p2z7-m8/)（与 `D:\kudi-godot\map-pilot05-p2z7-m8-harness` 同源）；实测数据见 [validation/godot/p2z7-m8/p2z7-m8-godot-stats.json](validation/godot/p2z7-m8/p2z7-m8-godot-stats.json)（p2z6 见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)，p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，代码/产物提交 `c474078`（p2z9，在 p2z7 车辙基线上把 p2n 梯形房屋占位替换为程序化正俯视双坡屋顶；p2z8 AI 房屋 prompt 未通过初筛、未接入引擎；桥体等宽问题仍按 p2z6 OPEN 延后）；harness 快照 [harness/godot-harness-p2z9-m8/](harness/godot-harness-p2z9-m8/)（与 `D:\kudi-godot\map-pilot05-p2z9-m8-harness` 同源）；实测数据见 [validation/godot/p2z9-m8/p2z9-m8-godot-stats.json](validation/godot/p2z9-m8/p2z9-m8-godot-stats.json)（p2z7 见 [validation/godot/p2z7-m8/p2z7-m8-godot-stats.json](validation/godot/p2z7-m8/p2z7-m8-godot-stats.json)，p2z6 见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)，p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
 **维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
 
 ## 1. 复现入口
@@ -11,9 +11,9 @@
 | 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
 | 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
-| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z7-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
-| 产出 | `shots/m8-p2z7-{key}.png`，6 个固定视图 |
-| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-18 只读请求 `/system_stats` 在线，版本 0.42.1、RTX 5070 12 GB，当时 `vram_free≈5.03 GB`）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z7 的水面/岸带/桥/车辙截图是 Godot 程序化渲染，不是 ComfyUI 出图 |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z9-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2z9-{key}.png`，6 个固定视图 |
+| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-19 p2z8 在线核验版本 0.42.1、RTX 5070 12 GB）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z7 的水面/岸带/桥/车辙以及 p2z9 屋顶截图均是 Godot 程序化渲染，不是 ComfyUI 出图；p2z8 仅生成失败的 AI 房屋候选 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -26,7 +26,7 @@
 | field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
 | river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
 
-**性能实测（p2z7）：** 放置精灵 **1007** 个（同 p2z2–p2z6）；纹理显存 107,657,728 B（p2z3–p2z7 未新增贴图）；稳态帧时间 6.50–6.77 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（与 p2z2–p2z6 完全一致，车辙仍为道路片断内计算，不增 draw call）。
+**性能实测（p2z9）：** 放置精灵 **1007** 个、聚落房屋 **14** 栋（布局同 p2n–p2z7）；纹理显存 107,657,728 B（p2z3–p2z9 未新增贴图）；稳态帧时间 6.50–6.80 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 533 / village 121 / village-wide 597 / field-upper 99 / river-bank 220。房屋改为同一 `Node2D` 内的 `draw_*` 图元，未新增纹理；不同视图的少量 draw call 波动来自可见房屋/裁剪与渲染统计。
 
 ## 2. 渲染层次（自下而上）
 
@@ -35,7 +35,7 @@
 | 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加（陆地土路车辙 p2z7；跨河段换木板桥面 p2z5/p2z6）→ 农田叠加 |
 | 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
 | 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json` = `forest-layout-p2z2.json`，**1007 节点** = p2r 862 + 岸边装饰 145） | 既有 862 节点与 p2r 相同；p2z2 追加 60 丛 121 株芦苇 + 24 个缩小版岸石（见 §5 末行） |
-| 聚落占位 | `int(py)+1520` | `main.gd` 程序化低模房屋块（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，rng seed 20261229） | 仅占位，非正式建筑资产（建筑套件 P0 另做） |
+| 聚落房屋 | `int(py)+1520`；根节点按 p2z9 朝向旋转 | `main.gd` 内部类 `TopDownHouse` 程序化正俯视双坡屋顶（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，位置/尺寸 rng seed 20261229 不变） | p2z9 仍是非批准 CANDIDATE 探针，不是可复用建筑资产；无外部房屋贴图，建筑套件另做 |
 
 `main.gd` 启动时把 `mean_grass/mean_soil/mean_rock` 按各 base 贴图实测平均亮度赋值（当前 0.5396 / 0.3478 / 0.4307），并设置 `tile_grass=(2048,2048)`、`tile_soil=(512,512)`、`tile_rock=(2048,2048)`、`water_tile=(256,256)`。
 
@@ -71,14 +71,22 @@
 | 栏杆栏顶色 | 代码常量 `rail_col` | (0.600, 0.520, 0.400) | #998566 | p2z5 新增，PROPOSED |
 | 桥头暗土收口色 | 代码常量 `abut_col` | (0.395, 0.345, 0.275) | #655846 | p2z5 新增，PROPOSED |
 
-### 3.3 阴影与聚落（`shadow.gdshader` / `main.gd`，p2y 未改）
+### 3.3 阴影与聚落（`shadow.gdshader` / `main.gd`；p2z9 更新房屋）
 
-| 用途 | 常量 | 浮点 RGB | #近似 | 状态 |
-| ---- | ---- | ---- | ---- | ---- |
-| 阴影乘色（blend_mul） | `SHADOW_TINT` | (0.44, 0.49, 0.55) | #707D8C | p2v 起，PROPOSED |
-| 聚落占位墙体 | `wall_col` | (0.55, 0.48, 0.36) | #8C7A5C | 占位低模，PROPOSED |
-| 聚落占位屋顶（红褐，60%） | `roof_red` | (0.55, 0.30, 0.20) | #8C4C33 | 占位低模，PROPOSED |
-| 聚落占位屋顶（深灰，40%） | `roof_gray` | (0.38, 0.34, 0.30) | #61574C | 占位低模，PROPOSED |
+| 用途 | 常量 | sRGB HEX / 浮点近似 | 状态 |
+| ---- | ---- | ---- | ---- |
+| 阴影乘色（blend_mul） | `SHADOW_TINT` | #707D8C / (0.44, 0.49, 0.55) | p2v 起，PROPOSED |
+| p2n 历史占位墙体 | `wall_col` | #8C7A5C / (0.55, 0.48, 0.36) | 已被 p2z9 绘制替换，仅保留历史记录 |
+| p2n 历史红褐屋顶 | `roof_red` | #8C4C33 / (0.55, 0.30, 0.20) | 已被 p2z9 绘制替换，仅保留历史记录 |
+| p2n 历史深灰屋顶 | `roof_gray` | #61574C / (0.38, 0.34, 0.30) | 已被 p2z9 绘制替换，仅保留历史记录 |
+| p2z9 红陶瓦亮坡 / 暗坡 | palette `tile_red.light/dark` | `#9D5437` / `#82402B` | p2z9 程序化屋顶，PROPOSED |
+| p2z9 红陶瓦屋脊 / 檐口 | `tile_red.ridge/edge` | `#B67551` / `#5A382B` | p2z9，PROPOSED |
+| p2z9 灰木瓦亮坡 / 暗坡 | `shingle_gray.light/dark` | `#776B5E` / `#62594F` | p2z9，PROPOSED |
+| p2z9 灰木瓦屋脊 / 檐口 | `shingle_gray.ridge/edge` | `#928677` / `#453F38` | p2z9，PROPOSED |
+| p2z9 茅草顶亮坡 / 暗坡 | `thatch_straw.light/dark` | `#AB9562` / `#917B50` | p2z9，PROPOSED |
+| p2z9 茅草屋脊 / 檐口 | `thatch_straw.ridge/edge` | `#BEAB74` / `#5D4E33` | p2z9，PROPOSED |
+| p2z9 屋面材质线 | 三类 `line` | 红 `rgba(0.24,0.105,0.065,0.14)`；灰 `rgba(0.16,0.14,0.12,0.16)`；草 `rgba(0.30,0.24,0.12,0.11)` | 1 px 顺坡行线，PROPOSED |
+| p2z9 接触阴影 | 三层展开矩形 | `rgba(0.10,0.08,0.06,0.025/0.040/0.060)`，偏移约 `(1.8–2.2, 2.6–3.0)` | 近似软影，PROPOSED |
 
 ## 4. 水面材质（p2y 本轮重点）
 
@@ -427,6 +435,25 @@ if (ra > 0.35 && wsub < 0.35) {
 
 **p2z7 遗留 OPEN：** 当前没有道路中心线图/道路 UV/ signed distance，辙距与路宽靠逐片段法线扫描估计；急弯、岔口、广场和超宽路面会淡出或不稳定。车辙只是颜色变化，没有泥坑、碎石、积水、蹄印/脚印、道路等级差异或车辆模拟；后续若真人美术认可方向，应优先接正式道路中心线数据或专用道路材质/贴花，而不是继续堆全局 shader 分支。
 
+### 4.7.5 p2z9 程序化正俯视屋顶（`main.gd::TopDownHouse`）
+
+p2z8 的 ComfyUI 单体 prompt 未得到干净屋顶 footprint 后，p2z9 不改聚落数据，只替换房屋绘制。位置仍由 seed `20261229` 在椭圆 `cx=-820, cy=-460, rx=389, ry=173` 内采样 14 个点；宽 `30–44`、深 `26–38` world px 不变，`z_index=int(py)+1520` 不变。
+
+| 参数 | 现行值 |
+| ---- | ---- |
+| 屋顶类型概率 | 红陶瓦 `roll<0.58`；灰木瓦 `0.58≤roll<0.82`；茅草 `roll≥0.82` |
+| 朝向 | `rad>0.30` 时 62% 取椭圆切线、38% 取径向，再加 ±0.14 rad；内圈随机 ±0.32 rad |
+| 檐口 | 底层深色矩形，屋面内缩 `eave=1.0 px` |
+| 屋脊 | 沿较长轴；左/上亮坡与右/下暗坡模拟左上光照；1.5 px 深色脊底 + 0.8 px 亮色脊线 |
+| 材质行间距 | 陶瓦 3.5 px、木瓦 2.9 px、茅草 3.9 px；1 px 低透明行线 |
+| 单体色差 | 每栋亮度标量 `U(0.94,1.06)` |
+| 阴影 | 三层低透明度展开矩形，右下偏移，最高 alpha 0.06；与树影方向一致 |
+| 已移除 | 第一版 3 px 小烟囱在目标尺度读作杂点，美术收敛时删除；不代表最终不做烟囱 |
+
+**p2z9 实测（p2z9 vs p2z7，逐像素 luma）：** village |差|均值 +0.00033、|差|>0.02 共 **31,422 px（5.327%）**；village-wide 7,865（1.333%）；out-2x 6,665（1.130%）；map-fit 1,997（0.339%）；field-upper 4,937（0.837%，差异包围盒 `(830,491)–(1023,575)`，为该视图右下边缘扫到的两栋房屋）；river-bank **0 px**。最大明暗差来自屋顶替换本身；地形、水、路、桥、农田和 1007 个精灵节点未改。AI 初筛为 **CONDITIONAL PASS（聚落屋顶体量/材质方向探针）**，不是真人美术批准或可复用建筑资产。对照：`validation/godot/p2z9-m8/p2z9-vs-p2z7-roof-compare.png`、`p2z9-roof-detail-zoom.png`。
+
+**p2z9 遗留 OPEN：** 旧随机椭圆布局仍存在房屋重叠、压田和缺少院落/临街关系；朝向只是椭圆切线/径向启发式，不是道路中心线或入口解算。屋面线是程序示意，不是审核过的陶瓦/木瓦/茅草贴图或屋顶图集；无门窗、山墙、烟囱、老虎窗、L 形翼房、围栏、井、院落和公共建筑层级。zoom 0.25 下材质行会平均成色块，尚未设计建筑 LOD。
+
 ### 4.8 实测复核（p2z3 vs p2z2，同视图逐像素 luma）
 
 | 视图 | 变化均值 | 绝对差均值 | 最暗 | abs差>0.02 px | abs差>0.05 px | abs差>0.10 px |
@@ -461,7 +488,7 @@ if (ra > 0.35 && wsub < 0.35) {
 
 ## 6. 工作流（用了哪些 workflow）
 
-**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面、p2z7 陆地车辙均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
+**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面、p2z7 陆地车辙、p2z9 屋顶均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录；`wf-house-*-p2z8-*` 是房屋 AI 探针且未通过初筛。水面、岸线、桥、车辙和 p2z9 屋顶均为 **100% 程序化**（数值脚本生成贴图、Godot shader 或 `_draw()` 图元），可离线复算、无模型许可负担。
 
 **后续若生成桥、河岸装饰、建筑或其他 AI 图片候选，统一提交到 ComfyUI 地址 `http://10.1.1.200:8188`**；必须保存 API workflow JSON、提示词 ID/版本、模型/LoRA、seed、输出文件哈希、ComfyUI `prompt_id` 与生成时间，不能把 Godot 截图或程序化 shader 输出登记为 ComfyUI 生成。
 
@@ -485,6 +512,7 @@ if (ra > 0.35 && wsub < 0.35) {
 | 13（p2z6） | 栏杆端头/柱点修正 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z6-m8/stitch.gdshader` 桥面栏杆段（`rail_fade`、`post_along×post_across`，§4.7.3）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（p2z5 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z6-m8/`；`harness/p2z6_m8_archive.py` → `validation/godot/p2z6-m8/`（6 图、overview/maxzoom sheet、`p2z6-vs-p2z5-bridge-compare.png`、`p2z6-bridge-detail-zoom.png`、stats） |
 | 14（p2z7） | 陆地土路车辙/路面层次 | 无新生成贴图；复用 `road_mask.png`，只改 `harness/godot-harness-p2z7-m8/stitch.gdshader` 普通道路段（双尺度路向、法线估宽、软车辙/路心尘土，§4.7.4）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（p2z6 拷贝） | Godot 窗口模式渲染 6 视图 | `harness/godot-harness-p2z7-m8/`（含 `road_mask.png`）；`harness/p2z7_m8_archive.py` → `validation/godot/p2z7-m8/`（6 图、overview/maxzoom sheet、`p2z7-vs-p2z6-road-rut-compare.png`、`p2z7-road-rut-detail-zoom.png`、stats） |
 | 15（p2z8） | 聚落房屋 AI 精灵探针（未接入 Godot） | ComfyUI `http://10.1.1.200:8188` + `sd_xl_base_1.0.safetensors`；prompt `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE@0.1.0/0.2.0`；脚本 `harness/submit_house_p2z8.py`、`submit_house_p2z8_r2.py`；R1 seeds 20261291–20261294，R2 seeds 20261301–20261304 | 仅生成/下载/联系表初筛；未改 Godot harness、布局或占位房屋 | `outputs/house-*-p2z8-*.png`、两份 generation JSON、`workflows/wf-house-*-p2z8-*.json`、`validation/buildings-p2z8/`；AI 初筛不通过，详见该目录 README |
+| 16（p2z9） | 程序化正俯视屋顶 | 无 ComfyUI/新贴图；p2z7 harness 拷贝为 `D:\kudi-godot\map-pilot05-p2z9-m8-harness`，只改 `main.gd` 的 ROOT/截图前缀、`_place_village_placeholders()` 朝向/类型与新增 `TopDownHouse` 绘制类（§3.3、§4.7.5） | Godot 窗口模式渲染 6 视图 | `harness/godot-harness-p2z9-m8/`；`harness/p2z9_m8_archive.py` → `validation/godot/p2z9-m8/`（6 图、overview/maxzoom sheet、`p2z9-vs-p2z7-roof-compare.png`、`p2z9-roof-detail-zoom.png`、stats） |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -504,10 +532,10 @@ if (ra > 0.35 && wsub < 0.35) {
 ```powershell
 # 1) 生成水纹贴图（覆盖写入 p2y harness textures/）
 python harness\m8_water_detail.py
-# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z7 harness
-& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z7-m8-harness" --resolution 1024x576
-# 3) 归档 + 校验（p2z7 无新增布局/AI 素材，直接归档）
-python harness\p2z7_m8_archive.py
+# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z9 harness
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z9-m8-harness" --resolution 1024x576
+# 3) 归档 + 校验（p2z9 无新增布局/AI 素材，直接归档）
+python harness\p2z9_m8_archive.py
 python scripts\validate_art_pipeline.py
 python -m unittest discover -s tests
 ```
@@ -522,7 +550,8 @@ python -m unittest discover -s tests
 - 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
 - 跨河桥面（p2z6）为程序化木板占位 v4：木板/木色/桥头/落影参数沿用 p2z5（横板周期 6 世界 px、逐板 hash 深浅 (0.420,0.355,0.275)→(0.545,0.475,0.375)、板缝 0.22、外侧立面压暗 0.45、桥头暗土收口 (0.395,0.345,0.275)×0.75、水面落影偏移 (12,6) 强度 0.34、15° 量化与 r=30 采样）；p2z6 增加 `rail_fade=smoothstep(0.16,0.50,wsub)`，立柱改为 `post_along×post_across` 外缘小方点（每 14 px、压暗 0.34）；均为 PROPOSED。**逻辑桥面宽度当前跟随道路 mask，尚未满足“桥体等宽”的美术要求：道路宽度/磨损剖面变化、`wsub` 软过渡、桥头 `abut` 混色和栏杆淡出会让桥头或弯道视觉收窄、大小不稳定；该问题已记录为后续独立桥体几何/固定宽度桥面 mask/专用桥套件事项，不在 p2z6 继续微调。栏杆仍是程序化色带（无独立立体几何/端柱）；桥头淡入不是真实桥台；无桥墩；渡口未单独区分**；桥面风格待真人美术定版。
 - 陆地土路车辙（p2z7）只是第一版程序化路面层次：依靠 `road_mask` 局部二阶矩与法线扫描估向/估宽，没有道路中心线、道路 UV、signed distance 或车辆轨迹数据；急弯、岔口、超宽路面、广场和桥头会淡出或不稳定。当前仅为低对比压实色差，不含泥坑、碎石、积水、脚印/蹄印、车辙深度、道路等级与磨损差异；是否采用该视觉方向仍待真人美术评审。
-- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
+- 聚落屋顶（p2z9）只是程序化体量/屋面方向探针：位置和尺寸仍是 p2n 随机椭圆，存在重叠、压田、缺院落与街道关系；朝向为椭圆切线/径向启发式而非道路中心线解算；屋面行线不是正式材质，无门窗、山墙、烟囱、翼房、院落、公共建筑层级和建筑 LOD。是否沿“程序化 footprint + 审核屋面材质/图集”继续，待真人美术评审。
+- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、农田垄向、聚落院落/公共建筑与可复用建筑套件（P0）、密林偏疏、纹理移动端压缩未评估。
 
 ## 8. 变更记录
 
@@ -536,4 +565,5 @@ python -m unittest discover -s tests
 | 2026-12-17 | `2e6b801`（p2z5） | 桥结构识别：§3.2 木色改 (0.420,0.355,0.275)/(0.545,0.475,0.375)，新增栏杆色/桥头暗土色；§4.7.2 增 p2z5 公式、参数对照表与实测；§5 跨河桥面行改为 p2z5；§6 增第 12 步；§7 更新；基线改为 `2e6b801`。 |
 | 2026-12-17 | `45d480c`（p2z6） | 栏杆端头/柱点修正：§4.7.3 增 `rail_fade` 与 `post_along×post_across` 公式、对照表和像素实测；§5 跨河桥面行改为 p2z6；§6 增第 13 步；§7 更新；基线改为 `45d480c`。 |
 | 2026-12-19 | `9c95b65`（p2z7） | 陆地土路车辙第一版：§3.2 增车辙乘色/路心尘土；§4.7.4 增双尺度路向、法线估宽、辙位/辙宽/断续/淡出公式与 luma 实测；§5 增陆地车辙行并更新路网/桥面边界；§6 增第 14 步与 p2z7 复现命令；§7 更新车辙 OPEN；基线改为 `9c95b65`。 |
-| 2026-12-19 | 未产生 Godot 代码提交（p2z8 生成记录） | 聚落房屋 ComfyUI 探针 R1/R2 共 8 张；AI 初筛未得到可用正俯视单体，§6 增第 15 步与 `validation/buildings-p2z8/` 结论；不改变 p2z7 渲染基线。 |
+| 2026-12-19 | `574b0b5`（p2z8 生成记录） | 聚落房屋 ComfyUI 探针 R1/R2 共 8 张；AI 初筛未得到可用正俯视单体，§6 增第 15 步与 `validation/buildings-p2z8/` 结论；不改变 p2z7 渲染基线。 |
+| 2026-12-19 | `c474078`（p2z9） | 程序化正俯视屋顶第一版：§3.3 增陶瓦/木瓦/茅草与阴影色板；§4.7.5 增朝向、屋脊、材质行、阴影和 luma 实测；§6 增第 16 步与 p2z9 复现命令；§7 更新聚落 OPEN；基线改为 `c474078`。 |

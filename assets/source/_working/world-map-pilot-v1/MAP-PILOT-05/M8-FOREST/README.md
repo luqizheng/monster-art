@@ -387,6 +387,13 @@
 - harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（p2z6 拷贝，ROOT/前缀 `m8-p2z7-`）；快照 `../harness/godot-harness-p2z7-m8/`；截图 `../validation/godot/p2z7-m8/`（6 图 + overview/maxzoom sheet + `p2z7-vs-p2z6-road-rut-compare.png` + `p2z7-road-rut-detail-zoom.png` + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.2 / §4.7.4。
 - 实测：placed 1007；纹理 107,657,728 B；稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z6）。p2z7 vs p2z6 luma：village |差|>0.02 共 1,853 px（0.314%）、river-bank 1,572、out-2x 1,285、map-fit 471、village-wide 473、field-upper **0 px**，无 |差|>0.05。AI 初筛为 CONDITIONAL PASS；仍无中心线/道路 UV/真实车辙贴花，岔口与超宽路面会淡出，参数 PROPOSED 待真人美术定版。
 
+## 3am. v0.2.38 程序化正俯视屋顶第一版（p2z9，2026-12-19，CANDIDATE / PROPOSED）
+
+- 背景：p2z8 ComfyUI 房屋 prompt R1/R2 共 8 张均未得到可抠图的正俯视单体；p2z9 保持 p2n 聚落布局，仅把梯形占位块替换为 `main.gd::TopDownHouse` 程序化屋顶。
+- 参数：14 栋、宽 30–44 / 深 26–38 世界 px、seed 20261229 不变；类型概率陶瓦 0.58、灰木瓦至 0.82、其余茅草；近环路按椭圆切线/径向加 ±0.14 rad 朝向，内圈 ±0.32 rad；檐口 1 px、屋脊沿长轴、材质行距 3.5/2.9/3.9 px、每栋亮度 0.94–1.06、三层软阴影；第一版小烟囱因目标尺度噪点移除。
+- 颜色与完整公式见 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.3 / §4.7.5；harness `D:\kudi-godot\map-pilot05-p2z9-m8-harness`，快照 `../harness/godot-harness-p2z9-m8/`，截图 `../validation/godot/p2z9-m8/`（含 p2z7/p2z9 对照、3× 放大和 stats）。
+- 实测 placed 1007、纹理 107,657,728 B、稳态 6.50–6.80 ms；draw call 1885 / 533 / 121 / 597 / 99 / 220。p2z9 vs p2z7：village 31,422 px（5.327%）超过 luma 0.02，river-bank 0 px；field-upper 边缘两栋房屋导致 4,937 px。AI 初筛 CONDITIONAL PASS，非真人批准；布局重叠、院落、道路朝向、正式屋面贴图和建筑构件仍 OPEN。
+
 ## 5. 未完成与 OPEN
 
 - **跨河桥等宽问题（p2z6 后美术复核，2026-12-17，记录待后续解决）**：桥体视觉上应等宽，但当前桥面跟随 `road_mask` 宽度/`wear` 剖面，并受 `wsub`、`abut`、`rail_fade` 软过渡影响，桥头与弯道处显得收窄或大小不稳定；证据见 `../validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`。后续优先考虑沿中心线的固定宽度桥面 mask、独立桥体几何或专用桥/桥台套件，而非继续微调栏杆 shader。
@@ -441,3 +448,4 @@
 | 0.2.35 | 2026-12-17 | §3aj（桥结构/p2z5）：横板 6 px + 逐板 hash 深浅、木色 (0.420,0.355,0.275)→(0.545,0.475,0.375)；两侧栏杆带 wear 0.28–0.70 + 立柱每 14 px；外侧立面压暗 0.45；桥头暗土收口 (0.395,0.345,0.275)×0.75；水面落影偏移 (12,6) 强度 0.34；不改路向/触发/布局/贴图/其他层；p2z5-m8 harness 复测 6 截图（`validation/godot/p2z5-m8/`，含 p2z4/p2z5/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无桥墩/独立立体栏杆，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.36 | 2026-12-17 | §3ak（桥栏杆修正/p2z6）：`rail_fade=smoothstep(0.16,0.50,wsub)` 让栏杆靠岸淡出；立柱改 `post_along×post_across` 外缘小方点（14 px 周期、压暗 0.34）；其他桥面参数不变；p2z6-m8 harness 复测 6 截图（`validation/godot/p2z6-m8/`，含 p2z5/p2z6/demo 三栏与 4× 局部对照），纹理 107.7 MB、稳态 6.53–6.73 ms；仍无真实桥台/桥墩/独立栏杆几何，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.37 | 2026-12-19 | §3al（土路车辙/p2z7）：普通陆地道路增加双尺度连续路向、法线估宽、低对比双车辙与路心尘土；辙色为 `road*(0.78,0.745,0.665)`、mix 0.22，桥头/超宽路/低各向异性淡出；桥分支与 1007 节点不变；p2z7-m8 harness 复测 6 截图（`validation/godot/p2z7-m8/`，含 p2z6/p2z7 对照与局部放大），纹理 107.7 MB、稳态 6.50–6.77 ms；无中心线/道路 UV/真实车辙贴花，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.38 | 2026-12-19 | §3am（聚落屋顶/p2z9）：p2z8 AI 房屋单体失败后，保持 p2n 14 栋位置尺寸不变，改为程序化正俯视双坡屋顶（陶瓦/木瓦/茅草、檐口、屋脊、材质行、软阴影、椭圆切线朝向）；p2z9-m8 harness 复测 6 截图（`validation/godot/p2z9-m8/`，含 p2z7/p2z9 对照与 3× 放大），纹理 107.7 MB、稳态 6.50–6.80 ms；布局重叠/院落/正式屋面材质/建筑构件仍 OPEN，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

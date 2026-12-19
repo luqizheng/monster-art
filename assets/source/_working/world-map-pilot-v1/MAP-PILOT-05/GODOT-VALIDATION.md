@@ -782,6 +782,15 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed **1007**；纹理 107,657,728 B；稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z6）。
 - 复核（p2z7 vs p2z6 逐像素 luma）：village |差|均值 −0.00021、|差|>0.02 共 **1,853 px（0.314%）**；river-bank 1,572；out-2x 1,285；map-fit 471；village-wide 473；field-upper **0 px**；所有视图无 |差|>0.05。AI 初筛为 **CONDITIONAL PASS（低对比程序化车辙探针）**，不是真人美术批准。OPEN：无中心线/道路 UV/signed distance，岔口、急弯、广场和超宽路仍可能不稳定；无泥坑、碎石、积水、脚印/蹄印、车辙深度或道路等级差异；桥等宽问题按 p2z6 OPEN 未在本轮处理。
 
+### 程序化正俯视屋顶探针（p2z9，2026-12-19，Forward Plus）
+
+- 背景：p2z8 使用 `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE@0.1.0/0.2.0` 调 ComfyUI SDXL Base 生成 8 张候选，R1 多为 3/4 建筑插画/院落道具/材质表，R2 多为满幅屋面材质或透视建筑，未进入抠图和引擎接入。p2z9 改走 P4 一致的程序化 footprint 路线。
+- 改动：从 p2z7 harness 复制 `D:\kudi-godot\map-pilot05-p2z9-m8-harness`，仅改 `main.gd` 的 ROOT/截图前缀、`_place_village_placeholders()` 朝向/类型选择，并新增内部绘制类 `TopDownHouse`。14 栋房屋的位置、尺寸、seed、z 排序和其他图层不变；无新增贴图。
+- 视觉参数：陶瓦 `#9D5437/#82402B/#B67551/#5A382B`、灰木瓦 `#776B5E/#62594F/#928677/#453F38`、茅草 `#AB9562/#917B50/#BEAB74/#5D4E33`；檐口 1 px，材质行间距 3.5/2.9/3.9 px，屋脊 1.5 px 深底 + 0.8 px 亮线，三层低透明接触阴影。第一版小烟囱因在目标尺度像杂点被移除。
+- harness 快照 `harness/godot-harness-p2z9-m8/`；截图 `validation/godot/p2z9-m8/`（6 张 + overview/maxzoom sheet + `p2z9-vs-p2z7-roof-compare.png` + `p2z9-roof-detail-zoom.png`）；统计 `p2z9-m8-godot-stats.json`。
+- 计数：placed **1007**、房屋 **14**；纹理 107,657,728 B；稳态 6.50–6.80 ms（冷启动 8.07 ms）；draw call 1885 / 533 / 121 / 597 / 99 / 220。
+- 复核（p2z9 vs p2z7 逐像素 luma）：village |差|>0.02 共 **31,422 px（5.327%）**、village-wide 7,865、out-2x 6,665、map-fit 1,997、field-upper 4,937（差异包围盒 `(830,491)–(1023,575)`，为视图边缘两栋房屋）、river-bank **0 px**。AI 初筛为 **CONDITIONAL PASS（聚落屋顶体量/材质方向探针）**，不是真人美术批准。OPEN：房屋重叠/压田、院落与街道关系、真实道路朝向、正式屋面材质/图集、门窗/山墙/烟囱/L 形翼房/公共建筑层级和 LOD 均未解决。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
