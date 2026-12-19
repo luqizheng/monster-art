@@ -1,0 +1,103 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Strict orthographic top-down game-map sprite, camera directly overhead at 90 degrees, no perspective, no tilt, no isometric view. One compact ordinary medieval-fantasy village house seen only from directly above, centered and fully visible with a large empty margin on a plain uniform neutral light grey background. The image reads as a flat hand-painted strategy-map roof footprint, not an architectural hero illustration. Natural muted colors, soft even diffuse daylight from above, no directional cast shadow, clean readable roof silhouette at small map scale.\n\nThe building is a modest rectangular single-family farmhouse with a simple pitched gable roof covered in weathered red-brown clay tiles, subtle tile rows and slight color variation, one small rough stone chimney close to the roof ridge, and only a very thin natural stone foundation edge visible around the roof. Roof ridge, eaves and chimney are structurally plausible and aligned. No visible front facade, no perspective walls, no door or window elevation. No yard, fence, road, field, tree, bush, prop, person, animal, text, label, watermark or UI.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "perspective, tilted camera, three-quarter view, oblique view, isometric view, 2.5D, side elevation, front facade, visible vertical walls, visible doors and windows as elevation, horizon, sky, clouds, ground landscape, grass texture, dirt, road, river, field, yard, fence, garden, trees, bushes, rocks, multiple houses, village layout, castle, church, manor mansion, ruins, market stalls, people, animals, vehicles, props, text, labels, numbers, watermark, UI, frame border, circular backdrop, white card, photorealistic macro render, glossy 3D render, plastic toy, chibi, cartoon exaggeration, high saturation, neon colors, glowing magic effects, oversized ornament, implausible roof geometry, melted roof tiles, broken silhouette, duplicated chimneys",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261291,
+      "steps": 28,
+      "cfg": 6.5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_p2z8_house_rect-tile",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 p2z8 top-down house rect-tile",
+    "status": "DRAFT CANDIDATE - not approved, not registered production asset",
+    "prompt_id": "MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE",
+    "prompt_version": "0.1.0",
+    "prompt_file": "prompts/buildings/top-down-village-house-sprite-v0.1.md",
+    "seed": 20261291,
+    "variant": "rect-tile",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": null,
+    "controlnet": null,
+    "params": "1024x1024 batch=1 steps=28 cfg=6.5 dpmpp_2m/karras denoise=1.0",
+    "server": "http://10.1.1.200:8188",
+    "executed_prompt_id": "0d5ba97f-9e1a-4310-82a4-53c155373347",
+    "server_filename": "monster_p2z8_house_rect-tile_00001_.png",
+    "output": "outputs/house-rect-tile-p2z8-20261291-1024.png"
+  }
+}

@@ -484,6 +484,7 @@ if (ra > 0.35 && wsub < 0.35) {
 | 11（p2z4） | 桥面观感重做 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z4-m8/stitch.gdshader` 路网段桥面分支（细横板 + 逐板深浅 + 边梁/外缘 + 桥头提亮 + 水面落影，§4.7.1）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z4-m8-harness`（p2z3 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z4-m8/`；`harness/p2z4_m8_archive.py` → `validation/godot/p2z4-m8/`（6 图、overview/maxzoom sheet、`p2z4-vs-p2z3-bridge-compare.png` 三栏、`p2z4-m8-godot-stats.json`） |
 | 13（p2z6） | 栏杆端头/柱点修正 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z6-m8/stitch.gdshader` 桥面栏杆段（`rail_fade`、`post_along×post_across`，§4.7.3）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（p2z5 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z6-m8/`；`harness/p2z6_m8_archive.py` → `validation/godot/p2z6-m8/`（6 图、overview/maxzoom sheet、`p2z6-vs-p2z5-bridge-compare.png`、`p2z6-bridge-detail-zoom.png`、stats） |
 | 14（p2z7） | 陆地土路车辙/路面层次 | 无新生成贴图；复用 `road_mask.png`，只改 `harness/godot-harness-p2z7-m8/stitch.gdshader` 普通道路段（双尺度路向、法线估宽、软车辙/路心尘土，§4.7.4）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（p2z6 拷贝） | Godot 窗口模式渲染 6 视图 | `harness/godot-harness-p2z7-m8/`（含 `road_mask.png`）；`harness/p2z7_m8_archive.py` → `validation/godot/p2z7-m8/`（6 图、overview/maxzoom sheet、`p2z7-vs-p2z6-road-rut-compare.png`、`p2z7-road-rut-detail-zoom.png`、stats） |
+| 15（p2z8） | 聚落房屋 AI 精灵探针（未接入 Godot） | ComfyUI `http://10.1.1.200:8188` + `sd_xl_base_1.0.safetensors`；prompt `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE@0.1.0/0.2.0`；脚本 `harness/submit_house_p2z8.py`、`submit_house_p2z8_r2.py`；R1 seeds 20261291–20261294，R2 seeds 20261301–20261304 | 仅生成/下载/联系表初筛；未改 Godot harness、布局或占位房屋 | `outputs/house-*-p2z8-*.png`、两份 generation JSON、`workflows/wf-house-*-p2z8-*.json`、`validation/buildings-p2z8/`；AI 初筛不通过，详见该目录 README |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -535,3 +536,4 @@ python -m unittest discover -s tests
 | 2026-12-17 | `2e6b801`（p2z5） | 桥结构识别：§3.2 木色改 (0.420,0.355,0.275)/(0.545,0.475,0.375)，新增栏杆色/桥头暗土色；§4.7.2 增 p2z5 公式、参数对照表与实测；§5 跨河桥面行改为 p2z5；§6 增第 12 步；§7 更新；基线改为 `2e6b801`。 |
 | 2026-12-17 | `45d480c`（p2z6） | 栏杆端头/柱点修正：§4.7.3 增 `rail_fade` 与 `post_along×post_across` 公式、对照表和像素实测；§5 跨河桥面行改为 p2z6；§6 增第 13 步；§7 更新；基线改为 `45d480c`。 |
 | 2026-12-19 | `9c95b65`（p2z7） | 陆地土路车辙第一版：§3.2 增车辙乘色/路心尘土；§4.7.4 增双尺度路向、法线估宽、辙位/辙宽/断续/淡出公式与 luma 实测；§5 增陆地车辙行并更新路网/桥面边界；§6 增第 14 步与 p2z7 复现命令；§7 更新车辙 OPEN；基线改为 `9c95b65`。 |
+| 2026-12-19 | 未产生 Godot 代码提交（p2z8 生成记录） | 聚落房屋 ComfyUI 探针 R1/R2 共 8 张；AI 初筛未得到可用正俯视单体，§6 增第 15 步与 `validation/buildings-p2z8/` 结论；不改变 p2z7 渲染基线。 |

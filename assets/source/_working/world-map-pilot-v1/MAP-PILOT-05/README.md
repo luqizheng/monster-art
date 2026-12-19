@@ -265,6 +265,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **陆地土路车辙第一版（p2z7，2026-12-19，CANDIDATE / PROPOSED）：** 普通土路增加低对比双车辙与路心尘土：24/48 双尺度采样 `road_mask.r` 求连续路向，沿法线扫描路面覆盖估计中心和宽度，辙位约为半宽的 0.395/0.425，辙色按当前路色乘 `(0.78,0.745,0.665)`、mix 强度 0.22；岔口、超宽路面和桥头段自动淡出，p2z6 木桥分支不变。`validation/godot/p2z7-m8/`（含 `p2z7-vs-p2z6-road-rut-compare.png` 与 `p2z7-road-rut-detail-zoom.png`），纹理 107.7 MB、稳态 6.50–6.77 ms；village 1,853 px、river-bank 1,572 px 超过 luma 0.02，field-upper 0 px，无超过 0.05 的像素。当前仍是 mask 推导的程序化色差，不是中心线/道路 UV/专用车辙贴花，参数待真人美术评审。
 
+**聚落房屋 AI 精灵探针（p2z8，2026-12-19，CANDIDATE / 未通过初筛）：** 为替换 `p2n` 聚落占位块，新增 `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE` 提示词并通过 `http://10.1.1.200:8188` 用 SDXL Base 生成 R1/R2 共 8 张 1024² 候选（陶瓦/木瓦/茅草/L 形）。R1 多为 3/4 建筑插画并带院落、道具或材质表；R2 收紧为屋顶平面后，三张变成满幅屋面材质、一张仍为透视建筑，因此未做抠图/Godot 接入，现有房屋占位不变。生成记录、真实 seed/prompt_id/SHA、workflow 与两轮联系表见 [validation/buildings-p2z8/README.md](validation/buildings-p2z8/README.md)；提示词为 [v0.1.0](../../../../../prompts/buildings/top-down-village-house-sprite-v0.1.md) / [v0.2.0](../../../../../prompts/buildings/top-down-village-house-sprite-v0.2.md)。下一步建议转为程序化屋顶 footprint + 审核屋面材质/图集，或引入带结构控制且许可可核验的专用建筑素材。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

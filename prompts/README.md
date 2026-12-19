@@ -48,6 +48,7 @@
 - [全局风格核心提示词 v1](global/monster-style-core-v1.md)
 - [单项资产提示词模板 v1](templates/asset-prompt-template-v1.md)
 - [通用负向约束 v1](templates/negative-constraints-v1.md)
+- [正俯视村庄房屋精灵 v0.2.0（p2z8 R2，DRAFT）](buildings/top-down-village-house-sprite-v0.2.md)
 - [提示词清单](../manifests/prompts.yaml)
 
 ## 版本规则

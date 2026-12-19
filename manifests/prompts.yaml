@@ -37,6 +37,30 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE
+    version: 0.1.0
+    path: prompts/buildings/top-down-village-house-sprite-v0.1.md
+    type: asset_prompt
+    status: draft
+    description: R1 strict top-down village house sprite prompt for MAP-PILOT-05 p2z8; actual output remained perspective/hero illustration and is retained as a failed prompt revision.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
+  - id: MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE
+    version: 0.2.0
+    path: prompts/buildings/top-down-village-house-sprite-v0.2.md
+    type: asset_prompt
+    status: draft
+    description: R2 roof-plan/map-symbol rewrite after R1 failed orthographic view; removes facade/chimney/yard cues and narrows subject to top-down roof planes.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
   - id: MONSTER-GRASSLAND-GROUND-TEXTURE
     version: 1.0.0
     path: prompts/environments/grassland-ground-texture-v1.md
