@@ -1,7 +1,7 @@
-# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z10-m8）
+# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z11-m8）
 
 **状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
-**登记基线：** 分支 `asset-pilot/map-modular-sprites`，代码/产物提交 `fefec4e`（p2z10，在 p2z9 程序化屋顶绘制器不变的前提下，把随机椭圆房屋替换为确定性沿街 OBB 布局；p2z9 为 `c474078`，p2z8 AI 房屋 prompt 未通过初筛、未接入引擎；桥体等宽问题仍按 p2z6 OPEN 延后）；harness 快照 [harness/godot-harness-p2z10-m8/](harness/godot-harness-p2z10-m8/)（与 `D:\kudi-godot\map-pilot05-p2z10-m8-harness` 同源）；布局数据见 [M8-FOREST/validation/village-layout-p2z10.json](M8-FOREST/validation/village-layout-p2z10.json)，实测数据见 [validation/godot/p2z10-m8/p2z10-m8-godot-stats.json](validation/godot/p2z10-m8/p2z10-m8-godot-stats.json)（p2z9 见 [validation/godot/p2z9-m8/p2z9-m8-godot-stats.json](validation/godot/p2z9-m8/p2z9-m8-godot-stats.json)，p2z7 见 [validation/godot/p2z7-m8/p2z7-m8-godot-stats.json](validation/godot/p2z7-m8/p2z7-m8-godot-stats.json)，p2z6 见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)，p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，代码/产物提交 `9998485`（p2z11，复用 p2z10 沿街 OBB 布局，把正俯视屋顶符号改为约 31° 偏离垂直的屋顶 + 可见立面/落地接触程序化探针；p2z10 为 `fefec4e`，p2z9 为 `c474078`，p2z8 AI 房屋 prompt 未通过初筛、未接入引擎；桥体等宽问题仍按 p2z6 OPEN 延后）；harness 快照 [harness/godot-harness-p2z11-m8/](harness/godot-harness-p2z11-m8/)（与 `D:\kudi-godot\map-pilot05-p2z11-m8-harness` 同源）；布局数据沿用 [M8-FOREST/validation/village-layout-p2z10.json](M8-FOREST/validation/village-layout-p2z10.json)，实测数据见 [validation/godot/p2z11-m8/p2z11-m8-godot-stats.json](validation/godot/p2z11-m8/p2z11-m8-godot-stats.json)（p2z10 见 [validation/godot/p2z10-m8/p2z10-m8-godot-stats.json](validation/godot/p2z10-m8/p2z10-m8-godot-stats.json)，p2z9 见 [validation/godot/p2z9-m8/p2z9-m8-godot-stats.json](validation/godot/p2z9-m8/p2z9-m8-godot-stats.json)，p2z7 见 [validation/godot/p2z7-m8/p2z7-m8-godot-stats.json](validation/godot/p2z7-m8/p2z7-m8-godot-stats.json)，p2z6 见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)，p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
 **维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
 
 ## 1. 复现入口
@@ -11,9 +11,9 @@
 | 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
 | 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
-| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z10-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
-| 产出 | `shots/m8-p2z10-{key}.png`，6 个固定视图 |
-| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-19 p2z8 在线核验版本 0.42.1、RTX 5070 12 GB）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z7 的水面/岸带/桥/车辙、p2z9 屋顶和 p2z10 布局均是 Godot/Python 程序化结果，不是 ComfyUI 出图；p2z8 仅生成失败的 AI 房屋候选 |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z11-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2z11-{key}.png`，6 个固定视图 |
+| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-19 p2z8 在线核验版本 0.42.1、RTX 5070 12 GB）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z7 的水面/岸带/桥/车辙、p2z9 屋顶、p2z10 布局和 p2z11 房屋立面均是 Godot/Python 程序化结果，不是 ComfyUI 出图；p2z8 仅生成失败的 AI 房屋候选 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -26,7 +26,7 @@
 | field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
 | river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
 
-**性能实测（p2z10）：** 放置精灵 **1007** 个、聚落房屋 **12** 栋（p2z10 沿街布局；p2z9 及更早为 14 栋随机椭圆占位）；纹理显存 107,657,728 B（p2z3–p2z10 未新增贴图）；稳态帧时间 6.47–6.77 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1879 / out-2x 528 / village 117 / village-wide 590 / field-upper 95 / river-bank 220。房屋仍为同一 `Node2D` 内的 `draw_*` 图元，未新增纹理；数量和可见裁剪变化造成少量 draw call 波动。
+**性能实测（p2z11）：** 放置精灵 **1007** 个、聚落房屋 **12** 栋（沿用 p2z10 沿街布局；p2z9 及更早为 14 栋随机椭圆占位）；纹理显存 107,657,728 B（p2z3–p2z11 未新增贴图）；稳态帧时间 6.50–6.77 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 2127 / out-2x 755 / village 365 / village-wide 838 / field-upper 95 / river-bank 220。房屋仍为同一 `Node2D` 内的 `draw_*` 多边形/线段，未新增纹理；立面、门窗和山墙图元使聚落视图 draw call 上升，但本 harness 未做合批或 LOD。
 
 ## 2. 渲染层次（自下而上）
 
@@ -35,7 +35,7 @@
 | 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加（陆地土路车辙 p2z7；跨河段换木板桥面 p2z5/p2z6）→ 农田叠加 |
 | 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
 | 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json` = `forest-layout-p2z2.json`，**1007 节点** = p2r 862 + 岸边装饰 145） | 既有 862 节点与 p2r 相同；p2z2 追加 60 丛 121 株芦苇 + 24 个缩小版岸石（见 §5 末行） |
-| 聚落房屋 | `int(py)+1520`；根节点按布局 JSON 朝向旋转 | `main.gd` 读取 `village-layout-p2z10.json`，内部类 `TopDownHouse` 继续使用 p2z9 程序化正俯视双坡屋顶；p2z10 为 12 栋沿街 OBB（seed 20261230，道路椭圆拟合 `cx=-820, cy=-460, rx=390, ry=170`） | p2z10 仍是非批准 CANDIDATE/PROPOSED 布局探针，不是最终村庄规划或可复用建筑资产；无外部房屋贴图，建筑套件另做 |
+| 聚落房屋 | `int(py)+1520`；根节点不旋转，`yaw` 传入房屋投影器 | `main.gd` 读取 `village-layout-p2z10.json`，内部类 `ObliqueHouse` 按 VIS-019 做约 31° 偏离垂直的分层投影，绘制屋顶、朝南/侧立面、山墙、门窗、石基和接触影；布局仍为 12 栋沿街 OBB（seed 20261230，道路椭圆拟合 `cx=-820, cy=-460, rx=390, ry=170`） | p2z11 仍是非批准 CANDIDATE/PROPOSED 建筑表现探针，不是最终村庄规划、可复用建筑资产或主游戏集成；无外部房屋贴图，建筑套件另做 |
 
 `main.gd` 启动时把 `mean_grass/mean_soil/mean_rock` 按各 base 贴图实测平均亮度赋值（当前 0.5396 / 0.3478 / 0.4307），并设置 `tile_grass=(2048,2048)`、`tile_soil=(512,512)`、`tile_rock=(2048,2048)`、`water_tile=(256,256)`。
 
@@ -475,6 +475,27 @@ p2z10 不改 p2z9 屋顶绘制器，只替换房屋布局输入。道路中心�
 
 **p2z10 遗留 OPEN：** 两排房屋仍偏稀疏、规整，缺少第二进/内圈院落、篱笆、入户小路、水井、公共建筑层级和真实入口解算；门前道路连通只由 mask 射线近似，不是门、院落路径或道路图。既有灌木仍限制可建地块，若恢复 14 栋或提高密度，需要地块编辑与灌木迁移；椭圆道路中心线不能替代未来模拟层路网、岔口和桥头几何。p2z9 屋面材质/构件 LOD 与 p2z6 桥等宽问题均未在本轮解决。
 
+### 4.7.7 p2z11 31° 房屋立面/落地锚点探针（`ObliqueHouse`，复用 p2z10 布局）
+
+p2z11 不改 p2z10 的位置、尺寸、`yaw`、道路/农田/水/植被 mask 或 OBB 碰撞数据，只替换 Godot 内房屋绘制方式。口径来自 AGENTS §3.1 与 VIS-019：地形、道路、农田、水系、mask、碰撞、选址和模拟 footprint 仍按 2D 正俯视数据组织；建筑作为立体表现对象，采用约 **31° 偏离垂直**（等效视线相对水平约 59°）的近正交投影，屏幕上方为北，相机从南侧观看。
+
+| 参数 | p2z11 现行值 |
+| ---- | ---- |
+| 地面 y 投影系数 | `cos(31°)=0.85717` |
+| 高度 z 投影系数 | `sin(31°)=0.51504`；屏幕坐标 `P(lx,ly,z)=R(yaw)·(lx,ly)·(1,0.85717)−(0,z·0.51504)` |
+| 墙体/屋顶高度 | 墙高 12.5 local px，屋脊高 10.5 local px；檐口外挑 1.5 px |
+| 可见立面选择 | 对 OBB 四边外法线做世界坐标变换，绘制世界 `+y`（朝南）分量为正的边；主门窗放在朝南程度最高的边 |
+| 立面构件 | 石基高 2.1 px、顶梁/立柱 alpha 0.62、门宽约 4.6 px、窗宽约 3.4 px；长边 ≥31 px 时两窗，否则按边长减少窗数 |
+| 墙面色板 | 红陶屋对应 `#B9A585/#967D61`，灰木屋 `#7D6D5B/#665748`，茅草屋 `#B8A171/#967D56`；屋顶三色沿用 p2z9 |
+| 接触影 | 投影后的地面 OBB 向右下偏移 `(2.0,3.0)`，使用低透明暖黑多边形；不使用烘焙房屋阴影贴图 |
+| 排序 | 房屋根节点仍为 `z_index=int(py)+1520`；竖向屋顶只改变绘制轮廓，不改变模拟 footprint 或排序数据 |
+
+**p2z11 实测（p2z11 vs p2z10，逐像素 luma）：** village |差|>0.02 共 **15,653 px（2.654%）**、village-wide 3,932（0.667%）、out-2x 3,221（0.546%）、map-fit 980（0.166%）、field-upper **0 px**、river-bank **0 px**。Godot 窗口渲染 placed 森林节点 **1007**、房屋 **12**，纹理 107,657,728 B，稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 为 map-fit 2127 / out-2x 755 / village 365 / village-wide 838 / field-upper 95 / river-bank 220。
+
+**AI 初筛：CONDITIONAL PASS（最小 31° 体量/南墙/接触锚点探针），不是最终美术通过。** zoom 1 下房屋已从 p2z10 的无立面屋顶薄片变为可读出屋顶坡向、浅色墙面、门窗、石基和落地阴影的小体量；field-upper/river-bank 零像素变化，说明地形、桥、水和植被视图未被连带修改。对照：`validation/godot/p2z11-m8/p2z11-vs-p2z10-facade-compare.png`、`p2z11-facade-detail-zoom.png`、`m8-p2z11-maxzoom-sheet.png`。
+
+**p2z11 遗留 OPEN：** 屋顶坡度、檐口厚度、山墙、门窗比例、墙面材质和 LOD 仍为程序示意，zoom 0.5 以下线条可能发碎；混合朝向的屋脊/山墙可见性、门向与真实入户路径仍需结合道路中心线复核；竖向轮廓不改变碰撞、选址、z 排序和模拟 footprint。p2z10 布局稀疏规整、院落/第二进/公共建筑缺失，以及 p2z6 桥等宽问题均未在本轮关闭。
+
 ### 4.8 实测复核（p2z3 vs p2z2，同视图逐像素 luma）
 
 | 视图 | 变化均值 | 绝对差均值 | 最暗 | abs差>0.02 px | abs差>0.05 px | abs差>0.10 px |
@@ -509,7 +530,7 @@ p2z10 不改 p2z9 屋顶绘制器，只替换房屋布局输入。道路中心�
 
 ## 6. 工作流（用了哪些 workflow）
 
-**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面、p2z7 陆地车辙、p2z9 屋顶和 p2z10 聚落布局均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录；`wf-house-*-p2z8-*` 是房屋 AI 探针且未通过初筛。水面、岸线、桥、车辙、p2z9 屋顶和 p2z10 布局均为 **100% 程序化**（数值脚本生成贴图/布局、Godot shader 或 `_draw()` 图元），可离线复算、无模型许可负担。
+**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面、p2z7 陆地车辙、p2z9 屋顶、p2z10 聚落布局和 p2z11 房屋立面均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录；`wf-house-*-p2z8-*` 是房屋 AI 探针且未通过初筛。水面、岸线、桥、车辙、p2z9 屋顶和 p2z10 布局均为 **100% 程序化**（数值脚本生成贴图/布局、Godot shader 或 `_draw()` 图元），可离线复算、无模型许可负担。
 
 **后续若生成桥、河岸装饰、建筑或其他 AI 图片候选，统一提交到 ComfyUI 地址 `http://10.1.1.200:8188`**；必须保存 API workflow JSON、提示词 ID/版本、模型/LoRA、seed、输出文件哈希、ComfyUI `prompt_id` 与生成时间，不能把 Godot 截图或程序化 shader 输出登记为 ComfyUI 生成。
 
@@ -535,6 +556,7 @@ p2z10 不改 p2z9 屋顶绘制器，只替换房屋布局输入。道路中心�
 | 15（p2z8） | 聚落房屋 AI 精灵探针（未接入 Godot） | ComfyUI `http://10.1.1.200:8188` + `sd_xl_base_1.0.safetensors`；prompt `MONSTER-TOP-DOWN-VILLAGE-HOUSE-SPRITE@0.1.0/0.2.0`；脚本 `harness/submit_house_p2z8.py`、`submit_house_p2z8_r2.py`；R1 seeds 20261291–20261294，R2 seeds 20261301–20261304 | 仅生成/下载/联系表初筛；未改 Godot harness、布局或占位房屋 | `outputs/house-*-p2z8-*.png`、两份 generation JSON、`workflows/wf-house-*-p2z8-*.json`、`validation/buildings-p2z8/`；AI 初筛不通过，详见该目录 README |
 | 16（p2z9） | 程序化正俯视屋顶 | 无 ComfyUI/新贴图；p2z7 harness 拷贝为 `D:\kudi-godot\map-pilot05-p2z9-m8-harness`，只改 `main.gd` 的 ROOT/截图前缀、`_place_village_placeholders()` 朝向/类型与新增 `TopDownHouse` 绘制类（§3.3、§4.7.5） | Godot 窗口模式渲染 6 视图 | `harness/godot-harness-p2z9-m8/`；`harness/p2z9_m8_archive.py` → `validation/godot/p2z9-m8/`（6 图、overview/maxzoom sheet、`p2z9-vs-p2z7-roof-compare.png`、`p2z9-roof-detail-zoom.png`、stats） |
 | 17（p2z10） | 沿街聚落布局修正 | `harness/m8_village_layout_p2z10.py` 读取 p2z9 harness masks 与 `forest-layout.json`，输出 `M8-FOREST/validation/village-layout-p2z10.json` 和布局预览；p2z9 harness 拷贝为 `D:\kudi-godot\map-pilot05-p2z10-m8-harness`，`main.gd` 改为读取布局 JSON，屋顶绘制类不变（§4.7.6） | Godot 窗口模式渲染 6 视图；`harness/p2z10_m8_archive.py` 归档对照、放大和 stats | `harness/godot-harness-p2z10-m8/`；`validation/godot/p2z10-m8/`（6 图、overview/maxzoom sheet、布局预览、`p2z10-vs-p2z9-layout-compare.png`、`p2z10-layout-detail-zoom.png`、stats） |
+| 18（p2z11） | 31° 房屋立面/锚点探针 | p2z10 harness 拷贝为 `D:\kudi-godot\map-pilot05-p2z11-m8-harness`；布局 JSON 不变，`main.gd` 取消房屋根节点旋转，新增 `ObliqueHouse` 投影器，按世界南向选择可见墙/山墙并绘制门窗、石基和接触影（§4.7.7） | Godot 窗口模式渲染 6 视图并保存 `p2z11-run.log`；`harness/p2z11_m8_archive.py` 归档 p2z10/p2z11 对照、3× 放大和 stats | `harness/godot-harness-p2z11-m8/`；`validation/godot/p2z11-m8/`（6 图、overview/maxzoom sheet、`p2z11-vs-p2z10-facade-compare.png`、`p2z11-facade-detail-zoom.png`、stats、日志） |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -552,13 +574,13 @@ p2z10 不改 p2z9 屋顶绘制器，只替换房屋布局输入。道路中心�
 **复现命令（PowerShell 7）：**
 
 ```powershell
-# 1) 生成 p2z10 沿街布局（默认读取 D:\kudi-godot\map-pilot05-p2z9-m8-harness 的 mask/forest JSON）
+# 1) p2z11 复用已生成的 p2z10 沿街布局；如需重算布局才运行：
 python harness\m8_village_layout_p2z10.py
-# 2) 同步 JSON 到 p2z10 harness 后，窗口模式渲染 6 视图（--headless 渲染会卡住）
-Copy-Item "M8-FOREST\validation\village-layout-p2z10.json" "D:\kudi-godot\map-pilot05-p2z10-m8-harness\village-layout-p2z10.json" -Force
-& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z10-m8-harness" --resolution 1024x576
+# 2) 同步 JSON 到 p2z11 harness 后，窗口模式渲染 6 视图（--headless 渲染会卡住）
+Copy-Item "M8-FOREST\validation\village-layout-p2z10.json" "D:\kudi-godot\map-pilot05-p2z11-m8-harness\village-layout-p2z10.json" -Force
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z11-m8-harness" --resolution 1024x576 2>&1 | Tee-Object -FilePath "D:\kudi-godot\map-pilot05-p2z11-m8-harness\shots\p2z11-run.log"
 # 3) 归档 + 校验
-python harness\p2z10_m8_archive.py
+python harness\p2z11_m8_archive.py
 python scripts\validate_art_pipeline.py
 python -m unittest discover -s tests
 ```
@@ -573,7 +595,7 @@ python -m unittest discover -s tests
 - 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
 - 跨河桥面（p2z6）为程序化木板占位 v4：木板/木色/桥头/落影参数沿用 p2z5（横板周期 6 世界 px、逐板 hash 深浅 (0.420,0.355,0.275)→(0.545,0.475,0.375)、板缝 0.22、外侧立面压暗 0.45、桥头暗土收口 (0.395,0.345,0.275)×0.75、水面落影偏移 (12,6) 强度 0.34、15° 量化与 r=30 采样）；p2z6 增加 `rail_fade=smoothstep(0.16,0.50,wsub)`，立柱改为 `post_along×post_across` 外缘小方点（每 14 px、压暗 0.34）；均为 PROPOSED。**逻辑桥面宽度当前跟随道路 mask，尚未满足“桥体等宽”的美术要求：道路宽度/磨损剖面变化、`wsub` 软过渡、桥头 `abut` 混色和栏杆淡出会让桥头或弯道视觉收窄、大小不稳定；该问题已记录为后续独立桥体几何/固定宽度桥面 mask/专用桥套件事项，不在 p2z6 继续微调。栏杆仍是程序化色带（无独立立体几何/端柱）；桥头淡入不是真实桥台；无桥墩；渡口未单独区分**；桥面风格待真人美术定版。
 - 陆地土路车辙（p2z7）只是第一版程序化路面层次：依靠 `road_mask` 局部二阶矩与法线扫描估向/估宽，没有道路中心线、道路 UV、signed distance 或车辆轨迹数据；急弯、岔口、超宽路面、广场和桥头会淡出或不稳定。当前仅为低对比压实色差，不含泥坑、碎石、积水、脚印/蹄印、车辙深度、道路等级与磨损差异；是否采用该视觉方向仍待真人美术评审。
-- 聚落布局（p2z10）只是最小沿街 footprint/碰撞探针：12 栋房屋在 mask/OBB 口径下避免重叠、压田和落水，并沿南弧/东北弧切线布置，但仍稀疏规整，无第二进院落、入户路径、篱笆、水井、公共建筑层级、真实门向/道路图解算；灌木未迁移，恢复 14 栋或加密需地块编辑。p2z9 屋面行线不是正式材质，无门窗、山墙、烟囱、翼房和建筑 LOD。是否沿“模拟层/地块数据 + 程序化 footprint + 审核屋面材质/图集”继续，待真人美术评审。
+- 聚落布局（p2z10）只是最小沿街 footprint/碰撞探针：12 栋房屋在 mask/OBB 口径下避免重叠、压田和落水，并沿南弧/东北弧切线布置，但仍稀疏规整，无第二进院落、入户路径、篱笆、水井、公共建筑层级、真实门向/道路图解算；灌木未迁移，恢复 14 栋或加密需地块编辑。p2z11 已把建筑表现推进到 31° 屋顶 + 南/侧立面 + 落地接触的程序化探针，但屋面材质、门窗比例、山墙/烟囱/翼房、院落构件、建筑 LOD 和真人美术审核仍未完成；竖向投影不改变模拟 footprint。是否沿“模拟层/地块数据 + 程序化 footprint + 审核建筑图集/模型”继续，待真人美术评审。
 - 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、农田垄向、聚落院落/公共建筑与可复用建筑套件（P0）、密林偏疏、纹理移动端压缩未评估。
 
 ## 8. 变更记录
@@ -591,3 +613,4 @@ python -m unittest discover -s tests
 | 2026-12-19 | `574b0b5`（p2z8 生成记录） | 聚落房屋 ComfyUI 探针 R1/R2 共 8 张；AI 初筛未得到可用正俯视单体，§6 增第 15 步与 `validation/buildings-p2z8/` 结论；不改变 p2z7 渲染基线。 |
 | 2026-12-19 | `c474078`（p2z9） | 程序化正俯视屋顶第一版：§3.3 增陶瓦/木瓦/茅草与阴影色板；§4.7.5 增朝向、屋脊、材质行、阴影和 luma 实测；§6 增第 16 步与 p2z9 复现命令；§7 更新聚落 OPEN；基线改为 `c474078`。 |
 | 2026-12-19 | `fefec4e`（p2z10） | 沿街聚落布局修正：§1/§2 更新为 12 栋 JSON 驱动布局与 p2z10 性能；§4.7.6 增椭圆中心线、弧段、mask/SAT/门前采样约束、实测极值和 luma；§6 增第 17 步与 p2z10 复现命令；§7 更新聚落 OPEN；基线改为 `fefec4e`。 |
+| 2026-12-19 | `9998485`（p2z11） | 31° 房屋立面/锚点探针：复用 p2z10 布局，§1/§2 更新为 `ObliqueHouse`、yaw 投影和 p2z11 性能；§4.7.7 增 31° 分层投影、南墙/山墙/门窗/石基/接触影参数与 luma；§6 增第 18 步和复现命令；§7 更新建筑表现 OPEN；基线改为 `9998485`。 |

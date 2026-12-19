@@ -801,6 +801,15 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 实测极值：农田足迹 `q90=0`、水面 `max=0`、道路 `q90≤0.2214`、植被近似净距 ≥1.82 px、门前道路最大采样 ≥1.000；最终 OBB 成对检查通过。
 - 复核（p2z10 vs p2z9 逐像素 luma）：village |差|>0.02 共 **33,870 px（5.742%）**、village-wide 8,479、out-2x 6,871、map-fit 2,136、field-upper 2,956、river-bank **0 px**。AI 初筛为 **CONDITIONAL PASS（最小沿街布局/碰撞探针）**，不是真人美术批准、最终村庄规划或主游戏 VALIDATION。OPEN：布局仍稀疏规整，无院落/入户路径/第二进/公共建筑层级/真实道路图；灌木未迁移，恢复 14 栋或加密需地块编辑；p2z9 屋面材质/构件 LOD 与桥等宽问题仍未解决。
 
+### 3.18 31° 房屋立面/落地锚点探针（p2z11，2026-12-19，Forward Plus）
+
+- 背景：用户对照桌面 demo 明确指出 p2z9/p2z10 房屋仍是 90° 屋顶贴片，角度不符合约 31° 偏离垂直的 3/4 鸟瞰口径；该口径已写入 `AGENTS.md` §3.1 与 VIS-019。地形、道路、农田、水系、mask、碰撞和选址仍保持 2D 正俯视，只改立体房屋的画面表现。
+- 改动：p2z10 harness 复制为 `D:\kudi-godot\map-pilot05-p2z11-m8-harness`；继续读取 `village-layout-p2z10.json`，但房屋根节点不再整体旋转，`yaw` 传入新的 `ObliqueHouse` 绘制器。投影使用 `ground_y=cos31°≈0.85717`、`height_z=sin31°≈0.51504`，按世界法线选择朝南/侧立面，并绘制山墙、石基、门窗、檐口、屋脊和偏移接触影。
+- harness 快照 `harness/godot-harness-p2z11-m8/`；归档脚本 `harness/p2z11_m8_archive.py`；截图 `validation/godot/p2z11-m8/`（6 张 + overview/maxzoom sheet + `p2z11-vs-p2z10-facade-compare.png` + `p2z11-facade-detail-zoom.png`）；统计 `p2z11-m8-godot-stats.json`、运行日志 `p2z11-run.log`。
+- 计数：森林 placed **1007**、房屋 **12**；纹理 107,657,728 B；稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 2127 / 755 / 365 / 838 / 95 / 220。
+- 复核（p2z11 vs p2z10 逐像素 luma）：village |差|>0.02 共 **15,653 px（2.654%）**、village-wide 3,932、out-2x 3,221、map-fit 980、field-upper **0 px**、river-bank **0 px**。AI 初筛为 **CONDITIONAL PASS（最小 31° 体量/南墙/接触锚点探针）**：zoom 1 可读出屋顶、浅色立面、门窗和落地阴影，且未改动地形/桥/水/农田视图；但屋顶坡度、墙面材质、门窗比例、山墙和 LOD 仍生硬，不是真人美术批准、正式建筑资产、Release 或主游戏 VALIDATION。
+- OPEN：建筑细节与 zoom-out LOD 待美术定版；门向/入户路径需接道路中心线；p2z10 布局稀疏、院落/公共建筑缺失、灌木迁移和 p2z6 桥等宽问题继续保留。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
