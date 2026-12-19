@@ -394,10 +394,18 @@
 - 颜色与完整公式见 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.3 / §4.7.5；harness `D:\kudi-godot\map-pilot05-p2z9-m8-harness`，快照 `../harness/godot-harness-p2z9-m8/`，截图 `../validation/godot/p2z9-m8/`（含 p2z7/p2z9 对照、3× 放大和 stats）。
 - 实测 placed 1007、纹理 107,657,728 B、稳态 6.50–6.80 ms；draw call 1885 / 533 / 121 / 597 / 99 / 220。p2z9 vs p2z7：village 31,422 px（5.327%）超过 luma 0.02，river-bank 0 px；field-upper 边缘两栋房屋导致 4,937 px。AI 初筛 CONDITIONAL PASS，非真人批准；布局重叠、院落、道路朝向、正式屋面贴图和建筑构件仍 OPEN。
 
+## 3an. v0.2.39 沿街聚落布局修正（p2z10，2026-12-19，CANDIDATE / PROPOSED）
+
+- 背景：p2z9 只替换屋顶绘制，14 栋随机椭圆房屋仍重叠、压田且朝向缺少沿街关系。p2z10 不改屋顶类、地形、水、路、桥、农田和 1007 个植被节点，只把房屋输入改为离线约束布局。
+- 布局：`../harness/m8_village_layout_p2z10.py`（seed 20261230）拟合道路椭圆 `cx=-820, cy=-460, rx=390, ry=170`，在南弧 58°–146° 放 8 栋、东北弧 294°–334° 放 4 栋，共 12 栋；宽 31.0–39.1、深 28.0–34.0 世界 px。候选搜索包含法向退距、道路/农田/水面 mask 阈值、植被近似圆净距、门前道路采样，以及含 1 px 檐口和 6 px 目标间距的 OBB/SAT 碰撞。
+- 产物：布局 `validation/village-layout-p2z10.json`；harness `D:\kudi-godot\map-pilot05-p2z10-m8-harness`，快照 `../harness/godot-harness-p2z10-m8/`；截图 `../validation/godot/p2z10-m8/`（6 图、overview/maxzoom sheet、规划预览、p2z9/p2z10 对照、3× 放大和 stats）。完整参数见 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §4.7.6。
+- 实测：森林 placed 1007、房屋 12；纹理 107,657,728 B；稳态 6.47–6.77 ms；draw call 1879 / 528 / 117 / 590 / 95 / 220。农田与水面足迹极值为 0，道路 `q90` 最大 0.2214，植被最小近似净距 1.82 px，最终 OBB 检查通过。p2z10 vs p2z9：village 33,870 px（5.742%）超过 luma 0.02，river-bank 0 px。AI 初筛 CONDITIONAL PASS，非真人美术批准或最终村庄规划；院落、入户路径、第二进、公共建筑层级、真实道路图和灌木迁移仍 OPEN。
+
 ## 5. 未完成与 OPEN
 
 - **跨河桥等宽问题（p2z6 后美术复核，2026-12-17，记录待后续解决）**：桥体视觉上应等宽，但当前桥面跟随 `road_mask` 宽度/`wear` 剖面，并受 `wsub`、`abut`、`rail_fade` 软过渡影响，桥头与弯道处显得收窄或大小不稳定；证据见 `../validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`。后续优先考虑沿中心线的固定宽度桥面 mask、独立桥体几何或专用桥/桥台套件，而非继续微调栏杆 shader。
 - **土路车辙第一版限制（p2z7，2026-12-19）**：当前车辙由道路 mask 局部方向与法线扫描实时估算，不是中心线数据、道路 UV 或专用贴花；急弯、岔口、超宽路面/广场和桥头会淡出或不稳定，且暂无泥坑、碎石、积水、脚印/蹄印与道路等级差异。是否保留该视觉方向及是否升级为正式道路材质，待真人美术评审。
+- **聚落布局探针限制（p2z10，2026-12-19）**：12 栋沿街房屋只验证最小 footprint、mask 避让、OBB 间距和切线朝向；布局仍稀疏规整，无院落产权、入户小路、第二进、公共建筑层级、真实门向/道路图和模拟层人口数据。既有灌木未迁移；若恢复 14 栋或提高密度，需要地块编辑、灌木迁移和真人规划评审，不能把当前数量解释为最终户数。
 - 岩石堆只有 7 个：`rock_w∈[0.02,0.50]` 且 `grass_w≥0.58` 的草地-裸岩邻接带在 512 网格上很窄；岩区内部未铺散石，裸岩丘陵边缘显得空。下一轮可放宽邻接带或专门做裸岩区散石层；
 - 树木目标 660 实得 546：最小间距 24 在核心区打满后抽取失败次数用尽；若要更密需提高候选池或加「林冠底层贴片」；目前高密度核心仍偏「疏林/公园」而非密林；
 - 森林与草地之间无林下过渡（草地直接接树冠）；无倒木/林间空地细节；
@@ -449,3 +457,4 @@
 | 0.2.36 | 2026-12-17 | §3ak（桥栏杆修正/p2z6）：`rail_fade=smoothstep(0.16,0.50,wsub)` 让栏杆靠岸淡出；立柱改 `post_along×post_across` 外缘小方点（14 px 周期、压暗 0.34）；其他桥面参数不变；p2z6-m8 harness 复测 6 截图（`validation/godot/p2z6-m8/`，含 p2z5/p2z6/demo 三栏与 4× 局部对照），纹理 107.7 MB、稳态 6.53–6.73 ms；仍无真实桥台/桥墩/独立栏杆几何，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.37 | 2026-12-19 | §3al（土路车辙/p2z7）：普通陆地道路增加双尺度连续路向、法线估宽、低对比双车辙与路心尘土；辙色为 `road*(0.78,0.745,0.665)`、mix 0.22，桥头/超宽路/低各向异性淡出；桥分支与 1007 节点不变；p2z7-m8 harness 复测 6 截图（`validation/godot/p2z7-m8/`，含 p2z6/p2z7 对照与局部放大），纹理 107.7 MB、稳态 6.50–6.77 ms；无中心线/道路 UV/真实车辙贴花，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.38 | 2026-12-19 | §3am（聚落屋顶/p2z9）：p2z8 AI 房屋单体失败后，保持 p2n 14 栋位置尺寸不变，改为程序化正俯视双坡屋顶（陶瓦/木瓦/茅草、檐口、屋脊、材质行、软阴影、椭圆切线朝向）；p2z9-m8 harness 复测 6 截图（`validation/godot/p2z9-m8/`，含 p2z7/p2z9 对照与 3× 放大），纹理 107.7 MB、稳态 6.50–6.80 ms；布局重叠/院落/正式屋面材质/建筑构件仍 OPEN，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.39 | 2026-12-19 | §3an（聚落布局/p2z10）：新增确定性沿街布局生成器，14 栋随机椭圆改为南弧 8 + 东北弧 4 共 12 栋 OBB；mask 避让道路/田/水、植被净距、门前道路采样、SAT 间距与切线朝向；Godot 读取 `village-layout-p2z10.json`，屋顶绘制不变；p2z10-m8 复测 6 截图（含 p2z9/p2z10 对照、3× 放大、布局预览和 stats），纹理 107.7 MB、稳态 6.47–6.77 ms；院落/入户路径/地块产权/灌木迁移/模拟层数据仍 OPEN | CANDIDATE / PROPOSED |

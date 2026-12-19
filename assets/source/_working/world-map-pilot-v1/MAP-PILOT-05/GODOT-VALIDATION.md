@@ -791,6 +791,16 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed **1007**、房屋 **14**；纹理 107,657,728 B；稳态 6.50–6.80 ms（冷启动 8.07 ms）；draw call 1885 / 533 / 121 / 597 / 99 / 220。
 - 复核（p2z9 vs p2z7 逐像素 luma）：village |差|>0.02 共 **31,422 px（5.327%）**、village-wide 7,865、out-2x 6,665、map-fit 1,997、field-upper 4,937（差异包围盒 `(830,491)–(1023,575)`，为视图边缘两栋房屋）、river-bank **0 px**。AI 初筛为 **CONDITIONAL PASS（聚落屋顶体量/材质方向探针）**，不是真人美术批准。OPEN：房屋重叠/压田、院落与街道关系、真实道路朝向、正式屋面材质/图集、门窗/山墙/烟囱/L 形翼房/公共建筑层级和 LOD 均未解决。
 
+### 沿街聚落布局探针（p2z10，2026-12-19，Forward Plus）
+
+- 背景：p2z9 只替换屋顶绘制，未解决 p2n 随机椭圆布局中的房屋重叠、压田和朝向不沿街。p2z10 保持 p2z9 屋顶类、地形/水/路/桥/农田/植被节点不变，新增离线确定性布局生成器。
+- 布局：seed `20261230`；道路拟合椭圆 `cx=-820, cy=-460, rx=390, ry=170`；南弧 58°–146° 8 栋、东北弧 294°–334° 4 栋，共 **12** 栋；宽 31.0–39.1、深 28.0–34.0 world px。生成器检查道路/农田/水面 mask、植被近似圆净距、门前道路采样和含 1 px 檐口、6 px 目标间距的 OBB/SAT 碰撞。
+- 改动：p2z9 harness 复制为 `D:\kudi-godot\map-pilot05-p2z10-m8-harness`；`main.gd` 改为读取 `village-layout-p2z10.json`，不再用 seed `20261229` 自行随机；屋顶颜色/材质线/阴影参数不变。
+- harness 快照 `harness/godot-harness-p2z10-m8/`；布局 `M8-FOREST/validation/village-layout-p2z10.json`；生成器 `harness/m8_village_layout_p2z10.py`；截图 `validation/godot/p2z10-m8/`（6 张 + overview/maxzoom sheet + 布局规划图 + `p2z10-vs-p2z9-layout-compare.png` + `p2z10-layout-detail-zoom.png`）；统计 `p2z10-m8-godot-stats.json`。
+- 计数：森林 placed **1007**、房屋 **12**；纹理 107,657,728 B；稳态 6.47–6.77 ms（冷启动 8.07 ms）；draw call 1879 / 528 / 117 / 590 / 95 / 220。
+- 实测极值：农田足迹 `q90=0`、水面 `max=0`、道路 `q90≤0.2214`、植被近似净距 ≥1.82 px、门前道路最大采样 ≥1.000；最终 OBB 成对检查通过。
+- 复核（p2z10 vs p2z9 逐像素 luma）：village |差|>0.02 共 **33,870 px（5.742%）**、village-wide 8,479、out-2x 6,871、map-fit 2,136、field-upper 2,956、river-bank **0 px**。AI 初筛为 **CONDITIONAL PASS（最小沿街布局/碰撞探针）**，不是真人美术批准、最终村庄规划或主游戏 VALIDATION。OPEN：布局仍稀疏规整，无院落/入户路径/第二进/公共建筑层级/真实道路图；灌木未迁移，恢复 14 栋或加密需地块编辑；p2z9 屋面材质/构件 LOD 与桥等宽问题仍未解决。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。
