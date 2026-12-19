@@ -1,0 +1,167 @@
+{
+  "schema": "p2z11-m8-godot-stats-v1",
+  "status": "CANDIDATE / PROPOSED",
+  "visual_decision_basis": "AGENTS.md §3.1 and VIS-019: terrain/simulation footprint stays top-down; buildings/trees use an approximately 31-degree off-vertical 3/4 bird's-eye near-orthographic presentation with roof, visible facade, ground contact and shadow.",
+  "ai_visual_review": "CONDITIONAL PASS as a minimal procedural projection/facade/anchor probe. At zoom 1 the 12 houses now read as small volumes with roof planes, south/side walls, doors/windows, stone bases and ground contact shadows while retaining the p2z10 road relationships and OBB footprints. It is NOT a final art pass: proportions, roof pitch, window/door detail, gable handling and material softness remain procedural and may look stiff/noisy; zoomed-out houses are still simple symbols. Not human art approval, reusable building art, Release content, or main-game integration.",
+  "scope": "p2z11 building presentation probe. p2z10 layout JSON, terrain, road/ruts/bridge, fields, water, vegetation nodes, tree sprites and simulation footprints are unchanged; only the house painter and house node yaw handling changed.",
+  "projection": {
+    "tilt_from_vertical_deg": 31.0,
+    "equivalent_elevation_from_horizontal_deg": 59.0,
+    "ground_y_scale": 0.85717,
+    "vertical_z_scale": 0.51504,
+    "wall_height_local_px": 12.5,
+    "roof_height_local_px": 10.5,
+    "screen_north": "negative Y",
+    "camera_side": "south / bottom of screen",
+    "footprint_note": "Layout, mask, collision and selection remain p2z10 top-down OBB data; projection is presentation-only."
+  },
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:\\kudi-godot\\map-pilot05-p2z11-m8-harness",
+  "harness_snapshot": "harness/godot-harness-p2z11-m8/",
+  "layout_source": "M8-FOREST/validation/village-layout-p2z10.json",
+  "layout_generator": "harness/m8_village_layout_p2z10.py",
+  "layout_seed": 20261230,
+  "placed_forest_nodes": 1007,
+  "village_houses": 12,
+  "arc_counts": {
+    "south-frontage": 8,
+    "northeast-frontage": 4
+  },
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 2127,
+    "out-2x": 755,
+    "village": 365,
+    "village-wide": 838,
+    "field-upper": 95,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.7,
+    "village": 6.633,
+    "village-wide": 6.5,
+    "field-upper": 6.6,
+    "river-bank": 6.767
+  },
+  "layout_constraints": {
+    "arcs": [
+      {
+        "name": "south-frontage",
+        "start_deg": 58.0,
+        "end_deg": 146.0,
+        "count": 8
+      },
+      {
+        "name": "northeast-frontage",
+        "start_deg": 294.0,
+        "end_deg": 334.0,
+        "count": 4
+      }
+    ],
+    "normal_offset_world_px": [
+      32,
+      74
+    ],
+    "house_gap_world_px": 6.0,
+    "orientation": "ellipse tangent plus deterministic sinusoidal variation within +-0.012 rad; ridge follows local x/long axis",
+    "tangential_position_jitter_world_px": 1.2,
+    "hard_limits": {
+      "footprint_road_q90_max": 0.24,
+      "footprint_field_q90_max": 0.18,
+      "footprint_water_max": 0.14,
+      "forest_clearance_min_world_px": 1.0,
+      "front_road_max_min": 0.5
+    },
+    "forest_nodes_unchanged": 1007
+  },
+  "measured_layout_extremes": {
+    "road_q90_max": 0.2214,
+    "field_q90_max": 0.0,
+    "water_max_max": 0.0,
+    "forest_clearance_min_world_px": 1.82,
+    "front_road_max_min": 1.0,
+    "width_range": [
+      31.0,
+      39.1
+    ],
+    "depth_range": [
+      28.0,
+      34.0
+    ]
+  },
+  "luma_check_vs_p2z10": {
+    "map-fit": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0002,
+      "diff_max_brighter": 0.374,
+      "diff_max_darker": -0.396,
+      "px_absdiff_gt_0.02": 980,
+      "px_absdiff_gt_0.05": 789,
+      "px_absdiff_gt_0.10": 440,
+      "px_absdiff_gt_0.02_frac": 0.00166
+    },
+    "out-2x": {
+      "diff_mean": 4e-05,
+      "abs_mean": 0.00069,
+      "diff_max_brighter": 0.448,
+      "diff_max_darker": -0.412,
+      "px_absdiff_gt_0.02": 3221,
+      "px_absdiff_gt_0.05": 2550,
+      "px_absdiff_gt_0.10": 1518,
+      "px_absdiff_gt_0.02_frac": 0.00546
+    },
+    "village": {
+      "diff_mean": 0.00011,
+      "abs_mean": 0.00321,
+      "diff_max_brighter": 0.434,
+      "diff_max_darker": -0.424,
+      "px_absdiff_gt_0.02": 15653,
+      "px_absdiff_gt_0.05": 12291,
+      "px_absdiff_gt_0.10": 7145,
+      "px_absdiff_gt_0.02_frac": 0.02654
+    },
+    "village-wide": {
+      "diff_mean": 4e-05,
+      "abs_mean": 0.00081,
+      "diff_max_brighter": 0.448,
+      "diff_max_darker": -0.412,
+      "px_absdiff_gt_0.02": 3932,
+      "px_absdiff_gt_0.05": 3100,
+      "px_absdiff_gt_0.10": 1810,
+      "px_absdiff_gt_0.02_frac": 0.00667
+    },
+    "field-upper": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    },
+    "river-bank": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    }
+  },
+  "known_visual_limitations": [
+    "Procedural geometry is a presentation probe, not a final house sprite/model or approved architectural style.",
+    "Doors/windows/timber lines can become noisy at zoom 0.5 and below; LOD suppression is not implemented.",
+    "Roof pitch, eave thickness, gable triangles, chimney/annex/fence/yard details and facade material variation need human art direction.",
+    "The visible facade is selected from the projected south-facing OBB edge; mixed ridge orientations and intersections need further review.",
+    "Vertical screen offset changes visual silhouette but does not change p2z10 collision, z-order model, road connection sampling or simulation footprint.",
+    "p2z10 layout sparsity/regularity, missing yards/paths/public buildings, bridge equal-width issue and road-centerline limitations remain OPEN.",
+    "All outputs are candidate harness validation, not human art/technical release approval or Godot main-project VALIDATION."
+  ]
+}
