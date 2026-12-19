@@ -1,7 +1,7 @@
-# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z6-m8）
+# 世界地图拼接渲染：参数 / 配色 / 工作流 登记（现行基线 p2z7-m8）
 
 **状态：DRAFT（登记文档）** — 本文件只登记「现行 harness 里实际生效的值」和「这些值由哪个脚本/流程产生」，方便美术定版时逐项对照；其中所有颜色与权重都是 **CANDIDATE / PROPOSED 探针初值**，不构成美术定版，也不批准任何资产进入 approved。
-**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `45d480c`（p2z6，含 p2y 水材 + p2z 岸带 + p2z2 岸边装饰 + p2z5 跨河桥面结构 + p2z6 栏杆端头/柱点修正）；harness 快照 [harness/godot-harness-p2z6-m8/](harness/godot-harness-p2z6-m8/)（与 `D:\kudi-godot\map-pilot05-p2z6-m8-harness` 同源）；实测数据见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)（p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
+**登记基线：** 分支 `asset-pilot/map-modular-sprites`，提交 `9c95b65`（p2z7，在 p2z6 桥栏杆修正之上增加陆地土路车辙/路面层次探针；桥体等宽问题仍按 p2z6 OPEN 延后）；harness 快照 [harness/godot-harness-p2z7-m8/](harness/godot-harness-p2z7-m8/)（与 `D:\kudi-godot\map-pilot05-p2z7-m8-harness` 同源）；实测数据见 [validation/godot/p2z7-m8/p2z7-m8-godot-stats.json](validation/godot/p2z7-m8/p2z7-m8-godot-stats.json)（p2z6 见 [validation/godot/p2z6-m8/p2z6-m8-godot-stats.json](validation/godot/p2z6-m8/p2z6-m8-godot-stats.json)，p2z5 见 [validation/godot/p2z5-m8/p2z5-m8-godot-stats.json](validation/godot/p2z5-m8/p2z5-m8-godot-stats.json)，p2z4 见 [validation/godot/p2z4-m8/](validation/godot/p2z4-m8/)，p2z3 见 [validation/godot/p2z3-m8/](validation/godot/p2z3-m8/)，p2z2 见 [validation/godot/p2z2-m8/](validation/godot/p2z2-m8/)，p2z 见 [validation/godot/p2z-m8/](validation/godot/p2z-m8/)，p2y 见 [validation/godot/p2y-m8/](validation/godot/p2y-m8/)）。
 **维护约定：** 之后每轮探针改动了实际生效的参数、颜色或流程，就在本文件对应表里更新并把「登记基线」改成新提交；历史轮次只在本文件 §8 变更记录里追加，不覆盖旧行。
 
 ## 1. 复现入口
@@ -11,9 +11,9 @@
 | 引擎 | Godot 4.7.2-stable mono win64（`C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe`） |
 | 渲染 | 窗口模式、Vulkan Forward Plus、RTX 4060 Laptop、视口 1024×576 |
 | 世界坐标 | 地形 ColorRect 位于 (−2048, −1152)，尺寸 4096×2304；`world_size=(4096, 2304)`；`zoom 1.0` = 游戏最大放大（1 世界 px = 1 屏幕 px） |
-| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z6-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
-| 产出 | `shots/m8-p2z6-{key}.png`，6 个固定视图 |
-| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-18 只读请求 `/system_stats` 在线，版本 0.42.1、RTX 5070 12 GB，当时 `vram_free≈5.03 GB`）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z6 的水面/岸带/桥截图是 Godot 程序化渲染，不是 ComfyUI 出图 |
+| 运行 | `Godot_v4.7.2-stable_mono_win64_console.exe --path "D:\kudi-godot\map-pilot05-p2z7-m8-harness" --resolution 1024x576`（`--headless` 渲染会卡住，仅 `--headless --import` 可用） |
+| 产出 | `shots/m8-p2z7-{key}.png`，6 个固定视图 |
+| AI 生图服务（仅 AI 候选） | **统一使用 `http://10.1.1.200:8188`**（局域网 ComfyUI；2026-12-18 只读请求 `/system_stats` 在线，版本 0.42.1、RTX 5070 12 GB，当时 `vram_free≈5.03 GB`）。`submit_candidates*.py` 的 `SERVER` 均指向该地址；p2y–p2z7 的水面/岸带/桥/车辙截图是 Godot 程序化渲染，不是 ComfyUI 出图 |
 
 **6 个固定视图（`main.gd` 的 `SHOTS`）：**
 
@@ -26,13 +26,13 @@
 | field-upper | 1.00 | (−1460, −760) | 上方农田近景（无水，作对照） |
 | river-bank | 1.00 | (120, 120) | 河岸近景（水面材质主验收视图） |
 
-**性能实测（p2z6）：** 放置精灵 **1007** 个（同 p2z2）；纹理显存 107,657,728 B（p2z3–p2z6 未新增贴图）；稳态帧时间 6.53–6.73 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（与 p2z2–p2z5 完全一致，栏杆淡出/柱点仍为片断内计算，不增 draw call）。
+**性能实测（p2z7）：** 放置精灵 **1007** 个（同 p2z2–p2z6）；纹理显存 107,657,728 B（p2z3–p2z7 未新增贴图）；稳态帧时间 6.50–6.77 ms（冷启动 8.07 ms）；各视图 draw call：map-fit 1885 / out-2x 530 / village 121 / village-wide 597 / field-upper 106 / river-bank 220（与 p2z2–p2z6 完全一致，车辙仍为道路片断内计算，不增 draw call）。
 
 ## 2. 渲染层次（自下而上）
 
 | 层 | z | 实现 | 说明 |
 | ---- | ---- | ---- | ---- |
-| 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加（跨河段换木板桥面 p2z5）→ 农田叠加 |
+| 地形 + 水 + 路 + 田 | 0 | `stitch.gdshader` 单 pass（`main.gd` 给 1 个 ColorRect 挂 ShaderMaterial） | 片断内顺序：三层地形混合 → 河岸带（p2z）→ 水路叠加 → 路网叠加（陆地土路车辙 p2z7；跨河段换木板桥面 p2z5/p2z6）→ 农田叠加 |
 | 阴影 | 1 | `shadow.gdshader`（`render_mode blend_mul`），每精灵 1 个 Sprite2D | 夹在地形与全部精灵之间；按 `strength` 逐精灵乘色 |
 | 精灵 | `int(pos.y)+1500` | 树/灌木/碎石/芦苇 2D 精灵（`forest-layout.json` = `forest-layout-p2z2.json`，**1007 节点** = p2r 862 + 岸边装饰 145） | 既有 862 节点与 p2r 相同；p2z2 追加 60 丛 121 株芦苇 + 24 个缩小版岸石（见 §5 末行） |
 | 聚落占位 | `int(py)+1520` | `main.gd` 程序化低模房屋块（`VILLAGE={cx:−820, cy:−460, rx:389, ry:173, count:14}`，rng seed 20261229） | 仅占位，非正式建筑资产（建筑套件 P0 另做） |
@@ -56,12 +56,14 @@
 | 砂砾/干泥岸带（基色，另乘颗粒 0.60–1.00） | 代码常量 `sand` | (0.575, 0.515, 0.385) | #938362 | p2z 新增，PROPOSED |
 | 水缘浅色细线 | 代码常量 `rim_color` | (0.700, 0.790, 0.800) | #B3C9CC | p2z 新增，PROPOSED |
 
-### 3.2 路网、农田（`stitch.gdshader`，p2y 未改）
+### 3.2 路网、农田（`stitch.gdshader`，p2z7 增补车辙）
 
-| 用途 | uniform | 浮点 RGB | #近似 | 状态 |
+| 用途 | uniform / 表达式 | 浮点 RGB | #近似 | 状态 |
 | ---- | ---- | ---- | ---- | ---- |
 | 土路边 | `road_edge` | (0.553, 0.470, 0.294) | #8D784B | demo 抽样起点，CANDIDATE |
 | 土路心 | `road_center` | (0.678, 0.592, 0.298) | #AD974C | demo 抽样起点，CANDIDATE |
+| 车辙乘色目标（未按 alpha 混合；实际为 `road × vec3(0.78,0.745,0.665)`） | p2z7 代码常量 | 路心近似 (0.529, 0.441, 0.198) | #877032 | p2z7 新增，PROPOSED |
+| 路心干土提亮 | p2z7 代码常量 | (0.720, 0.632, 0.392) | #B8A164 | p2z7 新增，PROPOSED；最大混合系数仅 0.045 |
 | 金麦 | `field_wheat` | (0.824, 0.643, 0.302) | #D2A44D | demo 抽样起点，CANDIDATE |
 | 绿菜 | `field_green` | (0.431, 0.518, 0.235) | #6E843C | demo 抽样起点，CANDIDATE |
 | 桥面木板暗色 | 代码常量 `wood_dark` | (0.420, 0.355, 0.275) | #6B5B46 | p2z5 改（p2z4 旧值 (0.475,0.395,0.275)），PROPOSED |
@@ -379,6 +381,52 @@ wood *= 1.0 - 0.34 * post;
 
 **p2z6 后美术复核遗留（2026-12-17，OPEN，本轮明确不改）：** 参考 `validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`，桥体在视觉上应保持等宽，但当前桥面直接跟随 `road_mask` 的覆盖宽度、`wear` 剖面以及 `wsub` / `abut` / `rail_fade` 的软过渡，桥头和弯道处会显得收窄或大小不稳定。后续不应继续只调栏杆色带；需要独立桥体几何、沿道路中心线生成的固定宽度桥面 mask，或专用桥精灵/桥台套件来保证等宽与端头收口。OPEN 汇总见 §7。
 
+### 4.7.4 p2z7：陆地土路车辙 / 路面层次第一版（现行）
+
+p2z7 不碰桥分支、水面、岸带、植被、聚落和布局，只在普通陆地道路 `road` 调色后增加低对比车辙。第一版曾复用桥的 30 px 半径与 15° 方向量化：宽主干路在采样圆仍处于路面内部，二阶矩各向异性不足，车辙被方向置信度淡出；量化方向也不适合弯道。现行实现改为 **24/48 双尺度方向采样 + 连续切线 + 法线截面估宽**。
+
+```glsl
+// 仅陆地、非桥头水面段启用。
+if (ra > 0.35 && wsub < 0.35) {
+  // 12 方向 × 2 半径；近半径权重 0.65，远半径权重 1.0。
+  // theta = 0.5 * atan(2*mxy, mxx-myy)；陆地道路不做 15° 量化。
+  // 沿法线 -64..+64、步长 4 扫描 R>0.22，得到 min_s/max_s。
+  center_s = (min_s + max_s) * 0.5;
+  half_w   = clamp((max_s - min_s) * 0.5, 6.0, 42.0);
+  lateral  = -center_s;
+
+  // 左右辙距略不对称并沿纵向慢漂；辙宽随路宽缩放。
+  wander  = sin(along * 0.028 + sin(along * 0.011) * 2.0);
+  track_l = half_w * (0.395 + 0.022 * wander);
+  track_r = half_w * (0.425 - 0.018 * wander);
+  track_w = clamp(half_w * 0.17, 2.4, 4.6);
+
+  patch = clamp(0.62 + 0.22*sin(along*0.045 + 1.7)
+                    + 0.16*sin(along*0.013 + 4.2), 0.32, 1.0);
+  rut = max(rut_l, rut_r) * patch * dir_fade * width_fade * shore_fade;
+
+  rut_col = road * vec3(0.78, 0.745, 0.665);
+  road = mix(road, rut_col, rut * 0.22);
+}
+```
+
+| 参数 | p2z7 取值 | 目的 / 备注 |
+| ---- | ---- | ---- |
+| 启用门槛 | `ra>0.35`、`wsub<0.35` | 只在较实路面与非桥跨水段生成；桥头由 `shore_fade=1-smoothstep(0.05,0.30,wsub)` 淡出 |
+| 方向采样 | 12 向；r=24 权重 0.65、r=48 权重 1.0 | 兼顾窄路与宽主干路；连续 `theta` 跟随弯道，15° 量化仍只用于桥横板 |
+| 方向置信 | `smoothstep(0.16,0.34,anisotropy)` | 路口/近似块状区域各向异性低时减弱，不强行画辙 |
+| 截面扫描 | 法线 ±64 world px、步长 4、覆盖阈值 R>0.22 | 估中心与半宽；`half_w` clamp 到 6–42 px |
+| 辙痕位置 | 左 `0.395±0.022`、右 `0.425∓0.018` 倍半宽 | 避免完全等距轨道感；慢漂频率 0.028/0.011 |
+| 辙痕宽度 | `clamp(half_w*0.17,2.4,4.6)` world px | 软边 `smoothstep(track_w*0.25,track_w,d)`，不是硬线 |
+| 纵向断续 | 两个低频正弦叠加，clamp 0.32–1.0 | 表现压实程度变化；不使用高频颗粒，避免回到噪点路面 |
+| 颜色强度 | `rut_col=road*(0.78,0.745,0.665)`，mix 系数 `rut*0.22` | 比固定深棕更贴近当前路色；整体保持低对比 |
+| 路心尘土 | 高斯宽度 `half_w*0.16`，色 `(0.720,0.632,0.392)`，最大 0.045 | 轻微拉开两条辙之间的路心层次 |
+| 宽路/路口淡出 | `1-smoothstep(40,52,half_w)` | 超宽路口、聚落广场等截面不稳定区域不画双辙 |
+
+**p2z7 实测（p2z7 vs p2z6，逐像素 luma）：** village |差|均值 −0.00021、|差|>0.02 共 **1,853 px（0.314%）**；river-bank 1,572 px（0.267%）；out-2x 1,285 px（0.218%）；map-fit 471；village-wide 473；field-upper **0 px**；所有视图均无 |差|>0.05。变化仅落在道路范围，桥、水、岸、植被与农田未变。AI 初筛结论为 **CONDITIONAL PASS（仅作为低对比程序化车辙探针）**：zoom 1.0 主干路与聚落环路可读出压实辙痕，zoom 0.5 不抢整体地形；这不等于真人美术批准，也不代表真实道路系统已完成。对照图：`validation/godot/p2z7-m8/p2z7-vs-p2z6-road-rut-compare.png`、`p2z7-road-rut-detail-zoom.png`。
+
+**p2z7 遗留 OPEN：** 当前没有道路中心线图/道路 UV/ signed distance，辙距与路宽靠逐片段法线扫描估计；急弯、岔口、广场和超宽路面会淡出或不稳定。车辙只是颜色变化，没有泥坑、碎石、积水、蹄印/脚印、道路等级差异或车辆模拟；后续若真人美术认可方向，应优先接正式道路中心线数据或专用道路材质/贴花，而不是继续堆全局 shader 分支。
+
 ### 4.8 实测复核（p2z3 vs p2z2，同视图逐像素 luma）
 
 | 视图 | 变化均值 | 绝对差均值 | 最暗 | abs差>0.02 px | abs差>0.05 px | abs差>0.10 px |
@@ -398,8 +446,9 @@ wood *= 1.0 - 0.34 * post;
 | ---- | ---- | ---- |
 | 地形混合 | one-hot mask `mask_tex`（R 草 / G 土 / B 岩）归一 | `m /= max(m.r+m.g+m.b, 1e-4)` |
 | 地形着色 | `terrain()` | `bg = base(w/world_size)`；`lg = luma(bg)/mean_t`；`clamp(detail(w/tile_t)·lg, 0, 1)` |
-| 路网 | 覆盖 `rm.r`、磨损 `rm.g` | `road = mix(road_edge, road_center, wear)`；斑驳 `road *= 0.95 + 0.05·sin(w.x×0.05)·sin(w.y×0.043)`；叠在水面之上 |
-| 跨河桥面（p2z6） | `wsub = smoothstep(0.10, 0.38, wa_raw)` 且 `ra>0.001` | 路向：12 向圆周（r=30）二阶矩 + 15° 量化；横板周期 6 px、逐板 hash 木色与板缝同 p2z5；栏杆 `railm` 乘 `rail_fade=smoothstep(0.16,0.50,wsub)`；柱点 `post_along`（14 px 周期）× `post_across`（wear 0.28–0.48 外半幅）× `rail_fade`，压暗 0.34；外侧立面、桥头暗土、水面落影同 p2z5（详见 §4.7.3） |
+| 路网 | 覆盖 `rm.r`、磨损 `rm.g` | `road = mix(road_edge, road_center, wear)`；斑驳 `road *= 0.95 + 0.05·sin(w.x×0.05)·sin(w.y×0.043)`；p2z7 在普通陆地路段追加低对比双车辙与路心尘土；叠在水面之上 |
+| 陆地车辙（p2z7） | `ra>0.35`、`wsub<0.35` | 24/48 双尺度、12 向二阶矩连续路向；法线 ±64 px 扫描估中心/半宽；辙位 `0.395/0.425·half_w` 带慢漂移，辙宽 `clamp(half_w*0.17,2.4,4.6)`；`rut_col=road*(0.78,0.745,0.665)`、mix 强度 `rut*0.22`；方向/超宽路/桥头均 fade（详见 §4.7.4） |
+| 跨河桥面（p2z6） | `wsub = smoothstep(0.10, 0.38, wa_raw)` 且 `ra>0.001` | 路向：12 向圆周（r=30）二阶矩 + 15° 量化；横板周期 6 px、逐板 hash 木色与板缝同 p2z5；栏杆 `railm` 乘 `rail_fade=smoothstep(0.16,0.50,wsub)`；柱点 `post_along`（14 px 周期）× `post_across`（wear 0.28–0.48 外半幅）× `rail_fade`，压暗 0.34；外侧立面、桥头暗土、水面落影同 p2z5（详见 §4.7.3）；p2z7 车辙在 `wsub` 段淡出且不进入该桥面分支 |
 | 农田 | 覆盖 `fm.r`、作物 `fm.g`（0 麦 → 1 菜） | `field = mix(field_wheat, field_green, crop)`；垄行 `field *= 0.93 + 0.07·(0.5+0.5·sin(w.y×0.35 + w.x×0.12))`；低频 `field *= 0.97 + 0.03·sin(w.x×0.021)·sin(w.y×0.019)`；叠在路网之上 |
 | 阴影着色 | `shadow.gdshader` | `blend_mul`；`a = tex.a × strength`；水面裁影 `a *= 1 − smoothstep(0.10, 0.35, water_mask.r)`；`COLOR = mix(1, tint, a)` |
 | 阴影分型 | `SHADOW` | tree [0.30, 0.10, 1.00, 0.60]；bush [0.25, 0.08, 0.45, 0.55]；scree [0.20, 0.06, 0.35, 0.45]（依次为偏移 x、偏移 y、强度、宽比）；4 项里第 3 项作为 strength，树类改用剪影贴图时取 `strength × atten` |
@@ -412,7 +461,7 @@ wood *= 1.0 - 0.34 * post;
 
 ## 6. 工作流（用了哪些 workflow）
 
-**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
+**结论先说：p2y 水面材质、p2z 岸带、p2z3–p2z6 桥面、p2z7 陆地车辙均未使用任何 AI 生图 / ComfyUI workflow。** `workflows/` 目录下的 `wf-green-a-*/wf-rock-a-*/wf-wheat-a-*/wf-tree-a-*`（R1–R6）是地表与树的 AI 候选生成记录，与水面无关，本轮也没有调用 ComfyUI 或任何模型。水面材质是 **100% 程序化**（数值脚本生成贴图 + Godot shader 公式），可离线复算、无模型许可负担。
 
 **后续若生成桥、河岸装饰、建筑或其他 AI 图片候选，统一提交到 ComfyUI 地址 `http://10.1.1.200:8188`**；必须保存 API workflow JSON、提示词 ID/版本、模型/LoRA、seed、输出文件哈希、ComfyUI `prompt_id` 与生成时间，不能把 Godot 截图或程序化 shader 输出登记为 ComfyUI 生成。
 
@@ -434,6 +483,7 @@ wood *= 1.0 - 0.34 * post;
 | 12（p2z5） | 桥结构识别 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z5-m8/stitch.gdshader` 路网段桥面分支（栏杆/立柱/外侧立面/桥头暗土/逐板 hash/落影加大，§4.7.2）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z5-m8-harness`（p2z4 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z5-m8/`；`harness/p2z5_m8_archive.py` → `validation/godot/p2z5-m8/`（6 图、overview/maxzoom sheet、`p2z5-vs-p2z4-bridge-compare.png` 三栏、`p2z5-m8-godot-stats.json`） |
 | 11（p2z4） | 桥面观感重做 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z4-m8/stitch.gdshader` 路网段桥面分支（细横板 + 逐板深浅 + 边梁/外缘 + 桥头提亮 + 水面落影，§4.7.1）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z4-m8-harness`（p2z3 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z4-m8/`；`harness/p2z4_m8_archive.py` → `validation/godot/p2z4-m8/`（6 图、overview/maxzoom sheet、`p2z4-vs-p2z3-bridge-compare.png` 三栏、`p2z4-m8-godot-stats.json`） |
 | 13（p2z6） | 栏杆端头/柱点修正 | 无新脚本/新贴图；只改 `harness/godot-harness-p2z6-m8/stitch.gdshader` 桥面栏杆段（`rail_fade`、`post_along×post_across`，§4.7.3）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（p2z5 拷贝） | Godot 渲染 6 视图 | `harness/godot-harness-p2z6-m8/`；`harness/p2z6_m8_archive.py` → `validation/godot/p2z6-m8/`（6 图、overview/maxzoom sheet、`p2z6-vs-p2z5-bridge-compare.png`、`p2z6-bridge-detail-zoom.png`、stats） |
+| 14（p2z7） | 陆地土路车辙/路面层次 | 无新生成贴图；复用 `road_mask.png`，只改 `harness/godot-harness-p2z7-m8/stitch.gdshader` 普通道路段（双尺度路向、法线估宽、软车辙/路心尘土，§4.7.4）+ `main.gd` 改 ROOT/前缀；harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（p2z6 拷贝） | Godot 窗口模式渲染 6 视图 | `harness/godot-harness-p2z7-m8/`（含 `road_mask.png`）；`harness/p2z7_m8_archive.py` → `validation/godot/p2z7-m8/`（6 图、overview/maxzoom sheet、`p2z7-vs-p2z6-road-rut-compare.png`、`p2z7-road-rut-detail-zoom.png`、stats） |
 
 **相关但本轮未改的既往工作流（同链路引用）：**
 
@@ -453,10 +503,10 @@ wood *= 1.0 - 0.34 * post;
 ```powershell
 # 1) 生成水纹贴图（覆盖写入 p2y harness textures/）
 python harness\m8_water_detail.py
-# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z6 harness
-& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z6-m8-harness" --resolution 1024x576
-# 3) 归档 + 校验（p2z6 无新增布局/贴图，直接归档）
-python harness\p2z6_m8_archive.py
+# 2) 渲染 6 视图（窗口模式；--headless 渲染会卡住）——现行基线为 p2z7 harness
+& "C:\App\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64_console.exe" --path "D:\kudi-godot\map-pilot05-p2z7-m8-harness" --resolution 1024x576
+# 3) 归档 + 校验（p2z7 无新增布局/AI 素材，直接归档）
+python harness\p2z7_m8_archive.py
 python scripts\validate_art_pipeline.py
 python -m unittest discover -s tests
 ```
@@ -470,7 +520,8 @@ python -m unittest discover -s tests
 - 岸影带只按 mask 的覆盖软边 `wa` 取中段（贴岸暗圈），未区分受光/背光岸。
 - 调色板 `water_shallow/water_deep` 是 demo 抽样起点，p2y 未改，仍待美术定版。
 - 跨河桥面（p2z6）为程序化木板占位 v4：木板/木色/桥头/落影参数沿用 p2z5（横板周期 6 世界 px、逐板 hash 深浅 (0.420,0.355,0.275)→(0.545,0.475,0.375)、板缝 0.22、外侧立面压暗 0.45、桥头暗土收口 (0.395,0.345,0.275)×0.75、水面落影偏移 (12,6) 强度 0.34、15° 量化与 r=30 采样）；p2z6 增加 `rail_fade=smoothstep(0.16,0.50,wsub)`，立柱改为 `post_along×post_across` 外缘小方点（每 14 px、压暗 0.34）；均为 PROPOSED。**逻辑桥面宽度当前跟随道路 mask，尚未满足“桥体等宽”的美术要求：道路宽度/磨损剖面变化、`wsub` 软过渡、桥头 `abut` 混色和栏杆淡出会让桥头或弯道视觉收窄、大小不稳定；该问题已记录为后续独立桥体几何/固定宽度桥面 mask/专用桥套件事项，不在 p2z6 继续微调。栏杆仍是程序化色带（无独立立体几何/端柱）；桥头淡入不是真实桥台；无桥墩；渡口未单独区分**；桥面风格待真人美术定版。
-- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、土路辙印与路面观感、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
+- 陆地土路车辙（p2z7）只是第一版程序化路面层次：依靠 `road_mask` 局部二阶矩与法线扫描估向/估宽，没有道路中心线、道路 UV、signed distance 或车辆轨迹数据；急弯、岔口、超宽路面、广场和桥头会淡出或不稳定。当前仅为低对比压实色差，不含泥坑、碎石、积水、脚印/蹄印、车辙深度、道路等级与磨损差异；是否采用该视觉方向仍待真人美术评审。
+- 其他 OPEN：岸坡裸土滩地口径（p2z 岸带为其程序化近似，非手绘滩地）、岸线专用精灵（AI 候选未过双审核/法务）、农田垄向、聚落真实房屋（建筑套件 P0）、密林偏疏、纹理移动端压缩未评估。
 
 ## 8. 变更记录
 
@@ -483,3 +534,4 @@ python -m unittest discover -s tests
 | 2026-12-17 | `8eba001`（p2z4） | 桥面观感重做：§3.2 木色改为 (0.475,0.395,0.275)/(0.615,0.530,0.375)；§4.7.1 增 p2z4 公式、参数对照表与实测；§5 跨河桥面行改为 p2z4；§6 增第 11 步；§7 更新；基线改为 `8eba001`。 |
 | 2026-12-17 | `2e6b801`（p2z5） | 桥结构识别：§3.2 木色改 (0.420,0.355,0.275)/(0.545,0.475,0.375)，新增栏杆色/桥头暗土色；§4.7.2 增 p2z5 公式、参数对照表与实测；§5 跨河桥面行改为 p2z5；§6 增第 12 步；§7 更新；基线改为 `2e6b801`。 |
 | 2026-12-17 | `45d480c`（p2z6） | 栏杆端头/柱点修正：§4.7.3 增 `rail_fade` 与 `post_along×post_across` 公式、对照表和像素实测；§5 跨河桥面行改为 p2z6；§6 增第 13 步；§7 更新；基线改为 `45d480c`。 |
+| 2026-12-19 | `9c95b65`（p2z7） | 陆地土路车辙第一版：§3.2 增车辙乘色/路心尘土；§4.7.4 增双尺度路向、法线估宽、辙位/辙宽/断续/淡出公式与 luma 实测；§5 增陆地车辙行并更新路网/桥面边界；§6 增第 14 步与 p2z7 复现命令；§7 更新车辙 OPEN；基线改为 `9c95b65`。 |

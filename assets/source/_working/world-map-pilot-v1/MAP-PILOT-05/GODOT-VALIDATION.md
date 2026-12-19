@@ -775,6 +775,13 @@ P4 过渡样板第一块可对照方向（T1 草地 ↔ 裸土缺 B 侧材质，
 - 计数：placed **1007**；纹理 107,657,728 B；稳态 6.53–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z5）。
 - 复核（p2z6 vs p2z5 逐像素 luma）：river-bank |差|均值 0.00002、|差|>0.02 共 **158 px（0.027%）**；village 143；out-2x 74；village-wide 35；map-fit 19；field-upper（无水）**0 px**。本轮为轻微遮罩修正；OPEN：美术复核指出桥体应等宽，但当前跟随道路 mask 宽度与 `wsub`/`abut`/`rail_fade` 软过渡，桥头和弯道视觉宽度/大小不稳定（见 `validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`），后续需固定宽度桥面 mask、独立桥体几何或专用桥套件；栏杆仍为程序化色带、无独立几何/端柱，无真实桥墩/桥台，渡口未区分；参数 PROPOSED 待真人美术定版。
 
+### 陆地土路车辙/路面层次探针（p2z7，2026-12-19，Forward Plus）
+
+- 改动：仅 `stitch.gdshader` 普通陆地道路段——24/48 双半径、12 向二阶矩求连续路向；沿法线 ±64 world px、步长 4 扫描 `road_mask.r>0.22` 估中心与半宽；左右软车辙位于约 `0.395/0.425·half_width`，辙宽 `clamp(half_width*0.17,2.4,4.6)`，颜色为 `road*(0.78,0.745,0.665)`、mix 强度 0.22，并加最大 0.045 的路心干土提亮；低各向异性、超宽路（40–52 px 半宽）和桥头水段淡出。p2z6 桥面、水面、岸带、植被、农田、聚落与 1007 节点布局不变。
+- harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（快照 `harness/godot-harness-p2z7-m8/`）；截图 `validation/godot/p2z7-m8/`（6 张 + overview/maxzoom sheet + `p2z7-vs-p2z6-road-rut-compare.png` + `p2z7-road-rut-detail-zoom.png`）；统计 `p2z7-m8-godot-stats.json`。
+- 计数：placed **1007**；纹理 107,657,728 B；稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z6）。
+- 复核（p2z7 vs p2z6 逐像素 luma）：village |差|均值 −0.00021、|差|>0.02 共 **1,853 px（0.314%）**；river-bank 1,572；out-2x 1,285；map-fit 471；village-wide 473；field-upper **0 px**；所有视图无 |差|>0.05。AI 初筛为 **CONDITIONAL PASS（低对比程序化车辙探针）**，不是真人美术批准。OPEN：无中心线/道路 UV/signed distance，岔口、急弯、广场和超宽路仍可能不稳定；无泥坑、碎石、积水、脚印/蹄印、车辙深度或道路等级差异；桥等宽问题按 p2z6 OPEN 未在本轮处理。
+
 ## 4. 验证暴露的共性问题
 
 1. **单体精灵无法在裸 SDXL Base 上隔离产出**：树/岩石先验把画面填满或带入枝干，空背景与单一主体约束不足；引擎内灰底矩形直接暴露，去底前不具备摆放条件。

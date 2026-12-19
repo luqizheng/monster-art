@@ -378,9 +378,19 @@
 - harness `D:\kudi-godot\map-pilot05-p2z6-m8-harness`（p2z5 拷贝，ROOT/前缀 `m8-p2z6-`）；快照 `../harness/godot-harness-p2z6-m8/`；截图 `../validation/godot/p2z6-m8/`（6 图 + overview/maxzoom sheet + `p2z6-vs-p2z5-bridge-compare.png` + `p2z6-bridge-detail-zoom.png` + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §4.7.3。
 - 实测：placed 1007；纹理 107,657,728 B；稳态 6.53–6.73 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z5）。p2z6 vs p2z5 luma：river-bank |差|>0.02 共 158 px（0.027%）、village 143、out-2x 74、village-wide 35、map-fit 19、field-upper **0 px**。本轮是轻微遮罩修正；栏杆仍非独立几何，无真实桥台/桥墩/端柱，渡口未区分，参数 PROPOSED 待美术定版。
 
+## 3al. v0.2.37 陆地土路车辙/路面层次第一版（p2z7，2026-12-19，CANDIDATE / PROPOSED）
+
+- 目标：在不改变 p2z6 桥、水、岸、植被、聚落和 1007 节点布局的前提下，让大片均匀黄路有轻微压实车辙与路心层次。
+- 路向：`road_mask.r` 12 方向二阶矩，双半径 r=24（权重 0.65）/r=48（权重 1.0）；陆地道路使用连续切线跟随弯道，15° 量化仍只用于桥横板。各向异性 `smoothstep(0.16,0.34,aniso)` 作为置信淡出。
+- 截面：沿法线 ±64 world px、步长 4 扫描 R>0.22，得到中心与半宽（clamp 6–42 px）；左右辙位约为半宽的 0.395/0.425，并带低频慢漂移；辙宽 `clamp(half_w*0.17,2.4,4.6)`，软边。
+- 颜色：`rut_col=road*(0.78,0.745,0.665)`，最大 mix 系数 0.22；路心干土色 `(0.720,0.632,0.392)`、最大 0.045；纵向压实变化由两个低频正弦叠加。超宽路 `smoothstep(40,52,half_w)` 淡出，桥头 `wsub` 段淡出且不进入桥分支。
+- harness `D:\kudi-godot\map-pilot05-p2z7-m8-harness`（p2z6 拷贝，ROOT/前缀 `m8-p2z7-`）；快照 `../harness/godot-harness-p2z7-m8/`；截图 `../validation/godot/p2z7-m8/`（6 图 + overview/maxzoom sheet + `p2z7-vs-p2z6-road-rut-compare.png` + `p2z7-road-rut-detail-zoom.png` + stats）；参数登记 [../RENDER-PARAMS-REGISTER.md](../RENDER-PARAMS-REGISTER.md) §3.2 / §4.7.4。
+- 实测：placed 1007；纹理 107,657,728 B；稳态 6.50–6.77 ms（冷启动 8.07 ms）；draw call 1885 / 530 / 121 / 597 / 106 / 220（同 p2z6）。p2z7 vs p2z6 luma：village |差|>0.02 共 1,853 px（0.314%）、river-bank 1,572、out-2x 1,285、map-fit 471、village-wide 473、field-upper **0 px**，无 |差|>0.05。AI 初筛为 CONDITIONAL PASS；仍无中心线/道路 UV/真实车辙贴花，岔口与超宽路面会淡出，参数 PROPOSED 待真人美术定版。
+
 ## 5. 未完成与 OPEN
 
 - **跨河桥等宽问题（p2z6 后美术复核，2026-12-17，记录待后续解决）**：桥体视觉上应等宽，但当前桥面跟随 `road_mask` 宽度/`wear` 剖面，并受 `wsub`、`abut`、`rail_fade` 软过渡影响，桥头与弯道处显得收窄或大小不稳定；证据见 `../validation/godot/p2z6-m8/p2z6-bridge-detail-zoom.png`。后续优先考虑沿中心线的固定宽度桥面 mask、独立桥体几何或专用桥/桥台套件，而非继续微调栏杆 shader。
+- **土路车辙第一版限制（p2z7，2026-12-19）**：当前车辙由道路 mask 局部方向与法线扫描实时估算，不是中心线数据、道路 UV 或专用贴花；急弯、岔口、超宽路面/广场和桥头会淡出或不稳定，且暂无泥坑、碎石、积水、脚印/蹄印与道路等级差异。是否保留该视觉方向及是否升级为正式道路材质，待真人美术评审。
 - 岩石堆只有 7 个：`rock_w∈[0.02,0.50]` 且 `grass_w≥0.58` 的草地-裸岩邻接带在 512 网格上很窄；岩区内部未铺散石，裸岩丘陵边缘显得空。下一轮可放宽邻接带或专门做裸岩区散石层；
 - 树木目标 660 实得 546：最小间距 24 在核心区打满后抽取失败次数用尽；若要更密需提高候选池或加「林冠底层贴片」；目前高密度核心仍偏「疏林/公园」而非密林；
 - 森林与草地之间无林下过渡（草地直接接树冠）；无倒木/林间空地细节；
@@ -430,3 +440,4 @@
 | 0.2.34 | 2026-12-17 | §3ai（桥面 v2/p2z4）：细横板 7.4 px、板缝 ×0.20、逐板深浅（0.60 board+0.40 plank）、木色 (0.475,0.395,0.275)→(0.615,0.530,0.375)、边梁/外缘压暗、桥头提亮、水面落影 0.26（偏移 7,3.5 采样 road_mask）；不改布局/贴图/阴影/其他层；p2z4-m8 harness 复测 6 截图（`validation/godot/p2z4-m8/`，含 p2z3/p2z4/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无栏杆/桥墩/渡口，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.35 | 2026-12-17 | §3aj（桥结构/p2z5）：横板 6 px + 逐板 hash 深浅、木色 (0.420,0.355,0.275)→(0.545,0.475,0.375)；两侧栏杆带 wear 0.28–0.70 + 立柱每 14 px；外侧立面压暗 0.45；桥头暗土收口 (0.395,0.345,0.275)×0.75；水面落影偏移 (12,6) 强度 0.34；不改路向/触发/布局/贴图/其他层；p2z5-m8 harness 复测 6 截图（`validation/godot/p2z5-m8/`，含 p2z4/p2z5/demo 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；无桥墩/独立立体栏杆，参数 PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
 | 0.2.36 | 2026-12-17 | §3ak（桥栏杆修正/p2z6）：`rail_fade=smoothstep(0.16,0.50,wsub)` 让栏杆靠岸淡出；立柱改 `post_along×post_across` 外缘小方点（14 px 周期、压暗 0.34）；其他桥面参数不变；p2z6-m8 harness 复测 6 截图（`validation/godot/p2z6-m8/`，含 p2z5/p2z6/demo 三栏与 4× 局部对照），纹理 107.7 MB、稳态 6.53–6.73 ms；仍无真实桥台/桥墩/独立栏杆几何，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |
+| 0.2.37 | 2026-12-19 | §3al（土路车辙/p2z7）：普通陆地道路增加双尺度连续路向、法线估宽、低对比双车辙与路心尘土；辙色为 `road*(0.78,0.745,0.665)`、mix 0.22，桥头/超宽路/低各向异性淡出；桥分支与 1007 节点不变；p2z7-m8 harness 复测 6 截图（`validation/godot/p2z7-m8/`，含 p2z6/p2z7 对照与局部放大），纹理 107.7 MB、稳态 6.50–6.77 ms；无中心线/道路 UV/真实车辙贴花，PROPOSED 待美术定版 | CANDIDATE / PROPOSED |

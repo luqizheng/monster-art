@@ -261,7 +261,9 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **跨河桥结构识别（p2z5，2026-12-17，CANDIDATE / PROPOSED）：** 在 p2z4 细横板之上补桥的结构——横板周期 6 px + 逐板 hash 深浅、木色改灰褐 (#6B5B46→#8B7960)、两侧栏杆带（栏顶色 #998566、外缘压暗、每 14 px 一立柱）、外侧立面压暗暗示桥面厚度、桥头暗土收口 (#655846 ×0.75)、水面落影加大到偏移 (12,6)/强度 0.34；只改 `stitch.gdshader` 桥面片断；`validation/godot/p2z5-m8/`（含 `p2z5-vs-p2z4-bridge-compare.png` 三栏），纹理 107.7 MB、稳态 6.47–6.73 ms；桥宽同路、栏杆为色带非独立几何、无桥墩/渡口，参数待美术定版。
 
-**桥栏杆端头修正（p2z6，2026-12-17，CANDIDATE / PROPOSED）：** 美术复审后只做两处低成本修正——栏杆/立柱随 `wsub` 在桥头 `smoothstep(0.16,0.50)` 淡出，减少水线处硬切；立柱从横贯栏杆带的周期暗块改为栏杆外半幅小方点（14 px 周期、压暗 0.34）。木板、木色、桥头收口、落影和其他图层不变；`validation/godot/p2z6-m8/`（含 `p2z6-vs-p2z5-bridge-compare.png` 与 `p2z6-bridge-detail-zoom.png`），纹理 107.7 MB、稳态 6.53–6.73 ms；river-bank 仅 158 px 超过 luma 0.02 阈值，field-upper 0 px。栏杆仍是 shader 色带、无真实桥台/桥墩，参数待美术定版。
+**桥栏杆端头修正（p2z6，2026-12-17，CANDIDATE / PROPOSED）：** 美术复审后只做两处低成本修正——栏杆/立柱随 `wsub` 在桥头 `smoothstep(0.16,0.50)` 淡出，减少水线处硬切；立柱从横贯栏杆带的周期暗块改为栏杆外半幅小方点（14 px 周期、压暗 0.34）。木板、木色、桥头收口、落影和其他图层不变；`validation/godot/p2z6-m8/`（含 `p2z6-vs-p2z5-bridge-compare.png` 与 `p2z6-bridge-detail-zoom.png`），纹理 107.7 MB、稳态 6.53–6.73 ms；river-bank 仅 158 px 超过 luma 0.02 阈值，field-upper 0 px。栏杆仍是 shader 色带、无真实桥台/桥墩，参数待美术定版。桥体应等宽的问题按用户要求记录为 OPEN，未在本轮继续修改。
+
+**陆地土路车辙第一版（p2z7，2026-12-19，CANDIDATE / PROPOSED）：** 普通土路增加低对比双车辙与路心尘土：24/48 双尺度采样 `road_mask.r` 求连续路向，沿法线扫描路面覆盖估计中心和宽度，辙位约为半宽的 0.395/0.425，辙色按当前路色乘 `(0.78,0.745,0.665)`、mix 强度 0.22；岔口、超宽路面和桥头段自动淡出，p2z6 木桥分支不变。`validation/godot/p2z7-m8/`（含 `p2z7-vs-p2z6-road-rut-compare.png` 与 `p2z7-road-rut-detail-zoom.png`），纹理 107.7 MB、稳态 6.50–6.77 ms；village 1,853 px、river-bank 1,572 px 超过 luma 0.02，field-upper 0 px，无超过 0.05 的像素。当前仍是 mask 推导的程序化色差，不是中心线/道路 UV/专用车辙贴花，参数待真人美术评审。
 
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
@@ -276,7 +278,7 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 R1–R6 原始实验与失败记录全部保留备查；P4 技术验证与文档可继续推进，但**现有贴图/模型不因路线确定而自动批准**，许可与美术验收仍是独立门禁。
 
-**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z6-m8 / `45d480c`）。
+**现行渲染参数 / 配色 / 工作流登记**：见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md)（随每轮探针更新，当前基线 p2z7-m8 / `9c95b65`）。
 
 ## 未完成与 OPEN
 
