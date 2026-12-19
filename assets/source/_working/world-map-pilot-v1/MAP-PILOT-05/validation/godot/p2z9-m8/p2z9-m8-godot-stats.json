@@ -1,0 +1,161 @@
+{
+  "schema": "p2z9-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "ai_visual_review": "CONDITIONAL PASS as a procedural top-down roof massing/material-direction probe. At zoom 1.0 the village reads as controlled gable roofs rather than perspective trapezoids; at zoom 0.5 the red/gray/straw roof clusters remain readable. This is not human art approval, a reusable building asset, or a final settlement layout.",
+  "scope": "p2z9 village roof rendering probe. The p2n deterministic positions/count/sizes and all p2z7 terrain, water, road, rut, bridge, field, vegetation and 1007 placed nodes are unchanged.",
+  "p2z8_relation": "ComfyUI SDXL house prompts 0.1.0/0.2.0 failed to produce clean top-down footprints; p2z9 tests the P4-aligned procedural footprint/material route instead of registering those images as building sprites.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z9-m8-harness (copy of p2z7-m8; ROOT/prefix + main.gd village roof drawing)",
+  "harness_snapshot": "harness/godot-harness-p2z9-m8/",
+  "placed": 1007,
+  "village_houses": 14,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1885,
+    "out-2x": 533,
+    "village": 121,
+    "village-wide": 597,
+    "field-upper": 99,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.5,
+    "village": 6.567,
+    "village-wide": 6.633,
+    "field-upper": 6.8,
+    "river-bank": 6.733
+  },
+  "roof_parameters": {
+    "layout_seed": 20261229,
+    "village": {
+      "cx": -820.0,
+      "cy": -460.0,
+      "rx": 389.0,
+      "ry": 173.0,
+      "count": 14
+    },
+    "footprint_world_px": {
+      "width": [
+        30.0,
+        44.0
+      ],
+      "depth": [
+        26.0,
+        38.0
+      ]
+    },
+    "roof_kind_thresholds": {
+      "tile_red": "roll < 0.58",
+      "shingle_gray": "0.58 <= roll < 0.82",
+      "thatch_straw": "roll >= 0.82"
+    },
+    "orientation": "rad>0.30: 62% ellipse tangent / 38% radial +-0.14 rad; inner houses +-0.32 rad",
+    "eave_width_px": 1.0,
+    "ridge_axis": "long footprint axis; upper/left slope lighter and lower/right slope darker for upper-left light",
+    "course_spacing_px": {
+      "tile_red": 3.5,
+      "shingle_gray": 2.9,
+      "thatch_straw": 3.9
+    },
+    "ridge_line": "1.5 px dark base + 0.8 px light cap",
+    "contact_shadow": "three low-alpha expanded rect layers, offset down-right; max alpha 0.06",
+    "color_variation": "per-house scalar U(0.94,1.06)",
+    "final_chimney": "removed in visual cleanup; initial 3 px chimney read as noise at target scale",
+    "palettes_srgb_hex": {
+      "tile_red": {
+        "light": "#9D5437",
+        "dark": "#82402B",
+        "ridge": "#B67551",
+        "edge": "#5A382B"
+      },
+      "shingle_gray": {
+        "light": "#776B5E",
+        "dark": "#62594F",
+        "ridge": "#928677",
+        "edge": "#453F38"
+      },
+      "thatch_straw": {
+        "light": "#AB9562",
+        "dark": "#917B50",
+        "ridge": "#BEAB74",
+        "edge": "#5D4E33"
+      }
+    },
+    "z_index": "int(py)+1520 unchanged"
+  },
+  "luma_check_vs_p2z7": {
+    "map-fit": {
+      "diff_mean": 3e-05,
+      "abs_mean": 0.00058,
+      "diff_max_brighter": 0.355,
+      "diff_max_darker": -0.411,
+      "px_absdiff_gt_0.02": 1997,
+      "px_absdiff_gt_0.05": 1785,
+      "px_absdiff_gt_0.10": 1475,
+      "px_absdiff_gt_0.02_frac": 0.00339
+    },
+    "out-2x": {
+      "diff_mean": 0.00012,
+      "abs_mean": 0.00201,
+      "diff_max_brighter": 0.37,
+      "diff_max_darker": -0.455,
+      "px_absdiff_gt_0.02": 6665,
+      "px_absdiff_gt_0.05": 6014,
+      "px_absdiff_gt_0.10": 5028,
+      "px_absdiff_gt_0.02_frac": 0.0113
+    },
+    "village": {
+      "diff_mean": 0.00033,
+      "abs_mean": 0.0093,
+      "diff_max_brighter": 0.372,
+      "diff_max_darker": -0.471,
+      "px_absdiff_gt_0.02": 31422,
+      "px_absdiff_gt_0.05": 28236,
+      "px_absdiff_gt_0.10": 23426,
+      "px_absdiff_gt_0.02_frac": 0.05327
+    },
+    "village-wide": {
+      "diff_mean": 0.00011,
+      "abs_mean": 0.00231,
+      "diff_max_brighter": 0.37,
+      "diff_max_darker": -0.455,
+      "px_absdiff_gt_0.02": 7865,
+      "px_absdiff_gt_0.05": 7048,
+      "px_absdiff_gt_0.10": 5809,
+      "px_absdiff_gt_0.02_frac": 0.01333
+    },
+    "field-upper": {
+      "diff_mean": 0.00019,
+      "abs_mean": 0.00164,
+      "diff_max_brighter": 0.299,
+      "diff_max_darker": -0.389,
+      "px_absdiff_gt_0.02": 4937,
+      "px_absdiff_gt_0.05": 4723,
+      "px_absdiff_gt_0.10": 3949,
+      "px_absdiff_gt_0.02_frac": 0.00837
+    },
+    "river-bank": {
+      "diff_mean": 0.0,
+      "abs_mean": 0.0,
+      "diff_max_brighter": 0.0,
+      "diff_max_darker": 0.0,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    }
+  },
+  "open_items": [
+    "House placement is still the old random ellipse and can overlap; p2z9 does not solve parcel, yard, street-frontage or collision layout.",
+    "Orientation uses ellipse tangent/radial heuristics, not a real road centerline graph or building entrance solve.",
+    "Roof courses are simple linework and not approved tile/shingle/thatch textures or a reusable roof atlas.",
+    "No doors, windows, gable ends, chimneys, dormers, wings, fences, wells, gardens or courtyards are included.",
+    "No L-shaped or larger landmark buildings; village public building hierarchy remains unresolved.",
+    "At zoom 0.25 roof line detail can average into flat color; dedicated LOD simplification has not been designed.",
+    "All parameters are PROPOSED and require human art review; Godot harness validation is not main-game VALIDATION."
+  ]
+}
