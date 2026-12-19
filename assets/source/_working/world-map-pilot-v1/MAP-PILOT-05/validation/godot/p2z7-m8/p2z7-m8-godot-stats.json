@@ -1,0 +1,112 @@
+{
+  "schema": "p2z7-m8-godot-stats-v1",
+  "status": "CANDIDATE",
+  "ai_visual_review": "CONDITIONAL PASS as a low-contrast procedural rut probe: at zoom 1.0 the main road and village ring read as compacted wheel tracks; at zoom 0.5 they remain subtle road variation. This is not human art approval and does not make the road mask or shader final.",
+  "scope": "p2z7 land-road rut/surface hierarchy probe. p2z6 bridge, water, bank, reeds, stones, fields, buildings and all 1007 placed nodes are unchanged.",
+  "proposal": "Rut positions/width/color/breakup/fades are PROPOSED. The effect is generated from the existing road_mask R channel and local moment/normal scan; no dedicated rut decal, centerline graph, road UV, mud geometry, puddles, tracks at intersections, or vehicle simulation exists yet.",
+  "godot": "4.7.2-stable (official) mono win64",
+  "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU (Vulkan, Forward Plus)",
+  "viewport": "1024x576",
+  "zoom_basis": "zoom 1.0 = game max zoom-in (1 world px = 1 screen px)",
+  "harness": "D:/kudi-godot/map-pilot05-p2z7-m8-harness (copy of p2z6-m8; ROOT/prefix + land road shader only)",
+  "harness_snapshot": "harness/godot-harness-p2z7-m8/",
+  "placed": 1007,
+  "texture_mem_bytes": 107657728,
+  "draw_calls": {
+    "map-fit": 1885,
+    "out-2x": 530,
+    "village": 121,
+    "village-wide": 597,
+    "field-upper": 106,
+    "river-bank": 220
+  },
+  "avg_frame_ms": {
+    "map-fit": 8.067,
+    "out-2x": 6.767,
+    "village": 6.567,
+    "village-wide": 6.767,
+    "field-upper": 6.567,
+    "river-bank": 6.667
+  },
+  "shader_delta": {
+    "activation": "ra > 0.35 and wsub < 0.35; shore_fade=1-smoothstep(0.05,0.30,wsub)",
+    "direction": "12 samples at radii 24 and 48 world px, weights 0.65 and 1.0; second-moment theta; continuous theta is used for curved land roads (15-degree quantization remains bridge-only).",
+    "direction_fade": "smoothstep(0.16,0.34,anisotropy)",
+    "width_scan": "normal samples from -64 to +64 world px in 4 px steps; coverage threshold R>0.22; center=(min_s+max_s)/2; half_width=clamp(extent/2,6,42)",
+    "rut_geometry": "left/right offsets half_width*(0.395/0.425) with slow wander; soft width clamp(half_width*0.17,2.4,4.6); max(left,right)",
+    "longitudinal_variation": "clamp(0.62+0.22*sin(along*0.045+1.7)+0.16*sin(along*0.013+4.2),0.32,1)",
+    "color": "rut_col=road*vec3(0.78,0.745,0.665); road=mix(road,rut_col,rut*0.22)",
+    "center_dust": "exp(-(lateral/max(half_width*0.16,1))^2), mix toward (0.720,0.632,0.392) at 0.045",
+    "wide_road_fade": "1-smoothstep(40,52,half_width), intended to suppress ambiguous intersections/plazas",
+    "bridge": "unchanged p2z6 wood plank/rail/post/abutment/water-shadow branch"
+  },
+  "luma_check_vs_p2z6": {
+    "map-fit": {
+      "diff_mean": -6e-05,
+      "abs_mean": 9e-05,
+      "diff_max_brighter": 0.008,
+      "diff_max_darker": -0.03,
+      "px_absdiff_gt_0.02": 471,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0008
+    },
+    "out-2x": {
+      "diff_mean": -0.00015,
+      "abs_mean": 0.00021,
+      "diff_max_brighter": 0.008,
+      "diff_max_darker": -0.03,
+      "px_absdiff_gt_0.02": 1285,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.00218
+    },
+    "village": {
+      "diff_mean": -0.00021,
+      "abs_mean": 0.00031,
+      "diff_max_brighter": 0.008,
+      "diff_max_darker": -0.027,
+      "px_absdiff_gt_0.02": 1853,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.00314
+    },
+    "village-wide": {
+      "diff_mean": -5e-05,
+      "abs_mean": 8e-05,
+      "diff_max_brighter": 0.008,
+      "diff_max_darker": -0.027,
+      "px_absdiff_gt_0.02": 473,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0008
+    },
+    "field-upper": {
+      "diff_mean": -0.0,
+      "abs_mean": 1e-05,
+      "diff_max_brighter": 0.004,
+      "diff_max_darker": -0.008,
+      "px_absdiff_gt_0.02": 0,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.0
+    },
+    "river-bank": {
+      "diff_mean": -0.0002,
+      "abs_mean": 0.00029,
+      "diff_max_brighter": 0.008,
+      "diff_max_darker": -0.03,
+      "px_absdiff_gt_0.02": 1572,
+      "px_absdiff_gt_0.05": 0,
+      "px_absdiff_gt_0.10": 0,
+      "px_absdiff_gt_0.02_frac": 0.00267
+    }
+  },
+  "open_items": [
+    "Intersections, sharp bends and very wide road/plaza areas can still produce unstable tangent or width; ruts fade rather than solve topology.",
+    "No signed-distance centerline or road UV; normalized width is estimated per fragment from mask scans and may differ at junctions.",
+    "Ruts are clean procedural color variation; real dirt roads may need broken edges, mud, gravel, puddles, hoof/foot traffic and wear by road class.",
+    "Bridge equal-width geometry remains the separately recorded p2z6 OPEN and was intentionally not changed here.",
+    "All values are PROPOSED and require human art review; AI-generated vegetation remains outside formal asset approval and legal review."
+  ]
+}
