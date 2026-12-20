@@ -9,7 +9,7 @@
 
 | 项 | 文件 | 说明 |
 | ---- | ---- | ---- |
-| 参考目标 | 本地桌面 `MONSTER游戏奇幻世界地图生成 (1).png`（未入仓库） | 仅配色/密度氛围参考；3/4 斜视带投影，视角与光影不可照搬（VIS-017） |
+| 参考目标 | [`reference/demo/demo-handpainted-river-village.png`](reference/demo/demo-handpainted-river-village.png)（原始下载名 `MONSTER游戏奇幻世界地图生成 (1).png`；来源与权利说明见 [`reference/demo/README.md`](reference/demo/README.md)） | 仅配色/密度氛围参考；地形仍按正俯视数据口径，建筑等立体对象的表现视角按 VIS-019 执行 |
 | 候选 A | `豆包大神/R2/grassland-detail-bandpass-2048-sat078.png`（R2M 细节层，2048²） | 中景笔触层 |
 | 候选 B | `豆包大神/R2/grassland-base-lowfreq-4096x2304-sat078.png`（R2M 低频底图） | 低频色斑层 |
 

@@ -1,0 +1,35 @@
+{
+  "schema": "map-pilot-demo-reference-provenance-v1",
+  "status": "USER_PROVIDED_INTERNAL_REFERENCE_ONLY",
+  "rights_note": "Images were supplied by the user as visual targets. Visible watermarks indicate generation by an external AI product; the exact generator account, commercial license, training-data provenance and redistribution rights have not been independently verified. These files are not approved production assets and must not be registered as released game assets without separate rights and human art review.",
+  "first_committed_in": {
+    "commit": "b804ac3",
+    "committed_at": "2026-12-14T18:19:41+08:00",
+    "original_paths": [
+      "MONSTER游戏奇幻世界地图生成 (1).png",
+      "MONSTER游戏奇幻世界地图生成.png"
+    ]
+  },
+  "images": [
+    {
+      "id": "demo-handpainted-river-village",
+      "path": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/reference/demo/demo-handpainted-river-village.png",
+      "original_filename": "MONSTER游戏奇幻世界地图生成 (1).png",
+      "sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+      "bytes": 4160162,
+      "width": 1942,
+      "height": 1214,
+      "visual_description": "Hand-painted stylized elevated oblique view of a river bend, fields, forest and compact village; used for color, density, roof proportion, facade and rural-yard atmosphere discussion."
+    },
+    {
+      "id": "demo-realistic-mountain-village",
+      "path": "assets/source/_working/world-map-pilot-v1/MAP-PILOT-05/reference/demo/demo-realistic-mountain-village.png",
+      "original_filename": "MONSTER游戏奇幻世界地图生成.png",
+      "sha256": "7b7e0db4d4972fdcf21f1bdc6f12490a119328497b12acbc5687d3f4d7f4c63d",
+      "bytes": 4588201,
+      "width": 1942,
+      "height": 1214,
+      "visual_description": "More realistic, lower-saturation mountain/river valley and village reference with stronger terrain relief; retained as an alternate visual direction, not a confirmed replacement for the hand-painted baseline."
+    }
+  ]
+}
