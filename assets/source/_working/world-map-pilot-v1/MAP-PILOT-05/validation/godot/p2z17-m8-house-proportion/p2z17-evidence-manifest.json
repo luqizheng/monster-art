@@ -1,0 +1,128 @@
+{
+  "generated_at_utc": "2026-12-21T02:42:17.912451+00:00",
+  "layout_seed": 20261230,
+  "camera_resolution": [
+    1280,
+    720
+  ],
+  "demo_box_1942x1214": [
+    1035,
+    470,
+    1435,
+    705
+  ],
+  "crop_boxes_1280x720": {
+    "south-row": [
+      300,
+      385,
+      850,
+      510
+    ],
+    "ne-row": [
+      760,
+      215,
+      980,
+      340
+    ]
+  },
+  "files": [
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-map-fit.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-map-fit.png",
+      "bytes": 154941,
+      "sha256": "54b2c4b73f4cd9ba219e59e0967e211e8d79fe0646e8cccbbbb0ff9de1d305d8",
+      "note": "Godot 4.8 p2z17 render: map-fit"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-out-2x.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-out-2x.png",
+      "bytes": 234853,
+      "sha256": "0a9217fdc92aad58ca13608a1b5fb4f5b456d5b6f79ab178fd4ee458d045be1a",
+      "note": "Godot 4.8 p2z17 render: out-2x"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-village.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 312836,
+      "sha256": "37553f50d683a84006c26d5faceadf5b07332977ca31c622ec236a8f68288918",
+      "note": "Godot 4.8 p2z17 render: village"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-village-wide.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village-wide.png",
+      "bytes": 275806,
+      "sha256": "92208a592c857ad6b609a6cef305297e2dce6d1956a9c3c86c294fd55f30b190",
+      "note": "Godot 4.8 p2z17 render: village-wide"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-field-upper.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-field-upper.png",
+      "bytes": 214268,
+      "sha256": "a595e009d7e3c1ad358060e9a36fc4e04fe91cfb29afec46c380595819cc064d",
+      "note": "Godot 4.8 p2z17 render: field-upper"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/m8-p2z17-proportion-river-bank.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-river-bank.png",
+      "bytes": 174128,
+      "sha256": "970465a065cb4ea6f241df66c3fe7ff27ca1907ce4c86fc024ea6c78458f9063",
+      "note": "Godot 4.8 p2z17 render: river-bank"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/demo-village-core-3x.png",
+      "source": "reference/demo/demo-handpainted-river-village.png",
+      "bytes": 1078819,
+      "sha256": "c3d62361a8cd675cf489939d9065155b19b80c3f6251e1b1d68216ba6d95cb5f",
+      "note": "demo visual target crop"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-demo-p2z16-p2z17-wide.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village-wide.png",
+      "bytes": 737255,
+      "sha256": "398b488f4a20750f5b29a2d90235f36d5868dacb65ecc3a18493e6f9faabd661",
+      "note": "three-panel wide comparison"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-south-row-p2z16-4x.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 44904,
+      "sha256": "d35790a2683a0971db9be8d497b97113ea0bed1fc900887f6882d90efc5ebbde",
+      "note": "p2z16 south-row 4x nearest crop"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-south-row-p2z17-4x.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 44686,
+      "sha256": "27fafcfcec89e89b5edd4f2aac13151e439c9d5264a4dec495be19bd94ac56a2",
+      "note": "p2z17 south-row 4x nearest crop"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-vs-p2z16-south-row.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 94565,
+      "sha256": "5e279d8874a0588a646410419eb620e47623d49b2a5d8e469548c1dc6805b360",
+      "note": "stacked p2z16/p2z17 detail comparison"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-ne-row-p2z16-4x.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 24286,
+      "sha256": "f72a73de5261ecccebbde0a50c105fb6ca23b8cf1d5a8cf39811227d61d46e3c",
+      "note": "p2z16 ne-row 4x nearest crop"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-ne-row-p2z17-4x.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 23624,
+      "sha256": "35bfb2b0927f39b908a0f51a4aceb6e9893c2558a9c8306f0662481b3861a2e0",
+      "note": "p2z17 ne-row 4x nearest crop"
+    },
+    {
+      "path": "validation/godot/p2z17-m8-house-proportion/p2z17-vs-p2z16-ne-row.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 51918,
+      "sha256": "e23b190719fa06aa2b78e0d60e25656d1ab5377c11a267bb3998e1bddac0daa7",
+      "note": "stacked p2z16/p2z17 detail comparison"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "generated_at_utc": "2026-12-21T03:20:10.370577+00:00",
+  "layout_seed": 20261230,
+  "wing_rule": "variant % 5 in {1,3}, edge_len >= 30",
+  "files": [
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-map-fit.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-map-fit.png",
+      "bytes": 155009,
+      "sha256": "45ab534829c37e63c344754978507255f0c11d2e6f7d0b7f517eb31df4ca4ff4",
+      "note": "Godot 4.8 p2z18 render: map-fit"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-out-2x.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-out-2x.png",
+      "bytes": 235237,
+      "sha256": "edc40ed8c1bf792ab75e2070fa3074e4d100bdccb6423752e7050467ed9ab3d8",
+      "note": "Godot 4.8 p2z18 render: out-2x"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-village.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village.png",
+      "bytes": 313985,
+      "sha256": "ad99bdd1f4422171c00e93337eecfd9380afd5f9f63febe139e4fd4628d4fe72",
+      "note": "Godot 4.8 p2z18 render: village"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-village-wide.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village-wide.png",
+      "bytes": 276190,
+      "sha256": "80ee22d69f774d306cafbe5c532666e9e70bec39e9c775771df0dd13d92f1ee8",
+      "note": "Godot 4.8 p2z18 render: village-wide"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-field-upper.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-field-upper.png",
+      "bytes": 214268,
+      "sha256": "a595e009d7e3c1ad358060e9a36fc4e04fe91cfb29afec46c380595819cc064d",
+      "note": "Godot 4.8 p2z18 render: field-upper"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/m8-p2z18-wing-river-bank.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-river-bank.png",
+      "bytes": 174128,
+      "sha256": "970465a065cb4ea6f241df66c3fe7ff27ca1907ce4c86fc024ea6c78458f9063",
+      "note": "Godot 4.8 p2z18 render: river-bank"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/demo-village-core-3x.png",
+      "source": "reference/demo/demo-handpainted-river-village.png",
+      "bytes": 1078819,
+      "sha256": "c3d62361a8cd675cf489939d9065155b19b80c3f6251e1b1d68216ba6d95cb5f",
+      "note": "demo visual target crop"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-demo-p2z17-p2z18-wide.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village-wide.png",
+      "bytes": 732476,
+      "sha256": "e9e2e3bbaf2c2c9a45993f7ff32cbab824bc16aacfba74d9dc018b67c60dff2e",
+      "note": "three-panel comparison"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-south-row-p2z17-4x.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 49187,
+      "sha256": "dd322f929c2b6f9e24b63071acc72f2747eb48e543a37c3954027a792dc1c49d",
+      "note": "p2z17 south-row 4x crop"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-south-row-p2z18-4x.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village.png",
+      "bytes": 49919,
+      "sha256": "8d16b799a66ac9434cb0b0ee48d094d0e8f1d02d3aabff76dbbfbd6f2ca1e464",
+      "note": "p2z18 south-row 4x crop"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-vs-p2z17-south-row.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village.png",
+      "bytes": 104365,
+      "sha256": "3e6132c35cdc8bc1316dd7c2bd4b2b655237927dd06f3610e157cb2bcc1b5ad3",
+      "note": "stacked detail comparison"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-ne-row-p2z17-4x.png",
+      "source": "harness/godot-harness-p2z17-house-proportion/shots/m8-p2z17-proportion-village.png",
+      "bytes": 25620,
+      "sha256": "1dcddb8f8233c1c36c360848591079cebf3d07fe6f43b220801c14b229b7d082",
+      "note": "p2z17 ne-row 4x crop"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-ne-row-p2z18-4x.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village.png",
+      "bytes": 26229,
+      "sha256": "a9c9f141aebfebea52e3cf9c087d99181370da5bebd157b232c3fc41530c2ff7",
+      "note": "p2z18 ne-row 4x crop"
+    },
+    {
+      "path": "validation/godot/p2z18-m8-attached-wing/p2z18-vs-p2z17-ne-row.png",
+      "source": "harness/godot-harness-p2z18-attached-wing/shots/m8-p2z18-wing-village.png",
+      "bytes": 55908,
+      "sha256": "3cccd25344b76f0d296d92a21adafdde7c00f4f97db6b0692d2b0eb160281f87",
+      "note": "stacked detail comparison"
+    }
+  ]
+}

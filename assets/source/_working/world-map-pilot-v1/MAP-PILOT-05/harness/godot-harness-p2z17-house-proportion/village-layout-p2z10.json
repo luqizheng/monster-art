@@ -1,0 +1,466 @@
+{
+  "schema": "m8-village-layout-p2z10-v1",
+  "status": "CANDIDATE / PROPOSED",
+  "seed": 20261230,
+  "house_count_change": {
+    "p2n_to_p2z9_count": 14,
+    "p2z10_count": 12,
+    "reason": "The p2n/p2z9 random ellipse was not a buildable street-frontage plan. This minimal deterministic probe keeps all 1007 vegetation nodes and places 12 legal footprints; restoring 14 households should be done through explicit parcel subdivision and shrub relocation, not overlap or field/water intrusion."
+  },
+  "coordinate_system": {
+    "world_size": [
+      4096,
+      2304
+    ],
+    "terrain_origin": [
+      -2048,
+      -1152
+    ],
+    "mask_size": [
+      2048,
+      1152
+    ],
+    "mask_px_to_world": 2.0
+  },
+  "road_centerline_ellipse": {
+    "cx": -820.0,
+    "cy": -460.0,
+    "rx": 390.0,
+    "ry": 170.0
+  },
+  "placement_policy": {
+    "arcs": [
+      {
+        "name": "south-frontage",
+        "start_deg": 58.0,
+        "end_deg": 146.0,
+        "count": 8
+      },
+      {
+        "name": "northeast-frontage",
+        "start_deg": 294.0,
+        "end_deg": 334.0,
+        "count": 4
+      }
+    ],
+    "normal_offset_world_px": [
+      32,
+      74
+    ],
+    "house_gap_world_px": 6.0,
+    "orientation": "ellipse tangent plus deterministic sinusoidal variation within +-0.012 rad; ridge follows local x/long axis",
+    "tangential_position_jitter_world_px": 1.2,
+    "hard_limits": {
+      "footprint_road_q90_max": 0.24,
+      "footprint_field_q90_max": 0.18,
+      "footprint_water_max": 0.14,
+      "forest_clearance_min_world_px": 1.0,
+      "front_road_max_min": 0.5
+    },
+    "forest_nodes_unchanged": 1007
+  },
+  "houses": [
+    {
+      "index": 0,
+      "x": -656.82,
+      "y": -350.53,
+      "rotation": 2.92822,
+      "width": 39.1,
+      "depth": 33.2,
+      "ellipse_deg": 63.57,
+      "normal_offset": 44.0,
+      "road": {
+        "mean": 0.0013,
+        "q90": 0.0,
+        "max": 0.0314
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9847,
+      "forest_clearance_px": 48.3,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.0,
+      "arc": "south-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0409
+    },
+    {
+      "index": 1,
+      "x": -718.83,
+      "y": -336.11,
+      "rotation": 3.02985,
+      "width": 36.7,
+      "depth": 28.0,
+      "ellipse_deg": 74.16,
+      "normal_offset": 40.0,
+      "road": {
+        "mean": 0.0008,
+        "q90": 0.0001,
+        "max": 0.0172
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9834,
+      "forest_clearance_px": 24.99,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.0,
+      "arc": "south-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0178
+    },
+    {
+      "index": 2,
+      "x": -782.02,
+      "y": -330.85,
+      "rotation": 3.09072,
+      "width": 35.7,
+      "depth": 33.2,
+      "ellipse_deg": 84.32,
+      "normal_offset": 40.0,
+      "road": {
+        "mean": 0.0032,
+        "q90": 0.0011,
+        "max": 0.0437
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9866,
+      "forest_clearance_px": 24.02,
+      "nearest_forest_id": "l3-bush-3q-e",
+      "score": 0.002,
+      "arc": "south-frontage",
+      "roof_kind": 2,
+      "color_variation": 0.9437
+    },
+    {
+      "index": 3,
+      "x": -847.74,
+      "y": -364.47,
+      "rotation": -3.11488,
+      "width": 34.1,
+      "depth": 31.6,
+      "ellipse_deg": 94.33,
+      "normal_offset": 74.0,
+      "road": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.7917,
+      "forest_clearance_px": 2.13,
+      "nearest_forest_id": "l3-bush-3q-e",
+      "score": 3.901,
+      "arc": "south-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0045
+    },
+    {
+      "index": 4,
+      "x": -908.3,
+      "y": -326.58,
+      "rotation": -3.03025,
+      "width": 31.9,
+      "depth": 30.9,
+      "ellipse_deg": 103.43,
+      "normal_offset": 32.0,
+      "road": {
+        "mean": 0.0626,
+        "q90": 0.2214,
+        "max": 0.3986
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9987,
+      "forest_clearance_px": 1.82,
+      "nearest_forest_id": "l3-bush-3q-e",
+      "score": 2.434,
+      "arc": "south-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0481
+    },
+    {
+      "index": 5,
+      "x": -970.02,
+      "y": -345.81,
+      "rotation": -2.94426,
+      "width": 38.9,
+      "depth": 34.0,
+      "ellipse_deg": 113.94,
+      "normal_offset": 42.0,
+      "road": {
+        "mean": 0.0058,
+        "q90": 0.0088,
+        "max": 0.0871
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9911,
+      "forest_clearance_px": 7.46,
+      "nearest_forest_id": "l3-bush-3q-e",
+      "score": 0.522,
+      "arc": "south-frontage",
+      "roof_kind": 2,
+      "color_variation": 1.0333
+    },
+    {
+      "index": 6,
+      "x": -1041.36,
+      "y": -364.05,
+      "rotation": -2.83524,
+      "width": 31.0,
+      "depth": 30.2,
+      "ellipse_deg": 126.75,
+      "normal_offset": 42.0,
+      "road": {
+        "mean": 0.0151,
+        "q90": 0.0648,
+        "max": 0.168
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9947,
+      "forest_clearance_px": 9.84,
+      "nearest_forest_id": "l3-bush-3q-e",
+      "score": 0.215,
+      "arc": "south-frontage",
+      "roof_kind": 1,
+      "color_variation": 0.9697
+    },
+    {
+      "index": 7,
+      "x": -1092.17,
+      "y": -388.82,
+      "rotation": -2.67011,
+      "width": 38.6,
+      "depth": 29.5,
+      "ellipse_deg": 138.86,
+      "normal_offset": 46.0,
+      "road": {
+        "mean": 0.0242,
+        "q90": 0.1099,
+        "max": 0.2333
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9969,
+      "forest_clearance_px": 8.12,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.502,
+      "arc": "south-frontage",
+      "roof_kind": 0,
+      "color_variation": 0.9608
+    },
+    {
+      "index": 8,
+      "x": -644.74,
+      "y": -568.8,
+      "rotation": 0.23468,
+      "width": 34.0,
+      "depth": 29.0,
+      "ellipse_deg": 298.21,
+      "normal_offset": 42.0,
+      "road": {
+        "mean": 0.0005,
+        "q90": 0.0,
+        "max": 0.0138
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9705,
+      "forest_clearance_px": 41.96,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.0,
+      "arc": "northeast-frontage",
+      "roof_kind": 1,
+      "color_variation": 0.9714
+    },
+    {
+      "index": 9,
+      "x": -597.62,
+      "y": -555.61,
+      "rotation": 0.30605,
+      "width": 33.7,
+      "depth": 30.2,
+      "ellipse_deg": 307.06,
+      "normal_offset": 42.0,
+      "road": {
+        "mean": 0.0069,
+        "q90": 0.0266,
+        "max": 0.1091
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9818,
+      "forest_clearance_px": 15.35,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.053,
+      "arc": "northeast-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0158
+    },
+    {
+      "index": 10,
+      "x": -555.36,
+      "y": -536.99,
+      "rotation": 0.43674,
+      "width": 34.7,
+      "depth": 30.8,
+      "ellipse_deg": 316.74,
+      "normal_offset": 44.0,
+      "road": {
+        "mean": 0.0181,
+        "q90": 0.0897,
+        "max": 0.195
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9875,
+      "forest_clearance_px": 15.37,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.179,
+      "arc": "northeast-frontage",
+      "roof_kind": 0,
+      "color_variation": 1.0448
+    },
+    {
+      "index": 11,
+      "x": -516.58,
+      "y": -510.62,
+      "rotation": 0.61446,
+      "width": 32.5,
+      "depth": 29.7,
+      "ellipse_deg": 327.75,
+      "normal_offset": 48.0,
+      "road": {
+        "mean": 0.0378,
+        "q90": 0.1503,
+        "max": 0.2917
+      },
+      "field": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "water": {
+        "mean": 0.0,
+        "q90": 0.0,
+        "max": 0.0
+      },
+      "front_road_max": 1.0,
+      "front_road_outer_mean": 0.9929,
+      "forest_clearance_px": 47.08,
+      "nearest_forest_id": "l3-bush-3q-d",
+      "score": 0.301,
+      "arc": "northeast-frontage",
+      "roof_kind": 0,
+      "color_variation": 0.9581
+    }
+  ],
+  "open_items": [
+    "This is a deterministic mask-frontage probe, not simulation-driven parcel ownership or road-centerline planning.",
+    "Yards, fences, outbuildings, doors and paths are not drawn; front direction is only metadata.",
+    "Existing bushes are avoided by approximate crown circles; final human art review may adjust parcel boundaries.",
+    "The northeast group is separated from the south group by the bridge/wet road bend and remains PROPOSED."
+  ]
+}

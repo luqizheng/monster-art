@@ -1,0 +1,52 @@
+{
+  "map-fit": {
+    "changed_pixels": 68,
+    "changed_ratio": 7e-05,
+    "bbox": [
+      374,
+      219,
+      512,
+      281
+    ]
+  },
+  "out-2x": {
+    "changed_pixels": 258,
+    "changed_ratio": 0.00028,
+    "bbox": [
+      109,
+      77,
+      385,
+      202
+    ]
+  },
+  "village": {
+    "changed_pixels": 1054,
+    "changed_ratio": 0.00114,
+    "bbox": [
+      398,
+      254,
+      950,
+      505
+    ]
+  },
+  "village-wide": {
+    "changed_pixels": 258,
+    "changed_ratio": 0.00028,
+    "bbox": [
+      519,
+      307,
+      795,
+      432
+    ]
+  },
+  "field-upper": {
+    "changed_pixels": 0,
+    "changed_ratio": 0.0,
+    "bbox": null
+  },
+  "river-bank": {
+    "changed_pixels": 0,
+    "changed_ratio": 0.0,
+    "bbox": null
+  }
+}

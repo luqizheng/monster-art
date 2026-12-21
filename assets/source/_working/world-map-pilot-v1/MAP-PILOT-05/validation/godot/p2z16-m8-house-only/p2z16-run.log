@@ -1,0 +1,394 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+Vulkan 1.3.289 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4060 Laptop GPU
+
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/base_grass.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:103)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/base_soil.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:103)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/base_rock.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:103)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/detail_grass.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:113)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/detail_soil.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:113)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/detail_rock.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:113)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/mask_onehot.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:113)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/water_mask.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:121)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/road_mask.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:130)
+WARNING: Loaded resource as image file, this will not work on export: 'res:///textures/field_mask.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://main.gd:138)
+ERROR: Error opening file 'res:///textures/water_detail.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _ready (res://main.gd:146)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _ready (res://main.gd:146)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-a-game-64px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-a-game-64px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-b-game-64px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-b-game-64px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-c-game-68px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-c-game-68px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-d-game-66px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-d-game-66px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-3q-b-game-64px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-3q-b-game-64px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-broadleaf-3q-c-game-68px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-broadleaf-3q-c-game-68px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-conifer-a-game-64px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-conifer-a-game-64px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-conifer-b-game-60px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-conifer-b-game-60px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-conifer-3q-a-game-64px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-conifer-3q-a-game-64px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-tree-conifer-3q-b-game-60px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-tree-conifer-3q-b-game-60px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-forest-cluster-c-game-144px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-forest-cluster-c-game-144px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-forest-cluster-3q-c-game-144px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-forest-cluster-3q-c-game-144px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-bush-cluster-d-game-36px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-bush-cluster-d-game-36px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-bush-cluster-e-game-32px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-bush-cluster-e-game-32px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-bush-3q-e-game-32px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-bush-3q-e-game-32px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-bush-3q-d-game-36px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-bush-3q-d-game-36px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-rock-scree-3q-b-game-50px.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-rock-scree-3q-b-game-50px.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-reed-cattail-a-game-34px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-reed-cattail-a-game-34px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/sprites/l3-reed-bundle-a-game-30px-warm.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _load_sprites (res://main.gd:202)
+       [2] _ready (res://main.gd:154)
+ERROR: sprite load failed: l3-reed-bundle-a-game-30px-warm.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _load_sprites (res://main.gd:204)
+       [1] _ready (res://main.gd:154)
+ERROR: Error opening file 'res:///textures/shadow-blob-taper.png'.
+   at: load_image (core/io/image_loader.cpp:91)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _ready (res://main.gd:155)
+ERROR: Failed to load image. Error 7
+   at: load_from_file (core/io/image.cpp:2901)
+   GDScript backtrace (most recent call first):
+       [0] _load_image_rgba (res://main.gd:191)
+       [1] _ready (res://main.gd:155)
+[houses] p2z11 count=12 layout_seed=20261230
+[harness] engine=4.8-stable (official) renderer=NVIDIA GeForce RTX 4060 Laptop GPU placed=0
+[shot] m8-p2z16-baseline-map-fit.png  1280x720  zoom=0.25  draw_calls=273  tex_mem=33931264  avg=8.067ms
+[shot] m8-p2z16-baseline-out-2x.png  1280x720  zoom=0.50  draw_calls=273  tex_mem=33931264  avg=6.700ms
+[shot] m8-p2z16-baseline-village.png  1280x720  zoom=1.00  draw_calls=273  tex_mem=33931264  avg=6.633ms
+[shot] m8-p2z16-baseline-village-wide.png  1280x720  zoom=0.50  draw_calls=273  tex_mem=33931264  avg=6.667ms
+[shot] m8-p2z16-baseline-field-upper.png  1280x720  zoom=1.00  draw_calls=24  tex_mem=33931264  avg=6.667ms
+[shot] m8-p2z16-baseline-river-bank.png  1280x720  zoom=1.00  draw_calls=1  tex_mem=33931264  avg=6.867ms

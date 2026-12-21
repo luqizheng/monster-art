@@ -1,0 +1,96 @@
+{
+  "generated_at_utc": "2026-12-21T02:36:02.219628+00:00",
+  "demo_source": "reference/demo/demo-handpainted-river-village.png",
+  "demo_box_1942x1214": [
+    1035,
+    470,
+    1435,
+    705
+  ],
+  "detail_crop_boxes_1280x720": {
+    "south-row": [
+      300,
+      385,
+      850,
+      510
+    ],
+    "ne-row": [
+      760,
+      215,
+      980,
+      340
+    ]
+  },
+  "files": [
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-map-fit.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-map-fit.png",
+      "bytes": 154628,
+      "sha256": "4ce0ff3345e49d31d98ba1c1cb1ddba9d8a2a0c5829480f86a1c737712031e01",
+      "note": "Godot 4.8 window render: map-fit"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-out-2x.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-out-2x.png",
+      "bytes": 234808,
+      "sha256": "1ae47314c258b6c39f8b22050b93b0a5e062e855dbb9030b76256632fd42f3d5",
+      "note": "Godot 4.8 window render: out-2x"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-village.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 313116,
+      "sha256": "3e8c131176b09d4833cea36fcf35ac843a6d2bd7dbc989c1da916704b64bf5bc",
+      "note": "Godot 4.8 window render: village"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-village-wide.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village-wide.png",
+      "bytes": 275666,
+      "sha256": "1ecc2e2d764c2482321766ee5aa950a88620d85ea58e1b4d51129f26714a3882",
+      "note": "Godot 4.8 window render: village-wide"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-field-upper.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-field-upper.png",
+      "bytes": 214197,
+      "sha256": "97cbf29504c6910ededc0577a36a864aba115c16769167af5f06b579b19ecae3",
+      "note": "Godot 4.8 window render: field-upper"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/m8-p2z16-baseline-river-bank.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-river-bank.png",
+      "bytes": 174128,
+      "sha256": "970465a065cb4ea6f241df66c3fe7ff27ca1907ce4c86fc024ea6c78458f9063",
+      "note": "Godot 4.8 window render: river-bank"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/demo-village-core-3x.png",
+      "source": "reference/demo/demo-handpainted-river-village.png",
+      "bytes": 1078819,
+      "sha256": "c3d62361a8cd675cf489939d9065155b19b80c3f6251e1b1d68216ba6d95cb5f",
+      "note": "3x LANCZOS crop of archived hand-painted demo"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/p2z16-south-row-4x.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 44904,
+      "sha256": "d35790a2683a0971db9be8d497b97113ea0bed1fc900887f6882d90efc5ebbde",
+      "note": "4x nearest-neighbor detail crop"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/p2z16-ne-row-4x.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 24286,
+      "sha256": "f72a73de5261ecccebbde0a50c105fb6ca23b8cf1d5a8cf39811227d61d46e3c",
+      "note": "4x nearest-neighbor detail crop"
+    },
+    {
+      "path": "validation/godot/p2z16-m8-house-only/p2z16-demo-vs-baseline.png",
+      "source": "harness/godot-harness-p2z16-house-only/shots/m8-p2z16-baseline-village.png",
+      "bytes": 956842,
+      "sha256": "b85eaa84e0211c5d2d0f81a85995c54a5953e7bf699e86efb759216691752d33",
+      "note": "demo and p2z16 village-wide comparison sheet"
+    }
+  ]
+}

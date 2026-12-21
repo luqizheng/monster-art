@@ -275,6 +275,14 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **demo 整屋 mask 抽取探针（p2z15，2026-12-21，CANDIDATE / 干净抠图 FAIL）：** 从已入库 demo 选取 `west-brown`、`central-red`、`east-gable` 三栋房屋进行确定性手工多边形抠取。源房屋仅约 50–80 px，墙基、道路、院落、树影和烘焙阴影边界粘连；mask 结果只能作为比例/配色参考，不能作为可复用透明精灵或 Godot 正式素材。详见 [validation/buildings-p2z15/README.md](validation/buildings-p2z15/README.md)。
 
+**Godot 4.8 房屋基线恢复（p2z16，2026-12-21，CANDIDATE / ENGINE-SMOKE PASS、视觉相似度 FAIL）：** 在 `harness/godot-harness-p2z16-house-only/` 恢复 p2z11 的 31° 房屋绘制链路，路径改为 `res://` 并补齐最小 mask/占位地形；Godot `4.8.stable.mono` 需当前用户 .NET `10.0.405` 才能导入运行。窗口模式成功输出 6 张 1280×720 截图，稳定视图约 6.6–6.9 ms；L3 精灵和软阴影贴图缺失会跳过，因此不代表完整 M8 地表/植被效果。与 demo 对照，屋顶坡度、墙面暖色暗部、轮廓变体和接触阴影仍明显不足，仅可作为后续 p2z17 比例/材质实验基线。日志、SHA、放大图和复现命令见 [validation/godot/p2z16-m8-house-only/README.md](validation/godot/p2z16-m8-house-only/README.md)。
+
+**房屋比例材质修正（p2z17，2026-12-21，CANDIDATE / ENGINE PASS、视觉相似度仍 FAIL）：** 复制独立 `godot-harness-p2z17-house-proportion/`，保持 p2z10 布局 seed、相机和占位地形不变；`wall_h 12.5→13.4`、`roof_h 10.5→14.6`、檐口 `1.5→2.2`，暖化压暗墙面、弱化木筋、收敛门窗比例、加强接触影，并按房屋 index 给 4 栋加入确定性烟囱。6 张截图稳定约 6.5–6.8 ms，draw calls 273→307；像素差异集中在房屋视图，河岸视图为 0。对照 demo 仍缺 L 形翼房、披屋、院墙、院落植被、手绘材质和软阴影，参数微调收益已较小；详见 [validation/godot/p2z17-m8-house-proportion/README.md](validation/godot/p2z17-m8-house-proportion/README.md)。
+
+**附属坡屋结构探针（p2z18，2026-12-21，CANDIDATE / ENGINE PASS、视觉相似度 FAIL）：** 复制独立 `godot-harness-p2z18-attached-wing/`，在 p2z17 主屋上按确定性 variant/立面长度规则增加低矮单坡附属体量、石基、小窗和接触影，但不改布局 footprint、碰撞或模拟数据。6 张截图稳定约 6.5–6.8 ms，draw calls 307→372；中景像素变化仅 258 px（0.028%），近景可辨附属屋面但默认缩放收益很小。结论是继续增加程序化几何参数的 ROI 已明显收窄，建筑主线应转向高分辨率整屋手绘/重绘修图或真人统一整屋套件；详见 [validation/godot/p2z18-m8-attached-wing/README.md](validation/godot/p2z18-m8-attached-wing/README.md)。
+
+**建筑生产粒度决策草案（2026-12-21，DRAFT / PROPOSED）：** 基于 p2z8–p2z18 证据与 p2z10 布局连续随机朝向（约 −178.5° 至 +177.1°）的约束，建议首批采用“整屋预制件 + 独立附属构件”；墙/角/窗/屋顶模块化后置，并设 G0–G3 门禁（风格/朝向冻结 → 整屋小批量 → 附属件组件化 → 模块化垂直切片探针）。详见 [docs/art-direction/asset-production/building-production-granularity-v0.1.md](../../../../../docs/art-direction/asset-production/building-production-granularity-v0.1.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
