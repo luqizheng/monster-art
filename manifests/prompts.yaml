@@ -73,6 +73,19 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO
+    version: 0.1.0
+    path: prompts/buildings/oblique-village-house-hero-v0.1.md
+    type: asset_prompt
+    status: draft
+    description: G0 whole-house prefab hero candidate prompt for MAP-PILOT-05; single isolated 31-degree oblique farmhouse on plain neutral background in four material/annex variants. Outputs remain candidates, not cutout sprites or approved assets.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/asset-production/building-production-granularity-v0.1.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
   - id: MONSTER-GRASSLAND-GROUND-TEXTURE
     version: 1.0.0
     path: prompts/environments/grassland-ground-texture-v1.md

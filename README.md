@@ -17,6 +17,9 @@ MONSTER 的 AI 美术生产与资产管理仓库。这里维护视觉规范（Ar
 - [视觉决策记录](docs/decisions/visual-decisions.md)：记录用户已确认的视觉方向与尚未定案的事项。
 - [美术专题章节目录](docs/art-direction/chapters/README.md)：维护按主题拆分的详细视觉规范。
 - [5.39 人类城市工业与手工业街区](docs/art-direction/chapters/5.39-human-city-industrial-and-craft-districts.md)：生产街区的类型、空间布局、规模层级与三级观察表现。
+- [模块化美术资产与实例化规范 V1.0](docs/art-direction/modular-asset-and-instancing-standard-v1.0.md)：资产分层、建筑模块、自然实例化、变体防重复与性能验证原则。
+- [人类建筑基础模块套件 V1.0](docs/art-direction/asset-production/human-building-modular-kit-v1.0.md)：首套建筑模块族、接口原则、组合规则与生产批次。
+- [模块化与实例化资产 AI 生成规则 V0.1（草案）](docs/art-direction/asset-production/ai-modular-generation-rules-v0.1.md)：AI 生成粒度、变体拆分、拼接/平铺探针、元数据登记与引擎验证边界。
 - [Prompt 系统入口](prompts/README.md)：提示词分层、组合、状态和版本规则。
 - [全局风格核心提示词](prompts/global/monster-style-core-v1.md)：工具中立的全局风格约束。
 - [提示词清单](manifests/prompts.yaml)：当前注册的提示词 ID 与版本。

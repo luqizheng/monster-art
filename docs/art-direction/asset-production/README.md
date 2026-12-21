@@ -5,6 +5,9 @@
 ## 当前规范
 
 - [MONSTER 人类建筑基础模块套件 V1.0](human-building-modular-kit-v1.0.md)：首套人类普通住宅、农舍、手工业作坊和普通城市街屋的模块分类、接口原则与组合规则。
+- [模块化与实例化资产 AI 生成规则 V0.1（草案）](ai-modular-generation-rules-v0.1.md)：AI 生成任务的粒度、变体拆分、拼接/平铺探针、元数据登记与引擎验证边界；只约束生成方式，不定义美术风格。
+- [建筑生产粒度决策草案 V0.1](building-production-granularity-v0.1.md)：推荐先走“整屋预制件 + 独立附属构件”，墙/角/窗/屋顶模块化后置并设 G0–G3 门禁；2D 31° 斜投影下模块不能任意旋转，需先离散化朝向。
+- [G0 整屋 Hero House 任务单 V0.1](g0-hero-house-brief-v0.1.md)：G0 门禁的候选任务字段、验收清单与归档要求；对应提示词 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO@0.1.0`（DRAFT）。
 
 ## 维护约定
 
