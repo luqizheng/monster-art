@@ -289,6 +289,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **G0 整屋 Hero House 比例修正与房屋 40° 倾角口径（p2z21–p2z24，2026-12-21，CANDIDATE / 口径 CONFIRMED）：** 用户反馈 p2z20 房屋墙壁太矮、屋顶角度不够窄 → p2z21 加高墙（13.4→19）并收陡屋坡（14.6→20）；p2z22 进一步 wall_h 26、roof_h 26（屋坡更陡，约 62.6°）、平面 34×24、yaw 0.45（3/4 朝向露出山墙），并修正“不可见背坡仍被绘制”和“山墙端屋顶出挑尖角”两处程序化几何问题。随后用户提问“房屋用与地图不同角度是否更接近 demo”→ p2z23 用同一栋房屋对照 31°/40°/47°（墙高读感 +25%/+42%，屋顶收窄约 12%/22%，外框宽高比 0.84→0.78/0.74）；用户确认“就这样”，选定 **建筑约偏离垂直 40°**（`ground_y=cos40°≈0.766`、`height_y=sin40°≈0.643`）并写入 `AGENTS.md` §3.1、VIS-019 及配套标准；p2z24 以 40° 口径重渲 4 张底模（`godot-harness-p2z24-hero-tilt40/`，1024×1024 灰底，`HERO_SCALE 14.4`，yaw 0.45）。树木精灵仍为 31°，是否统一为 40° 记为 OPEN；四张底模均为 CANDIDATE，尚未送 ComfyUI 重绘、未登记资产。详见 [validation/buildings-p2z24-hero-tilt40/README.md](validation/buildings-p2z24-hero-tilt40/README.md)。
 
+**G0 整屋 40° 受控重绘（p2z25，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 按 AGENTS.md §6 将重绘提示词升版登记为 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.2.0`（`prompts/buildings/oblique-village-house-hero-repaint-v0.2.md`，建筑 40° 口径 + 显式手绘笔触/纸纹正向词 + 排除平涂/矢量/光滑 3D 负向词）；以 p2z24 四张 40° 底模运行 img2img（SDXL Base、denoise 0.62、无 LoRA/CN、seed 20262501–20262504）。结果：40° 视角与轮廓基本保留，但四张仍平涂、屋顶/屋脊变形，stone-shingle 与 wing 出现门窗/披屋结构漂移，手绘材质 FAIL；另做 2 组水彩 LoRA 探索（无 CN d0.68；Tile CN 0.65 d0.75）均无效。进一步确认当前服务端仅 SDXL Base + 水彩/战斗地图 LoRA + Tile CN 不足以产出 demo 级手绘材质。详见 [validation/buildings-p2z25-hero-repaint/README.md](validation/buildings-p2z25-hero-repaint/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

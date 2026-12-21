@@ -100,6 +100,21 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT
+    version: 0.2.0
+    path: prompts/buildings/oblique-village-house-hero-repaint-v0.2.md
+    type: asset_prompt
+    status: draft
+    description: G0 controlled img2img repaint prompt for MAP-PILOT-05 p2z25; keeps the Godot-rendered 40-degree (from vertical) single-house blockout (camera, silhouette, grey background) and repaints hand-painted materials at denoise 0.62 with stronger brushwork cues. Outputs remain candidates, not approved assets.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/asset-production/building-production-granularity-v0.1.md
+      - docs/art-direction/asset-production/g0-hero-house-brief-v0.1.md
+      - AGENTS.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
   - id: MONSTER-GRASSLAND-GROUND-TEXTURE
     version: 1.0.0
     path: prompts/environments/grassland-ground-texture-v1.md

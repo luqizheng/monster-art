@@ -1,0 +1,38 @@
+{
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+  "prompt_version": "0.2.0",
+  "status": "CANDIDATE_UNREVIEWED",
+  "base": "godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile.png",
+  "records": [
+    {
+      "probe": "wc80-nocn-d68",
+      "lora": [
+        "watercolor-style-sdxl-apache20.safetensors",
+        0.8
+      ],
+      "tile_cn_strength": null,
+      "denoise": 0.68,
+      "seed": 20262511,
+      "server_prompt_id": "a321987f-9700-44b2-8edf-6912982e7c52",
+      "server_filename": "monster_p2z25_explore_wc80_nocn_d68_00001_.png",
+      "path": "validation/buildings-p2z25-hero-repaint/exploration/house-repaint-explore-wc80-nocn-d68-p2z25-20262511-1024.png",
+      "bytes": 442458,
+      "sha256": "09e4713c24d0e548b5f24cf226b4349d0f5f15dea0027b1d9b8e9c6b0a765e97"
+    },
+    {
+      "probe": "wc80-tile65-d75",
+      "lora": [
+        "watercolor-style-sdxl-apache20.safetensors",
+        0.8
+      ],
+      "tile_cn_strength": 0.65,
+      "denoise": 0.75,
+      "seed": 20262512,
+      "server_prompt_id": "4fc4df93-6506-425e-aa74-ceb51bfec1eb",
+      "server_filename": "monster_p2z25_explore_wc80_tile65_d75_00001_.png",
+      "path": "validation/buildings-p2z25-hero-repaint/exploration/house-repaint-explore-wc80-tile65-d75-p2z25-20262512-1024.png",
+      "bytes": 438550,
+      "sha256": "f0bd197bb1997933df3483a03ceb0639a72d9eed790512fbbf9e37f4e2208ae2"
+    }
+  ]
+}

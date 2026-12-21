@@ -1,0 +1,105 @@
+{
+  "schema": "map-pilot-05-p2z25-hero-repaint-generation-v1",
+  "status": "CANDIDATE_UNREVIEWED",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+  "prompt_version": "0.2.0",
+  "server": "http://10.1.1.200:8188",
+  "records": [
+    {
+      "workflow": "wf-house-repaint-plaster-tile-p2z25-20262501.json",
+      "canonical_output": "outputs/house-repaint-plaster-tile-p2z25-20262501-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+      "prompt_version": "0.2.0",
+      "variant": "repaint-plaster-tile",
+      "seed": 20262501,
+      "init_image": {
+        "local_path": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile.png",
+        "sha256": "77c767ece89e64dd380f7e1043edfc441a9a93dcf1513ab94b2f838026e92ce8",
+        "server_name": "p2z25-base-plaster-tile.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": null,
+      "denoise": 0.62,
+      "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "f6ac3fe5-53f4-4b5a-ad25-6a3663cc53e4",
+      "server_filename": "monster_p2z25_repaint_plaster_tile_00001_.png",
+      "size_bytes": 448487,
+      "sha256": "555b3a2c77ae50ed432c116a627e8d5451ea5610eb22727078a7f65d8306a025"
+    },
+    {
+      "workflow": "wf-house-repaint-stone-shingle-p2z25-20262502.json",
+      "canonical_output": "outputs/house-repaint-stone-shingle-p2z25-20262502-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+      "prompt_version": "0.2.0",
+      "variant": "repaint-stone-shingle",
+      "seed": 20262502,
+      "init_image": {
+        "local_path": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-stone-shingle.png",
+        "sha256": "c004acc200a6326d81f33cbb7c7340de818e3d704637e8d32ea5e4296b47cd9f",
+        "server_name": "p2z25-base-stone-shingle.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": null,
+      "denoise": 0.62,
+      "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "df656c61-fe3f-4cc0-a56f-89ea6d8560cf",
+      "server_filename": "monster_p2z25_repaint_stone_shingle_00001_.png",
+      "size_bytes": 314587,
+      "sha256": "719344fa03e0e99d4dcf7764ccd186f3338fccd9e50592cd6af94a53d2a704d7"
+    },
+    {
+      "workflow": "wf-house-repaint-timber-thatch-p2z25-20262503.json",
+      "canonical_output": "outputs/house-repaint-timber-thatch-p2z25-20262503-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+      "prompt_version": "0.2.0",
+      "variant": "repaint-timber-thatch",
+      "seed": 20262503,
+      "init_image": {
+        "local_path": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-timber-thatch.png",
+        "sha256": "bdc69c5c8d9c11e1e62bdce076c6f49abf235190029c093c00e4d4e168198cf0",
+        "server_name": "p2z25-base-timber-thatch.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": null,
+      "denoise": 0.62,
+      "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "dff7e89a-b574-408b-a3f3-4251d62b0c7b",
+      "server_filename": "monster_p2z25_repaint_timber_thatch_00001_.png",
+      "size_bytes": 402984,
+      "sha256": "e31719a9139fb720b07441c3b8e7a1b2562c41dd625146466cd43d3e26406b25"
+    },
+    {
+      "workflow": "wf-house-repaint-plaster-tile-wing-p2z25-20262504.json",
+      "canonical_output": "outputs/house-repaint-plaster-tile-wing-p2z25-20262504-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+      "prompt_version": "0.2.0",
+      "variant": "repaint-plaster-tile-wing",
+      "seed": 20262504,
+      "init_image": {
+        "local_path": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile-wing.png",
+        "sha256": "c026ea931152e631b560093377fc4678b02274c8f38985d3ec1d2142adf71bbb",
+        "server_name": "p2z25-base-plaster-tile-wing.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": null,
+      "denoise": 0.62,
+      "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "85e2269d-3887-4247-bee0-92beb201723f",
+      "server_filename": "monster_p2z25_repaint_plaster_tile_wing_00001_.png",
+      "size_bytes": 531296,
+      "sha256": "acabda4c6de4c1192c67288bdd59be873574776ecfaa6d216971faad68399556"
+    }
+  ]
+}

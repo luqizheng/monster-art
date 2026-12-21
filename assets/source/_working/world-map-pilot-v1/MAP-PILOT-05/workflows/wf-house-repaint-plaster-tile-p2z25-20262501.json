@@ -1,0 +1,116 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Keep the exact camera angle, building geometry, silhouette, footprint, roof planes, wall height, steep narrow roof pitch, gable wall, door and window positions, and the flat neutral grey background of the input image. The input is a near-orthographic 40-degree elevated three-quarter bird's-eye blockout of a single isolated medieval-fantasy farmhouse with north toward the top; do not change the viewpoint, do not add a horizon, sky, ground plane or scenery. Repaint only the building surface as a hand-painted strategy-map illustration: hand-painted roof tiles with individually brushed overlapping courses and mossy edge wear, aged lime plaster with visible brush strokes, pigment mottling and hairline cracks, restrained dark timber beams with hand-drawn grain, rough fieldstone foundation with individually painted stones, small dark recessed windows with painted wooden frames, hand-painted plank door, muted warm earth colors, soft daylight from upper left, visible gouache and watercolor brushwork, paper grain, subtle color variation, raw hand-drawn edges, clean readable silhouette at map scale. Avoid flat vector fills, smooth airbrushed gradients and glossy 3D render shading. Keep everything outside the building and its thin contact shadow a flat neutral mid-grey background.\n\nBase: terracotta clay-tile gable roof, cream plaster walls with dark timber frame, grey stone foundation and short stone chimney. Repaint roof as weathered red-brown clay tiles with individual hand-brushed tile rows, chipped edges and mossy wear; plaster as aged warm off-white with visible brushwork, stains and cracks; timber as dark oak beams with brush-drawn grain; stone base as rough grey fieldstone.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "sky, clouds, sunset, landscape, horizon, trees, forest, grass field, road, path, fence, river, mountains, village, multiple houses, neighboring buildings, people, animals, text, labels, numbers, watermark, signature, frame, border, eye-level view, low-angle view, worm's-eye view, perspective distortion, fisheye, flat 90-degree roof-plan symbol, isometric diamond grid, 45-degree isometric camera, 3D glossy render, plastic toy look, low-poly, pixel art, anime outline, oversaturated neon colors, glowing magic, melted roof tiles, impossible windows, floating walls, duplicated doors, broken roof geometry, changed camera angle, changed building outline, altered footprint, extra buildings, extended ground plane, flat vector fill, solid flat color blocks, smooth airbrushed gradient, untextured surface, sterile CAD render",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p2z25-base-plaster-tile.png"
+    }
+  },
+  "10": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "8",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20262501,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.62,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_p2z25_repaint_plaster_tile",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 p2z25 repaint 40deg plaster-tile",
+    "status": "DRAFT CANDIDATE - not approved, not a cutout sprite, not a release asset",
+    "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+    "prompt_version": "0.2.0",
+    "prompt_file": "prompts/buildings/oblique-village-house-hero-repaint-v0.2.md",
+    "seed": 20262501,
+    "variant": "plaster-tile",
+    "init_image": "p2z25-base-plaster-tile.png",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": null,
+    "controlnet": null,
+    "denoise": 0.62,
+    "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+    "server": "http://10.1.1.200:8188",
+    "executed_prompt_id": "f6ac3fe5-53f4-4b5a-ad25-6a3663cc53e4",
+    "server_filename": "monster_p2z25_repaint_plaster_tile_00001_.png",
+    "output": "outputs/house-repaint-plaster-tile-p2z25-20262501-1024.png"
+  }
+}
