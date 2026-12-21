@@ -54,6 +54,7 @@
 - [31° 村庄整屋 Hero House 受控重绘 v0.1.0（p2z20，DRAFT）](buildings/oblique-village-house-hero-repaint-v0.1.md)
 - [40° 村庄整屋 Hero House 受控重绘 v0.2.0（p2z25，DRAFT）](buildings/oblique-village-house-hero-repaint-v0.2.md)
 - [40° 村庄整屋 Hero House 参考图引导重绘 v0.3.0（p2z26，DRAFT）](buildings/oblique-village-house-hero-repaint-v0.3.md)
+- [40° 村庄整屋 Hero House 参考图引导重绘 v0.4.0（p2z27 构图锁定，DRAFT）](buildings/oblique-village-house-hero-repaint-v0.4.md)
 - [提示词清单](../manifests/prompts.yaml)
 
 ## 版本规则

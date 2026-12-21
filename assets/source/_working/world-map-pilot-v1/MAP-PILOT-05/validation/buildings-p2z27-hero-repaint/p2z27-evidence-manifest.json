@@ -1,0 +1,173 @@
+{
+  "generated_at_utc": "2026-12-21T08:42:36.513899+00:00",
+  "pilot": "MAP-PILOT-05",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+  "prompt_version": "0.4.0",
+  "tool": "image_edit",
+  "model_version": "seedream_5.5",
+  "base_harness": "godot-harness-p2z24-hero-tilt40",
+  "building_tilt_from_vertical_deg": 40.0,
+  "verdict": "G0 CONDITIONAL PASS (hand-painted 4/4, framing/proportions closer to base than p2z26; residual: eave/shadow width, annex slightly narrower, stone-shingle shadow near right edge) - human art review still required",
+  "candidate_status": {
+    "plaster-tile": "PASS handpaint + framing close to base (bbox W 0.73 vs 0.64 because of wobbly eave/shadow; gable timber reduced to thin edge beam)",
+    "stone-shingle": "PASS handpaint; plaster walls kept, stone base only; shadow watercolor reaches near right edge (bbox right=1532/1536)",
+    "timber-thatch": "PASS handpaint; only thin beam along gable edge, straw eave wider than base eave",
+    "plaster-tile-wing": "PASS handpaint; annex closer to base width but still slightly narrower; gable timber reduced"
+  },
+  "metrics": {
+    "plaster-tile": {
+      "base_bbox_frac": [
+        0.636,
+        0.818
+      ],
+      "p2z27_bbox_frac": [
+        0.728,
+        0.819
+      ],
+      "p2z27_corner_pixel": [
+        127,
+        127,
+        127
+      ]
+    },
+    "stone-shingle": {
+      "base_bbox_frac": [
+        0.636,
+        0.818
+      ],
+      "p2z27_bbox_frac": [
+        0.816,
+        0.83
+      ],
+      "p2z27_corner_pixel": [
+        127,
+        127,
+        127
+      ]
+    },
+    "timber-thatch": {
+      "base_bbox_frac": [
+        0.635,
+        0.815
+      ],
+      "p2z27_bbox_frac": [
+        0.763,
+        0.818
+      ],
+      "p2z27_corner_pixel": [
+        127,
+        127,
+        127
+      ]
+    },
+    "plaster-tile-wing": {
+      "base_bbox_frac": [
+        0.636,
+        0.818
+      ],
+      "p2z27_bbox_frac": [
+        0.775,
+        0.87
+      ],
+      "p2z27_corner_pixel": [
+        127,
+        127,
+        127
+      ]
+    }
+  },
+  "rejected_attempts": [
+    {
+      "variant": "repaint-stone-shingle",
+      "slug": "stone-shingle",
+      "source_uri": "https://aka.doubaocdn.com/s/Zcd8of5qMN",
+      "reason": "background corner pixel (163,161,158), not flat mid-grey (127,127,127); rejected and regenerated"
+    }
+  ],
+  "files": [
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-demo-style-ref-3x.png",
+      "source": "validation/buildings-p2z26-hero-repaint/p2z26-demo-style-ref-3x.png",
+      "bytes": 1078819,
+      "sha256": "c3d62361a8cd675cf489939d9065155b19b80c3f6251e1b1d68216ba6d95cb5f",
+      "note": "demo style crop 3x, same bytes as p2z26 image 2"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile.png",
+      "bytes": 49324,
+      "sha256": "77c767ece89e64dd380f7e1043edfc441a9a93dcf1513ab94b2f838026e92ce8",
+      "note": "p2z24 Godot 40deg base blockout plaster-tile"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/house-repaint-plaster-tile-p2z27-s5.5-1536.png",
+      "source": "outputs/house-repaint-plaster-tile-p2z27-s5.5-1536.png",
+      "bytes": 1814617,
+      "sha256": "297e8bb9f3d4ae0917b55ce81dd91c02042cc1c491e1410d97b6314defcae59a",
+      "note": "p2z27 image_edit (seedream_5.5) candidate plaster-tile"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-stone-shingle.png",
+      "bytes": 47980,
+      "sha256": "c004acc200a6326d81f33cbb7c7340de818e3d704637e8d32ea5e4296b47cd9f",
+      "note": "p2z24 Godot 40deg base blockout stone-shingle"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/house-repaint-stone-shingle-p2z27-s5.5-1536.png",
+      "source": "outputs/house-repaint-stone-shingle-p2z27-s5.5-1536.png",
+      "bytes": 1839817,
+      "sha256": "a908a54f4a0a3e138b7f87ef070db12a8b96e18dd6582246b90834e985dfc9ab",
+      "note": "p2z27 image_edit (seedream_5.5) candidate stone-shingle"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-timber-thatch.png",
+      "bytes": 51206,
+      "sha256": "bdc69c5c8d9c11e1e62bdce076c6f49abf235190029c093c00e4d4e168198cf0",
+      "note": "p2z24 Godot 40deg base blockout timber-thatch"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/house-repaint-timber-thatch-p2z27-s5.5-1536.png",
+      "source": "outputs/house-repaint-timber-thatch-p2z27-s5.5-1536.png",
+      "bytes": 1815361,
+      "sha256": "afad40c62cfb395fdcdab38306f729f3a33a9e7898b4fd00f79c930307b37d15",
+      "note": "p2z27 image_edit (seedream_5.5) candidate timber-thatch"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 59467,
+      "sha256": "c026ea931152e631b560093377fc4678b02274c8f38985d3ec1d2142adf71bbb",
+      "note": "p2z24 Godot 40deg base blockout plaster-tile-wing"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/house-repaint-plaster-tile-wing-p2z27-s5.5-1536.png",
+      "source": "outputs/house-repaint-plaster-tile-wing-p2z27-s5.5-1536.png",
+      "bytes": 1915787,
+      "sha256": "e4b4d0e77935f1aff4f67234a4541a682ea8f63a07111aa63da13122313e3fe4",
+      "note": "p2z27 image_edit (seedream_5.5) candidate plaster-tile-wing"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-repaint-contact.png",
+      "source": "validation/buildings-p2z27-hero-repaint/p2z27-repaint-contact.png",
+      "bytes": 965393,
+      "sha256": "a575207720b502d213955706853dd2d354a71afa76b25dcca585ffc5b907052c",
+      "note": "2x2 contact sheet of p2z27 candidates"
+    },
+    {
+      "path": "validation/buildings-p2z27-hero-repaint/p2z27-base-p2z26-p2z27.png",
+      "source": "validation/buildings-p2z27-hero-repaint/p2z27-base-p2z26-p2z27.png",
+      "bytes": 1223668,
+      "sha256": "e290b236d318125c3a19f83baca91c3e06e072d72f42e7d1bc97dc8c9720b059",
+      "note": "base vs p2z26 vs p2z27 for each variant"
+    },
+    {
+      "path": "outputs/generation-records-hero-repaint-p2z27.json",
+      "source": "outputs/generation-records-hero-repaint-p2z27.json",
+      "bytes": 7186,
+      "sha256": "be9f857b6d0c0bc2fca8d2e35d6282686d68fcee7ec2c8f1b82294f8b38ce595",
+      "note": "p2z27 generation record"
+    }
+  ]
+}

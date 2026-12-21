@@ -293,6 +293,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **G0 整屋 40° 参考图引导重绘（p2z26，2026-12-21，CANDIDATE / G0 CONDITIONAL PASS 4/4 手绘达标）：** 在 p2z25 确认本机 SDXL Base 管线无法产出平涂以外的手绘材质后，按 AGENTS.md §6 将重绘提示词升版登记为 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.3.0`（工具适配层改为平台 `image_edit`，模型 `seedream_5.5`；图 1 = p2z24 40° 底模，图 2 = demo 手绘村庄裁图 `(1035,470,1435,705)` 3 倍放大）。结果：四张均出现 demo 级手绘笔触（瓦片/木瓦/茅草/灰泥/木构/毛石基座），背景仍为 (127,127,127) 纯灰，40° 3/4 鸟瞰与单栋轮廓保持；主要漂移为画面占比放大、山墙木构更明显、stone-shingle 墙体变为通体毛石、披屋略窄。seed 工具未暴露（记录留空）；候选均为 CANDIDATE，待真人美术审核，未登记资产。详见 [validation/buildings-p2z26-hero-repaint/README.md](validation/buildings-p2z26-hero-repaint/README.md)。
 
+**G0 整屋 40° 参考图引导重绘·构图锁定版（p2z27，2026-12-21，CANDIDATE / G0 CONDITIONAL PASS）：** 针对 p2z26 的占比放大、山墙木构过多、stone-shingle 变通体石墙、披屋收窄，提示词升版为 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.4.0`（锁定画面占比与正面/山墙比例、只在底模已有墙面/屋面画材质、不新增外露木桁架/半木构/柱子、stone-shingle 保持抹灰墙仅石基画毛石、披屋对齐、背景必须纯中灰 RGB(127,127,127)）。结果 4/4 手绘达标、背景均为 (127,127,127)；山墙木构减为细边梁，stone-shingle 恢复抹灰墙 + 石基，披屋更接近底模但略窄；残余偏差为屋檐/水彩投影较宽（W 0.73–0.82 vs 底模 0.64）、stone-shingle 投影接近右边缘（1532/1536）。stone-shingle 首轮因背景非纯灰被拒后重出（记录在 rejected_attempts）。详见 [validation/buildings-p2z27-hero-repaint/README.md](validation/buildings-p2z27-hero-repaint/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
