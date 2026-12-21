@@ -1,0 +1,164 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Use the supplied reference crop only as a visual target for camera angle, roof pitch, hand-painted material language, muted color palette, house scale and rural atmosphere. The camera is a near-orthographic elevated three-quarter bird's-eye view about 31 degrees off vertical, with north toward the top of the image. Ordinary medieval-fantasy farmhouses have steep readable gable roofs, weathered red clay, grey-brown shingle or muted thatch, rough stone foundations, aged lime plaster, restrained timber framing, small dark windows and plank doors. Grounded hand-painted strategy-map art, coherent soft daylight, natural contact shadows, believable roof-wall-foundation connections, muted greens and warm earth colors, lived-in but clean silhouettes. This is an internal CANDIDATE concept probe, not a final cutout sprite.\n\nRecompose the south-row reference around one modest detached farmhouse as the main subject, preserving its roof pitch, material palette and 31-degree map angle. Show the complete roof, one readable long facade, stone foundation, door, a few windows and a grounded contact shadow. A short entrance path and at most one low fence segment are allowed; simplify neighboring buildings into quiet grass, low shrubs or partial fence rather than a dense village panorama. Do not add fields, river, mountains, castle or town square. No text, labels, UI or watermark.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "text, labels, numbers, watermark, signature, UI, border, frame, screenshot artifacts, modern objects, cars, power lines, concrete, glass skyscrapers, castle, cathedral, manor mansion, large landmark, glowing magic effects, cartoon chibi proportions, plastic toy render, glossy 3D render, low-poly, pixel art, anime outline, oversaturated neon colors, distorted roof geometry, melted tiles, impossible windows, floating walls, duplicated doors, broken perspective, isometric grid, exact 90-degree roof-plan-only symbol, dense crowd, large monsters, one giant hero building dominating the frame",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p2z14-ref-south-row-1024.png"
+    }
+  },
+  "9": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "image": [
+        "8",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "width": 1024,
+      "height": 1024,
+      "crop": "disabled"
+    }
+  },
+  "10": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "9",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "11": {
+    "class_type": "ControlNetLoader",
+    "inputs": {
+      "control_net_name": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors"
+    }
+  },
+  "12": {
+    "class_type": "ControlNetApplyAdvanced",
+    "inputs": {
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "control_net": [
+        "11",
+        0
+      ],
+      "image": [
+        "9",
+        0
+      ],
+      "strength": 0.42,
+      "start_percent": 0.0,
+      "end_percent": 1.0,
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261402,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.72,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "12",
+        0
+      ],
+      "negative": [
+        "12",
+        1
+      ],
+      "latent_image": [
+        "10",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_p2z14_south_row_single",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 p2z14 south-row-single",
+    "status": "DRAFT CANDIDATE - not approved, not a cutout sprite, not a release asset",
+    "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+    "prompt_version": "0.1.0",
+    "prompt_file": "prompts/buildings/oblique-village-house-reference-v0.1.md",
+    "seed": 20261402,
+    "variant": "south-row-single",
+    "reference": "p2z14-ref-south-row-1024.png",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": null,
+    "controlnet": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors",
+    "denoise": 0.72,
+    "controlnet_strength": 0.42,
+    "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.72 tile-controlnet=0.42",
+    "server": "http://10.1.1.200:8188",
+    "executed_prompt_id": "b0746905-0f6a-4a1d-b238-c06ac931cdb9",
+    "server_filename": "monster_p2z14_south_row_single_00001_.png",
+    "output": "outputs/house-south-row-single-p2z14-20261402-1024.png"
+  }
+}

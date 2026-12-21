@@ -1,0 +1,109 @@
+{
+  "schema": "map-pilot-05-p2z14-house-generation-v1",
+  "status": "CANDIDATE_UNREVIEWED",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+  "prompt_version": "0.1.0",
+  "server": "http://10.1.1.200:8188",
+  "records": [
+    {
+      "workflow": "wf-house-cluster-core-p2z14-20261401.json",
+      "canonical_output": "outputs/house-cluster-core-p2z14-20261401-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+      "prompt_version": "0.1.0",
+      "variant": "cluster-core",
+      "seed": 20261401,
+      "reference": {
+        "local_path": "validation/buildings-p2z14/reference/ref-village-core-1024.png",
+        "sha256": "a64c9ec5efd23cc90c3a135f0f576411081d4540dd5ef65bb00becc8e4646a05",
+        "server_name": "p2z14-ref-village-core-1024.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors",
+      "denoise": 0.5,
+      "controlnet_strength": 0.68,
+      "params": "1024x1024 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.5 tile=0.68",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "40544176-f5a5-4582-8cd6-5c50d659805d",
+      "server_filename": "monster_p2z14_cluster_core_00001_.png",
+      "size_bytes": 1451872,
+      "sha256": "98c645a073420020aae3119d21c2d23fda390b7d6313ec7707e80f6a913fef6c"
+    },
+    {
+      "workflow": "wf-house-south-row-single-p2z14-20261402.json",
+      "canonical_output": "outputs/house-south-row-single-p2z14-20261402-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+      "prompt_version": "0.1.0",
+      "variant": "south-row-single",
+      "seed": 20261402,
+      "reference": {
+        "local_path": "validation/buildings-p2z14/reference/ref-south-row-1024.png",
+        "sha256": "5ef5adf99d2f5e7ee30fdc0da2aba6e14c0c904350541894ec43cb3bd7da9f8c",
+        "server_name": "p2z14-ref-south-row-1024.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors",
+      "denoise": 0.72,
+      "controlnet_strength": 0.42,
+      "params": "1024x1024 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.72 tile=0.42",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "b0746905-0f6a-4a1d-b238-c06ac931cdb9",
+      "server_filename": "monster_p2z14_south_row_single_00001_.png",
+      "size_bytes": 1352139,
+      "sha256": "ce50a4399f3b7f275fd8fc140427479348642aaf2d8ac73cf3f70d6302167e02"
+    },
+    {
+      "workflow": "wf-house-east-gable-single-p2z14-20261403.json",
+      "canonical_output": "outputs/house-east-gable-single-p2z14-20261403-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+      "prompt_version": "0.1.0",
+      "variant": "east-gable-single",
+      "seed": 20261403,
+      "reference": {
+        "local_path": "validation/buildings-p2z14/reference/ref-east-gables-1024.png",
+        "sha256": "4fdd320212dee14b753a229487b269e0c6b45a665976420983f947dde4785c0c",
+        "server_name": "p2z14-ref-east-gables-1024.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors",
+      "denoise": 0.72,
+      "controlnet_strength": 0.4,
+      "params": "1024x1024 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.72 tile=0.4",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "b175c6cc-a90e-4126-b086-98b9dcfab1d0",
+      "server_filename": "monster_p2z14_east_gable_single_00001_.png",
+      "size_bytes": 1316036,
+      "sha256": "df4b5d10d7327dcd19e6b948aed2dec6ee6c034b2543ed572c104c8e8e7d844d"
+    },
+    {
+      "workflow": "wf-house-southwest-cottage-single-p2z14-20261404.json",
+      "canonical_output": "outputs/house-southwest-cottage-single-p2z14-20261404-1024.png",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE",
+      "prompt_version": "0.1.0",
+      "variant": "southwest-cottage-single",
+      "seed": 20261404,
+      "reference": {
+        "local_path": "validation/buildings-p2z14/reference/ref-southwest-cottage-1024.png",
+        "sha256": "fd02f8baefa2955d8321902cf4a078f4c4607562c360d8493997d34cd13f26ee",
+        "server_name": "p2z14-ref-southwest-cottage-1024.png"
+      },
+      "checkpoint": "sd_xl_base_1.0.safetensors",
+      "lora": null,
+      "controlnet": "SDXL/controlnet-tile-sdxl-1.0/diffusion_pytorch_model.safetensors",
+      "denoise": 0.76,
+      "controlnet_strength": 0.34,
+      "params": "1024x1024 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.76 tile=0.34",
+      "server": "http://10.1.1.200:8188",
+      "status": "CANDIDATE_UNREVIEWED",
+      "server_prompt_id": "06a46793-5569-465d-b983-349dba8894c0",
+      "server_filename": "monster_p2z14_southwest_cottage_single_00001_.png",
+      "size_bytes": 1267900,
+      "sha256": "504cd9919bf49f92d841859a1a7e8b6e98b02f1b63ba5049d5b59f2b70f49df4"
+    }
+  ]
+}

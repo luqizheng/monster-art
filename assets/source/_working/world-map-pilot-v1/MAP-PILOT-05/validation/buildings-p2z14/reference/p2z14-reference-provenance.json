@@ -1,0 +1,93 @@
+{
+  "schema": "map-pilot-05-p2z14-reference-provenance-v1",
+  "status": "USER_PROVIDED_INTERNAL_REFERENCE_DERIVATIVE",
+  "rights_note": "Cropped from the user-provided demo. AI-generation watermark and unverified commercial/training/redistribution rights remain; not an approved asset.",
+  "overview": "validation/buildings-p2z14/reference/p2z14-crop-boxes.png",
+  "contact_sheet": "validation/buildings-p2z14/reference/p2z14-reference-contact.png",
+  "crops": [
+    {
+      "slug": "village-core",
+      "path": "validation/buildings-p2z14/reference/ref-village-core-1024.png",
+      "source_path": "reference/demo/demo-handpainted-river-village.png",
+      "source_sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+      "source_width": 1942,
+      "source_height": 1214,
+      "crop_box": [
+        1078,
+        420,
+        1428,
+        770
+      ],
+      "crop_source_size": 350,
+      "derived_size": [
+        1024,
+        1024
+      ],
+      "sha256": "a64c9ec5efd23cc90c3a135f0f576411081d4540dd5ef65bb00becc8e4646a05",
+      "purpose": "Compact village composition, roof proportion and yard density."
+    },
+    {
+      "slug": "south-row",
+      "path": "validation/buildings-p2z14/reference/ref-south-row-1024.png",
+      "source_path": "reference/demo/demo-handpainted-river-village.png",
+      "source_sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+      "source_width": 1942,
+      "source_height": 1214,
+      "crop_box": [
+        1052,
+        552,
+        1352,
+        852
+      ],
+      "crop_source_size": 300,
+      "derived_size": [
+        1024,
+        1024
+      ],
+      "sha256": "5ef5adf99d2f5e7ee30fdc0da2aba6e14c0c904350541894ec43cb3bd7da9f8c",
+      "purpose": "South-facing row houses, eaves, walls and entrance paths."
+    },
+    {
+      "slug": "east-gables",
+      "path": "validation/buildings-p2z14/reference/ref-east-gables-1024.png",
+      "source_path": "reference/demo/demo-handpainted-river-village.png",
+      "source_sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+      "source_width": 1942,
+      "source_height": 1214,
+      "crop_box": [
+        1258,
+        424,
+        1478,
+        644
+      ],
+      "crop_source_size": 220,
+      "derived_size": [
+        1024,
+        1024
+      ],
+      "sha256": "4fdd320212dee14b753a229487b269e0c6b45a665976420983f947dde4785c0c",
+      "purpose": "Eastern gable silhouettes and roof pitch."
+    },
+    {
+      "slug": "southwest-cottage",
+      "path": "validation/buildings-p2z14/reference/ref-southwest-cottage-1024.png",
+      "source_path": "reference/demo/demo-handpainted-river-village.png",
+      "source_sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+      "source_width": 1942,
+      "source_height": 1214,
+      "crop_box": [
+        1070,
+        584,
+        1250,
+        764
+      ],
+      "crop_source_size": 180,
+      "derived_size": [
+        1024,
+        1024
+      ],
+      "sha256": "fd02f8baefa2955d8321902cf4a078f4c4607562c360d8493997d34cd13f26ee",
+      "purpose": "Tight single-cottage test with minimal neighboring context."
+    }
+  ]
+}

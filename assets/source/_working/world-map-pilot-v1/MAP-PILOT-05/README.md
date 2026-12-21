@@ -271,6 +271,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **沿街聚落布局修正（p2z10，2026-12-19，CANDIDATE / PROPOSED）：** p2z10 保持 p2z9 屋顶绘制、道路/水/田/桥和 1007 个植被节点不变，新增确定性布局生成器，把随机椭圆 14 栋改为南弧 8 栋 + 东北弧 4 栋共 **12** 栋沿街 OBB。生成器使用道路椭圆中心线、法向退距、mask 道路/农田/水面阈值、植被近似净距、门前道路采样和含檐口的 SAT 间距检查；Godot 改为读取 [village-layout-p2z10.json](M8-FOREST/validation/village-layout-p2z10.json)。参数见 [RENDER-PARAMS-REGISTER.md](RENDER-PARAMS-REGISTER.md) §4.7.6，对照/放大/布局预览见 [validation/godot/p2z10-m8/](validation/godot/p2z10-m8/)。实测农田与水面足迹极值为 0、道路 `q90` 最大 0.2214、植被最小净距 1.82 px、房屋成对净距检查通过；placed 1007、纹理 107.7 MB、稳态 6.47–6.77 ms。AI 初筛为 CONDITIONAL PASS，不是真人美术批准或最终村庄规划；当前仍偏稀疏规整，无院落、入户路径、第二进、公共建筑层级和真实道路图，恢复 14 栋需先做地块/灌木迁移。
 
+**31° 参考图房屋探针（p2z14，2026-12-21，CANDIDATE / 单体抽取 FAIL）：** 新增 `MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE@0.1.0`，从已入库 demo 裁剪 4 张参考并通过 SDXL Base + Tile ControlNet 生成 1 张低重绘村庄核心和 3 张高重绘“单体”候选。`cluster-core` 仅可作为聚落密度、屋顶比例和手绘氛围的 CONDITIONAL 参考；三个单体变体仍保留多房屋、岔路、围栏和院落，不能去底为独立精灵，也未接入 Godot。参数、prompt ID、SHA、对照图和下一步 mask/inpaint 或模块化手绘套件建议见 [validation/buildings-p2z14/README.md](validation/buildings-p2z14/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
