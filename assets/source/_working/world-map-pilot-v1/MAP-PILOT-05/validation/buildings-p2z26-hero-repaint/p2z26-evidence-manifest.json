@@ -1,0 +1,103 @@
+{
+  "generated_at_utc": "2026-12-21T08:32:07.362603+00:00",
+  "pilot": "MAP-PILOT-05",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+  "prompt_version": "0.3.0",
+  "tool": "image_edit",
+  "model_version": "seedream_5.5",
+  "base_harness": "godot-harness-p2z24-hero-tilt40",
+  "building_tilt_from_vertical_deg": 40.0,
+  "verdict": "G0 CONDITIONAL PASS on hand-painted material (4/4 show demo-level brushwork); geometry/scale drift noted (larger in frame, added timber framing / stone cladding details) - human art review still required",
+  "candidate_status": {
+    "plaster-tile": "PASS handpaint (tiles/plaster/timber/stone). Drift: larger in frame, stronger timber framing on gable",
+    "stone-shingle": "PASS handpaint (shingle courses/stone walls). Drift: wall turns fully stone with corner quoins; chimney simplified",
+    "timber-thatch": "PASS handpaint (straw strokes/thatch eave). Drift: larger in frame, gable timber frame added",
+    "plaster-tile-wing": "PASS handpaint (tiles/plaster/annex). Drift: larger in frame, annex narrower, gable timber frame added"
+  },
+  "files": [
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-demo-style-ref-3x.png",
+      "source": "validation/buildings-p2z26-hero-repaint/p2z26-demo-style-ref-3x.png",
+      "bytes": 1078819,
+      "sha256": "c3d62361a8cd675cf489939d9065155b19b80c3f6251e1b1d68216ba6d95cb5f",
+      "note": "demo style crop (1035,470,1435,705) upscaled 3x, passed as image 2 to image_edit"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile.png",
+      "bytes": 49324,
+      "sha256": "77c767ece89e64dd380f7e1043edfc441a9a93dcf1513ab94b2f838026e92ce8",
+      "note": "p2z24 Godot 40deg base blockout plaster-tile"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/house-repaint-plaster-tile-p2z26-s5.5-1536.png",
+      "source": "outputs/house-repaint-plaster-tile-p2z26-s5.5-1536.png",
+      "bytes": 1866024,
+      "sha256": "5d346855cfe924b83ff13cf2a425369728eeb26498fde422199970872c055e9d",
+      "note": "p2z26 image_edit (seedream_5.5) candidate plaster-tile"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-stone-shingle.png",
+      "bytes": 47980,
+      "sha256": "c004acc200a6326d81f33cbb7c7340de818e3d704637e8d32ea5e4296b47cd9f",
+      "note": "p2z24 Godot 40deg base blockout stone-shingle"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/house-repaint-stone-shingle-p2z26-s5.5-1536.png",
+      "source": "outputs/house-repaint-stone-shingle-p2z26-s5.5-1536.png",
+      "bytes": 1849251,
+      "sha256": "854877e7488f98fac77bf894ac7794081858e460c37caebffc80d168adc6f68a",
+      "note": "p2z26 image_edit (seedream_5.5) candidate stone-shingle"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-timber-thatch.png",
+      "bytes": 51206,
+      "sha256": "bdc69c5c8d9c11e1e62bdce076c6f49abf235190029c093c00e4d4e168198cf0",
+      "note": "p2z24 Godot 40deg base blockout timber-thatch"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/house-repaint-timber-thatch-p2z26-s5.5-1536.png",
+      "source": "outputs/house-repaint-timber-thatch-p2z26-s5.5-1536.png",
+      "bytes": 1809864,
+      "sha256": "91e265ccfbbbf6e699368b7ca7a45b89e89759ea84df5c6f56357cad17b11092",
+      "note": "p2z26 image_edit (seedream_5.5) candidate timber-thatch"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 59467,
+      "sha256": "c026ea931152e631b560093377fc4678b02274c8f38985d3ec1d2142adf71bbb",
+      "note": "p2z24 Godot 40deg base blockout plaster-tile-wing"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/house-repaint-plaster-tile-wing-p2z26-s5.5-1536.png",
+      "source": "outputs/house-repaint-plaster-tile-wing-p2z26-s5.5-1536.png",
+      "bytes": 1803370,
+      "sha256": "4bcb4cb5c5ac55c86f594fb64cb434f0be0ba7acfb4f35657668aa1eeb77a027",
+      "note": "p2z26 image_edit (seedream_5.5) candidate plaster-tile-wing"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-repaint-contact.png",
+      "source": "validation/buildings-p2z26-hero-repaint/p2z26-repaint-contact.png",
+      "bytes": 955282,
+      "sha256": "fc07e7d287e28ca9a2335ca17f1db416b540c2bf30e441b96429fa49e55432c0",
+      "note": "2x2 contact sheet of p2z26 candidates"
+    },
+    {
+      "path": "validation/buildings-p2z26-hero-repaint/p2z26-demo-base-repaint.png",
+      "source": "validation/buildings-p2z26-hero-repaint/p2z26-demo-base-repaint.png",
+      "bytes": 1433806,
+      "sha256": "ec10f58a7e755f2114217165a284d45281624f830f0c37a44e1437865a7e3b0e",
+      "note": "demo crop vs 40deg base vs p2z26 repaint for each variant"
+    },
+    {
+      "path": "outputs/generation-records-hero-repaint-p2z26.json",
+      "source": "outputs/generation-records-hero-repaint-p2z26.json",
+      "bytes": 6502,
+      "sha256": "55f1747107b7e6164228dd6044cbb321609c384be530b30b737c7f0e1419c527",
+      "note": "p2z26 generation record"
+    }
+  ]
+}

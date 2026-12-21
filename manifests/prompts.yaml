@@ -115,6 +115,21 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT
+    version: 0.3.0
+    path: prompts/buildings/oblique-village-house-hero-repaint-v0.3.md
+    type: asset_prompt
+    status: draft
+    description: G0 reference-guided image-edit repaint prompt for MAP-PILOT-05 p2z26; image 1 is the Godot-rendered 40-degree single-house blockout, image 2 is a demo village hand-painted style crop; repainted with platform image_edit (Seedream 5.5). Outputs remain candidates, not approved assets.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/asset-production/building-production-granularity-v0.1.md
+      - docs/art-direction/asset-production/g0-hero-house-brief-v0.1.md
+      - AGENTS.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
   - id: MONSTER-GRASSLAND-GROUND-TEXTURE
     version: 1.0.0
     path: prompts/environments/grassland-ground-texture-v1.md

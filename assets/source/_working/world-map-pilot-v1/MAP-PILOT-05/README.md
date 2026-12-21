@@ -291,6 +291,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **G0 整屋 40° 受控重绘（p2z25，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 按 AGENTS.md §6 将重绘提示词升版登记为 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.2.0`（`prompts/buildings/oblique-village-house-hero-repaint-v0.2.md`，建筑 40° 口径 + 显式手绘笔触/纸纹正向词 + 排除平涂/矢量/光滑 3D 负向词）；以 p2z24 四张 40° 底模运行 img2img（SDXL Base、denoise 0.62、无 LoRA/CN、seed 20262501–20262504）。结果：40° 视角与轮廓基本保留，但四张仍平涂、屋顶/屋脊变形，stone-shingle 与 wing 出现门窗/披屋结构漂移，手绘材质 FAIL；另做 2 组水彩 LoRA 探索（无 CN d0.68；Tile CN 0.65 d0.75）均无效。进一步确认当前服务端仅 SDXL Base + 水彩/战斗地图 LoRA + Tile CN 不足以产出 demo 级手绘材质。详见 [validation/buildings-p2z25-hero-repaint/README.md](validation/buildings-p2z25-hero-repaint/README.md)。
 
+**G0 整屋 40° 参考图引导重绘（p2z26，2026-12-21，CANDIDATE / G0 CONDITIONAL PASS 4/4 手绘达标）：** 在 p2z25 确认本机 SDXL Base 管线无法产出平涂以外的手绘材质后，按 AGENTS.md §6 将重绘提示词升版登记为 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.3.0`（工具适配层改为平台 `image_edit`，模型 `seedream_5.5`；图 1 = p2z24 40° 底模，图 2 = demo 手绘村庄裁图 `(1035,470,1435,705)` 3 倍放大）。结果：四张均出现 demo 级手绘笔触（瓦片/木瓦/茅草/灰泥/木构/毛石基座），背景仍为 (127,127,127) 纯灰，40° 3/4 鸟瞰与单栋轮廓保持；主要漂移为画面占比放大、山墙木构更明显、stone-shingle 墙体变为通体毛石、披屋略窄。seed 工具未暴露（记录留空）；候选均为 CANDIDATE，待真人美术审核，未登记资产。详见 [validation/buildings-p2z26-hero-repaint/README.md](validation/buildings-p2z26-hero-repaint/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
