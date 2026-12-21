@@ -2,7 +2,7 @@
 
 状态：**候选稿（CANDIDATE），未经过任何真人视觉/技术审核，禁止进入正式资产或游戏交付。** 三轮共 24 张原始候选全部为源稿，等待人工评审与方向修正。
 
-> 方向记录：用户提出成品需接近 demo 参考图的手绘奇幻地图观感（约 90% 相似度）。地形、路网、农田、水文和模拟 footprint 以 **VIS-017/VIS-019** 的 2D 正俯视数据口径为准；建筑、树木等立体表现对象按 **VIS-019** 采用 demo 约偏离垂直 31° 的 3/4 鸟瞰口径。demo 同时作为氛围、配色、尺度和建筑立面参考。
+> 方向记录：用户提出成品需接近 demo 参考图的手绘奇幻地图观感（约 90% 相似度）。地形、路网、农田、水文和模拟 footprint 以 **VIS-017/VIS-019** 的 2D 正俯视数据口径为准；建筑、树木等立体表现对象按 **VIS-019** 采用 3/4 鸟瞰口径：**建筑（房屋）自 2026-12-21 起为约偏离垂直 40°**（用户确认，原 31°），**树木/植被精灵暂仍为 31°**（是否统一为 40° 为 OPEN）。demo 同时作为氛围、配色、尺度和建筑立面参考。
 >
 > **路线决策（VIS-018，已确认）：** MONSTER 世界地图主路线为 **P4 程序化地形 + 手绘贴图**——程序决定地形结构，审核过的贴图决定地表视觉，渲染系统保证整体一致性；P2 风格化底模、P3 ControlNet 保留为辅助实验，风格 LoRA 不再承担地形结构生成。路线确定不构成现有贴图/模型的批准，许可复核与真人美术验收仍是独立门禁。
 
@@ -10,7 +10,7 @@
 
 ## 与已确认决策的对齐
 
-- **VIS-017 + VIS-019**：地形与模拟 footprint 为 2D 正上方 Top-down 数据口径，不采用全图等距/自由 3D 相机；建筑、树木等立体精灵采用约 31° 3/4 鸟瞰表现。早期地表/地形工作流按正俯视 mask 书写；p2z9/p2z10 的无立面屋顶图元只是布局探针，后续房屋需补南侧立面、接触锚点和统一阴影。
+- **VIS-017 + VIS-019**：地形与模拟 footprint 为 2D 正上方 Top-down 数据口径，不采用全图等距/自由 3D 相机；建筑、树木等立体精灵采用 3/4 鸟瞰表现（建筑 40°［2026-12-21 用户确认，原 31°］，植被暂 31°）。早期地表/地形工作流按正俯视 mask 书写；p2z9/p2z10 的无立面屋顶图元只是布局探针，后续房屋需补南侧立面、接触锚点和统一阴影。
 - **5.30 / 5.31**：岩石、树木只做通用温带外观；树种、石种、地域植被目录仍属 OPEN，提示词未发明物种名称。
 - 本轮不注册 `manifests/assets.yaml`，不生成 Release；Godot 仅做独立 harness 观感验证（见下），不等于引擎导入通过。
 
@@ -286,6 +286,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 **G0 整屋 Hero House 首轮候选（p2z19，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 按 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO@0.1.0` 在 ComfyUI `http://10.1.1.200:8188` 用 SDXL Base text-to-image 生成 4 张 1024² 候选（seed `20261501–20261504`，steps 30、CFG 6.0、`dpmpp_2m/karras`，无 LoRA/ControlNet）。四张均为平视/低机位水彩或素描故事书插画，含天空、树木、草地/道路、院墙或邻屋，部分带签名；均非 31° 3/4 鸟瞰近正交，也无法直接去底。按 G0 门禁判定 FAIL：不进入 G1 变体扩产，不启动 P0 模块批产；建议下一轮优先“程序化 31° 底模 + 受控重绘”或真人整屋套件。详见 [validation/buildings-p2z19-g0-hero/README.md](validation/buildings-p2z19-g0-hero/README.md)。
 
 **G0 整屋 Hero House 受控重绘（p2z20，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 复制独立 `godot-harness-p2z20-hero-base/`（Godot 4.8，1024×1024 中性灰底，`HERO_SCALE 18.0`、yaw 0.22）渲染 4 张 31° 单栋底模（灰泥红瓦 / 石构木瓦 / 木构茅草 / 带披屋），再按 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.1.0` 在 ComfyUI 用 SDXL Base img2img（denoise 0.62、steps 30、CFG 6.0、`dpmpp_2m/karras`，无 LoRA/ControlNet，seed `20262001–20262004`）重绘。四张均保住 31° 屋顶+南立面、单栋轮廓与纯灰底（视角路线首次成立），但屋面/墙面仍为平涂体块，缺手绘瓦片、灰泥老化、木构与石基细节，手绘材质判 FAIL。另追加 6 组参数探针（Tile ControlNet s0.70–0.80 + denoise 0.80–0.90、水彩 LoRA 0.60–0.75 组合、无 CN denoise 0.80/0.88）：Tile CN 把底模平涂一起锁死，去 CN 后高 denoise 则结构/视角漂移且滑向光滑 3D 渲染。结论：不进入 G1 扩产、不启动 P0 模块批产；下一步需补手绘风格 LoRA/IP-Adapter 或 depth/canny ControlNet（需用户批准安装），或转程序化手绘贴图底模 / 真人整屋套件。详见 [validation/buildings-p2z20-hero-repaint/README.md](validation/buildings-p2z20-hero-repaint/README.md)。
+
+**G0 整屋 Hero House 比例修正与房屋 40° 倾角口径（p2z21–p2z24，2026-12-21，CANDIDATE / 口径 CONFIRMED）：** 用户反馈 p2z20 房屋墙壁太矮、屋顶角度不够窄 → p2z21 加高墙（13.4→19）并收陡屋坡（14.6→20）；p2z22 进一步 wall_h 26、roof_h 26（屋坡更陡，约 62.6°）、平面 34×24、yaw 0.45（3/4 朝向露出山墙），并修正“不可见背坡仍被绘制”和“山墙端屋顶出挑尖角”两处程序化几何问题。随后用户提问“房屋用与地图不同角度是否更接近 demo”→ p2z23 用同一栋房屋对照 31°/40°/47°（墙高读感 +25%/+42%，屋顶收窄约 12%/22%，外框宽高比 0.84→0.78/0.74）；用户确认“就这样”，选定 **建筑约偏离垂直 40°**（`ground_y=cos40°≈0.766`、`height_y=sin40°≈0.643`）并写入 `AGENTS.md` §3.1、VIS-019 及配套标准；p2z24 以 40° 口径重渲 4 张底模（`godot-harness-p2z24-hero-tilt40/`，1024×1024 灰底，`HERO_SCALE 14.4`，yaw 0.45）。树木精灵仍为 31°，是否统一为 40° 记为 OPEN；四张底模均为 CANDIDATE，尚未送 ComfyUI 重绘、未登记资产。详见 [validation/buildings-p2z24-hero-tilt40/README.md](validation/buildings-p2z24-hero-tilt40/README.md)。
 
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 

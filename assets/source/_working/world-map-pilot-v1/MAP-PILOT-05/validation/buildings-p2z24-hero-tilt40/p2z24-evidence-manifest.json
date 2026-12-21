@@ -1,0 +1,253 @@
+{
+  "generated_at_utc": "2026-12-21T06:11:43.697036+00:00",
+  "pilot": "MAP-PILOT-05",
+  "stage": "G0 hero-house base blockouts (proportion correction -> building tilt 40deg)",
+  "status": "CANDIDATE (base blockout); visual/top-down tilt decision CONFIRMED by user 2026-12-21",
+  "decision": {
+    "building_tilt_from_vertical_deg": 40.0,
+    "ground_y": 0.766044443118978,
+    "height_y": 0.6427876096865393,
+    "vegetation_tilt_from_vertical_deg": 31.0,
+    "vegetation_tilt_status": "OPEN (whether to unify at 40deg)",
+    "decided_by": "user",
+    "decided_at": "2026-12-21"
+  },
+  "p2z24_params": {
+    "size": [
+      34.0,
+      24.0
+    ],
+    "yaw_rad": 0.45,
+    "wall_h": 26.0,
+    "roof_h": 26.0,
+    "eave": 1.5,
+    "hero_scale": 14.4,
+    "root_px": [
+      512.0,
+      668.0
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "background_gray": 0.5,
+    "outputs": [
+      "plaster-tile",
+      "stone-shingle",
+      "timber-thatch",
+      "plaster-tile-wing"
+    ]
+  },
+  "probes": {
+    "p2z21": "godot-harness-p2z21-hero-proportion (tilt 31, wall 19, roof 20, 38x26, yaw 0.22, scale 17, root 512,560)",
+    "p2z22": "godot-harness-p2z22-hero-proportion (tilt 31, wall 26, roof 26, 34x24, yaw 0.45, scale 14.5, root 512,545; back-slope & gable geometry fixes)",
+    "p2z23": "godot-harness-p2z23-tilt-test (same house rendered at 31/40/47deg, scale 11.0, root 512,515)",
+    "p2z24": "godot-harness-p2z24-hero-tilt40 (tilt 40, same proportions as p2z22, scale 14.4, root 512,668)"
+  },
+  "verdict": "G0 base blockout PASS for view/proportion framing; handpainted material still pending (not repainted at 40deg yet)",
+  "files": [
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z21-hero-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z21-hero-proportion/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 69413,
+      "sha256": "ee20af54d3921ce04f85f5a68e8e0aadda5d6aa986f7a72013aca94fc3301d94",
+      "note": "p2z21 Godot render (hero-base-plaster-tile-wing.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z21-hero-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z21-hero-proportion/shots/hero-base-plaster-tile.png",
+      "bytes": 60015,
+      "sha256": "1bda8b819ba6236d943cbaee2908ad9c0df3800fe1c60de8e6192056cb878b8d",
+      "note": "p2z21 Godot render (hero-base-plaster-tile.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z21-hero-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z21-hero-proportion/shots/hero-base-stone-shingle.png",
+      "bytes": 58304,
+      "sha256": "117614f07e1b1e9f28baa44c06d275bede61d7eb3bd63c8dabcd0942260449db",
+      "note": "p2z21 Godot render (hero-base-stone-shingle.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z21-hero-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z21-hero-proportion/shots/hero-base-timber-thatch.png",
+      "bytes": 61561,
+      "sha256": "c40ef141fc6936dcf4a034490e00866535487398498c08d8eac3f63ac0447f9f",
+      "note": "p2z21 Godot render (hero-base-timber-thatch.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z22-hero-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z22-hero-proportion/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 66869,
+      "sha256": "7abd61e5e30b271d58add554b6fe119cc2f3dae5e743f802595015d7e40a2f50",
+      "note": "p2z22 Godot render (hero-base-plaster-tile-wing.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z22-hero-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z22-hero-proportion/shots/hero-base-plaster-tile.png",
+      "bytes": 56011,
+      "sha256": "cd13d62d45a09c323c5b11be9e9cb443f5e27a03188d01489541452b0d40d87a",
+      "note": "p2z22 Godot render (hero-base-plaster-tile.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z22-hero-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z22-hero-proportion/shots/hero-base-stone-shingle.png",
+      "bytes": 53677,
+      "sha256": "73698e4e08abc132c74df51cc96513bff3fc56afbcea6777db448d77d3b1bd4c",
+      "note": "p2z22 Godot render (hero-base-stone-shingle.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z22-hero-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z22-hero-proportion/shots/hero-base-timber-thatch.png",
+      "bytes": 55208,
+      "sha256": "46e69f1c906968df658e5247ef23c15c64068fdfed1b0d7c789073cc2646550b",
+      "note": "p2z22 Godot render (hero-base-timber-thatch.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-t31.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-t31.png",
+      "bytes": 42014,
+      "sha256": "0951c3435687d6f0b2cfdda33910a1fb36ce1a6cd9590439cc2c8a28d8fa46e3",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-t31.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-t40.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-t40.png",
+      "bytes": 38352,
+      "sha256": "237225c598ef00bc6795e3e869d079bcbad02f43d327811734dff7437fcda197",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-t40.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-t47.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-t47.png",
+      "bytes": 38437,
+      "sha256": "010d2a0a1217a618828854e8a388042670cc79a1ff208c7fd64df2616f434c3a",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-t47.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-wing-t31.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-wing-t31.png",
+      "bytes": 50220,
+      "sha256": "9ef64f5d34df9e0d68be0721d0ff6cdcaf20a2f67aa08c6226547b867f9ebdd3",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-wing-t31.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-wing-t40.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-wing-t40.png",
+      "bytes": 44968,
+      "sha256": "5021013aec787064e378d025c664f34696afea915fe7cd14fc20ee6780ce2000",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-wing-t40.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-plaster-tile-wing-t47.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-plaster-tile-wing-t47.png",
+      "bytes": 44795,
+      "sha256": "a328d252c7c68de79a083a2f11fba48f933d3ddc83af39fd44f7340718923941",
+      "note": "p2z23 Godot render (hero-base-plaster-tile-wing-t47.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-stone-shingle-t31.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-stone-shingle-t31.png",
+      "bytes": 40974,
+      "sha256": "b83b2b00cb4fda78f90af6fd99f3d4054a79ad2e878f82326b1936a8333f1340",
+      "note": "p2z23 Godot render (hero-base-stone-shingle-t31.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-stone-shingle-t40.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-stone-shingle-t40.png",
+      "bytes": 36465,
+      "sha256": "dbba85b50fd4632f0936daf4ac06d19d16fb5bd1d525af5105e26953fb42c7d4",
+      "note": "p2z23 Godot render (hero-base-stone-shingle-t40.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-stone-shingle-t47.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-stone-shingle-t47.png",
+      "bytes": 37221,
+      "sha256": "a68c7d9cd0f3758a08a39de9ef41acbef01faddb5e5760b23570448e717d4bd5",
+      "note": "p2z23 Godot render (hero-base-stone-shingle-t47.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-timber-thatch-t31.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-timber-thatch-t31.png",
+      "bytes": 42824,
+      "sha256": "463a6ebcb2db378e513123bad0d5b1d21c865f3772185ddc0b2fdda44b332c1f",
+      "note": "p2z23 Godot render (hero-base-timber-thatch-t31.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-timber-thatch-t40.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-timber-thatch-t40.png",
+      "bytes": 37530,
+      "sha256": "7c139177dc5fe12bed8634d45e8376e0a92ccbb3ed52511bdefeca6572f49e83",
+      "note": "p2z23 Godot render (hero-base-timber-thatch-t40.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z23-hero-base-timber-thatch-t47.png",
+      "source": "harness/godot-harness-p2z23-tilt-test/shots/hero-base-timber-thatch-t47.png",
+      "bytes": 37956,
+      "sha256": "320357405f5c92e9514f93dede5dc6b69093ae32d70743c9135cbc1f8263fca9",
+      "note": "p2z23 Godot render (hero-base-timber-thatch-t47.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z24-hero-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 59467,
+      "sha256": "c026ea931152e631b560093377fc4678b02274c8f38985d3ec1d2142adf71bbb",
+      "note": "p2z24 Godot render (hero-base-plaster-tile-wing.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z24-hero-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-plaster-tile.png",
+      "bytes": 49324,
+      "sha256": "77c767ece89e64dd380f7e1043edfc441a9a93dcf1513ab94b2f838026e92ce8",
+      "note": "p2z24 Godot render (hero-base-plaster-tile.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z24-hero-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-stone-shingle.png",
+      "bytes": 47980,
+      "sha256": "c004acc200a6326d81f33cbb7c7340de818e3d704637e8d32ea5e4296b47cd9f",
+      "note": "p2z24 Godot render (hero-base-stone-shingle.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z24-hero-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/shots/hero-base-timber-thatch.png",
+      "bytes": 51206,
+      "sha256": "bdc69c5c8d9c11e1e62bdce076c6f49abf235190029c093c00e4d4e168198cf0",
+      "note": "p2z24 Godot render (hero-base-timber-thatch.png)"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/p2z24-tilt40-bases-2x2.png",
+      "source": "validation/buildings-p2z24-hero-tilt40/p2z24-tilt40-bases-2x2.png",
+      "bytes": 152596,
+      "sha256": "c1f4bd738bef4171fe7eadb5f5f210852f96413c4d3b651ffeedc9ac72bc6e7f",
+      "note": "2x2 contact sheet of the four p2z24 40deg base blockouts"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/p2z24-tilt-compare-31-40-47.png",
+      "source": "validation/buildings-p2z24-hero-tilt40/p2z24-tilt-compare-31-40-47.png",
+      "bytes": 351507,
+      "sha256": "20bdfe7868041ca89763aa11c69cb292b7772b68ead244ef20623766987dcfaf",
+      "note": "p2z23 tilt comparison (31/40/47deg) vs demo crop, p2z24 body and wing"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/p2z24-progression-vs-demo.png",
+      "source": "validation/buildings-p2z24-hero-tilt40/p2z24-progression-vs-demo.png",
+      "bytes": 433950,
+      "sha256": "5a24cc85a85af9468c662f11c74f28cc95fa4b4e98473bf0d565ea8547069993",
+      "note": "progression sheet p2z21 -> p2z22 -> p2z23(40deg) -> p2z24(40deg) vs demo crop"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z22-main.gd.txt",
+      "source": "harness/godot-harness-p2z22-hero-proportion/main.gd",
+      "bytes": 17615,
+      "sha256": "8d61fb6c55b4808e2b7d81aec7039f8121c6556385c1e9ba45be5bbf32300450",
+      "note": "godot-harness-p2z22-hero-proportion script snapshot"
+    },
+    {
+      "path": "validation/buildings-p2z24-hero-tilt40/probes/p2z24-main.gd.txt",
+      "source": "harness/godot-harness-p2z24-hero-tilt40/main.gd",
+      "bytes": 17809,
+      "sha256": "9b0207880780e1d0bfc9a1a73edfd3c08a95e4dc43d1eb50c7dc91e475ef53e4",
+      "note": "godot-harness-p2z24-hero-tilt40 script snapshot"
+    }
+  ]
+}
