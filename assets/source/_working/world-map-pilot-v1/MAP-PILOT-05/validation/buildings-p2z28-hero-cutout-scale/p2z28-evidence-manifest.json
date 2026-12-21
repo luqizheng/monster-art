@@ -1,0 +1,85 @@
+{
+  "generated_at_utc": "2026-12-21T08:50:38.661490+00:00",
+  "pilot": "MAP-PILOT-05",
+  "step": "p2z28 cutout + anchor + map-scale readability (CANDIDATE probe)",
+  "source_candidates": "validation/buildings-p2z27-hero-repaint / outputs house-repaint-*-p2z27-s5.5-1536.png",
+  "anchor": {
+    "source_root_px_1024": [
+      512,
+      668
+    ],
+    "scale_factor": 1.5,
+    "p2z27_root_px_1536": [
+      768,
+      1002
+    ],
+    "note": "anchor = projected footprint centre on ground (Godot root); visually checked on plaster-tile"
+  },
+  "cutout_rule": "floodfill neutral grey (127,127,127) with thresh=12 connected to border; MinFilter(3)+GaussianBlur(0.8) alpha edge; painted shadow kept opaque",
+  "body_width_px_1536": {
+    "plaster-tile": 1125,
+    "stone-shingle": 1256,
+    "timber-thatch": 1206,
+    "plaster-tile-wing": 1194
+  },
+  "map_scale": {
+    "target_body_width_px": 34,
+    "scale_factors": {
+      "plaster-tile": 0.03022,
+      "stone-shingle": 0.03022,
+      "timber-thatch": 0.03022,
+      "plaster-tile-wing": 0.03022
+    }
+  },
+  "status": "CANDIDATE; shadow is baked watercolor shadow from generation (engine shadow rule not yet applied)",
+  "files": [
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-cutout-plaster-tile.png",
+      "bytes": 2018665,
+      "sha256": "a4b836be887acc03d6acc74a6076fb3020f569f682d2c254806f74a6297c8b9e",
+      "note": "p2z27 plaster-tile cutout (RGBA, bg removed, painted shadow kept as opaque pixels)"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-cutout-stone-shingle.png",
+      "bytes": 1971774,
+      "sha256": "ca60451a8ef3b34b9f5f9e7710a3cb3ad9121d1a90e18f2987b5b15cf7897d4b",
+      "note": "p2z27 stone-shingle cutout (RGBA, bg removed, painted shadow kept as opaque pixels)"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-cutout-timber-thatch.png",
+      "bytes": 2024664,
+      "sha256": "55036b25a3e43fae68b47a963a3c2a5caa236808e3771d02072e353264117798",
+      "note": "p2z27 timber-thatch cutout (RGBA, bg removed, painted shadow kept as opaque pixels)"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-cutout-plaster-tile-wing.png",
+      "bytes": 2133752,
+      "sha256": "63da9abb3a61b12f8b739513d0bca0f513be4fa7c75a0ac83a927557e3ba67e7",
+      "note": "p2z27 plaster-tile-wing cutout (RGBA, bg removed, painted shadow kept as opaque pixels)"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-anchor-check.png",
+      "bytes": 284423,
+      "sha256": "c5328876c5ce1ba9db49a7a95baee8dabdb03b313a1745568a4aab67867b2e54",
+      "note": "anchor comparison: Godot root (512,668) in 1024 base vs scaled (768,1002) in p2z27"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-cutout-on-grass.png",
+      "bytes": 1366061,
+      "sha256": "244c8e623111d0ab7592ac187032ee7d7be5582ec9d26c0aec30c7dafa1df05e",
+      "note": "4 cutouts composited on grass texture (2x2) for edge/shadow check"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-village-map-1x.png",
+      "bytes": 925600,
+      "sha256": "1c719f75dd347371aa93d762dc8dabf23e681643c8762590a8f3e1bec2d16bb0",
+      "note": "4 p2z27 cutouts placed on m8-p2z10 village map at 1x map scale (body width ~34px)"
+    },
+    {
+      "path": "validation/buildings-p2z28-hero-cutout-scale/p2z28-zoom-readability.png",
+      "bytes": 1647244,
+      "sha256": "7a8c8aa803d77e0e21bf775c6ba56892a457cdcc8c026bdd2b974d6a34aed09e",
+      "note": "zoom readability sheet: demo house refs vs p2z27 cutouts at 1x/2x/4x map scale on grass (2x display)"
+    }
+  ]
+}
