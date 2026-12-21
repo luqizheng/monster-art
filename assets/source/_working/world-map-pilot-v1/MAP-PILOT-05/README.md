@@ -273,6 +273,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **31° 参考图房屋探针（p2z14，2026-12-21，CANDIDATE / 单体抽取 FAIL）：** 新增 `MONSTER-OBLIQUE-VILLAGE-HOUSE-REFERENCE@0.1.0`，从已入库 demo 裁剪 4 张参考并通过 SDXL Base + Tile ControlNet 生成 1 张低重绘村庄核心和 3 张高重绘“单体”候选。`cluster-core` 仅可作为聚落密度、屋顶比例和手绘氛围的 CONDITIONAL 参考；三个单体变体仍保留多房屋、岔路、围栏和院落，不能去底为独立精灵，也未接入 Godot。参数、prompt ID、SHA、对照图和下一步 mask/inpaint 或模块化手绘套件建议见 [validation/buildings-p2z14/README.md](validation/buildings-p2z14/README.md)。
 
+**demo 整屋 mask 抽取探针（p2z15，2026-12-21，CANDIDATE / 干净抠图 FAIL）：** 从已入库 demo 选取 `west-brown`、`central-red`、`east-gable` 三栋房屋进行确定性手工多边形抠取。源房屋仅约 50–80 px，墙基、道路、院落、树影和烘焙阴影边界粘连；mask 结果只能作为比例/配色参考，不能作为可复用透明精灵或 Godot 正式素材。详见 [validation/buildings-p2z15/README.md](validation/buildings-p2z15/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

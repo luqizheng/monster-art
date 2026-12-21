@@ -1,0 +1,292 @@
+{
+  "schema": "map-pilot-05-p2z15-extract-provenance-v1",
+  "status": "USER_PROVIDED_INTERNAL_REFERENCE_DERIVATIVE_CANDIDATE",
+  "rights_note": "Manual deterministic masks and cutouts from the user-provided demo. Rights and derivative-use permission remain unverified; not an approved asset.",
+  "source_path": "reference/demo/demo-handpainted-river-village.png",
+  "source_sha256": "dce191fca0efcebb520f1f5e93e540eb5ead8f864ab3f3a488731842872d9ad0",
+  "source_width": 1942,
+  "source_height": 1214,
+  "grid_targets": [
+    {
+      "slug": "village-wide",
+      "box": [
+        1035,
+        395,
+        1445,
+        770
+      ],
+      "grid_step_source_px": 25,
+      "scale": 3,
+      "path": "validation/buildings-p2z15/reference/grid-village-wide.png",
+      "sha256": "fe89615f71f68f8f5f654a390bbf6446492cd721629bd38a668c4cd20301b102"
+    },
+    {
+      "slug": "west-brown-fine",
+      "box": [
+        1088,
+        558,
+        1168,
+        634
+      ],
+      "grid_step_source_px": 5,
+      "scale": 10,
+      "path": "validation/buildings-p2z15/reference/grid-west-brown-fine.png",
+      "sha256": "51e4c13a7c999e51951a797c1782fac83fd9708ff7a10e9ff03294c330cbbf8e"
+    },
+    {
+      "slug": "central-red-fine",
+      "box": [
+        1132,
+        598,
+        1224,
+        678
+      ],
+      "grid_step_source_px": 5,
+      "scale": 10,
+      "path": "validation/buildings-p2z15/reference/grid-central-red-fine.png",
+      "sha256": "e8683b6628d7862ab8cd41bba78c30e95bb68db46b1aaf4c0ea0a98a62cd08d3"
+    },
+    {
+      "slug": "east-gable-fine",
+      "box": [
+        1310,
+        516,
+        1402,
+        594
+      ],
+      "grid_step_source_px": 5,
+      "scale": 10,
+      "path": "validation/buildings-p2z15/reference/grid-east-gable-fine.png",
+      "sha256": "0b9b71fe1755874186c2304869eb68d014eb6ede72cadab764c098c0e001e8ed"
+    }
+  ],
+  "review_sheet": "validation/buildings-p2z15/reviews/p2z15-mask-cutout-compare.png",
+  "candidates": [
+    {
+      "slug": "west-brown",
+      "status": "FAIL_AS_CLEAN_SPRITE__CONDITIONAL_AS_PROPORTION_REFERENCE",
+      "cutout_verdict": "FAIL",
+      "reference_verdict": "CONDITIONAL",
+      "box": [
+        1088,
+        558,
+        1168,
+        634
+      ],
+      "polygon": [
+        [
+          1105,
+          568
+        ],
+        [
+          1129,
+          578
+        ],
+        [
+          1146,
+          590
+        ],
+        [
+          1150,
+          600
+        ],
+        [
+          1143,
+          609
+        ],
+        [
+          1130,
+          614
+        ],
+        [
+          1114,
+          609
+        ],
+        [
+          1097,
+          601
+        ],
+        [
+          1090,
+          590
+        ],
+        [
+          1097,
+          577
+        ]
+      ],
+      "contact_normalized": [
+        0.45,
+        0.72
+      ],
+      "screen_front": "lower-left / south-facing wall read; exact planar yaw OPEN",
+      "notes": "Large roof and wall mass are readable, but the lower porch, yard objects and baked shadow merge into the ground.",
+      "cutout_path": "validation/buildings-p2z15/cutouts/west-brown-cutout.png",
+      "checker_path": "validation/buildings-p2z15/reviews/west-brown-checker.png",
+      "overlay_path": "validation/buildings-p2z15/reviews/west-brown-mask-overlay.png",
+      "overlay_zoom_path": "validation/buildings-p2z15/reviews/west-brown-mask-overlay-6x.png",
+      "zoom_path": "validation/buildings-p2z15/reviews/west-brown-checker-6x.png",
+      "sha256": "77af0f4a5ec525e1cb9934350f111bf71d8daf992424453f79fa8207bf5c61db",
+      "size": [
+        80,
+        76
+      ]
+    },
+    {
+      "slug": "central-red",
+      "status": "FAIL_AS_CLEAN_SPRITE__CONDITIONAL_AS_PROPORTION_REFERENCE",
+      "cutout_verdict": "FAIL",
+      "reference_verdict": "CONDITIONAL",
+      "box": [
+        1132,
+        598,
+        1224,
+        678
+      ],
+      "polygon": [
+        [
+          1158,
+          609
+        ],
+        [
+          1184,
+          627
+        ],
+        [
+          1195,
+          639
+        ],
+        [
+          1190,
+          650
+        ],
+        [
+          1177,
+          657
+        ],
+        [
+          1160,
+          656
+        ],
+        [
+          1148,
+          648
+        ],
+        [
+          1142,
+          637
+        ],
+        [
+          1141,
+          628
+        ],
+        [
+          1150,
+          616
+        ]
+      ],
+      "contact_normalized": [
+        0.34,
+        0.72
+      ],
+      "screen_front": "lower-left light wall and lower-right gable; exact planar yaw OPEN",
+      "notes": "Compact isolated silhouette, but roof/wall edges are soft and the right side merges with a tree/shrub shadow.",
+      "cutout_path": "validation/buildings-p2z15/cutouts/central-red-cutout.png",
+      "checker_path": "validation/buildings-p2z15/reviews/central-red-checker.png",
+      "overlay_path": "validation/buildings-p2z15/reviews/central-red-mask-overlay.png",
+      "overlay_zoom_path": "validation/buildings-p2z15/reviews/central-red-mask-overlay-6x.png",
+      "zoom_path": "validation/buildings-p2z15/reviews/central-red-checker-6x.png",
+      "sha256": "8c6dacd567b774707edc90958c350b9f7a06eb2ecdf9aa689852ac2471fd28bc",
+      "size": [
+        92,
+        80
+      ]
+    },
+    {
+      "slug": "east-gable",
+      "status": "FAIL_AS_CLEAN_SPRITE__CONDITIONAL_AS_PROPORTION_REFERENCE",
+      "cutout_verdict": "FAIL",
+      "reference_verdict": "CONDITIONAL",
+      "box": [
+        1310,
+        516,
+        1402,
+        594
+      ],
+      "polygon": [
+        [
+          1348,
+          537
+        ],
+        [
+          1356,
+          547
+        ],
+        [
+          1375,
+          536
+        ],
+        [
+          1381,
+          538
+        ],
+        [
+          1390,
+          551
+        ],
+        [
+          1389,
+          566
+        ],
+        [
+          1383,
+          575
+        ],
+        [
+          1370,
+          580
+        ],
+        [
+          1348,
+          580
+        ],
+        [
+          1331,
+          573
+        ],
+        [
+          1323,
+          562
+        ],
+        [
+          1322,
+          553
+        ],
+        [
+          1332,
+          546
+        ],
+        [
+          1342,
+          544
+        ]
+      ],
+      "contact_normalized": [
+        0.5,
+        0.82
+      ],
+      "screen_front": "lower facade and central gable; attached left wing; exact planar yaw OPEN",
+      "notes": "Distinctive roof silhouette, but the curved eaves and attached wing make a clean reusable outline harder.",
+      "cutout_path": "validation/buildings-p2z15/cutouts/east-gable-cutout.png",
+      "checker_path": "validation/buildings-p2z15/reviews/east-gable-checker.png",
+      "overlay_path": "validation/buildings-p2z15/reviews/east-gable-mask-overlay.png",
+      "overlay_zoom_path": "validation/buildings-p2z15/reviews/east-gable-mask-overlay-6x.png",
+      "zoom_path": "validation/buildings-p2z15/reviews/east-gable-checker-6x.png",
+      "sha256": "fc1ba1ba05f6587815b79595e9e25ef42364bbc82c42f52bc28dc66f0de56eb0",
+      "size": [
+        92,
+        78
+      ]
+    }
+  ]
+}
