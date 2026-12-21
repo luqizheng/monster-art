@@ -1,0 +1,275 @@
+{
+  "schema": "map-pilot-05-p2z29-hero-shadowless-generation-v1",
+  "generated_at_utc": "2026-12-21T10:41:55.981808+00:00",
+  "status": "CANDIDATE_UNREVIEWED",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+  "prompt_version": "0.1.0",
+  "tool": "image_edit (single-image edit)",
+  "model_version": "seedream_5.5",
+  "records": [
+    {
+      "variant": "shadowless-plaster-tile",
+      "slug": "plaster-tile",
+      "canonical_output": "outputs/house-shadowless-plaster-tile-p2z29a-s5.5-1536.png",
+      "output_size": [
+        1536,
+        1536
+      ],
+      "size_bytes": 1682805,
+      "sha256": "24968eae7310bb0537de912ae5332696ff07efa74d3c216604839422b299a8dc",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+      "prompt_version": "0.1.0",
+      "tool": "image_edit (single-image edit)",
+      "model_version": "seedream_5.5",
+      "seed": null,
+      "seed_note": "tool does not expose a seed parameter",
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "loras": [],
+      "controlnet": null,
+      "init_image": {
+        "local_path": "outputs/house-repaint-plaster-tile-p2z27-s5.5-1536.png",
+        "sha256": "297e8bb9f3d4ae0917b55ce81dd91c02042cc1c491e1410d97b6314defcae59a",
+        "nonbg_bbox": [
+          278,
+          136,
+          1396,
+          1394
+        ]
+      },
+      "background_corners": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "output_nonbg_bbox": [
+        278,
+        136,
+        1250,
+        1304
+      ],
+      "top_left_preserved": true,
+      "cutout": "harness/godot-harness-p2z29-hero-engine-shadow/textures/hero-shadowless-plaster-tile.png",
+      "archive_cutout": "validation/buildings-p2z29-hero-engine-shadow/p2z29-shadowless-cutout-plaster-tile.png",
+      "source_uri": "https://aka.doubaocdn.com/s/qn7UgNMp1U",
+      "status": "CANDIDATE_UNREVIEWED"
+    },
+    {
+      "variant": "shadowless-stone-shingle",
+      "slug": "stone-shingle",
+      "canonical_output": "outputs/house-shadowless-stone-shingle-p2z29a-s5.5-1536.png",
+      "output_size": [
+        1536,
+        1536
+      ],
+      "size_bytes": 1693519,
+      "sha256": "9a2410cde035ec186331d078db97bb690db2ee61887b992d9dc9f9cd9afc9740",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+      "prompt_version": "0.1.0",
+      "tool": "image_edit (single-image edit)",
+      "model_version": "seedream_5.5",
+      "seed": null,
+      "seed_note": "tool does not expose a seed parameter",
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "loras": [],
+      "controlnet": null,
+      "init_image": {
+        "local_path": "outputs/house-repaint-stone-shingle-p2z27-s5.5-1536.png",
+        "sha256": "a908a54f4a0a3e138b7f87ef070db12a8b96e18dd6582246b90834e985dfc9ab",
+        "nonbg_bbox": [
+          278,
+          132,
+          1532,
+          1406
+        ]
+      },
+      "background_corners": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "output_nonbg_bbox": [
+        278,
+        132,
+        1254,
+        1406
+      ],
+      "top_left_preserved": true,
+      "cutout": "harness/godot-harness-p2z29-hero-engine-shadow/textures/hero-shadowless-stone-shingle.png",
+      "archive_cutout": "validation/buildings-p2z29-hero-engine-shadow/p2z29-shadowless-cutout-stone-shingle.png",
+      "source_uri": "https://aka.doubaocdn.com/s/UJOOoyHShw",
+      "status": "CANDIDATE_UNREVIEWED"
+    },
+    {
+      "variant": "shadowless-timber-thatch",
+      "slug": "timber-thatch",
+      "canonical_output": "outputs/house-shadowless-timber-thatch-p2z29a-s5.5-1536.png",
+      "output_size": [
+        1536,
+        1536
+      ],
+      "size_bytes": 1734859,
+      "sha256": "e08b422bb4c0c576ad311a9ecb5e5f21fe0e695a3e1bbba84c52585b2335643f",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+      "prompt_version": "0.1.0",
+      "tool": "image_edit (single-image edit)",
+      "model_version": "seedream_5.5",
+      "seed": null,
+      "seed_note": "tool does not expose a seed parameter",
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "loras": [],
+      "controlnet": null,
+      "init_image": {
+        "local_path": "outputs/house-repaint-timber-thatch-p2z27-s5.5-1536.png",
+        "sha256": "afad40c62cfb395fdcdab38306f729f3a33a9e7898b4fd00f79c930307b37d15",
+        "nonbg_bbox": [
+          254,
+          106,
+          1446,
+          1392
+        ]
+      },
+      "background_corners": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "output_nonbg_bbox": [
+        254,
+        106,
+        1416,
+        1314
+      ],
+      "top_left_preserved": true,
+      "cutout": "harness/godot-harness-p2z29-hero-engine-shadow/textures/hero-shadowless-timber-thatch.png",
+      "archive_cutout": "validation/buildings-p2z29-hero-engine-shadow/p2z29-shadowless-cutout-timber-thatch.png",
+      "source_uri": "https://aka.doubaocdn.com/s/kxr8CuEK1U",
+      "status": "CANDIDATE_UNREVIEWED"
+    },
+    {
+      "variant": "shadowless-plaster-tile-wing",
+      "slug": "plaster-tile-wing",
+      "canonical_output": "outputs/house-shadowless-plaster-tile-wing-p2z29a-s5.5-1536.png",
+      "output_size": [
+        1536,
+        1536
+      ],
+      "size_bytes": 1747531,
+      "sha256": "eefc4aec0e657e0b7256421a19d1a17b2baf800fecebb8c7bfb69ff0d600037e",
+      "prompt_id_ref": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+      "prompt_version": "0.1.0",
+      "tool": "image_edit (single-image edit)",
+      "model_version": "seedream_5.5",
+      "seed": null,
+      "seed_note": "tool does not expose a seed parameter",
+      "requested_size": [
+        1024,
+        1024
+      ],
+      "loras": [],
+      "controlnet": null,
+      "init_image": {
+        "local_path": "outputs/house-repaint-plaster-tile-wing-p2z27-s5.5-1536.png",
+        "sha256": "e4b4d0e77935f1aff4f67234a4541a682ea8f63a07111aa63da13122313e3fe4",
+        "nonbg_bbox": [
+          286,
+          136,
+          1478,
+          1472
+        ]
+      },
+      "background_corners": [
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ],
+        [
+          127,
+          127,
+          127
+        ]
+      ],
+      "output_nonbg_bbox": [
+        286,
+        136,
+        1242,
+        1388
+      ],
+      "top_left_preserved": true,
+      "cutout": "harness/godot-harness-p2z29-hero-engine-shadow/textures/hero-shadowless-plaster-tile-wing.png",
+      "archive_cutout": "validation/buildings-p2z29-hero-engine-shadow/p2z29-shadowless-cutout-plaster-tile-wing.png",
+      "source_uri": "https://aka.doubaocdn.com/s/eQ5IQUV6Ec",
+      "status": "CANDIDATE_UNREVIEWED"
+    }
+  ]
+}

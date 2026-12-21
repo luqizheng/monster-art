@@ -1,0 +1,124 @@
+{
+  "generated_at_utc": "2026-12-21T10:45:35.901002+00:00",
+  "pilot": "MAP-PILOT-05",
+  "step": "p2z29 shadowless hero-house sprites + engine-drawn shadow probe (CANDIDATE)",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS",
+  "prompt_version": "0.1.0",
+  "engine": {
+    "godot": "4.8.stable.mono.official.6b1d9928d",
+    "renderer": "Forward+ (Vulkan, window mode)",
+    "shader": "harness/godot-harness-p2z29-hero-engine-shadow/hero_shadow.gdshader",
+    "shadow_type": "procedural SDF rounded-box footprint contact + cast layer, multiply blended onto ground",
+    "params": {
+      "footprint_world_units": [
+        34,
+        24
+      ],
+      "yaw": 0.45,
+      "ground_y": 0.766044,
+      "offset_contact": [
+        3.0,
+        2.4
+      ],
+      "offset_cast": [
+        8.2,
+        6.2
+      ],
+      "inflate_contact": 0.9,
+      "inflate_cast": 0.3,
+      "feather": 2.8,
+      "strength": 0.92,
+      "cast_level": 0.64,
+      "tint": [
+        0.46,
+        0.43,
+        0.4
+      ],
+      "grain": 0.14
+    }
+  },
+  "scale": {
+    "closeup_k": 0.25,
+    "village_1x_k": 0.03022,
+    "px_per_world_unit_at_k1": 21.6
+  },
+  "anchor_tex_px_1536": [
+    768,
+    1002
+  ],
+  "status": "CANDIDATE; pending human art review; not registered in assets manifest, no Release",
+  "files": [
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/house-shadowless-plaster-tile-p2z29a-s5.5-1536.png",
+      "bytes": 1682805,
+      "sha256": "24968eae7310bb0537de912ae5332696ff07efa74d3c216604839422b299a8dc",
+      "note": "p2z29a shadowless candidate (plaster-tile) archived copy"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/house-shadowless-stone-shingle-p2z29a-s5.5-1536.png",
+      "bytes": 1693519,
+      "sha256": "9a2410cde035ec186331d078db97bb690db2ee61887b992d9dc9f9cd9afc9740",
+      "note": "p2z29a shadowless candidate (stone-shingle) archived copy"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/house-shadowless-timber-thatch-p2z29a-s5.5-1536.png",
+      "bytes": 1734859,
+      "sha256": "e08b422bb4c0c576ad311a9ecb5e5f21fe0e695a3e1bbba84c52585b2335643f",
+      "note": "p2z29a shadowless candidate (timber-thatch) archived copy"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/house-shadowless-plaster-tile-wing-p2z29a-s5.5-1536.png",
+      "bytes": 1747531,
+      "sha256": "eefc4aec0e657e0b7256421a19d1a17b2baf800fecebb8c7bfb69ff0d600037e",
+      "note": "p2z29a shadowless candidate (plaster-tile-wing) archived copy"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-engine-shadow-closeup.png",
+      "bytes": 1105196,
+      "sha256": "ffe70bd2e10a22649137c7e353dcad02d3047d6465171e0417c52fee7471d982",
+      "note": "Godot 4.8 Forward+ screenshot (window mode) of engine-shadow harness"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-engine-shadow-village-1x.png",
+      "bytes": 913389,
+      "sha256": "abd6251b02eac09156d82923eb19e478214834371f01eb6d56f63bf8cb7b569c",
+      "note": "Godot 4.8 Forward+ screenshot (window mode) of engine-shadow harness"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-strength-070.png",
+      "bytes": 977549,
+      "sha256": "c461e8f288dfaec38108cd8ad356c96c704b2088ae238e1837e23b99fbf816ae",
+      "note": "Godot 4.8 Forward+ screenshot (window mode) of engine-shadow harness"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-strength-092.png",
+      "bytes": 978621,
+      "sha256": "a8bda039f08aabdb1cf7250bdaeff9b2cab6f2f4ce16748cc682dc40606136ac",
+      "note": "Godot 4.8 Forward+ screenshot (window mode) of engine-shadow harness"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-strength-110.png",
+      "bytes": 978735,
+      "sha256": "2bb9d9524f296a570a110a6e939cadc3309a1701777e33a7842d0a5269f1e894",
+      "note": "Godot 4.8 Forward+ screenshot (window mode) of engine-shadow harness"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-compare-baked-vs-engine-closeup.png",
+      "bytes": 1755804,
+      "sha256": "a0280f41d14c7e643355ad4ae8c2637e8cf80ad7b8741b03005e3b9ab4901888",
+      "note": "side-by-side closeup: p2z27 baked shadow (left) vs p2z27 shadowless + engine shadow (right)"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-compare-baked-vs-engine-village-1x.png",
+      "bytes": 2219921,
+      "sha256": "e4f792185747b05c54d7f725aa39868c11cb65b2432a0f25ab48a7d4cd4c9938",
+      "note": "village 1x comparison: p2z28 baked shadow map (top) vs p2z29 engine shadow map (bottom) + 2x crop"
+    },
+    {
+      "path": "validation/buildings-p2z29-hero-engine-shadow/p2z29-engine-shadow-strength-sheet.png",
+      "bytes": 439733,
+      "sha256": "ef2029d29f34acbdcd7fe54c0c0fddc508270082461c7596477512b40028dbfe",
+      "note": "engine shadow strength sweep 0.70 / 0.92 / 1.10 (plaster-tile closeup crop)"
+    }
+  ]
+}

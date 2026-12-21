@@ -297,6 +297,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **G0 Hero House 去灰底抠图与地图尺度读感（p2z28，2026-12-21，CANDIDATE / 探针通过）：** 对 p2z27 四张 1536² 候选做中性灰泛洪去底（容差 12、MinFilter(3)+GaussianBlur(0.8) 软边）得 RGBA 精灵，接触水彩软影暂保留为不透明像素；锚点沿用 Godot footprint 中心 root 等比换算：1024² `(512,668)` → 1536² `(768,1002)`（`p2z28-anchor-check.png` 核对同相对位置）；按统一缩放 `0.03022`（整张主体宽 ≈34 px，对应 demo 房屋在 1024 宽地图约 37 px）合成到 `m8-p2z10` 村庄底图与草地块，1×/2×/4× 读感对照（`p2z28-zoom-readability.png`）显示三种屋顶与灰泥/石基在 1× 均可读，4× 可见轻微 alpha 灰边（thatch/shingle 明显）。仍为 CANDIDATE，未做 Godot 内 RGBA 导入验证，未登记资产。详见 [validation/buildings-p2z28-hero-cutout-scale/README.md](validation/buildings-p2z28-hero-cutout-scale/README.md)。
 
+**G0 Hero House 去烘焙阴影 + 引擎程序绘制阴影（p2z29，2026-12-21，CANDIDATE / 探针通过）：** 按用户选择“引擎程序绘制阴影”，用提示词 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS@0.1.0`（image_edit / Seedream 5.5）对 p2z27 四张候选只去右侧和下方的烘焙地面投影；结果 4/4 左侧/顶部包围盒与 p2z27 完全一致（建筑本体未移动未缩放），右边/下边缩回建筑轮廓，背景角点仍为 (127,127,127)。去影抠图仍用中性灰泛洪（RGBA 精灵仅含建筑本体，锚点 `(768,1002)`）。新建 Godot 4.8 harness `godot-harness-p2z29-hero-engine-shadow/`：`hero_shadow.gdshader` 按 34×24 footprint、yaw 0.45、40° 地面压缩与全局左上光程序计算双层 SDF 软阴影（接触层偏移 (3.0,2.4)、投射层 (8.2,6.2)、feather 2.8、strength 0.92、暖灰 tint），以 multiply 方式叠在草地上，不烘焙进贴图。窗模式出图：近景 2×2（k=0.25）、村庄 1×（k=0.03022，与 p2z28 同位置同尺度）、强度档 0.70/0.92/1.10；对照显示引擎阴影更柔和、紧贴脚边并向右下散开，与树影同向，不再出现烘焙投影贴边/过宽问题。残余：`timber-thatch` 茅草轮廓仍有原始极细灰边；引擎阴影尚未按朝向/高度分层。仍为 CANDIDATE，未登记资产、未进主游戏。详见 [validation/buildings-p2z29-hero-engine-shadow/README.md](validation/buildings-p2z29-hero-engine-shadow/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

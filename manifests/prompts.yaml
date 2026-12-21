@@ -145,6 +145,21 @@ prompts:
       - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
       - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
 
+  - id: MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-SHADOWLESS
+    version: 0.1.0
+    path: prompts/buildings/oblique-village-house-hero-shadowless-v0.1.md
+    type: asset_prompt
+    status: draft
+    description: G0 image-edit prompt for MAP-PILOT-05 p2z29; removes the baked ground shadow from the p2z27 hero-house candidates on exact mid-grey background while leaving the building untouched, so shadow can be drawn procedurally by the engine. Outputs remain candidates, not approved assets.
+    authority:
+      - docs/art-direction/art-bible-v0.1.md
+      - docs/decisions/visual-decisions.md
+      - docs/art-direction/asset-production/building-production-granularity-v0.1.md
+      - docs/art-direction/asset-production/g0-hero-house-brief-v0.1.md
+      - AGENTS.md
+      - docs/art-direction/chapters/5.1-5.12-human-architecture-and-village-buildings.md
+      - docs/art-direction/chapters/5.13-5.21-human-village-market-housing-and-infrastructure.md
+
   - id: MONSTER-GRASSLAND-GROUND-TEXTURE
     version: 1.0.0
     path: prompts/environments/grassland-ground-texture-v1.md
