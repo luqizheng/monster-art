@@ -283,6 +283,10 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **建筑生产粒度决策草案（2026-12-21，DRAFT / PROPOSED）：** 基于 p2z8–p2z18 证据与 p2z10 布局连续随机朝向（约 −178.5° 至 +177.1°）的约束，建议首批采用“整屋预制件 + 独立附属构件”；墙/角/窗/屋顶模块化后置，并设 G0–G3 门禁（风格/朝向冻结 → 整屋小批量 → 附属件组件化 → 模块化垂直切片探针）。详见 [docs/art-direction/asset-production/building-production-granularity-v0.1.md](../../../../../docs/art-direction/asset-production/building-production-granularity-v0.1.md)。
 
+**G0 整屋 Hero House 首轮候选（p2z19，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 按 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO@0.1.0` 在 ComfyUI `http://10.1.1.200:8188` 用 SDXL Base text-to-image 生成 4 张 1024² 候选（seed `20261501–20261504`，steps 30、CFG 6.0、`dpmpp_2m/karras`，无 LoRA/ControlNet）。四张均为平视/低机位水彩或素描故事书插画，含天空、树木、草地/道路、院墙或邻屋，部分带签名；均非 31° 3/4 鸟瞰近正交，也无法直接去底。按 G0 门禁判定 FAIL：不进入 G1 变体扩产，不启动 P0 模块批产；建议下一轮优先“程序化 31° 底模 + 受控重绘”或真人整屋套件。详见 [validation/buildings-p2z19-g0-hero/README.md](validation/buildings-p2z19-g0-hero/README.md)。
+
+**G0 整屋 Hero House 受控重绘（p2z20，2026-12-21，CANDIDATE / G0 FAIL 0/4）：** 复制独立 `godot-harness-p2z20-hero-base/`（Godot 4.8，1024×1024 中性灰底，`HERO_SCALE 18.0`、yaw 0.22）渲染 4 张 31° 单栋底模（灰泥红瓦 / 石构木瓦 / 木构茅草 / 带披屋），再按 `MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT@0.1.0` 在 ComfyUI 用 SDXL Base img2img（denoise 0.62、steps 30、CFG 6.0、`dpmpp_2m/karras`，无 LoRA/ControlNet，seed `20262001–20262004`）重绘。四张均保住 31° 屋顶+南立面、单栋轮廓与纯灰底（视角路线首次成立），但屋面/墙面仍为平涂体块，缺手绘瓦片、灰泥老化、木构与石基细节，手绘材质判 FAIL。另追加 6 组参数探针（Tile ControlNet s0.70–0.80 + denoise 0.80–0.90、水彩 LoRA 0.60–0.75 组合、无 CN denoise 0.80/0.88）：Tile CN 把底模平涂一起锁死，去 CN 后高 denoise 则结构/视角漂移且滑向光滑 3D 渲染。结论：不进入 G1 扩产、不启动 P0 模块批产；下一步需补手绘风格 LoRA/IP-Adapter 或 depth/canny ControlNet（需用户批准安装），或转程序化手绘贴图底模 / 真人整屋套件。详见 [validation/buildings-p2z20-hero-repaint/README.md](validation/buildings-p2z20-hero-repaint/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

@@ -51,6 +51,7 @@
 - [正俯视村庄房屋精灵 v0.2.0（p2z8 R2，DRAFT）](buildings/top-down-village-house-sprite-v0.2.md)
 - [31° 村庄房屋参考图探针 v0.1.0（p2z14，DRAFT）](buildings/oblique-village-house-reference-v0.1.md)
 - [31° 村庄整屋 Hero House v0.1.0（G0，DRAFT）](buildings/oblique-village-house-hero-v0.1.md)
+- [31° 村庄整屋 Hero House 受控重绘 v0.1.0（p2z20，DRAFT）](buildings/oblique-village-house-hero-repaint-v0.1.md)
 - [提示词清单](../manifests/prompts.yaml)
 
 ## 版本规则
