@@ -1,0 +1,116 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "Keep the exact camera angle, building geometry, silhouette, footprint, roof planes, wall placement, door and window positions, and the flat neutral grey background of the input image. The input is a near-orthographic 31-degree elevated three-quarter bird's-eye blockout of a single isolated medieval-fantasy farmhouse with north toward the top; do not change the viewpoint, do not add a horizon, sky, ground plane or scenery. Repaint only the building surface with hand-painted strategy-map illustration: weathered roof tiles or shingles with readable courses, aged lime plaster, restrained dark timber beams, rough stone foundation, small dark recessed windows, plank door, muted warm earth colors, soft daylight from upper left, subtle hand-painted texture and brushwork, clean readable silhouette at map scale. Keep everything outside the building and its thin contact shadow a flat neutral mid-grey background.\n\nBase: muted golden-brown thatched roof, warm plaster and timber walls, stone foundation. Repaint roof as thick golden thatch with layered straw strokes and soft irregular eave; walls as aged warm plaster with visible timber posts; foundation as rough stone.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "sky, clouds, sunset, landscape, horizon, trees, forest, grass field, road, path, fence, river, mountains, village, multiple houses, neighboring buildings, people, animals, text, labels, numbers, watermark, signature, frame, border, eye-level view, low-angle view, worm's-eye view, perspective distortion, fisheye, flat 90-degree roof-plan symbol, isometric diamond grid, 45-degree isometric camera, 3D glossy render, plastic toy look, low-poly, pixel art, anime outline, oversaturated neon colors, glowing magic, melted roof tiles, impossible windows, floating walls, duplicated doors, broken roof geometry, changed camera angle, changed building outline, altered footprint, extra buildings, extended ground plane",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "p2z20-base-timber-thatch.png"
+    }
+  },
+  "10": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "pixels": [
+        "8",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20262003,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 0.62,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "10",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_p2z20_repaint_timber_thatch",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 p2z20 repaint timber-thatch",
+    "status": "DRAFT CANDIDATE - not approved, not a cutout sprite, not a release asset",
+    "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+    "prompt_version": "0.1.0",
+    "prompt_file": "prompts/buildings/oblique-village-house-hero-repaint-v0.1.md",
+    "seed": 20262003,
+    "variant": "timber-thatch",
+    "init_image": "p2z20-base-timber-thatch.png",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": null,
+    "controlnet": null,
+    "denoise": 0.62,
+    "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=0.62 img2img",
+    "server": "http://10.1.1.200:8188",
+    "executed_prompt_id": "88c22156-6b1a-438b-9909-7dba945d085d",
+    "server_filename": "monster_p2z20_repaint_timber_thatch_00001_.png",
+    "output": "outputs/house-repaint-timber-thatch-p2z20-20262003-1024.png"
+  }
+}

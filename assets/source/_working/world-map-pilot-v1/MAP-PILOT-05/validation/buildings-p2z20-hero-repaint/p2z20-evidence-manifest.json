@@ -1,0 +1,147 @@
+{
+  "generated_at_utc": "2026-12-21T05:12:14.078916+00:00",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO-REPAINT",
+  "prompt_version": "0.1.0",
+  "verdict": "G0 FAIL (0/4 pass): view/outline/background PASS, hand-painted material FAIL",
+  "files": [
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/hero-base-plaster-tile.png",
+      "source": "harness/godot-harness-p2z20-hero-base/shots/hero-base-plaster-tile.png",
+      "bytes": 67788,
+      "sha256": "30bca14fe1465ac8bd1c3b6309e5b181c5f960c7308f8bf19765ac87dcf32664",
+      "note": "p2z20 Godot 31deg base blockout plaster-tile"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/house-repaint-plaster-tile-p2z20-20262001-1024.png",
+      "source": "outputs/house-repaint-plaster-tile-p2z20-20262001-1024.png",
+      "bytes": 436421,
+      "sha256": "43e30ea82a1caa14afa8b8a8d4522e50118fae1a00534dea52bcab2930c85c71",
+      "note": "p2z20 repaint candidate plaster-tile seed 20262001 denoise 0.62"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/hero-base-stone-shingle.png",
+      "source": "harness/godot-harness-p2z20-hero-base/shots/hero-base-stone-shingle.png",
+      "bytes": 65667,
+      "sha256": "585862a6c3cf0c6932cf6240ee122b9a2e48db7a994324cab6326148d766a8b9",
+      "note": "p2z20 Godot 31deg base blockout stone-shingle"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/house-repaint-stone-shingle-p2z20-20262002-1024.png",
+      "source": "outputs/house-repaint-stone-shingle-p2z20-20262002-1024.png",
+      "bytes": 423553,
+      "sha256": "4a9559220e053b1366568fb8ca75f20b51266d9895871fb5a306179e3c275b9e",
+      "note": "p2z20 repaint candidate stone-shingle seed 20262002 denoise 0.62"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/hero-base-timber-thatch.png",
+      "source": "harness/godot-harness-p2z20-hero-base/shots/hero-base-timber-thatch.png",
+      "bytes": 67648,
+      "sha256": "9a2062a1c1ff0f5eb21bc51b9642c4bea7278f4c2c57cc98e0d25734a3a3f5cb",
+      "note": "p2z20 Godot 31deg base blockout timber-thatch"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/house-repaint-timber-thatch-p2z20-20262003-1024.png",
+      "source": "outputs/house-repaint-timber-thatch-p2z20-20262003-1024.png",
+      "bytes": 443560,
+      "sha256": "e04862669bc72304e85eda421021c93ab7130099fa9c5f3ac75b146d68e9814e",
+      "note": "p2z20 repaint candidate timber-thatch seed 20262003 denoise 0.62"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/hero-base-plaster-tile-wing.png",
+      "source": "harness/godot-harness-p2z20-hero-base/shots/hero-base-plaster-tile-wing.png",
+      "bytes": 76700,
+      "sha256": "b7df90bd95f95400a0c3d9269bb9b58ef1c1a76731fdf70748f94abec8efc52a",
+      "note": "p2z20 Godot 31deg base blockout plaster-tile-wing"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/house-repaint-plaster-tile-wing-p2z20-20262004-1024.png",
+      "source": "outputs/house-repaint-plaster-tile-wing-p2z20-20262004-1024.png",
+      "bytes": 512469,
+      "sha256": "655d45a533139e7fa9fee96a16a23cc078c1acaeefff69cf06b88bde90a8b85c",
+      "note": "p2z20 repaint candidate plaster-tile-wing seed 20262004 denoise 0.62"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/p2z20-repaint-candidates-contact.png",
+      "source": "validation/buildings-p2z20-hero-repaint/p2z20-repaint-candidates-contact.png",
+      "bytes": 471500,
+      "sha256": "7530901d82be3f70b8717e8932e890434febac1f639882886579a697e005bf6d",
+      "note": "2x2 contact sheet of p2z20 candidates"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/p2z20-demo-base-repaint.png",
+      "source": "validation/buildings-p2z20-hero-repaint/p2z20-repaint-candidates-contact.png",
+      "bytes": 650026,
+      "sha256": "4260b18b01c0a4a047f5af933bdda6313f0765d2903c93c5cffdd00e067fc62b",
+      "note": "demo reference + base blockouts + p2z20 repaint candidates"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/p2z20-exploration-contact.png",
+      "source": "validation/buildings-p2z20-hero-repaint/p2z20-exploration-contact.png",
+      "bytes": 400304,
+      "sha256": "6b247a93f7ad206e13686a786f956f2f95a452783b0fb268e2d404308c9cf95e",
+      "note": "3x2 contact sheet of p2z20 parameter exploration (base plaster-tile)"
+    }
+  ],
+  "exploration": [
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-tile-d80-s80-1024.png",
+      "bytes": 478826,
+      "sha256": "11d9d058c238d9de77b797c37ed2165ef0a587b78f51aaa7bd20f52b81138e65",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "tile CN s0.80 + denoise 0.80",
+      "seed": 20262101,
+      "server_prompt_id": "818a971d-7b8a-4400-a293-424260262f3f",
+      "observation": "roof bands appear, still flat shading; not handpainted"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-tile-d90-s70-1024.png",
+      "bytes": 482635,
+      "sha256": "9d90cd357c5cea30e39bd3e477912e4b72d88e5c4b829133e68988a58f467032",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "tile CN s0.70 + denoise 0.90",
+      "seed": 20262102,
+      "server_prompt_id": "2e82070a-60f6-4c0b-a0ae-26ee06031c0a",
+      "observation": "same as d80/s80 with cleaner edges; still flat shading"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-wc60-d72-t75-1024.png",
+      "bytes": 561130,
+      "sha256": "026473581b0b5e2dc0cc60a4aa71f950c86dfac2794b1fda7fd737a41f3f7308",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "watercolor LoRA 0.60 + tile CN s0.75 + denoise 0.72",
+      "seed": 20262201,
+      "server_prompt_id": "e75337f4-07f3-4523-babc-de989ea97929",
+      "observation": "LoRA has almost no visible effect under tile lock; flat shading"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-wc75-d85-t70-1024.png",
+      "bytes": 542555,
+      "sha256": "03423f8711ce8c2973fe293773e527a185af2b658ef63dbd3191e1e61475f5b5",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "watercolor LoRA 0.75 + tile CN s0.70 + denoise 0.85",
+      "seed": 20262202,
+      "server_prompt_id": "fe10a1ed-756e-46ff-aea7-1c2f14ecd209",
+      "observation": "LoRA still weak; structure held, flat shading"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-d80-1024.png",
+      "bytes": 544736,
+      "sha256": "d02902a8925733508a8743b5e02decb2d564943f27ed3c9d4b60a4f2730e1813",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "no CN, denoise 0.80",
+      "seed": 20262301,
+      "server_prompt_id": "3c51d8f6-e211-4e1e-b7f1-1a172d6be854",
+      "observation": "structure drifts (tile ridge strip, new porch, window count); clay/3D look"
+    },
+    {
+      "path": "validation/buildings-p2z20-hero-repaint/exploration/house-repaint-test-d88-1024.png",
+      "bytes": 661365,
+      "sha256": "ea406139cf75e64eb1891358ba78dfaa40d857c3abf8e73185ea0415ab253fed",
+      "base": "p2z20-base-plaster-tile.png",
+      "params": "no CN, denoise 0.88",
+      "seed": 20262302,
+      "server_prompt_id": "f5796e7e-82f1-4210-865c-d454e2cce9a7",
+      "observation": "view drifts to lower angle; 5 arch windows replace door; smooth 3D render"
+    }
+  ]
+}
