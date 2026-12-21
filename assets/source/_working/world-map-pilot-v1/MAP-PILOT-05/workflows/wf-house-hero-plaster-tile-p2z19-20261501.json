@@ -1,0 +1,103 @@
+{
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "sd_xl_base_1.0.safetensors"
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "One single complete ordinary medieval-fantasy village farmhouse, isolated as the only subject, centered with clear empty margin around the whole building. Near-orthographic elevated three-quarter bird's-eye view about 31 degrees off vertical (equivalent sightline about 59 degrees above horizontal), north toward the top of the image; we clearly see the pitched roof, the south-facing wall with door and windows, the stone foundation, and a grounded contact at the base. Steep readable gable roof with hand-painted tiles or shingles, aged lime plaster and restrained timber framing on the walls, rough stone base, small dark recessed windows, plank door, optional short stone chimney. Hand-painted strategy-map illustration, coherent soft daylight from upper left, muted warm earth colors and desaturated greens, weathered but clean silhouette, believable roof-wall-foundation connections. Plain flat neutral mid-grey background with no scenery, no ground texture, no neighboring buildings; only a faint soft contact shadow directly under the wall base. Internal CANDIDATE hero-house reference, not a final cutout sprite.\n\nTimber-framed farmhouse with aged cream lime plaster infill, dark oak frame, steep weathered terracotta clay-tile gable roof, rough grey stone foundation, one plank door on the south facade, two small shuttered windows, a short stone chimney near the ridge. Compact two-bay cottage proportions, single storey with attic gable.",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "multiple houses, village panorama, town skyline, street scene, road network, courtyard, fence cluster, fields, river, mountains, forest background, large castle, cathedral, church tower, manor mansion, market square, big landmark, text, labels, numbers, watermark, signature, UI, border, frame, flat 90-degree roof-plan-only symbol, straight top-down orthographic plan, isometric diamond grid, 45-degree isometric camera, low-angle eye-level perspective, extreme wide-angle distortion, fisheye, 3D glossy render, plastic toy look, low-poly, pixel art, anime outline, oversaturated neon colors, glowing magic, melted roof tiles, impossible windows, floating walls, duplicated doors, broken roof geometry, tall multi-storey townhouse, glass or modern materials, cars, power lines, concrete, dense props covering the building, large trees blocking the facade",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "4": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1024,
+      "height": 1024,
+      "batch_size": 1
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "seed": 20261501,
+      "steps": 30,
+      "cfg": 6.0,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "karras",
+      "denoise": 1.0,
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "negative": [
+        "3",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  },
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "monster_p2z19_hero_hero_plaster_tile",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "_meta": {
+    "name": "MONSTER MAP-PILOT-05 p2z19 G0 hero-plaster-tile",
+    "status": "DRAFT CANDIDATE - not approved, not a cutout sprite, not a release asset",
+    "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO",
+    "prompt_version": "0.1.0",
+    "prompt_file": "prompts/buildings/oblique-village-house-hero-v0.1.md",
+    "seed": 20261501,
+    "variant": "hero-plaster-tile",
+    "checkpoint": "sd_xl_base_1.0.safetensors",
+    "lora": null,
+    "controlnet": null,
+    "params": "1024x1024 batch=1 steps=30 cfg=6.0 dpmpp_2m/karras denoise=1.0 text2img",
+    "server": "http://10.1.1.200:8188",
+    "executed_prompt_id": "4d4bfe13-3358-4215-933b-2c1c8661bb24",
+    "server_filename": "monster_p2z19_hero_hero_plaster_tile_00001_.png",
+    "output": "outputs/house-hero-hero-plaster-tile-p2z19-20261501-1024.png"
+  }
+}

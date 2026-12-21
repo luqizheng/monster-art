@@ -1,0 +1,50 @@
+{
+  "generated_at_utc": "2026-12-21T04:57:38.739185+00:00",
+  "prompt_id": "MONSTER-OBLIQUE-VILLAGE-HOUSE-HERO",
+  "prompt_version": "0.1.0",
+  "verdict": "G0 FAIL (0/4 pass)",
+  "files": [
+    {
+      "path": "validation/buildings-p2z19-g0-hero/house-hero-plaster-tile-p2z19-20261501-1024.png",
+      "source": "outputs/house-hero-plaster-tile-p2z19-20261501-1024.png",
+      "bytes": 1996551,
+      "sha256": "c672e8614ea5d7de2517cb532743b4883f1982d0b1f5f0d5907398c0d9658e1b",
+      "note": "p2z19 G0 candidate hero-plaster-tile seed 20261501"
+    },
+    {
+      "path": "validation/buildings-p2z19-g0-hero/house-hero-stone-shingle-p2z19-20261502-1024.png",
+      "source": "outputs/house-hero-stone-shingle-p2z19-20261502-1024.png",
+      "bytes": 1950085,
+      "sha256": "cfb5e27f428cf823ecbbc76d10d592f9f5dbb3c2aec36bb67acec0c6bdb4b701",
+      "note": "p2z19 G0 candidate hero-stone-shingle seed 20261502"
+    },
+    {
+      "path": "validation/buildings-p2z19-g0-hero/house-hero-timber-thatch-p2z19-20261503-1024.png",
+      "source": "outputs/house-hero-timber-thatch-p2z19-20261503-1024.png",
+      "bytes": 2152694,
+      "sha256": "7a340db9a0ad3921bbe88372c792d4051c47f0cbdbdd10997ea3476c367bc890",
+      "note": "p2z19 G0 candidate hero-timber-thatch seed 20261503"
+    },
+    {
+      "path": "validation/buildings-p2z19-g0-hero/house-hero-plaster-tile-wing-p2z19-20261504-1024.png",
+      "source": "outputs/house-hero-plaster-tile-wing-p2z19-20261504-1024.png",
+      "bytes": 1688269,
+      "sha256": "92a27e560983f18ae2c580d5420ed4ee11128a5d7d511bac2934366d2c806d01",
+      "note": "p2z19 G0 candidate hero-plaster-tile-wing seed 20261504"
+    },
+    {
+      "path": "validation/buildings-p2z19-g0-hero/p2z19-hero-candidates-contact.png",
+      "source": "validation/buildings-p2z19-g0-hero/p2z19-hero-candidates-contact.png",
+      "bytes": 1863588,
+      "sha256": "601782171e32a9096097a01e748ecfad9baa19ec7c65ed22fe98299712526202",
+      "note": "2x2 contact sheet of p2z19 candidates"
+    },
+    {
+      "path": "validation/buildings-p2z19-g0-hero/p2z19-demo-vs-candidates.png",
+      "source": "validation/buildings-p2z19-g0-hero/p2z19-hero-candidates-contact.png",
+      "bytes": 982948,
+      "sha256": "122104f83780bdc8fc07d11b115be92261ab8d3c3dd272348854214f9d1b17d0",
+      "note": "demo reference next to four p2z19 candidates"
+    }
+  ]
+}
