@@ -1,0 +1,44 @@
+{
+  "afternoon": {
+    "azimuth_deg": 27.0,
+    "elevation_deg": 54.0,
+    "house_cast_len": 10.21,
+    "house_contact_len": 3.6,
+    "sprite_shear": [
+      0.583,
+      0.227
+    ],
+    "sun_dir_ground": [
+      0.891,
+      0.454
+    ]
+  },
+  "evening": {
+    "azimuth_deg": 14.0,
+    "elevation_deg": 44.0,
+    "house_cast_len": 14.56,
+    "house_contact_len": 5.14,
+    "sprite_shear": [
+      0.904,
+      0.173
+    ],
+    "sun_dir_ground": [
+      0.97,
+      0.242
+    ]
+  },
+  "noon": {
+    "azimuth_deg": 65.0,
+    "elevation_deg": 72.0,
+    "house_cast_len": 4.57,
+    "house_contact_len": 1.61,
+    "sprite_shear": [
+      0.124,
+      0.203
+    ],
+    "sun_dir_ground": [
+      0.423,
+      0.906
+    ]
+  }
+}

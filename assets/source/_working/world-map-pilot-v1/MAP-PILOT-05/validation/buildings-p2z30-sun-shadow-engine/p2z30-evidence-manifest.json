@@ -1,0 +1,114 @@
+{
+  "probe": "p2z30-sun-shadow-engine",
+  "status": "CANDIDATE",
+  "files": [
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/project.godot",
+      "bytes": 653,
+      "sha256": "b5b8299cdb26311d9025107384b927b41b05be60b468e3ccca89f932fad9d79b",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/main.tscn",
+      "bytes": 150,
+      "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/main.gd",
+      "bytes": 10256,
+      "sha256": "eeb83cf8f30f1aa5f4337f2711eb359104e09a431ccab4e846597683434508ba",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/sprite_sun_shadow.gdshader",
+      "bytes": 2945,
+      "sha256": "a3e4037953238fcddd5471d56071286ac7f457835dea5fd5c0c0effa97a18818",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/hero_sun_shadow.gdshader",
+      "bytes": 2494,
+      "sha256": "60b3b0489a52b6482283f8c38a8f08652f4a7ca6dbd92fba23e504185061b8a7",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-bush-3q-e-game-32px-warm.png",
+      "bytes": 2536,
+      "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+      "bytes": 35384,
+      "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-reed-bundle-a-game-30px-warm.png",
+      "bytes": 3211,
+      "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-rock-scree-3q-b-game-50px.png",
+      "bytes": 5024,
+      "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "harness/godot-harness-p2z30-sun-shadow/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+      "bytes": 7170,
+      "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+      "role": "sprite_texture_copy"
+    },
+    {
+      "path": "validation/buildings-p2z30-sun-shadow-engine/p2z30-sun-afternoon.png",
+      "bytes": 1981697,
+      "sha256": "3c76d675b26a43070a44557a07654ce3e3c410534f21aadb56a0cebda4e8c843",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z30-sun-shadow-engine/p2z30-sun-compare.png",
+      "bytes": 1188064,
+      "sha256": "21fef211e450c8652906cfdb3b4de19cf7e9a04dbe0dc09c267f1b035f411fc2",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z30-sun-shadow-engine/p2z30-sun-evening.png",
+      "bytes": 1981394,
+      "sha256": "5c8435ab069074ee8a9bd6a60bbda90d05bae9e8d5d7f7ce905ed966f3dbb0b6",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z30-sun-shadow-engine/p2z30-sun-noon.png",
+      "bytes": 1982096,
+      "sha256": "215011343c49bd578920834b281943b2d793a7be99f959f5b521ac3e9f258df0",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z30-sun-shadow-engine/p2z30-sun-params.json",
+      "bytes": 721,
+      "sha256": "c07d8aa36e815ae662eedcd01eee3a6661722bc2437ed568ae78347be43a8cec",
+      "role": "validation_output"
+    },
+    {
+      "path": "harness/p2z30_review_sheet.py",
+      "bytes": 2792,
+      "sha256": "5ec937452992e99c9c669eef391cc77684f7fdca8ea7ee6d88845330c358e560",
+      "role": "review_script"
+    }
+  ]
+}
