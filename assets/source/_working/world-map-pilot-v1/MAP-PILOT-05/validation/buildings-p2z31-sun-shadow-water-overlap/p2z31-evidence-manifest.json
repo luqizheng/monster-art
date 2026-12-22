@@ -1,0 +1,174 @@
+{
+  "probe": "p2z31-sun-shadow-water-overlap",
+  "status": "CANDIDATE",
+  "files": [
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/project.godot",
+      "bytes": 681,
+      "sha256": "32b9fcef70e62ada14a6344c7557f19beff9f8a6ec905c47f904b7884270ca57",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/main.tscn",
+      "bytes": 150,
+      "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/main.gd",
+      "bytes": 15492,
+      "sha256": "47b247df391d9e9f9b63f0eabc67c60dfa9e20b87d218a6e1a7078975fbcc83b",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/sprite_shadow_coverage.gdshader",
+      "bytes": 2599,
+      "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/hero_shadow_coverage.gdshader",
+      "bytes": 2380,
+      "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/shadow_composite.gdshader",
+      "bytes": 1288,
+      "sha256": "618b2aa792341b6537ce77047972b92bc61672134c24c94e70fae950fdc2987e",
+      "role": "harness_source"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/backdrop_pond_1024.png",
+      "bytes": 1629817,
+      "sha256": "d37be2b8e411e84a3c944416eaa43caaff1310afdbd8e6f896ff677ad85f02eb",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-bush-3q-e-game-32px-warm.png",
+      "bytes": 2536,
+      "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+      "bytes": 35384,
+      "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-reed-bundle-a-game-30px-warm.png",
+      "bytes": 3211,
+      "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-rock-scree-3q-b-game-50px.png",
+      "bytes": 5024,
+      "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+      "bytes": 10223,
+      "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+      "bytes": 10566,
+      "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+      "bytes": 7170,
+      "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+      "role": "texture"
+    },
+    {
+      "path": "harness/godot-harness-p2z31-sun-shadow-water-overlap/textures/water_mask_1024.png",
+      "bytes": 17572,
+      "sha256": "5f0bb2f1279008a53d0a947a52ff2a2a9abd9fef845e4ada377961fee44839db",
+      "role": "texture"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/README.md",
+      "bytes": 5765,
+      "sha256": "5a40fc38842a6104cb358c0bb165d5b4f7b83cec2ed474e3c7cec19057c57f8a",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-compare.png",
+      "bytes": 1088255,
+      "sha256": "31e01442ff71a78782c88141db91792bc38b4c04605701b300840dbdf71a512a",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-metrics.json",
+      "bytes": 770,
+      "sha256": "3fec075b6b9f1ceaf7e4a6d001d7c3561f071c31d0fe8f2a4bb260f90a84e080",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-naive-afternoon.png",
+      "bytes": 1675040,
+      "sha256": "45df3961a8592f7649ba0482354578fc7bba6ea30ab313554dfb5f4c4a11901a",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-overlap-compare.png",
+      "bytes": 232182,
+      "sha256": "8b632320fdcea7617631534653a6e67725235b15ae2abab99a0bdd52db78c156",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-overlap-naive.png",
+      "bytes": 1587771,
+      "sha256": "014f30134a7370d406a514ff8fc7ab6c8b815acbbd6a7a6a628e836faf5b03f4",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-overlap-unified.png",
+      "bytes": 1587731,
+      "sha256": "6ca7633283edcd67f5f165e063b5a1e63538fe334d8675fe3ad590b1613763cd",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-unified-afternoon-wateroff.png",
+      "bytes": 1674661,
+      "sha256": "c8ed594c01c5dcce1c972b14d4d2d6a11d51e76bea44223ebae86bc98e59db5c",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-unified-afternoon.png",
+      "bytes": 1671490,
+      "sha256": "d3efbc20a7affeeb846b97813b18548140d2055fb9b8785fed24490af31660ee",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-unified-evening.png",
+      "bytes": 1671843,
+      "sha256": "8b3417668ee92402e388236e097f4d0388474e5782a2cc5a4ad6fb965c59e548",
+      "role": "validation_output"
+    },
+    {
+      "path": "validation/buildings-p2z31-sun-shadow-water-overlap/p2z31-water-cut-zoom.png",
+      "bytes": 337336,
+      "sha256": "d3cb0a5a4b8b16f685d3d40545a768a54a5577167d5bcbf98adc944d818a13e1",
+      "role": "validation_output"
+    },
+    {
+      "path": "harness/p2z31_make_pond_test.py",
+      "bytes": 3058,
+      "sha256": "3e9f3deb9d9f47e7643e242c04c779238f8e3a530ed8729a472f05f7966ed63b",
+      "role": "harness_script"
+    },
+    {
+      "path": "harness/p2z31_review_sheet.py",
+      "bytes": 6283,
+      "sha256": "28fc0343cfba2474accff44c25d163f9db6689ed129adb59f454eaea192cab38",
+      "role": "harness_script"
+    }
+  ]
+}

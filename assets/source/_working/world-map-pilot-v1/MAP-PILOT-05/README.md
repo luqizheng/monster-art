@@ -301,6 +301,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **全图统一太阳方向引擎阴影探针（p2z30，2026-12-22，CANDIDATE）：** 按用户口径“阴影应该都是 Godot 程序去做，这样可以模拟太阳方向等等”，新建 `harness/godot-harness-p2z30-sun-shadow/`：`sprite_sun_shadow.gdshader` 直接采样精灵自身 alpha，按统一太阳参数（地面方位角 az + 高度角 elev）实时反算投影与模糊，覆盖林团/阔叶/针叶/灌木/岩石；`hero_sun_shadow.gdshader` 将 p2z29 房屋 SDF 阴影改为同一 `sun_dir` 驱动（接触层 3.6×、投射层 10.2× 影长缩放）。同一场景输出三个太阳档：afternoon `az27 elev54`（基线，接近旧树影 0.62/0.21 口径）、noon `az65 elev72`（短影）、evening `az14 elev44`（长影）；三者所有精灵与房屋阴影同步转向/伸缩，无任何预生成或烘焙阴影贴图。仍为 CANDIDATE 探针：水面裁影、多影叠压加深尚未迁入，既有 p2v/p2w/p2x `shadow-crown-*` 与 p2u `shadow-blob-taper.png` 暂保留为历史探针。详见 [validation/buildings-p2z30-sun-shadow-engine/README.md](validation/buildings-p2z30-sun-shadow-engine/README.md)。
 
+**统一太阳阴影管线补齐水面裁影与重叠软上限（p2z31，2026-12-22，CANDIDATE）：** 在 p2z30 基础上把逐层 `blend_mul` 改为离屏 `SubViewport` 覆盖度累加（`sprite_shadow_coverage.gdshader` + `hero_shadow_coverage.gdshader`，均 `blend_add`），由 `shadow_composite.gdshader` 统一乘色一次：覆盖度 `cov<=0.86` 原样通过、超出后单调收敛到 `0.92` 软上限（密林重叠不再发黑），并按对齐 water_mask `smoothstep(0.10,0.35)` 裁断水面上的影子。在合成测试底图（草地+右侧河道+左下池塘，非美术资产）上对照 naive（p2z30 逐层乘色）/ 统一软上限+关闭水面裁影 / 统一软上限+开启水面裁影 / 傍晚长影四张整图，另跑 3 林团+3 阔叶重叠压力组：水面 mask 区 7422 像素被裁回（最大通道差 68.3）；压力区暗像素（<45）由 4922 降到 1967（-60%），重叠核心不再近黑。仍为 CANDIDATE，未回灌真实 M8 地图，未登记资产。详见 [validation/buildings-p2z31-sun-shadow-water-overlap/README.md](validation/buildings-p2z31-sun-shadow-water-overlap/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**

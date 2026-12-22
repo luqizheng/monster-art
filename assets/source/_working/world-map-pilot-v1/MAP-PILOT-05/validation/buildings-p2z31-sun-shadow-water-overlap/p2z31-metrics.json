@@ -1,0 +1,23 @@
+{
+  "probe": "p2z31-sun-shadow-water-overlap",
+  "status": "CANDIDATE",
+  "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan 1024x1024 window",
+  "water_cut": {
+    "water_pixels_changed_vs_wateroff": 7422,
+    "max_mean_channel_diff": 68.3,
+    "note": "unified-afternoon vs unified-afternoon-wateroff, only where water_mask > 60"
+  },
+  "overlap_soft_cap": {
+    "stress_region": [
+      200,
+      250,
+      600,
+      450
+    ],
+    "naive_mean_luminance": 104.4,
+    "unified_mean_luminance": 105.5,
+    "naive_dark_px_lt45": 4922,
+    "unified_dark_px_lt45": 1967,
+    "note": "3 forest clusters + 3 broadleaf trees packed along the light direction; naive = per-layer blend_mul, unified = additive coverage + soft cap"
+  }
+}
