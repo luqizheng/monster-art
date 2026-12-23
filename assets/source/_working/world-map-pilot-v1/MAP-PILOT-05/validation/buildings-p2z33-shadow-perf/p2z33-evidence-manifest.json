@@ -1,0 +1,131 @@
+{
+ "probe": "p2z33-shadow-perf",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/project.godot",
+   "sha256": "68d9b9b7c4a0d8ce203a980331fbba147eeefa9677ddb0b77ee99d56a357d8d6",
+   "bytes": 699
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/main.gd",
+   "sha256": "3553cd007cc949569a6c515d04ffa3cfe58e07c3ecbb94dbc7ed4d69d3bb6889",
+   "bytes": 15468
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/sprite_shadow_coverage.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/hero_shadow_coverage.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/shadow_composite.gdshader",
+   "sha256": "618b2aa792341b6537ce77047972b92bc61672134c24c94e70fae950fdc2987e",
+   "bytes": 1288
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/forest-layout.json",
+   "sha256": "5766341bf34daade9933387bf31c67c4fac44c5d854ae45f276b586b4ee8f015",
+   "bytes": 193259
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z33-shadow-perf/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/p2z33_make_perf_scene.py",
+   "sha256": "8a751565ef16ef5c62066148c0a7e0f1410b962eccfc3d1fbf22136bbc40da04",
+   "bytes": 2187
+  },
+  {
+   "path": "harness/p2z33_review_sheet.py",
+   "sha256": "a498a3c400d0032f1829feea5cc76fef956d14d6fb1e82525635aa1efe0a3beb",
+   "bytes": 2837
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/README.md",
+   "sha256": "78018b98d0ca66dd7ff0af1113310f1419408bfd0c2456499fa68a1a7f8fbc7e",
+   "bytes": 4460
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-mapfit-naive.png",
+   "sha256": "ac129bbd3960010c278a97bc2c55f9f321debda1fa752bead6a9ea31c2af39cb",
+   "bytes": 1181289
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-mapfit-unified.png",
+   "sha256": "99c8022bc1a5a3fee435a3ec02443758e546828c9d8fd6b74ebf577bd6c24b3a",
+   "bytes": 1180971
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-dense600-naive.png",
+   "sha256": "660a5640a867da390df6130ec6992ac94a6ca3de1af37f7eb2dbbb7583591d67",
+   "bytes": 1295407
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-dense600-unified.png",
+   "sha256": "17d127f2f1cb55c7df2aa09c9abf83a9281271f40b94f56e89d3bd848576e67b",
+   "bytes": 1293703
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-compare.png",
+   "sha256": "80973030b2fe9512c4204d2a406013568b5ca5af2e768269586f6b41a588d9c5",
+   "bytes": 787507
+  },
+  {
+   "path": "validation/buildings-p2z33-shadow-perf/p2z33-perf-results.json",
+   "sha256": "7a1e85ac13ac5d3037805a192dd87f2806d213c459cf4034f917945c747a54ce",
+   "bytes": 3276
+  }
+ ]
+}

@@ -305,6 +305,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **统一太阳阴影管线 1× 村庄尺度验证（p2z32，2026-12-22，CANDIDATE）：** 把 p2z31 三支 coverage 阴影 shader 原样用于 1024×576 地图尺度的合成村庄场景（草地+环形土路+右下池塘+右侧河道，非美术资产）：10 栋 Hero House 按 p2z28 统一缩放 `k=0.03022`（主体约 34 px）沿环路布置，12 个 M4 精灵按地图尺度放于村内、塘边与河岸。对照 naive（p2z30 逐层乘色）/ 统一关水面裁影 / 统一完整 / 傍晚长影四张 1024×576 整图及 2× 局部：1× 下房屋与树木阴影同向、傍晚明显伸长；水面 mask 区 682 像素被裁回（最大通道差 60.0），河岸/塘边树影在岸线截断；全图 naive→unified 6838 像素有差异、暗像素（<75）9450→9048。仍为 CANDIDATE，合成底图非美术资产，未回灌真实 M8 地图，未登记资产。详见 [validation/buildings-p2z32-village-scale/README.md](validation/buildings-p2z32-village-scale/README.md)。
 
+**统一太阳阴影管线性能压测（p2z33，2026-12-23，CANDIDATE）：** 在 1024×576、关闭 vsync 的 Forward+ 窗口下对比 naive（p2z30 逐层乘色）与 unified（p2z31 离屏 coverage + 软上限合成），每用例预热 20 帧、统计 90 帧：`mapfit-760`（p2z10 真实森林布局 760 节点 0.25× 总览）naive 18.77 ms / unified 18.46 ms（53.3 vs 54.2 FPS，draw calls 1137→1138）；`dense-100/300/600`（1× 精灵 + 10 栋 Hero House）unified 4.16 / 7.99 / 15.14 ms（naive 3.24 / 8.09 / 15.40 ms）。结论：离屏合成相对 naive 开销可忽略（±0.3 ms 内，100 casters 均值 +0.9 ms 但 p95 持平），瓶颈是逐 caster draw call；760 casters 总览约 54 FPS 未达 60，后续优化方向为合批/合图或按需更新 SubViewport。仍为 CANDIDATE，未登记资产。详见 [validation/buildings-p2z33-shadow-perf/README.md](validation/buildings-p2z33-shadow-perf/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
