@@ -1,0 +1,151 @@
+{
+ "probe": "p2z32-village-scale",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/project.godot",
+   "sha256": "37de02e1837cbefce3e26a3fa1843ee9ac9b000e079f884207a0b65256665e27",
+   "bytes": 714
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/main.gd",
+   "sha256": "1f0fee4ac30d0aa42f95f00d5a58349075820d03c124b58493f00c106cca0b16",
+   "bytes": 13652
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/sprite_shadow_coverage.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/hero_shadow_coverage.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/shadow_composite.gdshader",
+   "sha256": "618b2aa792341b6537ce77047972b92bc61672134c24c94e70fae950fdc2987e",
+   "bytes": 1288
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/village-scale-layout.json",
+   "sha256": "9287db8d183c442375611d703924a1ecb8bf143d560491108e1797ffde598d26",
+   "bytes": 1323
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/godot-harness-p2z32-village-scale/textures/water_mask_1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  },
+  {
+   "path": "harness/p2z32_make_village_test.py",
+   "sha256": "d689ffe822ad1534f70161fb3b5cec1c2e78a282dc86151625c9c7ba3d01a7ef",
+   "bytes": 6871
+  },
+  {
+   "path": "harness/p2z32_review_sheet.py",
+   "sha256": "e1079cbd7b5466d8507650b349cf6517e7de6493368c99caa9b9f6bb25a91037",
+   "bytes": 5846
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/README.md",
+   "sha256": "16a2dfe37236c7e947d5ac74a6a2a0b630c3473c14e916097b517960235998f4",
+   "bytes": 4940
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-naive-afternoon.png",
+   "sha256": "151b8508fb25918bdbfde437cd43c0c15438c745823e76807b0440e449081ce8",
+   "bytes": 1029865
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-unified-afternoon-wateroff.png",
+   "sha256": "9af790a20fac8f64e4ac5a0233b74da28a28bb55db976dba8c780d8952f085cf",
+   "bytes": 1029785
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-unified-afternoon.png",
+   "sha256": "38c1a1e1128639c56f58fefdecb16adf2598856230f93cb16c507f4e0b51b500",
+   "bytes": 1029627
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-unified-evening.png",
+   "sha256": "7a36ff1cb19b9cb657255d72b17412e0d49c5477b19631454b863cb39009f6c6",
+   "bytes": 1029720
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-compare.png",
+   "sha256": "3b57fd9d6c07192d0e51d6d76736b4989eaab76f456f5dc7236c48c85c244135",
+   "bytes": 579365
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-zoom-details.png",
+   "sha256": "6828493b121ac403fb188e22e8bf05ccca3864794130b15e95e50dfb6970562a",
+   "bytes": 2193675
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-metrics.json",
+   "sha256": "6445bb98874f162edbf0dae77359d02ea17849c67b0cb3141ca0c1e1bd5d2120",
+   "bytes": 574
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-backdrop-village-1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "validation/buildings-p2z32-village-scale/p2z32-water-mask-1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  }
+ ]
+}

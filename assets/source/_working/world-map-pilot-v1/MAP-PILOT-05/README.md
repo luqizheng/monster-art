@@ -303,6 +303,8 @@ R1–R6 证据收敛后确认：**瓶颈是地形结构可控性，不是画风*
 
 **统一太阳阴影管线补齐水面裁影与重叠软上限（p2z31，2026-12-22，CANDIDATE）：** 在 p2z30 基础上把逐层 `blend_mul` 改为离屏 `SubViewport` 覆盖度累加（`sprite_shadow_coverage.gdshader` + `hero_shadow_coverage.gdshader`，均 `blend_add`），由 `shadow_composite.gdshader` 统一乘色一次：覆盖度 `cov<=0.86` 原样通过、超出后单调收敛到 `0.92` 软上限（密林重叠不再发黑），并按对齐 water_mask `smoothstep(0.10,0.35)` 裁断水面上的影子。在合成测试底图（草地+右侧河道+左下池塘，非美术资产）上对照 naive（p2z30 逐层乘色）/ 统一软上限+关闭水面裁影 / 统一软上限+开启水面裁影 / 傍晚长影四张整图，另跑 3 林团+3 阔叶重叠压力组：水面 mask 区 7422 像素被裁回（最大通道差 68.3）；压力区暗像素（<45）由 4922 降到 1967（-60%），重叠核心不再近黑。仍为 CANDIDATE，未回灌真实 M8 地图，未登记资产。详见 [validation/buildings-p2z31-sun-shadow-water-overlap/README.md](validation/buildings-p2z31-sun-shadow-water-overlap/README.md)。
 
+**统一太阳阴影管线 1× 村庄尺度验证（p2z32，2026-12-22，CANDIDATE）：** 把 p2z31 三支 coverage 阴影 shader 原样用于 1024×576 地图尺度的合成村庄场景（草地+环形土路+右下池塘+右侧河道，非美术资产）：10 栋 Hero House 按 p2z28 统一缩放 `k=0.03022`（主体约 34 px）沿环路布置，12 个 M4 精灵按地图尺度放于村内、塘边与河岸。对照 naive（p2z30 逐层乘色）/ 统一关水面裁影 / 统一完整 / 傍晚长影四张 1024×576 整图及 2× 局部：1× 下房屋与树木阴影同向、傍晚明显伸长；水面 mask 区 682 像素被裁回（最大通道差 60.0），河岸/塘边树影在岸线截断；全图 naive→unified 6838 像素有差异、暗像素（<75）9450→9048。仍为 CANDIDATE，合成底图非美术资产，未回灌真实 M8 地图，未登记资产。详见 [validation/buildings-p2z32-village-scale/README.md](validation/buildings-p2z32-village-scale/README.md)。
+
 **M4 装饰精灵第一批（L3，CANDIDATE）：** [M4-SPRITES/README.md](M4-SPRITES/README.md)（AI 生成透明底俯视树冠 A/B 56 px、林团 C 132 px、灌木 D 34 px；预乘 alpha 重采样 + 暖色校正变体；M7 整图上 52 节点引擎叠加，按 §6.3.1 zoom 1.0 = max zoom-in 核对比例，林带读感成立；AI 生成物许可/登记口径待真人/法务确认；模板数量与森林分布仍 OPEN）。
 
 **样板执行顺序（PROPOSED，待实测修订）：**
