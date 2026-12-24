@@ -1,0 +1,621 @@
+{
+  "grid_cell_world_px": 512,
+  "grid_checks": [
+    {
+      "candidates": 1019,
+      "casters": 1019,
+      "cells_touched": 54,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "m8-overview-z025-afternoon",
+      "visible": 1019
+    },
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "m8-village-z050-afternoon",
+      "visible": 324
+    },
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "m8-village-z050-evening",
+      "visible": 327
+    },
+    {
+      "candidates": 515,
+      "casters": 1019,
+      "cells_touched": 15,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "m8-river-z050-afternoon",
+      "visible": 304
+    },
+    {
+      "candidates": 204,
+      "casters": 1019,
+      "cells_touched": 6,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "m8-village-z100-afternoon",
+      "visible": 67
+    },
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-0-initial",
+      "visible": 324
+    },
+    {
+      "candidates": 489,
+      "casters": 1051,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-1-added",
+      "visible": 356
+    },
+    {
+      "candidates": 489,
+      "casters": 1051,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-2-moved",
+      "visible": 356
+    },
+    {
+      "candidates": 489,
+      "casters": 1033,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-3-final",
+      "visible": 341
+    },
+    {
+      "candidates": 506,
+      "casters": 1033,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-3-rebuilt-dyn",
+      "visible": 341
+    },
+    {
+      "candidates": 1033,
+      "casters": 1033,
+      "cells_touched": 0,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "lifecycle-3-rebuilt-full",
+      "visible": 1033
+    },
+    {
+      "candidates": 489,
+      "casters": 16304,
+      "cells_touched": 20,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z050",
+      "visible": 324
+    },
+    {
+      "candidates": 204,
+      "casters": 16304,
+      "cells_touched": 6,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z100",
+      "visible": 67
+    },
+    {
+      "candidates": 784,
+      "casters": 16304,
+      "cells_touched": 54,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z025",
+      "visible": 578
+    }
+  ],
+  "lifecycle": {
+    "add_house_cpu_avg_ms": 0.033,
+    "add_sprite_cpu_avg_ms": 0.042,
+    "add_sprite_cpu_max_ms": 0.157,
+    "added_houses": 2,
+    "added_sprites": 30,
+    "after_add_visible": 356,
+    "after_move_visible": 356,
+    "double_remove_returns_false": true,
+    "final_casters_live": 1033,
+    "final_grid_cells": 53,
+    "final_visible": 341,
+    "grid_mismatch_added": 0,
+    "grid_mismatch_final": 0,
+    "grid_mismatch_initial": 0,
+    "grid_mismatch_moved": 0,
+    "initial_visible": 324,
+    "move_update_cpu_avg_ms": 0.015,
+    "moved_houses": 1,
+    "moved_sprites": 8,
+    "remove_cpu_avg_ms": 0.006,
+    "removed_count": 18,
+    "removed_ids": [
+      "dyn-s-0",
+      "dyn-s-1",
+      "dyn-s-2",
+      "dyn-s-3",
+      "dyn-s-4",
+      "dyn-s-5",
+      "dyn-s-6",
+      "dyn-s-7",
+      "dyn-s-8",
+      "dyn-s-9",
+      "dyn-s-10",
+      "dyn-s-11",
+      "dyn-h-1",
+      "m8-0",
+      "m8-10",
+      "m8-100",
+      "m8-200",
+      "house-0"
+    ],
+    "scene": "village z0.5 afternoon",
+    "zoom": 0.5
+  },
+  "m8_houses": 12,
+  "m8_pan": {
+    "avg_frame_ms": 1.98,
+    "camera_center": [
+      -100.0,
+      -820.0
+    ],
+    "est_fps": 505.2,
+    "grid_candidates_avg": 393.1,
+    "grid_mismatch_max": 0,
+    "label": "m8-pan-z050-60f",
+    "max_frame_ms": 3.24,
+    "min_frame_ms": 1.38,
+    "mode": "pan:set_camera+redraw",
+    "p50_frame_ms": 1.97,
+    "p95_frame_ms": 2.7,
+    "set_camera_cpu_avg_ms": 0.95,
+    "set_camera_cpu_max_ms": 1.57,
+    "visible_casters_max": 340,
+    "visible_casters_min": 263,
+    "zoom": 0.5
+  },
+  "m8_sprites": 1007,
+  "m8_sun_sweep": {
+    "casters": 1019,
+    "grid_mismatch_max": 0,
+    "label": "m8-sun-switch-12x-z050",
+    "redraw_e2e_avg_ms": 5.53,
+    "redraw_e2e_max_ms": 5.89,
+    "set_sun_cpu_avg_ms": 3.66,
+    "set_sun_cpu_max_ms": 3.88,
+    "visible_casters": 324,
+    "visible_max": 327,
+    "visible_min": 324,
+    "zoom": 0.5
+  },
+  "measured_frames": 90,
+  "perf": [
+    {
+      "avg_frame_ms": 0.51,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 1019,
+      "cells_touched": 54,
+      "culled_casters": 0,
+      "culling": true,
+      "draw_calls": 657,
+      "est_fps": 1943.3,
+      "grid_candidates": 1019,
+      "grid_cells": 53,
+      "label": "m8-overview-z025-dyn",
+      "max_frame_ms": 2.47,
+      "min_frame_ms": 0.36,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.39,
+      "p95_frame_ms": 1.83,
+      "rect_area_mpx": 5.881,
+      "visible_casters": 1019,
+      "world_view": [
+        4096.0,
+        2304.0
+      ],
+      "zoom": 0.25
+    },
+    {
+      "avg_frame_ms": 24.22,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 1019,
+      "cells_touched": 0,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1676,
+      "est_fps": 41.3,
+      "grid_candidates": 1019,
+      "grid_cells": 53,
+      "label": "m8-overview-z025-full",
+      "max_frame_ms": 24.4,
+      "min_frame_ms": 24.07,
+      "mode": "full",
+      "p50_frame_ms": 24.22,
+      "p95_frame_ms": 24.35,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        4096.0,
+        2304.0
+      ],
+      "zoom": 0.25
+    },
+    {
+      "avg_frame_ms": 0.51,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "cells_touched": 20,
+      "culled_casters": 695,
+      "culling": true,
+      "draw_calls": 178,
+      "est_fps": 1974.9,
+      "grid_candidates": 489,
+      "grid_cells": 53,
+      "label": "m8-village-z050-dyn",
+      "max_frame_ms": 2.92,
+      "min_frame_ms": 0.3,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.66,
+      "rect_area_mpx": 1.607,
+      "visible_casters": 324,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 24.07,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "cells_touched": 0,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1197,
+      "est_fps": 41.5,
+      "grid_candidates": 1019,
+      "grid_cells": 53,
+      "label": "m8-village-z050-full",
+      "max_frame_ms": 24.4,
+      "min_frame_ms": 23.66,
+      "mode": "full",
+      "p50_frame_ms": 24.04,
+      "p95_frame_ms": 24.31,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 0.53,
+      "camera_center": [
+        120.0,
+        120.0
+      ],
+      "casters": 1019,
+      "cells_touched": 15,
+      "culled_casters": 715,
+      "culling": true,
+      "draw_calls": 163,
+      "est_fps": 1879.7,
+      "grid_candidates": 515,
+      "grid_cells": 53,
+      "label": "m8-river-z050-dyn",
+      "max_frame_ms": 2.79,
+      "min_frame_ms": 0.32,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.36,
+      "p95_frame_ms": 2.56,
+      "rect_area_mpx": 1.55,
+      "visible_casters": 304,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 24.11,
+      "camera_center": [
+        120.0,
+        120.0
+      ],
+      "casters": 1019,
+      "cells_touched": 0,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1182,
+      "est_fps": 41.5,
+      "grid_candidates": 1019,
+      "grid_cells": 53,
+      "label": "m8-river-z050-full",
+      "max_frame_ms": 24.37,
+      "min_frame_ms": 23.87,
+      "mode": "full",
+      "p50_frame_ms": 24.13,
+      "p95_frame_ms": 24.23,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 0.47,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "cells_touched": 6,
+      "culled_casters": 952,
+      "culling": true,
+      "draw_calls": 42,
+      "est_fps": 2117.8,
+      "grid_candidates": 204,
+      "grid_cells": 53,
+      "label": "m8-village-z100-dyn",
+      "max_frame_ms": 2.81,
+      "min_frame_ms": 0.3,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.42,
+      "rect_area_mpx": 0.261,
+      "visible_casters": 67,
+      "world_view": [
+        1024.0,
+        576.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "avg_frame_ms": 23.83,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "cells_touched": 0,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1061,
+      "est_fps": 42.0,
+      "grid_candidates": 1019,
+      "grid_cells": 53,
+      "label": "m8-village-z100-full",
+      "max_frame_ms": 23.97,
+      "min_frame_ms": 23.7,
+      "mode": "full",
+      "p50_frame_ms": 23.84,
+      "p95_frame_ms": 23.94,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        1024.0,
+        576.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "avg_frame_ms": 0.89,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 16304,
+      "cells_touched": 20,
+      "culled_casters": 15980,
+      "culling": true,
+      "draw_calls": 178,
+      "est_fps": 1129.1,
+      "grid_candidates": 489,
+      "grid_cells": 623,
+      "label": "stress16k-z050-dyn",
+      "max_frame_ms": 1.41,
+      "min_frame_ms": 0.7,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.82,
+      "p95_frame_ms": 1.27,
+      "rect_area_mpx": 1.607,
+      "visible_casters": 324,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 0.92,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 16304,
+      "cells_touched": 6,
+      "culled_casters": 16237,
+      "culling": true,
+      "draw_calls": 42,
+      "est_fps": 1086.5,
+      "grid_candidates": 204,
+      "grid_cells": 623,
+      "label": "stress16k-z100-dyn",
+      "max_frame_ms": 1.73,
+      "min_frame_ms": 0.63,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 0.89,
+      "p95_frame_ms": 1.34,
+      "rect_area_mpx": 0.261,
+      "visible_casters": 67,
+      "world_view": [
+        1024.0,
+        576.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "avg_frame_ms": 1.08,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 16304,
+      "cells_touched": 54,
+      "culled_casters": 15726,
+      "culling": true,
+      "draw_calls": 346,
+      "est_fps": 923.8,
+      "grid_candidates": 784,
+      "grid_cells": 623,
+      "label": "stress16k-z025-dyn",
+      "max_frame_ms": 1.94,
+      "min_frame_ms": 0.81,
+      "mode": "dyn-ondemand-grid",
+      "p50_frame_ms": 1.0,
+      "p95_frame_ms": 1.8,
+      "rect_area_mpx": 2.936,
+      "visible_casters": 578,
+      "world_view": [
+        4096.0,
+        2304.0
+      ],
+      "zoom": 0.25
+    }
+  ],
+  "schema": "p2z39-grid-lifecycle-v1",
+  "status": "CANDIDATE / real M8 + 4x4 tiled M8 stress, zoom test, not art assets",
+  "stress": {
+    "build_ms_including_actors": 647,
+    "casters": 16304,
+    "grid_cells": 623,
+    "pan": {
+      "avg_frame_ms": 4.14,
+      "camera_center": [
+        -100.0,
+        -820.0
+      ],
+      "est_fps": 241.4,
+      "grid_candidates_avg": 393.1,
+      "grid_mismatch_max": 0,
+      "label": "stress16k-pan-z050-60f",
+      "max_frame_ms": 6.01,
+      "min_frame_ms": 3.15,
+      "mode": "pan:set_camera+redraw",
+      "p50_frame_ms": 4.04,
+      "p95_frame_ms": 5.17,
+      "set_camera_cpu_avg_ms": 1.4,
+      "set_camera_cpu_max_ms": 2.19,
+      "visible_casters_max": 340,
+      "visible_casters_min": 263,
+      "zoom": 0.5
+    },
+    "sun": {
+      "casters": 16304,
+      "grid_mismatch_max": 0,
+      "label": "stress16k-sun-switch-12x-z050",
+      "redraw_e2e_avg_ms": 39.59,
+      "redraw_e2e_max_ms": 40.46,
+      "set_sun_cpu_avg_ms": 36.25,
+      "set_sun_cpu_max_ms": 37.07,
+      "visible_casters": 324,
+      "visible_max": 327,
+      "visible_min": 324,
+      "zoom": 0.5
+    },
+    "tile_size": [
+      4096,
+      2304
+    ],
+    "tiles": [
+      4,
+      4
+    ],
+    "world_origin": [
+      -2048,
+      -1152
+    ],
+    "world_size": [
+      16384,
+      9216
+    ],
+    "z025_check": {
+      "candidates": 784,
+      "casters": 16304,
+      "cells_touched": 54,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z025",
+      "visible": 578
+    },
+    "z050_check": {
+      "candidates": 489,
+      "casters": 16304,
+      "cells_touched": 20,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z050",
+      "visible": 324
+    },
+    "z100_check": {
+      "candidates": 204,
+      "casters": 16304,
+      "cells_touched": 6,
+      "grid_cells": 623,
+      "mismatch": 0,
+      "phase": "stress16k-z100",
+      "visible": 67
+    }
+  },
+  "view": [
+    1024,
+    576
+  ],
+  "vsync": "disabled",
+  "warmup_frames": 20,
+  "world_origin": [
+    -2048,
+    -1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ]
+}

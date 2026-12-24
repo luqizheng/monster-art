@@ -1,0 +1,276 @@
+{
+ "probe": "p2z37-m8-backfill",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/project.godot",
+   "sha256": "8019ac2f2c57b9d55b6265d223b4817293011c7cbf378a7c8a1c55f5d29941b0",
+   "bytes": 748
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/main.gd",
+   "sha256": "c40a9ec226f14f519fb40ea958f5857981aa76d59ecc8f630e0bc7ebb0184e5d",
+   "bytes": 16160
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/shadow_sun_pipeline.gd",
+   "sha256": "cfa2a4faca10f615978279cbb86f8c09ca7b3423b1700be2a9b29099ab4521fc",
+   "bytes": 15374
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/sprite_shadow_coverage_dyn.gdshader",
+   "sha256": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+   "bytes": 2730
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/hero_shadow_coverage_dyn.gdshader",
+   "sha256": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+   "bytes": 2506
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/sprite_shadow_coverage_full.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/hero_shadow_coverage_full.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/shadow_composite.gdshader",
+   "sha256": "bfcaf3be15e72a4c6cea1a25d2856aafd144856ad60e81b849d3ef687fa582ab",
+   "bytes": 1870
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/village-layout.json",
+   "sha256": "8a3748c6df64ddd0f02ce5587814688319818986dab343acdd69b2dc58d15ff2",
+   "bytes": 11200
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/forest-layout.json",
+   "sha256": "5766341bf34daade9933387bf31c67c4fac44c5d854ae45f276b586b4ee8f015",
+   "bytes": 193259
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/hero-shadowless-plaster-tile-wing.png",
+   "sha256": "030d3156935f72f00c61a54ea2f22e4197072b6ef3921e4cc59b03887d05c153",
+   "bytes": 1942188
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/hero-shadowless-plaster-tile.png",
+   "sha256": "122bec474938b913fe4a94fa3cb43e497c7dae1a8a51bc5e4bf4de60c1f9c7c7",
+   "bytes": 1872106
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/hero-shadowless-stone-shingle.png",
+   "sha256": "8f7b0eee9cd8e82c3adb38074370ee09a3a10df5145bd1c9b54318c22bdd03c8",
+   "bytes": 1805122
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/hero-shadowless-timber-thatch.png",
+   "sha256": "f7f0b7b7bf1be917febfd1b0ca90c1fcc559ee33353961b2898b113ecac806c4",
+   "bytes": 1926000
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-bush-3q-d-game-36px-warm.png",
+   "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e",
+   "bytes": 3445
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-reed-cattail-a-game-34px-warm.png",
+   "sha256": "358ef19330d65f982cd826677184fb4e7e9b02de1a0ff0fe6b5d506008f76ba5",
+   "bytes": 4255
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/l3-tree-conifer-3q-b-game-60px-warm.png",
+   "sha256": "bf06e0b13053b74b3a96a940cdab0e7993c6001a34279aea6f8b0fcc60371c81",
+   "bytes": 6462
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/terrain_proxy_4096x2304.png",
+   "sha256": "bd4a4d5f5e3da7d7efeb076439a8c0c4be8eac86141ccd6a74c3b32838b03215",
+   "bytes": 12546795
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/water_mask_1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  },
+  {
+   "path": "harness/godot-harness-p2z37-m8-backfill/textures/water_mask_2048x1152.png",
+   "sha256": "5f76b0b835bfeb037cd8a2e549168f640ad48403559e3fb530656d4e84696e58",
+   "bytes": 135761
+  },
+  {
+   "path": "harness/p2z37_review_sheet.py",
+   "sha256": "b28fc3670ff0b7f02026fbc1a3a8be63d84ec9863b46e78eda3317508d7ad074",
+   "bytes": 7757
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/README.md",
+   "sha256": "c7c8189970b23606ba79ea0793f3250cceaa5ef24e9480693c7f12af80124d97",
+   "bytes": 8379
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-equivalence.json",
+   "sha256": "22e63af45039bf69b4c207fd842a5d8d18dfbcd743df71a58413930bf8746523",
+   "bytes": 1930
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-perf-results.json",
+   "sha256": "94f28bae7124e165480c01ff27061c8548a6c25d79f9ebea1a2a6a06fd15b3d9",
+   "bytes": 3896
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-sun-sheet.png",
+   "sha256": "7ef9094b933d1e841e5bbecd35cb24529ddb718be09983e8486bce0b97b4adfe",
+   "bytes": 716922
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-cameras-sheet.png",
+   "sha256": "c11ac5ef115a34df37c0d75334e0f817c3f50e95e1304546ff1cc1ff7803edde",
+   "bytes": 1054531
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-water-cut-sheet.png",
+   "sha256": "2e8fe5314b007f6ed18fee6f3c9bfbcf9345f8855e08e64039f6296713c1176f",
+   "bytes": 477298
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-afternoon-full.png",
+   "sha256": "71866bfac6421eebf53786bf61b76abbf04698fc06a1bfcb4b81cccae1cd02e5",
+   "bytes": 698131
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-afternoon-dyn.png",
+   "sha256": "53bb1088200abddb6d1a23e735721e12cecbf4f421a522e31727e19a4316f49e",
+   "bytes": 698135
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-noon-full.png",
+   "sha256": "85fd0c59db7d616dde39bebc93244bed6bcd41c6d7855a54861ffc4a9827c18d",
+   "bytes": 696091
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-noon-dyn.png",
+   "sha256": "09f194d6497f1865fa0188342d84899b1e4c18ba35f51c968aaa9ec2454ec093",
+   "bytes": 696091
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-evening-full.png",
+   "sha256": "0b505073a967a3c5bd5d52830f093ef86ce9f1eafa9f7d2a8fa7361f2efc6632",
+   "bytes": 699871
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-village-evening-dyn.png",
+   "sha256": "8d2c7f53f2f0643da8498096a1ee4efca8da86e259a0d052eba41404afabf813",
+   "bytes": 699872
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-river-bank-afternoon-full.png",
+   "sha256": "2f349696370b93bcaab404b20e838013288a6f5e6d3652ce1098d533a5b9447e",
+   "bytes": 890480
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-river-bank-afternoon-dyn.png",
+   "sha256": "1160b61f5f68c24de8351681fc4321a938bbbd01448e3c10c29968d0bb051a6e",
+   "bytes": 890449
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-river-bank-afternoon-dyn-wateroff.png",
+   "sha256": "31f82547c39db0117e5759a7820add8e230f0764ae958f4277d8bc2245affafe",
+   "bytes": 891825
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-river-bank-evening-full.png",
+   "sha256": "092dbf10e0f3efc7746f7a8466e0a0135dd2af33692d6444af342dd2745d2125",
+   "bytes": 892434
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-river-bank-evening-dyn.png",
+   "sha256": "c93ddc37a5e852cba7c01767f55e316c5e46c220cdf6348f969b54e880468579",
+   "bytes": 892429
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-field-upper-afternoon-full.png",
+   "sha256": "978e7265b9eb28428f007a86b1139d52be8d60dbdc0dfea3d00cb8977c72f8ec",
+   "bytes": 677413
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-field-upper-afternoon-dyn.png",
+   "sha256": "c8748559152fad1f2041080022517f6604a777eb1cbecc67714c48aaaba5465e",
+   "bytes": 677417
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-forest-east-afternoon-full.png",
+   "sha256": "d19f3bf4ab92b7b5ef6adb2e301f36c38baafbc9911d82145b93b2dec1b5ab52",
+   "bytes": 943765
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-forest-east-afternoon-dyn.png",
+   "sha256": "7424ad2a0ff5eabc68c235c976961258c8f91d38012b1d4e50cab8e7f167ea1b",
+   "bytes": 943760
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-pan-end-full.png",
+   "sha256": "e0e9e37c05eabbc4358017bd6596eead08cc0404144c03fa3d2aadff0d3e05a3",
+   "bytes": 798672
+  },
+  {
+   "path": "validation/buildings-p2z37-m8-backfill/p2z37-pan-end-dyn.png",
+   "sha256": "f44c756e0e8906065f00b883761677fdc58fd3ee3c47a5fcd21e5cbf1052f7e1",
+   "bytes": 798673
+  }
+ ]
+}

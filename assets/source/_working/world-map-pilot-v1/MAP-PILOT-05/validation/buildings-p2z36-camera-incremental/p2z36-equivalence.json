@@ -1,0 +1,62 @@
+{
+ "schema": "p2z36-equivalence-v1",
+ "status": "CANDIDATE",
+ "cases": {
+  "world-cam0": {
+   "changed_pixels": 46,
+   "changed_pct": 0.0078,
+   "gt2_pixels": 8,
+   "max_channel_diff": 5,
+   "mean_diff_on_changed": 1.57
+  },
+  "world-cam1": {
+   "changed_pixels": 14,
+   "changed_pct": 0.0024,
+   "gt2_pixels": 0,
+   "max_channel_diff": 1,
+   "mean_diff_on_changed": 1.0
+  },
+  "world-cam2": {
+   "changed_pixels": 0,
+   "changed_pct": 0.0,
+   "gt2_pixels": 0,
+   "max_channel_diff": 0,
+   "mean_diff_on_changed": 0.0
+  },
+  "world-pan-end": {
+   "changed_pixels": 36,
+   "changed_pct": 0.0061,
+   "gt2_pixels": 9,
+   "max_channel_diff": 5,
+   "mean_diff_on_changed": 1.83
+  },
+  "village-incremental-vs-fresh-afternoon": {
+   "changed_pixels": 0,
+   "changed_pct": 0.0,
+   "gt2_pixels": 0,
+   "max_channel_diff": 0,
+   "mean_diff_on_changed": 0.0
+  },
+  "village-incremental-vs-full-afternoon": {
+   "changed_pixels": 3,
+   "changed_pct": 0.0005,
+   "gt2_pixels": 0,
+   "max_channel_diff": 1,
+   "mean_diff_on_changed": 1.0
+  },
+  "village-incremental-vs-fresh-evening": {
+   "changed_pixels": 0,
+   "changed_pct": 0.0,
+   "gt2_pixels": 0,
+   "max_channel_diff": 0,
+   "mean_diff_on_changed": 0.0
+  },
+  "village-incremental-vs-full-evening": {
+   "changed_pixels": 7,
+   "changed_pct": 0.0012,
+   "gt2_pixels": 0,
+   "max_channel_diff": 1,
+   "mean_diff_on_changed": 1.0
+  }
+ }
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "monster-sun-shadow-meta-v1",
+  "status": "CANDIDATE",
+  "not_approved": true,
+  "source": "MAP-PILOT-05 p2z30-p2z39 shadow probes (godot-harness-p2z39-grid-lifecycle main.gd META; house params = pipeline constants)",
+  "notes": [
+    "CANDIDATE metadata only; not an approved art asset or final art-direction decision.",
+    "anchor = ground contact / root point in texture pixels (origin top-left, +x right, +y down); pipeline derives root_canvas = tex_size * 0.5 - anchor.",
+    "file = probe texture filename under godot-harness-*/textures/ (reference only; add_sprite takes the texture path separately).",
+    "meta_status=proxy_candidate means no dedicated shadow META was finalized; same-family parameters are used as proxy (p2z37 README).",
+    "House parameters are compiled into sun_shadow_world.gd constants; the house block here is an audit mirror (changing it does not change the pipeline yet).",
+    "Trees/bushes/rocks are still 31-degree candidate sprites; whether to unify them to 40-degree with buildings is OPEN."
+  ],
+  "sprites": {
+    "l3-tree-broadleaf-3q-b": {
+      "file": "l3-tree-broadleaf-3q-b-game-64px-warm.png",
+      "anchor": [1.7, -31.0],
+      "strength": 0.95,
+      "sigma_f": 0.12,
+      "taper": 0.30,
+      "cx_f": 0.34,
+      "cy_f": 0.10,
+      "meta_status": "candidate"
+    },
+    "l3-tree-broadleaf-3q-c": {
+      "file": "l3-tree-broadleaf-3q-c-game-68px-warm.png",
+      "anchor": [-1.5, -31.0],
+      "strength": 0.95,
+      "sigma_f": 0.12,
+      "taper": 0.30,
+      "cx_f": 0.34,
+      "cy_f": 0.10,
+      "meta_status": "candidate"
+    },
+    "l3-tree-conifer-3q-a": {
+      "file": "l3-tree-conifer-3q-a-game-64px-warm.png",
+      "anchor": [0.8, -31.0],
+      "strength": 0.95,
+      "sigma_f": 0.12,
+      "taper": 0.30,
+      "cx_f": 0.34,
+      "cy_f": 0.10,
+      "meta_status": "candidate"
+    },
+    "l3-tree-conifer-3q-b": {
+      "file": "l3-tree-conifer-3q-b-game-60px-warm.png",
+      "anchor": [1.6, -28.5],
+      "strength": 0.95,
+      "sigma_f": 0.12,
+      "taper": 0.30,
+      "cx_f": 0.34,
+      "cy_f": 0.10,
+      "meta_status": "proxy_candidate"
+    },
+    "l3-forest-cluster-3q-c": {
+      "file": "l3-forest-cluster-3q-c-game-144px-warm.png",
+      "anchor": [-0.5, -58.5],
+      "strength": 0.95,
+      "sigma_f": 0.09,
+      "taper": 0.30,
+      "cx_f": 0.34,
+      "cy_f": 0.10,
+      "meta_status": "candidate"
+    },
+    "l3-bush-3q-e": {
+      "file": "l3-bush-3q-e-game-32px-warm.png",
+      "anchor": [1.0, -9.5],
+      "strength": 0.62,
+      "sigma_f": 0.18,
+      "taper": 0.20,
+      "cx_f": 0.12,
+      "cy_f": 0.03,
+      "meta_status": "candidate"
+    },
+    "l3-bush-3q-d": {
+      "file": "l3-bush-3q-d-game-36px-warm.png",
+      "anchor": [0.1, -13.5],
+      "strength": 0.62,
+      "sigma_f": 0.18,
+      "taper": 0.20,
+      "cx_f": 0.12,
+      "cy_f": 0.03,
+      "meta_status": "proxy_candidate"
+    },
+    "l3-rock-scree-3q-b": {
+      "file": "l3-rock-scree-3q-b-game-50px.png",
+      "anchor": [2.7, -14.0],
+      "strength": 0.50,
+      "sigma_f": 0.16,
+      "taper": 0.15,
+      "cx_f": 0.12,
+      "cy_f": 0.03,
+      "meta_status": "candidate"
+    },
+    "l3-reed-bundle-a": {
+      "file": "l3-reed-bundle-a-game-30px-warm.png",
+      "anchor": [0.0, 0.0],
+      "strength": 0.62,
+      "sigma_f": 0.18,
+      "taper": 0.20,
+      "cx_f": 0.12,
+      "cy_f": 0.03,
+      "meta_status": "candidate"
+    },
+    "l3-reed-cattail-a": {
+      "file": "l3-reed-cattail-a-game-34px-warm.png",
+      "anchor": [0.0, 0.0],
+      "strength": 0.62,
+      "sigma_f": 0.18,
+      "taper": 0.20,
+      "cx_f": 0.12,
+      "cy_f": 0.03,
+      "meta_status": "proxy_candidate"
+    }
+  },
+  "house": {
+    "half_size": [17.0, 12.0],
+    "yaw": 0.45,
+    "contact_len": 3.6,
+    "cast_len": 10.2,
+    "inflate_contact": 0.9,
+    "inflate_cast": 0.3,
+    "feather": 2.8,
+    "strength": 0.95,
+    "cast_level": 0.74,
+    "house_k": 0.03022,
+    "px_per_unit_at_k1": 21.6
+  },
+  "sun_presets": {
+    "afternoon": {"az": 27.0, "elev": 54.0},
+    "noon": {"az": 65.0, "elev": 72.0},
+    "evening": {"az": 14.0, "elev": 44.0}
+  },
+  "constants": {
+    "ground_y": 0.766044,
+    "cal_k": 0.90,
+    "base_k": 0.653,
+    "squash_y": 0.72,
+    "unified_tint": [0.43, 0.47, 0.50],
+    "min_elev_deg": 8.0,
+    "min_zoom": 0.05,
+    "max_zoom": 8.0,
+    "grid_cell_world_px": 512.0,
+    "soft_knee": 0.86,
+    "soft_ceil": 0.92,
+    "soft_len": 0.50,
+    "water_cut_smoothstep": [0.10, 0.35]
+  }
+}

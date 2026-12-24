@@ -1,0 +1,271 @@
+{
+ "probe": "p2z39-grid-lifecycle",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/project.godot",
+   "sha256": "8019ac2f2c57b9d55b6265d223b4817293011c7cbf378a7c8a1c55f5d29941b0",
+   "bytes": 748
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/main.gd",
+   "sha256": "1545cf258597d961923f16e43a289318c128fd52cac4c5a8ee5f5d98b6bfa06a",
+   "bytes": 32245
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/shadow_sun_pipeline.gd",
+   "sha256": "8ea43f4a315944435d7a782b8fb8a227fd940287c5562b692a4f2504671501ba",
+   "bytes": 21394
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/sprite_shadow_coverage_dyn.gdshader",
+   "sha256": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+   "bytes": 2730
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/hero_shadow_coverage_dyn.gdshader",
+   "sha256": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+   "bytes": 2506
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/sprite_shadow_coverage_full.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/hero_shadow_coverage_full.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/shadow_composite.gdshader",
+   "sha256": "bfcaf3be15e72a4c6cea1a25d2856aafd144856ad60e81b849d3ef687fa582ab",
+   "bytes": 1870
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/village-layout.json",
+   "sha256": "8a3748c6df64ddd0f02ce5587814688319818986dab343acdd69b2dc58d15ff2",
+   "bytes": 11200
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/forest-layout.json",
+   "sha256": "5766341bf34daade9933387bf31c67c4fac44c5d854ae45f276b586b4ee8f015",
+   "bytes": 193259
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/hero-shadowless-plaster-tile-wing.png",
+   "sha256": "030d3156935f72f00c61a54ea2f22e4197072b6ef3921e4cc59b03887d05c153",
+   "bytes": 1942188
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/hero-shadowless-plaster-tile.png",
+   "sha256": "122bec474938b913fe4a94fa3cb43e497c7dae1a8a51bc5e4bf4de60c1f9c7c7",
+   "bytes": 1872106
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/hero-shadowless-stone-shingle.png",
+   "sha256": "8f7b0eee9cd8e82c3adb38074370ee09a3a10df5145bd1c9b54318c22bdd03c8",
+   "bytes": 1805122
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/hero-shadowless-timber-thatch.png",
+   "sha256": "f7f0b7b7bf1be917febfd1b0ca90c1fcc559ee33353961b2898b113ecac806c4",
+   "bytes": 1926000
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-bush-3q-d-game-36px-warm.png",
+   "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e",
+   "bytes": 3445
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-reed-cattail-a-game-34px-warm.png",
+   "sha256": "358ef19330d65f982cd826677184fb4e7e9b02de1a0ff0fe6b5d506008f76ba5",
+   "bytes": 4255
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/l3-tree-conifer-3q-b-game-60px-warm.png",
+   "sha256": "bf06e0b13053b74b3a96a940cdab0e7993c6001a34279aea6f8b0fcc60371c81",
+   "bytes": 6462
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/terrain_proxy_4096x2304.png",
+   "sha256": "bd4a4d5f5e3da7d7efeb076439a8c0c4be8eac86141ccd6a74c3b32838b03215",
+   "bytes": 12546795
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/water_mask_1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  },
+  {
+   "path": "harness/godot-harness-p2z39-grid-lifecycle/textures/water_mask_2048x1152.png",
+   "sha256": "5f76b0b835bfeb037cd8a2e549168f640ad48403559e3fb530656d4e84696e58",
+   "bytes": 135761
+  },
+  {
+   "path": "harness/p2z39_review_sheet.py",
+   "sha256": "e54e52ec2739c183ccff0bf3d49f29d1125f61220eed653732a668fc31fd555f",
+   "bytes": 8031
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/README.md",
+   "sha256": "8b8a7c81330691328f3730b903e3f218be0d56a8bb635bf984c6f1f83ecb7251",
+   "bytes": 11623
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-equivalence.json",
+   "sha256": "0a3cf6d821a4a0aae51c1cdda6d02e1b5315d988a95c6f6d456f741fbb35b589",
+   "bytes": 3241
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-perf-results.json",
+   "sha256": "2b85612873cd8d1e29fe7df3d4fa9f1612e0b77cc8ba6b5c3c2efee1787dfb04",
+   "bytes": 14407
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-grid-lifecycle-sheet.png",
+   "sha256": "b9a3ff8b9f4b3fd8d335da04c211f9ed89878c6627a60d410c4528e8dde680e3",
+   "bytes": 880796
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-regression-sheet.png",
+   "sha256": "f574620614565ae405c5beace1350febfe0bb9dc6a46440a1312c5a25f7b0ce2",
+   "bytes": 1143694
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-overview-z025-afternoon-full.png",
+   "sha256": "3aae0d44ee16b01002748d53270af4f61cc3190c12890ffb7c17fc378f9189d1",
+   "bytes": 1242687
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-overview-z025-afternoon-dyn.png",
+   "sha256": "c7900a444c51aec8cd0531d7ff1aaa35be4fc40954adeef6e7f4b1ac7f5d209a",
+   "bytes": 1242680
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z050-afternoon-full.png",
+   "sha256": "69864728e30e6e05d724dbe9143578f62886884f5a1554f66767be95cfa9606f",
+   "bytes": 952674
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z050-afternoon-dyn.png",
+   "sha256": "101db8b716bc8f53e7e2192210344e9586468a9a91c5e9968de01b6f69e4e51f",
+   "bytes": 952669
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z050-evening-full.png",
+   "sha256": "6d072edea8755d03ca834d6d35393179b8ce34a03cb4bb4aa4990ee5858fd8e1",
+   "bytes": 954004
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z050-evening-dyn.png",
+   "sha256": "6ee5fd7fe5c143090303a8f626cfbebb77d811b658de8aff9d02cc76b128f8f7",
+   "bytes": 954006
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-river-z050-afternoon-full.png",
+   "sha256": "d799afcfde027e12d53558c1ae1c24f50fa681256b873e5024e09cb07bb33b51",
+   "bytes": 1111525
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-river-z050-afternoon-dyn.png",
+   "sha256": "942bb406fd7518e1644a98bd092b22b292b2c5c6690e205d2df4ac02a07a5039",
+   "bytes": 1111525
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z100-afternoon-full.png",
+   "sha256": "785f796cd36dd3e0d5e41ed13eeba7253e8a033d69667f6c5582477fdf1ab2ad",
+   "bytes": 684832
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-village-z100-afternoon-dyn.png",
+   "sha256": "e48ec354d1ca6501aca90a94684a0016bfa86881d26deae6abb26e98d222167d",
+   "bytes": 684833
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-0-initial-dyn.png",
+   "sha256": "101db8b716bc8f53e7e2192210344e9586468a9a91c5e9968de01b6f69e4e51f",
+   "bytes": 952669
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-1-added-dyn.png",
+   "sha256": "784ad1fbd2a53edb02eabce15d1a766163684765d5af59fa1c4cb0bac89d98d3",
+   "bytes": 962451
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-2-moved-dyn.png",
+   "sha256": "9480202f04b7c751de12565493d40327db82291e8818f9e5ea0eb468355a96d7",
+   "bytes": 962402
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-3-final-dyn.png",
+   "sha256": "947d68549e3d4d798f924ce04c8879fc98978f65ed6a9f7912a978e6fb678975",
+   "bytes": 960065
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-3-final-rebuilt-dyn.png",
+   "sha256": "947d68549e3d4d798f924ce04c8879fc98978f65ed6a9f7912a978e6fb678975",
+   "bytes": 960065
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-lifecycle-3-final-rebuilt-full.png",
+   "sha256": "d7bb0814db8274a0e85a3f4086f11e8e5c5ce0fd71bd3ee2ce43c554fdd2f1de",
+   "bytes": 960072
+  },
+  {
+   "path": "validation/buildings-p2z39-grid-lifecycle/p2z39-stress-16k-z050-dyn.png",
+   "sha256": "5774fec12ced62a1133008cba65012c27f15c8c7df779ef7825671e53bc5dcc9",
+   "bytes": 953799
+  }
+ ]
+}

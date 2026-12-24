@@ -1,0 +1,261 @@
+{
+  "houses": 12,
+  "measured_frames": 90,
+  "pan": {
+    "avg_frame_ms": 1.89,
+    "camera_center": [
+      -100.0,
+      -820.0
+    ],
+    "est_fps": 530.5,
+    "label": "m8-pan-z050-60f",
+    "max_frame_ms": 3.27,
+    "min_frame_ms": 1.47,
+    "mode": "pan:set_camera+redraw",
+    "p50_frame_ms": 1.85,
+    "p95_frame_ms": 2.36,
+    "set_camera_cpu_avg_ms": 0.99,
+    "set_camera_cpu_max_ms": 1.61,
+    "visible_casters_max": 340,
+    "visible_casters_min": 263,
+    "zoom": 0.5
+  },
+  "perf": [
+    {
+      "avg_frame_ms": 24.23,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1676,
+      "est_fps": 41.3,
+      "label": "overview-z025-full",
+      "max_frame_ms": 24.77,
+      "min_frame_ms": 23.6,
+      "mode": "full",
+      "p50_frame_ms": 24.22,
+      "p95_frame_ms": 24.45,
+      "primitives": 4080,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        4096.0,
+        2304.0
+      ],
+      "zoom": 0.25
+    },
+    {
+      "avg_frame_ms": 0.5,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": true,
+      "draw_calls": 657,
+      "est_fps": 2019.8,
+      "label": "overview-z025-dyn-ondemand-cull",
+      "max_frame_ms": 2.35,
+      "min_frame_ms": 0.36,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.38,
+      "p95_frame_ms": 2.22,
+      "primitives": 2042,
+      "rect_area_mpx": 5.881,
+      "visible_casters": 1019,
+      "world_view": [
+        4096.0,
+        2304.0
+      ],
+      "zoom": 0.25
+    },
+    {
+      "avg_frame_ms": 23.97,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1197,
+      "est_fps": 41.7,
+      "label": "village-z050-full",
+      "max_frame_ms": 24.34,
+      "min_frame_ms": 23.72,
+      "mode": "full",
+      "p50_frame_ms": 23.97,
+      "p95_frame_ms": 24.08,
+      "primitives": 2674,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 0.49,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 695,
+      "culling": true,
+      "draw_calls": 178,
+      "est_fps": 2050.3,
+      "label": "village-z050-dyn-ondemand-cull",
+      "max_frame_ms": 2.91,
+      "min_frame_ms": 0.26,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.61,
+      "primitives": 636,
+      "rect_area_mpx": 1.607,
+      "visible_casters": 324,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 23.86,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1061,
+      "est_fps": 41.9,
+      "label": "village-z100-full",
+      "max_frame_ms": 24.06,
+      "min_frame_ms": 23.71,
+      "mode": "full",
+      "p50_frame_ms": 23.86,
+      "p95_frame_ms": 23.99,
+      "primitives": 2170,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        1024.0,
+        576.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "avg_frame_ms": 0.47,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 952,
+      "culling": true,
+      "draw_calls": 42,
+      "est_fps": 2134.0,
+      "label": "village-z100-dyn-ondemand-cull",
+      "max_frame_ms": 2.71,
+      "min_frame_ms": 0.25,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.34,
+      "p95_frame_ms": 2.37,
+      "primitives": 132,
+      "rect_area_mpx": 0.261,
+      "visible_casters": 67,
+      "world_view": [
+        1024.0,
+        576.0
+      ],
+      "zoom": 1.0
+    },
+    {
+      "avg_frame_ms": 24.08,
+      "camera_center": [
+        120.0,
+        120.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1182,
+      "est_fps": 41.5,
+      "label": "river-z050-full",
+      "max_frame_ms": 24.31,
+      "min_frame_ms": 23.91,
+      "mode": "full",
+      "p50_frame_ms": 24.09,
+      "p95_frame_ms": 24.19,
+      "primitives": 2652,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    },
+    {
+      "avg_frame_ms": 0.48,
+      "camera_center": [
+        120.0,
+        120.0
+      ],
+      "casters": 1019,
+      "culled_casters": 715,
+      "culling": true,
+      "draw_calls": 163,
+      "est_fps": 2069.7,
+      "label": "river-z050-dyn-ondemand-cull",
+      "max_frame_ms": 2.8,
+      "min_frame_ms": 0.26,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.33,
+      "primitives": 614,
+      "rect_area_mpx": 1.55,
+      "visible_casters": 304,
+      "world_view": [
+        2048.0,
+        1152.0
+      ],
+      "zoom": 0.5
+    }
+  ],
+  "schema": "p2z38-zoom-world-v1",
+  "status": "CANDIDATE / real M8 layout over proxy terrain, zoom test, not art assets",
+  "sun_sweep": {
+    "casters": 1019,
+    "label": "m8-sun-switch-12x-z025",
+    "redraw_e2e_avg_ms": 7.92,
+    "redraw_e2e_max_ms": 8.46,
+    "set_sun_cpu_avg_ms": 4.34,
+    "set_sun_cpu_max_ms": 4.71,
+    "zoom": 0.25
+  },
+  "terrain_proxy": "M7 stitch-offline-composite-2048x1152 + M7 water/road/field masks (water alpha matches shadow cut smoothstep 0.10..0.35) upscaled x2 LANCZOS to 4096x2304",
+  "view": [
+    1024,
+    576
+  ],
+  "vsync": "disabled",
+  "warmup_frames": 20,
+  "water_mask": "M7 water-mask-2048x1152.png mapped to world [-2048,-1152]+[4096,2304]",
+  "world_origin": [
+    -2048,
+    -1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "world_sprites": 1007
+}

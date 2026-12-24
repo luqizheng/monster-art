@@ -1,0 +1,126 @@
+{
+  "grid_checks": [
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-village-z050-afternoon",
+      "visible": 324
+    },
+    {
+      "candidates": 489,
+      "casters": 1021,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-smoke-added",
+      "visible": 326
+    },
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-smoke-removed",
+      "visible": 324
+    },
+    {
+      "candidates": 489,
+      "casters": 1019,
+      "cells_touched": 20,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-village-z050-evening",
+      "visible": 327
+    },
+    {
+      "candidates": 1019,
+      "casters": 1019,
+      "cells_touched": 54,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-overview-z025-afternoon",
+      "visible": 1019
+    },
+    {
+      "candidates": 515,
+      "casters": 1019,
+      "cells_touched": 15,
+      "grid_cells": 53,
+      "mismatch": 0,
+      "phase": "p2z40-river-z050-afternoon",
+      "visible": 304
+    }
+  ],
+  "measured_frames": 90,
+  "meta": {
+    "houses": 12,
+    "m8_layout_nodes": 1007,
+    "m8_nodes_covered": 1007,
+    "m8_unmapped": 0,
+    "meta_path": "res://sun_shadow/sprite_shadow_meta.json",
+    "meta_schema": "monster-sun-shadow-meta-v1",
+    "meta_status": "CANDIDATE",
+    "missing_keys": [],
+    "proxy_types": [
+      "l3-bush-3q-d",
+      "l3-reed-cattail-a",
+      "l3-tree-conifer-3q-b"
+    ],
+    "sprite_types": 10
+  },
+  "package_dir": "MAP-PILOT-05/runtime/sun_shadow",
+  "package_entry": "sun_shadow_world.gd (preload res://sun_shadow/sun_shadow_world.gd)",
+  "perf": {
+    "avg_frame_ms": 0.53,
+    "camera_center": [
+      -820.0,
+      -460.0
+    ],
+    "casters": 1019,
+    "cells_touched": 20,
+    "draw_calls": 178,
+    "est_fps": 1898.9,
+    "grid_candidates": 489,
+    "label": "p2z40-village-z050-dyn",
+    "max_frame_ms": 4.13,
+    "mode": "dyn-ondemand-grid",
+    "p50_frame_ms": 0.35,
+    "p95_frame_ms": 2.59,
+    "rect_area_mpx": 1.607,
+    "visible_casters": 324,
+    "zoom": 0.5
+  },
+  "schema": "p2z40-runtime-package-check-v1",
+  "smoke": {
+    "added_house_id": "smoke-house",
+    "added_sprite_id": "smoke-sprite",
+    "casters_after_add": 1021,
+    "casters_after_remove": 1019,
+    "double_remove_returns_false": true,
+    "grid_mismatch_added": 0,
+    "grid_mismatch_removed": 0,
+    "remove_house_ok": true,
+    "remove_sprite_ok": true,
+    "visible_after_add": 326,
+    "visible_after_remove": 324
+  },
+  "status": "CANDIDATE",
+  "view": [
+    1024,
+    576
+  ],
+  "vsync": "disabled",
+  "warmup_frames": 20,
+  "world_origin": [
+    -2048,
+    -1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ]
+}

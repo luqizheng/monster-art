@@ -1,0 +1,82 @@
+{
+  "schema": "p2z38-zoom-world-equivalence-v1",
+  "status": "CANDIDATE",
+  "method": "RGB pixelwise diff: full-screen reference vs dynamic bbox+ondemand+cull at same camera/zoom",
+  "cases": {
+    "overview-z025-afternoon": {
+      "changed_pixels": 74,
+      "changed_pct": 0.0125,
+      "gt2_pixels": 1,
+      "max_channel_diff": 4,
+      "mean_diff_on_changed": 1.14
+    },
+    "overview-z025-evening": {
+      "changed_pixels": 104,
+      "changed_pct": 0.0176,
+      "gt2_pixels": 3,
+      "max_channel_diff": 4,
+      "mean_diff_on_changed": 1.12
+    },
+    "village-z050-afternoon": {
+      "changed_pixels": 48,
+      "changed_pct": 0.0081,
+      "gt2_pixels": 3,
+      "max_channel_diff": 3,
+      "mean_diff_on_changed": 1.19
+    },
+    "village-z050-evening": {
+      "changed_pixels": 42,
+      "changed_pct": 0.0071,
+      "gt2_pixels": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 1.0
+    },
+    "village-z100-afternoon": {
+      "changed_pixels": 9,
+      "changed_pct": 0.0015,
+      "gt2_pixels": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 1.0
+    },
+    "river-z050-afternoon": {
+      "changed_pixels": 58,
+      "changed_pct": 0.0098,
+      "gt2_pixels": 3,
+      "max_channel_diff": 3,
+      "mean_diff_on_changed": 1.16
+    },
+    "pan-end": {
+      "changed_pixels": 26,
+      "changed_pct": 0.0044,
+      "gt2_pixels": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 1.0
+    },
+    "water-cut-river-z050": {
+      "changed_pixels": 2098,
+      "changed_pct": 0.3557,
+      "gt2_pixels": 1349,
+      "max_channel_diff": 55,
+      "mean_diff_on_changed": 18.56,
+      "bbox": [
+        231,
+        20,
+        706,
+        563
+      ]
+    },
+    "water-cut-overview-z025": {
+      "changed_pixels": 1761,
+      "changed_pct": 0.2986,
+      "gt2_pixels": 1219,
+      "max_channel_diff": 60,
+      "mean_diff_on_changed": 19.01,
+      "bbox": [
+        363,
+        0,
+        639,
+        575
+      ]
+    }
+  }
+}

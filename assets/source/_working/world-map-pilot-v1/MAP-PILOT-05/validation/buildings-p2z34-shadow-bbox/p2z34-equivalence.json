@@ -1,0 +1,42 @@
+{
+ "schema": "p2z34-equivalence-v1",
+ "status": "CANDIDATE",
+ "note": "full-screen p2z31 coverage shader vs bounded-quad bbox variant (same scene, same frame)",
+ "cases": {
+  "mapfit-760": {
+   "changed_pixels": 189,
+   "changed_pct": 0.032,
+   "gt2_pixels": 96,
+   "max_channel_diff": 34,
+   "mean_diff_on_changed": 6.03
+  },
+  "dense-100": {
+   "changed_pixels": 461,
+   "changed_pct": 0.078,
+   "gt2_pixels": 263,
+   "max_channel_diff": 52,
+   "mean_diff_on_changed": 7.65
+  },
+  "dense-300": {
+   "changed_pixels": 521,
+   "changed_pct": 0.088,
+   "gt2_pixels": 109,
+   "max_channel_diff": 34,
+   "mean_diff_on_changed": 2.38
+  },
+  "dense-600": {
+   "changed_pixels": 272,
+   "changed_pct": 0.046,
+   "gt2_pixels": 52,
+   "max_channel_diff": 30,
+   "mean_diff_on_changed": 1.98,
+   "vs_p2z33_unified": {
+    "changed_pixels": 272,
+    "changed_pct": 0.046,
+    "gt2_pixels": 52,
+    "max_channel_diff": 30,
+    "mean_diff_on_changed": 1.98
+   }
+  }
+ }
+}

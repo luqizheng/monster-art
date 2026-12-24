@@ -1,0 +1,211 @@
+{
+ "probe": "p2z36-camera-incremental",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/project.godot",
+   "sha256": "8019ac2f2c57b9d55b6265d223b4817293011c7cbf378a7c8a1c55f5d29941b0",
+   "bytes": 748
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/main.gd",
+   "sha256": "c008ae7396068c3a2c194c07bb19c5551905b0ceb0a5d0ccc8828cc234ce3a05",
+   "bytes": 19802
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/shadow_sun_pipeline.gd",
+   "sha256": "743be83df928c231936422e582dc042456cb0897b1220ba3dd15cdb4766827bd",
+   "bytes": 14870
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/sprite_shadow_coverage_dyn.gdshader",
+   "sha256": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+   "bytes": 2730
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/hero_shadow_coverage_dyn.gdshader",
+   "sha256": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+   "bytes": 2506
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/sprite_shadow_coverage_full.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/hero_shadow_coverage_full.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/shadow_composite.gdshader",
+   "sha256": "618b2aa792341b6537ce77047972b92bc61672134c24c94e70fae950fdc2987e",
+   "bytes": 1288
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/village-scale-layout.json",
+   "sha256": "9287db8d183c442375611d703924a1ecb8bf143d560491108e1797ffde598d26",
+   "bytes": 1323
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/forest-layout.json",
+   "sha256": "5766341bf34daade9933387bf31c67c4fac44c5d854ae45f276b586b4ee8f015",
+   "bytes": 193259
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/godot-harness-p2z36-camera-incremental/textures/water_mask_1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  },
+  {
+   "path": "harness/p2z36_review_sheet.py",
+   "sha256": "3ff01d655417976ecc0a24e37328890f3ddb22d05f296bad42eb00a82cd4a345",
+   "bytes": 5892
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/README.md",
+   "sha256": "056c5adad06df4d4f7760929833a50cca863abed9563ce7cf94a009e12ff6e63",
+   "bytes": 7162
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-equivalence.json",
+   "sha256": "3f01050c705a93673eb63322ba430240a88e8d8b07d90f8df03dd3c96377e7df",
+   "bytes": 1442
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-perf-results.json",
+   "sha256": "d123d9a4399f980cc2299b0def2e00b91437423a149ffeaaec1572898296ab9e",
+   "bytes": 3338
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cameras-sheet.png",
+   "sha256": "1ca01007645dc9f35c9e0c967f668e79f2b3eb4240bc47b8740d71279297ac86",
+   "bytes": 1050159
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-sheet.png",
+   "sha256": "5eb40ad425300e8c47bb86b4bf2ffd1cf610ea1dc4f6e79ea203bea35e2b5cf8",
+   "bytes": 549230
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam0-full.png",
+   "sha256": "f7f3cdd1267f3ce342869a7abe9afbc53c476ae4c38ebda6e44eb8b12bc678e5",
+   "bytes": 1114154
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam0-dyn.png",
+   "sha256": "69779381e38428e91b5fdb74d38862a85556ce24af041ff78faf6eb4ff8680c5",
+   "bytes": 1114164
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam1-full.png",
+   "sha256": "6dc546d48874ab76b41738abe95a618bfe1b1a2aa78587df534acb2fca5d6037",
+   "bytes": 1100923
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam1-dyn.png",
+   "sha256": "2aad425bf446c4cfb12c8e246758b5cf73a2a1fb7f6f8c195c5d2ff03f0ef3c6",
+   "bytes": 1100919
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam2-full.png",
+   "sha256": "c97adf57e2ea9b58944fe0bdb827c6fecd361ee6344d4097b305d0f2d4e76de6",
+   "bytes": 1022457
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-cam2-dyn.png",
+   "sha256": "c97adf57e2ea9b58944fe0bdb827c6fecd361ee6344d4097b305d0f2d4e76de6",
+   "bytes": 1022457
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-pan-end-dyn.png",
+   "sha256": "c13d9c371103278683d1c8f2b40745111782176bbe39d6676fd8c26b0c904340",
+   "bytes": 1108993
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-world-pan-end-full.png",
+   "sha256": "9c950afffec6b4b9169750a3f2ad8d690079e48b7148a3734cdc6cbdfaa8bdf2",
+   "bytes": 1108999
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-dyn-afternoon.png",
+   "sha256": "4d078f92390a891dc6f27097dbc49c2fb8cd522f46e7619e62b22fa41fa92419",
+   "bytes": 1027654
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-dyn-evening.png",
+   "sha256": "68abaf48d8f362d8efeea8cce6011382d8ebdae90506530b8dd1c2ed982a060b",
+   "bytes": 1027747
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-fresh-afternoon.png",
+   "sha256": "4d078f92390a891dc6f27097dbc49c2fb8cd522f46e7619e62b22fa41fa92419",
+   "bytes": 1027654
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-fresh-evening.png",
+   "sha256": "68abaf48d8f362d8efeea8cce6011382d8ebdae90506530b8dd1c2ed982a060b",
+   "bytes": 1027747
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-full-afternoon.png",
+   "sha256": "f654f0a39a3ba766bc83713eb724a673c2ee354c9c500eb4f729b3faeb055f54",
+   "bytes": 1027654
+  },
+  {
+   "path": "validation/buildings-p2z36-camera-incremental/p2z36-village-incremental-full-evening.png",
+   "sha256": "ff6006bd4db790621321d87594b31163537229497e567c50ad7ceb86c7ead6b3",
+   "bytes": 1027743
+  }
+ ]
+}

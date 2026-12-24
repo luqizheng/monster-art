@@ -1,0 +1,403 @@
+extends Node2D
+# p2z36 CANDIDATE: unified 2D sun-shadow pipeline v3.
+# Builds on p2z35 (exact sun-driven per-caster bbox + on-demand SubViewport) and adds:
+#  - world-space casting: caster positions/rects stay in world coords; a shadow_world Node2D is
+#    offset by -camera, so panning only re-evaluates visibility (no shader/root uniform churn).
+#  - viewport culling: off-screen caster rects are hidden; only visible rects draw.
+#  - incremental per-caster updates: update_sprite_transform(id,pos,scale,flip_x) /
+#    update_house_position(id,pos) recompute one caster's bbox in place and mark the buffer dirty
+#    (O(1) per moved object, no full-scene set_sun loop).
+# - use_bbox=false: full-screen reference quads (camera applied to root_px uniforms) for pixel diff.
+# Probe / candidate module. Not an approved asset.
+
+const SPRITE_DYN: Shader = preload("res://sprite_shadow_coverage_dyn.gdshader")
+const SPRITE_FULL: Shader = preload("res://sprite_shadow_coverage_full.gdshader")
+const HERO_DYN: Shader = preload("res://hero_shadow_coverage_dyn.gdshader")
+const HERO_FULL: Shader = preload("res://hero_shadow_coverage_full.gdshader")
+const COMPOSITE: Shader = preload("res://shadow_composite.gdshader")
+
+const GROUND_Y := 0.766044
+const CAL_K := 0.90
+const BASE_K := 0.653
+const PX_PER_UNIT_AT_K1 := 21.6
+const HOUSE_K := 0.03022
+const HOUSE_HALF_SIZE := Vector2(17.0, 12.0)
+const HOUSE_CONTACT_LEN := 3.6
+const HOUSE_CAST_LEN := 10.2
+const HOUSE_YAW := 0.45
+const HOUSE_INFLATE_CONTACT := 0.9
+const HOUSE_INFLATE_CAST := 0.3
+const HOUSE_FEATHER := 2.8
+const SQUASH_Y := 0.72
+const UNIFIED_TINT := Vector3(0.43, 0.47, 0.50)
+const MIN_ELEV_DEG := 8.0
+
+var view_w := 1024.0
+var view_h := 576.0
+var use_bbox := true
+var ondemand := true
+var water_cut := true
+var use_culling := true
+var camera := Vector2.ZERO
+var casters: Array = []
+var id_map: Dictionary = {}
+var sv: SubViewport
+var shadow_world: Node2D
+var comp: ColorRect
+var comp_mat: ShaderMaterial
+var tex_cache: Dictionary = {}
+var bbox_cache: Dictionary = {}
+var sun_az := 27.0
+var sun_elev := 54.0
+var sun_dir := Vector2(cos(deg_to_rad(27.0)), sin(deg_to_rad(27.0)))
+var shear := Vector2(0.583, 0.227)
+var len_scale := 1.0
+var total_rect_area_px := 0.0
+var visible_count := 0
+var culled_count := 0
+
+func configure(p_view: Vector2i, p_use_bbox: bool, p_ondemand: bool, p_water_cut: bool, p_water_mask_path: String) -> void:
+	view_w = float(p_view.x)
+	view_h = float(p_view.y)
+	use_bbox = p_use_bbox
+	ondemand = p_ondemand and use_bbox
+	water_cut = p_water_cut
+	sv = SubViewport.new()
+	sv.size = p_view
+	sv.transparent_bg = true
+	sv.disable_3d = true
+	sv.gui_disable_input = true
+	sv.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	if "use_hdr_2d" in sv:
+		sv.use_hdr_2d = true
+	add_child(sv)
+	shadow_world = Node2D.new()
+	shadow_world.name = "ShadowWorld"
+	sv.add_child(shadow_world)
+
+	comp = ColorRect.new()
+	comp.position = Vector2.ZERO
+	comp.size = Vector2(view_w, view_h)
+	comp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	comp_mat = ShaderMaterial.new()
+	comp_mat.shader = COMPOSITE
+	comp_mat.set_shader_parameter("shadow_buf", sv.get_texture())
+	if p_water_mask_path != "":
+		comp_mat.set_shader_parameter("water_mask", _load_tex(p_water_mask_path))
+	comp_mat.set_shader_parameter("rect_size", Vector2(view_w, view_h))
+	comp_mat.set_shader_parameter("apply_water_cut", water_cut)
+	comp_mat.set_shader_parameter("soft_knee", 0.86)
+	comp_mat.set_shader_parameter("soft_ceil", 0.92)
+	comp_mat.set_shader_parameter("soft_len", 0.50)
+	comp_mat.set_shader_parameter("strength", 1.0)
+	comp_mat.set_shader_parameter("tint", UNIFIED_TINT)
+	comp.material = comp_mat
+	comp.z_index = 1
+	add_child(comp)
+
+func _load_tex(abs_path: String) -> ImageTexture:
+	if tex_cache.has(abs_path):
+		return tex_cache[abs_path]
+	var img := Image.load_from_file(abs_path)
+	if img == null or img.is_empty():
+		push_error("load failed: " + abs_path)
+		return null
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	var tex := ImageTexture.create_from_image(img)
+	tex.set_meta("img_size", img.get_size())
+	tex_cache[abs_path] = tex
+	return tex
+
+func _alpha_support_bbox(img: Image) -> Rect2i:
+	var minx := img.get_width()
+	var miny := img.get_height()
+	var maxx := -1
+	var maxy := -1
+	for y in img.get_height():
+		for x in img.get_width():
+			if img.get_pixel(x, y).a > 0.002:
+				if x < minx: minx = x
+				if x > maxx: maxx = x
+				if y < miny: miny = y
+				if y > maxy: maxy = y
+	if maxx < 0:
+		return Rect2i(0, 0, 1, 1)
+	return Rect2i(minx, miny, maxx - minx + 1, maxy - miny + 1)
+
+func _new_rect(sh: Shader) -> Array:
+	var cr := ColorRect.new()
+	cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cr.position = Vector2.ZERO
+	cr.size = Vector2(view_w, view_h)
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	cr.material = mat
+	shadow_world.add_child(cr)
+	return [cr, mat]
+
+func add_sprite(info: Dictionary, abs_tex_path: String, caster_id: String = "") -> String:
+	var tex := _load_tex(abs_tex_path)
+	if tex == null:
+		return ""
+	var bb: Rect2i
+	if bbox_cache.has(abs_tex_path):
+		bb = bbox_cache[abs_tex_path]
+	else:
+		var raw := Image.load_from_file(abs_tex_path)
+		if raw.get_format() != Image.FORMAT_RGBA8:
+			raw.convert(Image.FORMAT_RGBA8)
+		bb = _alpha_support_bbox(raw)
+		bbox_cache[abs_tex_path] = bb
+	var ts := Vector2(tex.get_meta("img_size"))
+	var anchor: Vector2 = info["anchor"]
+	var root_canvas: Vector2 = ts * 0.5 - anchor
+	var root_px: Vector2 = info["pos"]
+	var sc: float = info["scale"]
+	var crown: float = float(bb.size.x)
+	var flip: bool = bool(info.get("flip_x", false))
+	var pair := _new_rect(SPRITE_DYN if use_bbox else SPRITE_FULL)
+	var cr := pair[0] as ColorRect
+	var mat := pair[1] as ShaderMaterial
+	mat.set_shader_parameter("sprite_tex", tex)
+	mat.set_shader_parameter("root_px", root_px)
+	mat.set_shader_parameter("scale", sc)
+	mat.set_shader_parameter("tex_size", ts)
+	mat.set_shader_parameter("root_canvas", root_canvas)
+	mat.set_shader_parameter("squash_y", SQUASH_Y)
+	mat.set_shader_parameter("crown_px", crown)
+	mat.set_shader_parameter("cx_f", info["cx_f"])
+	mat.set_shader_parameter("cy_f", info["cy_f"])
+	mat.set_shader_parameter("sigma_f", info["sigma_f"])
+	mat.set_shader_parameter("taper", info["taper"])
+	mat.set_shader_parameter("strength", info["strength"])
+	mat.set_shader_parameter("flip_x", flip)
+	# alpha support in texture-pixel coordinates, expanded by 1 px for bilinear edge support
+	var qx0: float = maxf(-root_canvas.x, float(bb.position.x) - 1.0 - root_canvas.x)
+	var qx1: float = minf(ts.x - root_canvas.x, float(bb.position.x + bb.size.x) + 1.0 - root_canvas.x)
+	var qy0: float = maxf(-root_canvas.y, float(bb.position.y) - 1.0 - root_canvas.y)
+	var qy1: float = minf(ts.y - root_canvas.y, float(bb.position.y + bb.size.y) + 1.0 - root_canvas.y)
+	var c := Vector2(float(info["cx_f"]), float(info["cy_f"])) * crown
+	var r: float = maxf(float(info["sigma_f"]) * crown, 0.6)
+	var cid := caster_id if caster_id != "" else "sprite-%d" % casters.size()
+	casters.append({
+		"id": cid, "kind": "sprite", "cr": cr, "mat": mat, "root": root_px, "scale": sc,
+		"c": c, "r": r, "qx0": qx0, "qx1": qx1, "qy0": qy0, "qy1": qy1, "flip": flip,
+		"world_rect": Rect2(), "vis_area": 0.0,
+	})
+	id_map[cid] = casters.size() - 1
+	return cid
+
+func add_house(root_px: Vector2, caster_id: String = "") -> String:
+	var pair := _new_rect(HERO_DYN if use_bbox else HERO_FULL)
+	var cr := pair[0] as ColorRect
+	var mat := pair[1] as ShaderMaterial
+	mat.set_shader_parameter("root_px", root_px)
+	mat.set_shader_parameter("px_per_unit", HOUSE_K * PX_PER_UNIT_AT_K1)
+	mat.set_shader_parameter("yaw", HOUSE_YAW)
+	mat.set_shader_parameter("ground_y", GROUND_Y)
+	mat.set_shader_parameter("half_size", HOUSE_HALF_SIZE)
+	mat.set_shader_parameter("strength", 0.95)
+	mat.set_shader_parameter("cast_level", 0.74)
+	var cid := caster_id if caster_id != "" else "house-%d" % casters.size()
+	casters.append({"id": cid, "kind": "house", "cr": cr, "mat": mat, "root": root_px,
+		"world_rect": Rect2(), "vis_area": 0.0})
+	id_map[cid] = casters.size() - 1
+	return cid
+
+func _house_bbox(root_px: Vector2) -> Rect2:
+	var ppu := HOUSE_K * PX_PER_UNIT_AT_K1
+	var c_yaw := cos(HOUSE_YAW)
+	var s_yaw := sin(HOUSE_YAW)
+	var margin: float = HOUSE_FEATHER * 1.345 + 1.0
+	var gmin := Vector2(INF, INF)
+	var gmax := Vector2(-INF, -INF)
+	var layers: Array = [
+		[HOUSE_CONTACT_LEN, HOUSE_INFLATE_CONTACT],
+		[HOUSE_CAST_LEN, HOUSE_INFLATE_CAST],
+	]
+	for layer in layers:
+		var off: Vector2 = sun_dir * (float(layer[0]) * len_scale)
+		var hx: float = HOUSE_HALF_SIZE.x + float(layer[1])
+		var hy: float = HOUSE_HALF_SIZE.y + float(layer[1])
+		var ax: float = absf(hx * c_yaw) + absf(hy * s_yaw)
+		var ay: float = absf(hx * s_yaw) + absf(hy * c_yaw)
+		gmin.x = minf(gmin.x, off.x - ax - margin)
+		gmin.y = minf(gmin.y, off.y - ay - margin)
+		gmax.x = maxf(gmax.x, off.x + ax + margin)
+		gmax.y = maxf(gmax.y, off.y + ay + margin)
+	var p0 := Vector2(root_px.x + gmin.x * ppu, root_px.y + gmin.y * GROUND_Y * ppu)
+	var p1 := Vector2(root_px.x + gmax.x * ppu, root_px.y + gmax.y * GROUND_Y * ppu)
+	return Rect2(p0, p1 - p0)
+
+func _sprite_bbox(c: Dictionary) -> Rect2:
+	var sh_x: float = shear.x
+	var denom: float = maxf(SQUASH_Y - shear.y, 0.08)
+	var qx0: float = c["qx0"]
+	var qx1: float = c["qx1"]
+	var qy0: float = c["qy0"]
+	var qy1: float = c["qy1"]
+	var r: float = c["r"]
+	var s_min: float = minf(-sh_x * qy0, -sh_x * qy1)
+	var s_max: float = maxf(-sh_x * qy0, -sh_x * qy1)
+	var gx0: float
+	var gx1: float
+	if bool(c["flip"]):
+		gx0 = -qx1 - r + s_min
+		gx1 = -qx0 + r + s_max
+	else:
+		gx0 = qx0 - r + s_min
+		gx1 = qx1 + r + s_max
+	var gy0: float = qy0 * denom - r
+	var gy1: float = qy1 * denom + r
+	var cc: Vector2 = c["c"]
+	var gmin := Vector2(gx0, gy0) + cc
+	var gmax := Vector2(gx1, gy1) + cc
+	var root_px: Vector2 = c["root"]
+	var sc: float = c["scale"]
+	return Rect2(root_px + gmin * sc, (gmax - gmin) * sc)
+
+func _update_world_rect(c: Dictionary) -> void:
+	var r: Rect2
+	if String(c["kind"]) == "sprite":
+		r = _sprite_bbox(c)
+	else:
+		r = _house_bbox(c["root"])
+	# integer-aligned world rect (+2 px pad): keeps dynamic quads pixel-aligned so UV interpolation
+	# matches the full-screen reference (fractional quad edges caused sub-LSB rasterization drift)
+	var x0: float = floorf(r.position.x) - 2.0
+	var y0: float = floorf(r.position.y) - 2.0
+	var x1: float = ceilf(r.end.x) + 2.0
+	var y1: float = ceilf(r.end.y) + 2.0
+	c["world_rect"] = Rect2(x0, y0, x1 - x0, y1 - y0)
+
+func _apply_caster(c: Dictionary) -> float:
+	var cr := c["cr"] as ColorRect
+	var mat := c["mat"] as ShaderMaterial
+	if not use_bbox:
+		# reference full-screen quad, screen-space; root uniform shifted into screen coords
+		cr.visible = true
+		cr.position = Vector2.ZERO
+		cr.size = Vector2(view_w, view_h)
+		mat.set_shader_parameter("rect_size", Vector2(view_w, view_h))
+		var world_root: Vector2 = c["root"]
+		mat.set_shader_parameter("root_px", world_root - camera)
+		return view_w * view_h
+	var wr: Rect2 = c["world_rect"]
+	var inside := true
+	if use_culling:
+		inside = wr.intersects(Rect2(camera, Vector2(view_w, view_h)))
+	if not inside or wr.size.x <= 0.0 or wr.size.y <= 0.0:
+		cr.visible = false
+		return 0.0
+	cr.visible = true
+	cr.position = wr.position
+	cr.size = wr.size
+	mat.set_shader_parameter("quad_origin", wr.position)
+	mat.set_shader_parameter("rect_size", wr.size)
+	return wr.size.x * wr.size.y
+
+func _apply_all() -> void:
+	shadow_world.position = Vector2.ZERO if not use_bbox else -camera
+	var area := 0.0
+	var vis := 0
+	for c in casters:
+		var a := _apply_caster(c)
+		c["vis_area"] = a
+		if a > 0.0:
+			vis += 1
+			area += a
+	total_rect_area_px = area
+	visible_count = vis
+	culled_count = casters.size() - vis
+
+func set_sun(az_deg: float, elev_deg: float) -> void:
+	sun_az = az_deg
+	sun_elev = elev_deg
+	var azr: float = deg_to_rad(az_deg)
+	var elr: float = deg_to_rad(maxf(elev_deg, MIN_ELEV_DEG))
+	sun_dir = Vector2(cos(azr), sin(azr))
+	var k_per_h: float = CAL_K / tan(elr)
+	shear = Vector2(sun_dir.x, sun_dir.y * GROUND_Y) * k_per_h
+	len_scale = k_per_h / BASE_K
+	for c in casters:
+		var mat := c["mat"] as ShaderMaterial
+		if String(c["kind"]) == "sprite":
+			mat.set_shader_parameter("shear", shear)
+		else:
+			mat.set_shader_parameter("sun_dir", sun_dir)
+			mat.set_shader_parameter("contact_len", HOUSE_CONTACT_LEN * len_scale)
+			mat.set_shader_parameter("cast_len", HOUSE_CAST_LEN * len_scale)
+		_update_world_rect(c)
+	_apply_all()
+	mark_dirty()
+
+func set_camera(cam: Vector2) -> void:
+	camera = cam
+	_apply_all()
+	mark_dirty()
+
+func set_culling(enabled: bool) -> void:
+	use_culling = enabled
+	_apply_all()
+	mark_dirty()
+
+func _apply_single(idx: int) -> void:
+	var c: Dictionary = casters[idx]
+	var old: float = c["vis_area"]
+	var na := _apply_caster(c)
+	c["vis_area"] = na
+	total_rect_area_px += na - old
+	if old <= 0.0 and na > 0.0:
+		visible_count += 1
+	elif old > 0.0 and na <= 0.0:
+		visible_count -= 1
+	culled_count = casters.size() - visible_count
+	mark_dirty()
+
+func update_sprite_transform(caster_id: String, pos: Vector2, sc: float, flip_x: bool) -> bool:
+	if not id_map.has(caster_id):
+		return false
+	var idx := int(id_map[caster_id])
+	var c: Dictionary = casters[idx]
+	c["root"] = pos
+	c["scale"] = sc
+	c["flip"] = flip_x
+	var mat := c["mat"] as ShaderMaterial
+	mat.set_shader_parameter("root_px", pos if use_bbox else pos - camera)
+	mat.set_shader_parameter("scale", sc)
+	mat.set_shader_parameter("flip_x", flip_x)
+	_update_world_rect(c)
+	_apply_single(idx)
+	return true
+
+func update_house_position(caster_id: String, root_px: Vector2) -> bool:
+	if not id_map.has(caster_id):
+		return false
+	var idx := int(id_map[caster_id])
+	var c: Dictionary = casters[idx]
+	c["root"] = root_px
+	var mat := c["mat"] as ShaderMaterial
+	mat.set_shader_parameter("root_px", root_px if use_bbox else root_px - camera)
+	_update_world_rect(c)
+	_apply_single(idx)
+	return true
+
+func mark_dirty() -> void:
+	if ondemand:
+		sv.render_target_update_mode = SubViewport.UPDATE_ONCE
+	else:
+		sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+
+func get_stats() -> Dictionary:
+	return {
+		"casters": casters.size(),
+		"visible_casters": visible_count,
+		"culled_casters": culled_count,
+		"shadow_quad_area_px": int(round(total_rect_area_px)),
+		"shadow_quad_area_mpx": snapped(total_rect_area_px / 1000000.0, 0.001),
+		"sun_az": sun_az, "sun_elev": sun_elev,
+		"camera": [snapped(camera.x, 0.1), snapped(camera.y, 0.1)],
+		"culling": use_culling,
+		"use_bbox": use_bbox, "ondemand": ondemand,
+	}

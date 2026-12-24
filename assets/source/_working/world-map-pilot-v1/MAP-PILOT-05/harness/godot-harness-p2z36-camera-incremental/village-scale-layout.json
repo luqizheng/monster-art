@@ -1,0 +1,107 @@
+{
+ "schema": "p2z32-village-scale-probe-v1",
+ "status": "CANDIDATE / synthetic test backdrop, not an art asset",
+ "view": [
+  1024,
+  576
+ ],
+ "house_scale_k": 0.03022,
+ "ring": {
+  "center": [
+   392.0,
+   300.0
+  ],
+  "rx": 150.0,
+  "ry": 52.0
+ },
+ "pond": {
+  "center": [
+   628.0,
+   520.0
+  ],
+  "rx": 74.0,
+  "ry": 27.0
+ },
+ "houses": [
+  {
+   "i": 0,
+   "slug": "plaster-tile",
+   "root": [
+    342.6,
+    353.3
+   ]
+  },
+  {
+   "i": 1,
+   "slug": "timber-thatch",
+   "root": [
+    262.6,
+    332.9
+   ]
+  },
+  {
+   "i": 2,
+   "slug": "stone-shingle",
+   "root": [
+    232.0,
+    300.0
+   ]
+  },
+  {
+   "i": 3,
+   "slug": "plaster-tile",
+   "root": [
+    262.6,
+    267.1
+   ]
+  },
+  {
+   "i": 4,
+   "slug": "plaster-tile-wing",
+   "root": [
+    342.6,
+    246.7
+   ]
+  },
+  {
+   "i": 5,
+   "slug": "timber-thatch",
+   "root": [
+    441.4,
+    246.7
+   ]
+  },
+  {
+   "i": 6,
+   "slug": "stone-shingle",
+   "root": [
+    521.4,
+    267.1
+   ]
+  },
+  {
+   "i": 7,
+   "slug": "plaster-tile",
+   "root": [
+    552.0,
+    300.0
+   ]
+  },
+  {
+   "i": 8,
+   "slug": "timber-thatch",
+   "root": [
+    521.4,
+    332.9
+   ]
+  },
+  {
+   "i": 9,
+   "slug": "stone-shingle",
+   "root": [
+    441.4,
+    353.3
+   ]
+  }
+ ]
+}

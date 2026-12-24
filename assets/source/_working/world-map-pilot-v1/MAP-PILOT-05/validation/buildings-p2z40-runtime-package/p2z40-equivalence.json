@@ -1,0 +1,88 @@
+{
+  "schema": "p2z40-runtime-package-equivalence-v1",
+  "status": "CANDIDATE",
+  "cases": {
+    "p2z40-dyn-vs-p2z39-dyn-village-z050-afternoon": {
+      "changed_pixels": 0,
+      "changed_pct": 0.0,
+      "gt2_pixels": 0,
+      "max_channel_diff": 0,
+      "mean_diff_on_changed": 0.0
+    },
+    "p2z40-dyn-vs-p2z39-dyn-village-z050-evening": {
+      "changed_pixels": 0,
+      "changed_pct": 0.0,
+      "gt2_pixels": 0,
+      "max_channel_diff": 0,
+      "mean_diff_on_changed": 0.0
+    },
+    "p2z40-dyn-vs-p2z39-dyn-overview-z025-afternoon": {
+      "changed_pixels": 0,
+      "changed_pct": 0.0,
+      "gt2_pixels": 0,
+      "max_channel_diff": 0,
+      "mean_diff_on_changed": 0.0
+    },
+    "p2z40-dyn-vs-p2z39-dyn-river-z050-afternoon": {
+      "changed_pixels": 0,
+      "changed_pct": 0.0,
+      "gt2_pixels": 0,
+      "max_channel_diff": 0,
+      "mean_diff_on_changed": 0.0
+    },
+    "p2z40-full-vs-dyn-village-z050-afternoon": {
+      "changed_pixels": 48,
+      "changed_pct": 0.0081,
+      "gt2_pixels": 3,
+      "max_channel_diff": 3,
+      "mean_diff_on_changed": 1.19
+    },
+    "p2z40-full-vs-dyn-village-z050-evening": {
+      "changed_pixels": 42,
+      "changed_pct": 0.0071,
+      "gt2_pixels": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 1.0
+    },
+    "smoke-added-minus-afternoon-dyn": {
+      "changed_pixels": 1349,
+      "changed_pct": 0.2287,
+      "gt2_pixels": 1211,
+      "max_channel_diff": 142,
+      "mean_diff_on_changed": 42.44,
+      "bbox": [
+        556,
+        272,
+        608,
+        318
+      ]
+    },
+    "smoke-removed-vs-afternoon-dyn": {
+      "changed_pixels": 0,
+      "changed_pct": 0.0,
+      "gt2_pixels": 0,
+      "max_channel_diff": 0,
+      "mean_diff_on_changed": 0.0
+    }
+  },
+  "runtime_package_sha256": {
+    "sun_shadow_world.gd": "04a0b63a789fa75536f3f1875fb51011ab8a93267a4314a53150517dd4bb65b4",
+    "sprite_shadow_meta.json": "3862da75c9428b1caa10816812483559987071965526fe6de4cab2b105dceb98",
+    "README.md": "a12cd37c126858abb62a12d203f2cf548eb4b19e279998bb20c17362c059bc1e",
+    "shadow_composite.gdshader": "bfcaf3be15e72a4c6cea1a25d2856aafd144856ad60e81b849d3ef687fa582ab",
+    "sprite_shadow_coverage_dyn.gdshader": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+    "sprite_shadow_coverage_full.gdshader": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+    "hero_shadow_coverage_dyn.gdshader": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+    "hero_shadow_coverage_full.gdshader": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8"
+  },
+  "harness_copy_identical": {
+    "sun_shadow_world.gd": true,
+    "sprite_shadow_meta.json": true,
+    "README.md": true,
+    "shadow_composite.gdshader": true,
+    "sprite_shadow_coverage_dyn.gdshader": true,
+    "sprite_shadow_coverage_full.gdshader": true,
+    "hero_shadow_coverage_dyn.gdshader": true,
+    "hero_shadow_coverage_full.gdshader": true
+  }
+}

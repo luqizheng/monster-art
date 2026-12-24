@@ -1,0 +1,271 @@
+{
+ "probe": "p2z40-runtime-package",
+ "status": "CANDIDATE",
+ "engine": "Godot 4.8.stable.mono.official.6b1d9928d Forward+ Vulkan",
+ "view": [
+  1024,
+  576
+ ],
+ "files": [
+  {
+   "path": "runtime/sun_shadow/sun_shadow_world.gd",
+   "sha256": "04a0b63a789fa75536f3f1875fb51011ab8a93267a4314a53150517dd4bb65b4",
+   "bytes": 21828
+  },
+  {
+   "path": "runtime/sun_shadow/sprite_shadow_meta.json",
+   "sha256": "3862da75c9428b1caa10816812483559987071965526fe6de4cab2b105dceb98",
+   "bytes": 4490
+  },
+  {
+   "path": "runtime/sun_shadow/README.md",
+   "sha256": "a12cd37c126858abb62a12d203f2cf548eb4b19e279998bb20c17362c059bc1e",
+   "bytes": 10837
+  },
+  {
+   "path": "runtime/sun_shadow/shadow_composite.gdshader",
+   "sha256": "bfcaf3be15e72a4c6cea1a25d2856aafd144856ad60e81b849d3ef687fa582ab",
+   "bytes": 1870
+  },
+  {
+   "path": "runtime/sun_shadow/sprite_shadow_coverage_dyn.gdshader",
+   "sha256": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+   "bytes": 2730
+  },
+  {
+   "path": "runtime/sun_shadow/sprite_shadow_coverage_full.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "runtime/sun_shadow/hero_shadow_coverage_dyn.gdshader",
+   "sha256": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+   "bytes": 2506
+  },
+  {
+   "path": "runtime/sun_shadow/hero_shadow_coverage_full.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/project.godot",
+   "sha256": "8019ac2f2c57b9d55b6265d223b4817293011c7cbf378a7c8a1c55f5d29941b0",
+   "bytes": 748
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/main.tscn",
+   "sha256": "b9e79872514b6f50ea21962b9af02599d6d8823f51d5a5a5abac8f9f755d3759",
+   "bytes": 150
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/main.gd",
+   "sha256": "cdeb92158a494ba3873d2937b46b538ef2334512137ea90340a4bd65bb78ca52",
+   "bytes": 14068
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/village-layout.json",
+   "sha256": "8a3748c6df64ddd0f02ce5587814688319818986dab343acdd69b2dc58d15ff2",
+   "bytes": 11200
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/forest-layout.json",
+   "sha256": "5766341bf34daade9933387bf31c67c4fac44c5d854ae45f276b586b4ee8f015",
+   "bytes": 193259
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/sun_shadow_world.gd",
+   "sha256": "04a0b63a789fa75536f3f1875fb51011ab8a93267a4314a53150517dd4bb65b4",
+   "bytes": 21828
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/sprite_shadow_meta.json",
+   "sha256": "3862da75c9428b1caa10816812483559987071965526fe6de4cab2b105dceb98",
+   "bytes": 4490
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/README.md",
+   "sha256": "a12cd37c126858abb62a12d203f2cf548eb4b19e279998bb20c17362c059bc1e",
+   "bytes": 10837
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/shadow_composite.gdshader",
+   "sha256": "bfcaf3be15e72a4c6cea1a25d2856aafd144856ad60e81b849d3ef687fa582ab",
+   "bytes": 1870
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/sprite_shadow_coverage_dyn.gdshader",
+   "sha256": "2853a851ea2e7c4ac4c7510238fe54c62b1af9459e4f9f5c1d5210974825f467",
+   "bytes": 2730
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/sprite_shadow_coverage_full.gdshader",
+   "sha256": "470d9b2abf9eaaef8b1dd90c81c415a7740b787aa49deb0ae76e095ad9ad885b",
+   "bytes": 2599
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/hero_shadow_coverage_dyn.gdshader",
+   "sha256": "2bdf04cf9d691edbef89bf96a49e38a1700e2017793146bb99c55220ef613298",
+   "bytes": 2506
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/sun_shadow/hero_shadow_coverage_full.gdshader",
+   "sha256": "17b08a5228d6a41ae2502b36c3213bfd670adcf8f8dd2bdc609890f196ca3ad8",
+   "bytes": 2380
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/backdrop_village_1024x576.png",
+   "sha256": "675d1651b5f56e51a87a38d053c40c26e55972a3654f0ca830b2d1607123c6d3",
+   "bytes": 997896
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/hero-shadowless-plaster-tile-wing.png",
+   "sha256": "030d3156935f72f00c61a54ea2f22e4197072b6ef3921e4cc59b03887d05c153",
+   "bytes": 1942188
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/hero-shadowless-plaster-tile.png",
+   "sha256": "122bec474938b913fe4a94fa3cb43e497c7dae1a8a51bc5e4bf4de60c1f9c7c7",
+   "bytes": 1872106
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/hero-shadowless-stone-shingle.png",
+   "sha256": "8f7b0eee9cd8e82c3adb38074370ee09a3a10df5145bd1c9b54318c22bdd03c8",
+   "bytes": 1805122
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/hero-shadowless-timber-thatch.png",
+   "sha256": "f7f0b7b7bf1be917febfd1b0ca90c1fcc559ee33353961b2898b113ecac806c4",
+   "bytes": 1926000
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-bush-3q-d-game-36px-warm.png",
+   "sha256": "0e742a6080d7050583ea39e3ef3c38e9a5a5898cb304fa6dad0b655974dac98e",
+   "bytes": 3445
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-bush-3q-e-game-32px-warm.png",
+   "sha256": "d26826cc3b8d60572ee334498f05d94999d6b5006e6bc23ec31f132914379443",
+   "bytes": 2536
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-forest-cluster-3q-c-game-144px-warm.png",
+   "sha256": "08b7115dd26974b60a68065d1393f41b8e717dc566596bb93d3299d57686f292",
+   "bytes": 35384
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-reed-bundle-a-game-30px-warm.png",
+   "sha256": "aaffaeafe3fbdaf27cdb922a6ee1f888250abd9d66bbe001ef14f5383f0590bb",
+   "bytes": 3211
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-reed-cattail-a-game-34px-warm.png",
+   "sha256": "358ef19330d65f982cd826677184fb4e7e9b02de1a0ff0fe6b5d506008f76ba5",
+   "bytes": 4255
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-rock-scree-3q-b-game-50px.png",
+   "sha256": "ee3caedcc2eac824b78014c135af603e580db1a8564fe0916ac738c691eae6cf",
+   "bytes": 5024
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-tree-broadleaf-3q-b-game-64px-warm.png",
+   "sha256": "14281035c86e1a0ce5e445d21441f6dd6aaac9069a026d733eb501ce8645bf1a",
+   "bytes": 10223
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-tree-broadleaf-3q-c-game-68px-warm.png",
+   "sha256": "398e2c32c67b9658a95f60c120575a426cbf97cdb5d79655307299a3465c46ce",
+   "bytes": 10566
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-tree-conifer-3q-a-game-64px-warm.png",
+   "sha256": "98b86aa806866f7129d37058ba94fa68da8f681b5d39670e947439bd85e69876",
+   "bytes": 7170
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/l3-tree-conifer-3q-b-game-60px-warm.png",
+   "sha256": "bf06e0b13053b74b3a96a940cdab0e7993c6001a34279aea6f8b0fcc60371c81",
+   "bytes": 6462
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/terrain_proxy_4096x2304.png",
+   "sha256": "bd4a4d5f5e3da7d7efeb076439a8c0c4be8eac86141ccd6a74c3b32838b03215",
+   "bytes": 12546795
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/water_mask_1024x576.png",
+   "sha256": "6fb102460e0b248b4ec44021d455980cae85bb05a318d43459aaa3ec13e28996",
+   "bytes": 4949
+  },
+  {
+   "path": "harness/godot-harness-p2z40-runtime-package/textures/water_mask_2048x1152.png",
+   "sha256": "5f76b0b835bfeb037cd8a2e549168f640ad48403559e3fb530656d4e84696e58",
+   "bytes": 135761
+  },
+  {
+   "path": "harness/p2z40_review_sheet.py",
+   "sha256": "fb11ad7bd07f53e968f2ee4923bec679212ab6765f0101dae67992da333332b5",
+   "bytes": 7288
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/README.md",
+   "sha256": "ed9580b6bb7c00a41937154b2b5866707642625426420047442fae691e2c71f5",
+   "bytes": 7143
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-equivalence.json",
+   "sha256": "425f11f2452e969b2ff1ef5c42812760fd5bbbf4cda0d516141784d05674c694",
+   "bytes": 3061
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-package-check.json",
+   "sha256": "4cf354a200322edec60858485a1f2cee59276867a24dd324d6adbfaa4defb2fc",
+   "bytes": 2977
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-package-sheet.png",
+   "sha256": "fe56486ae0fbd589bd1a777dbbbaf1fc34648de324d322200f44f1dec9edb8a2",
+   "bytes": 1455891
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-village-z050-afternoon-full.png",
+   "sha256": "69864728e30e6e05d724dbe9143578f62886884f5a1554f66767be95cfa9606f",
+   "bytes": 952674
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-village-z050-afternoon-dyn.png",
+   "sha256": "101db8b716bc8f53e7e2192210344e9586468a9a91c5e9968de01b6f69e4e51f",
+   "bytes": 952669
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-village-z050-evening-full.png",
+   "sha256": "6d072edea8755d03ca834d6d35393179b8ce34a03cb4bb4aa4990ee5858fd8e1",
+   "bytes": 954004
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-village-z050-evening-dyn.png",
+   "sha256": "6ee5fd7fe5c143090303a8f626cfbebb77d811b658de8aff9d02cc76b128f8f7",
+   "bytes": 954006
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-overview-z025-afternoon-dyn.png",
+   "sha256": "c7900a444c51aec8cd0531d7ff1aaa35be4fc40954adeef6e7f4b1ac7f5d209a",
+   "bytes": 1242680
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-river-z050-afternoon-dyn.png",
+   "sha256": "942bb406fd7518e1644a98bd092b22b292b2c5c6690e205d2df4ac02a07a5039",
+   "bytes": 1111525
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-smoke-1-added-dyn.png",
+   "sha256": "4255659b2b14b8717eb91fc180ebe469be60a706815a50a9370f98b16ea51099",
+   "bytes": 953130
+  },
+  {
+   "path": "validation/buildings-p2z40-runtime-package/p2z40-smoke-2-removed-dyn.png",
+   "sha256": "101db8b716bc8f53e7e2192210344e9586468a9a91c5e9968de01b6f69e4e51f",
+   "bytes": 952669
+  }
+ ]
+}

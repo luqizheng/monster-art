@@ -1,0 +1,79 @@
+{
+  "schema": "p2z37-m8-backfill-equivalence-v1",
+  "status": "CANDIDATE",
+  "method": "RGB pixelwise diff, full-screen reference vs dynamic bbox+ondemand+cull",
+  "pairs": [
+    {
+      "pair": "field-upper-afternoon",
+      "diff_px": 9,
+      "diff_pct": 0.0015,
+      "gt2_px": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 0.33
+    },
+    {
+      "pair": "forest-east-afternoon",
+      "diff_px": 267,
+      "diff_pct": 0.0453,
+      "gt2_px": 29,
+      "max_channel_diff": 5,
+      "mean_diff_on_changed": 0.88
+    },
+    {
+      "pair": "pan-end",
+      "diff_px": 33,
+      "diff_pct": 0.0056,
+      "gt2_px": 2,
+      "max_channel_diff": 4,
+      "mean_diff_on_changed": 0.75
+    },
+    {
+      "pair": "river-bank-afternoon",
+      "diff_px": 323,
+      "diff_pct": 0.0548,
+      "gt2_px": 38,
+      "max_channel_diff": 5,
+      "mean_diff_on_changed": 0.9
+    },
+    {
+      "pair": "river-bank-evening",
+      "diff_px": 207,
+      "diff_pct": 0.0351,
+      "gt2_px": 27,
+      "max_channel_diff": 5,
+      "mean_diff_on_changed": 0.98
+    },
+    {
+      "pair": "village-afternoon",
+      "diff_px": 10,
+      "diff_pct": 0.0017,
+      "gt2_px": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 0.33
+    },
+    {
+      "pair": "village-evening",
+      "diff_px": 8,
+      "diff_pct": 0.0014,
+      "gt2_px": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 0.33
+    },
+    {
+      "pair": "village-noon",
+      "diff_px": 1,
+      "diff_pct": 0.0002,
+      "gt2_px": 0,
+      "max_channel_diff": 1,
+      "mean_diff_on_changed": 0.33
+    },
+    {
+      "pair": "pan-end",
+      "diff_px": 33,
+      "diff_pct": 0.0056,
+      "gt2_px": 2,
+      "max_channel_diff": 4,
+      "mean_diff_on_changed": 0.75
+    }
+  ]
+}

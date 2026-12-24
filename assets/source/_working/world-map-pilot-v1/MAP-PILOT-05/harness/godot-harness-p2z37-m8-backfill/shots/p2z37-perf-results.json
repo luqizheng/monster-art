@@ -1,0 +1,156 @@
+{
+  "houses": 12,
+  "measured_frames": 90,
+  "pan": {
+    "avg_frame_ms": 1.27,
+    "camera_center": [
+      -460.0,
+      -640.0
+    ],
+    "est_fps": 785.0,
+    "label": "m8-pan-60f",
+    "max_frame_ms": 2.55,
+    "min_frame_ms": 0.96,
+    "mode": "pan:set_camera+redraw",
+    "p50_frame_ms": 1.18,
+    "p95_frame_ms": 1.78,
+    "set_camera_cpu_avg_ms": 0.8,
+    "set_camera_cpu_max_ms": 1.36,
+    "visible_casters_max": 122,
+    "visible_casters_min": 67
+  },
+  "perf": [
+    {
+      "avg_frame_ms": 24.1,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 1061,
+      "est_fps": 41.5,
+      "label": "m8-village-full",
+      "max_frame_ms": 25.95,
+      "min_frame_ms": 23.66,
+      "mode": "full",
+      "p50_frame_ms": 23.87,
+      "p95_frame_ms": 25.83,
+      "primitives": 2170,
+      "rect_area_mpx": 601.031,
+      "visible_casters": 1019
+    },
+    {
+      "avg_frame_ms": 0.47,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 952,
+      "culling": true,
+      "draw_calls": 42,
+      "est_fps": 2108.4,
+      "label": "m8-village-dyn-ondemand-cull",
+      "max_frame_ms": 2.7,
+      "min_frame_ms": 0.29,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.37,
+      "primitives": 132,
+      "rect_area_mpx": 0.261,
+      "visible_casters": 67
+    },
+    {
+      "avg_frame_ms": 0.58,
+      "camera_center": [
+        120.0,
+        120.0
+      ],
+      "casters": 1019,
+      "culled_casters": 897,
+      "culling": true,
+      "draw_calls": 71,
+      "est_fps": 1738.6,
+      "label": "m8-river-dyn-ondemand-cull",
+      "max_frame_ms": 3.42,
+      "min_frame_ms": 0.22,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.68,
+      "primitives": 248,
+      "rect_area_mpx": 0.598,
+      "visible_casters": 122
+    },
+    {
+      "avg_frame_ms": 0.52,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 952,
+      "culling": true,
+      "draw_calls": 109,
+      "est_fps": 1936.9,
+      "label": "m8-village-dyn-always-cull",
+      "max_frame_ms": 2.9,
+      "min_frame_ms": 0.25,
+      "mode": "dyn-always",
+      "p50_frame_ms": 0.37,
+      "p95_frame_ms": 2.42,
+      "primitives": 266,
+      "rect_area_mpx": 0.261,
+      "visible_casters": 67
+    },
+    {
+      "avg_frame_ms": 0.54,
+      "camera_center": [
+        -820.0,
+        -460.0
+      ],
+      "casters": 1019,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 110,
+      "est_fps": 1843.8,
+      "label": "m8-village-dyn-always-nocull",
+      "max_frame_ms": 3.24,
+      "min_frame_ms": 0.24,
+      "mode": "dyn-always",
+      "p50_frame_ms": 0.38,
+      "p95_frame_ms": 2.45,
+      "primitives": 268,
+      "rect_area_mpx": 5.881,
+      "visible_casters": 1019
+    }
+  ],
+  "schema": "p2z37-m8-backfill-v1",
+  "status": "CANDIDATE / real M8 layout over proxy terrain, not art assets",
+  "sun_sweep": {
+    "casters": 1019,
+    "label": "m8-sun-switch-12x",
+    "redraw_e2e_avg_ms": 4.53,
+    "redraw_e2e_max_ms": 5.7,
+    "set_sun_cpu_avg_ms": 2.63,
+    "set_sun_cpu_max_ms": 3.07
+  },
+  "terrain_proxy": "M7 stitch-offline-composite-2048x1152.png upscaled x2 LANCZOS to 4096x2304",
+  "view": [
+    1024,
+    576
+  ],
+  "vsync": "disabled",
+  "warmup_frames": 20,
+  "water_mask": "M7 water-mask-2048x1152.png mapped to world [-2048,-1152]+[4096,2304]",
+  "world_origin": [
+    -2048,
+    -1152
+  ],
+  "world_size": [
+    4096,
+    2304
+  ],
+  "world_sprites": 1007
+}

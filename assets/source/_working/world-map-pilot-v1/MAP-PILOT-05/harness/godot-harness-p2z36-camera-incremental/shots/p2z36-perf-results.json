@@ -1,0 +1,160 @@
+{
+  "incremental": [
+    {
+      "cpu_us": 12,
+      "id": "conifer-nw",
+      "kind": "sprite",
+      "ok": true
+    },
+    {
+      "cpu_us": 7,
+      "id": "broadleaf-ne",
+      "kind": "sprite",
+      "ok": true
+    },
+    {
+      "cpu_us": 6,
+      "id": "conifer-n",
+      "kind": "sprite",
+      "ok": true
+    },
+    {
+      "cpu_us": 5,
+      "id": "river-bank-conifer",
+      "kind": "sprite",
+      "ok": true
+    },
+    {
+      "cpu_us": 4,
+      "id": "pond-bank-tree",
+      "kind": "sprite",
+      "ok": true
+    },
+    {
+      "cpu_us": 8,
+      "id": "house-0",
+      "kind": "house",
+      "ok": true
+    },
+    {
+      "cpu_us": 6,
+      "id": "house-5",
+      "kind": "house",
+      "ok": true
+    }
+  ],
+  "measured_frames": 90,
+  "pan": {
+    "avg_frame_ms": 1.11,
+    "camera_center": [
+      360.0,
+      -180.0
+    ],
+    "est_fps": 897.5,
+    "label": "world-pan-60f",
+    "max_frame_ms": 1.78,
+    "min_frame_ms": 0.8,
+    "mode": "pan:set_camera+redraw",
+    "p50_frame_ms": 1.04,
+    "p95_frame_ms": 1.62,
+    "set_camera_cpu_avg_ms": 0.68,
+    "set_camera_cpu_max_ms": 1.07,
+    "visible_casters_max": 99,
+    "visible_casters_min": 81
+  },
+  "perf": [
+    {
+      "avg_frame_ms": 18.5,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 760,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 797,
+      "est_fps": 54.0,
+      "label": "world-full",
+      "max_frame_ms": 20.05,
+      "min_frame_ms": 17.5,
+      "mode": "full",
+      "p50_frame_ms": 18.06,
+      "p95_frame_ms": 19.95,
+      "primitives": 1712,
+      "rect_area_mpx": 448.266,
+      "visible_casters": 760
+    },
+    {
+      "avg_frame_ms": 0.48,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 760,
+      "culled_casters": 669,
+      "culling": true,
+      "draw_calls": 37,
+      "est_fps": 2081.5,
+      "label": "world-dyn-ondemand-cull",
+      "max_frame_ms": 2.77,
+      "min_frame_ms": 0.31,
+      "mode": "dyn-ondemand",
+      "p50_frame_ms": 0.35,
+      "p95_frame_ms": 2.4,
+      "primitives": 192,
+      "rect_area_mpx": 0.517,
+      "visible_casters": 91
+    },
+    {
+      "avg_frame_ms": 0.53,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 760,
+      "culled_casters": 669,
+      "culling": true,
+      "draw_calls": 128,
+      "est_fps": 1901.8,
+      "label": "world-dyn-always-cull",
+      "max_frame_ms": 2.77,
+      "min_frame_ms": 0.28,
+      "mode": "dyn-always",
+      "p50_frame_ms": 0.37,
+      "p95_frame_ms": 2.55,
+      "primitives": 374,
+      "rect_area_mpx": 0.517,
+      "visible_casters": 91
+    },
+    {
+      "avg_frame_ms": 0.54,
+      "camera_center": [
+        0.0,
+        0.0
+      ],
+      "casters": 760,
+      "culled_casters": 0,
+      "culling": false,
+      "draw_calls": 129,
+      "est_fps": 1865.1,
+      "label": "world-dyn-always-nocull",
+      "max_frame_ms": 2.78,
+      "min_frame_ms": 0.23,
+      "mode": "dyn-always",
+      "p50_frame_ms": 0.38,
+      "p95_frame_ms": 1.96,
+      "primitives": 376,
+      "rect_area_mpx": 4.977,
+      "visible_casters": 760
+    }
+  ],
+  "schema": "p2z36-camera-incremental-v1",
+  "status": "CANDIDATE / synthetic test scenes, not art assets",
+  "view": [
+    1024,
+    576
+  ],
+  "vsync": "disabled",
+  "warmup_frames": 20,
+  "world_sprites": 760
+}
